@@ -35,6 +35,29 @@ check_file() {
   fi
 }
 
+check_generated_file() {
+  local source_file=$1
+  local target_file=$2
+  if [[ ! -f "$source_file" ]]; then
+    printf 'Required generated project file is missing: %s\n' "$source_file" >&2
+    exit 1
+  fi
+  if [[ -e "$target_file" ]] && \
+    ! /usr/bin/cmp -s "$source_file" "$target_file" && \
+    [[ "$UPDATE_TEST_MOD" != 1 ]]; then
+    printf 'Generated file changed. Re-run with --update to replace %s\n' "$target_file" >&2
+    exit 1
+  fi
+}
+
+install_generated_file() {
+  local source_file=$1
+  local target_file=$2
+  if [[ ! -e "$target_file" || "$UPDATE_TEST_MOD" == 1 ]]; then
+    /bin/cp -p "$source_file" "$target_file"
+  fi
+}
+
 if [[ ! -f "$SOURCE_MOD/localisation/core_ui_test.csv" ]]; then
   printf 'Test mod is not built. Run scripts/build_test_mod.py first.\n' >&2
   exit 1
@@ -50,13 +73,20 @@ if [[ -e "$TARGET_MOD" ]]; then
     exit 1
   fi
 fi
-check_file "$SOURCE_DESCRIPTOR" "$TARGET_DESCRIPTOR"
+if [[ -e "$TARGET_DESCRIPTOR" ]] && \
+  ! /usr/bin/cmp -s "$SOURCE_DESCRIPTOR" "$TARGET_DESCRIPTOR" && \
+  [[ "$UPDATE_TEST_MOD" != 1 ]]; then
+  printf 'Test mod descriptor changed. Re-run with --update to replace it.\n' >&2
+  exit 1
+fi
 check_file "$ROOT/third_party/ck2-chinese/base/ck2_chinese.zip" "$MODS_DIR/ck2_chinese.zip"
 check_file "$ROOT/third_party/ck2-chinese/base/ck2_chinese.mod.mod" "$MODS_DIR/ck2_chinese.mod.mod"
 check_file "$ROOT/third_party/ck2-chinese/supplement/ck2_chinese_sup.zip" "$MODS_DIR/ck2_chinese_sup.zip"
 check_file "$ROOT/third_party/ck2-chinese/supplement/ck2_chinese_sup.mod.mod" "$MODS_DIR/ck2_chinese_sup.mod.mod"
 check_file "$ROOT/third_party/ck2-chinese/gui-fix/chinese_gui_fix_3.zip" "$MODS_DIR/chinese_gui_fix_3.zip"
 check_file "$ROOT/third_party/ck2-chinese/gui-fix/chinese_gui_fix_3.mod.mod" "$MODS_DIR/chinese_gui_fix_3.mod.mod"
+check_generated_file "$ROOT/mod/ck2_macos_chinese_fonts/ck2_chinese_fonts_macos.zip" "$MODS_DIR/ck2_chinese_fonts_macos.zip"
+check_generated_file "$ROOT/launcher/ck2_macos_chinese_fonts.mod" "$MODS_DIR/ck2_macos_chinese_fonts.mod"
 
 /bin/mkdir -p "$MODS_DIR"
 if [[ ! -e "$TARGET_MOD" ]]; then
@@ -65,12 +95,18 @@ elif [[ "$UPDATE_TEST_MOD" == 1 ]]; then
   /bin/cp -p "$SOURCE_MOD/localisation/core_ui_test.csv" \
     "$TARGET_MOD/localisation/core_ui_test.csv"
 fi
-install_file "$SOURCE_DESCRIPTOR" "$TARGET_DESCRIPTOR"
+if [[ "$UPDATE_TEST_MOD" == 1 ]]; then
+  /bin/cp -p "$SOURCE_DESCRIPTOR" "$TARGET_DESCRIPTOR"
+else
+  install_file "$SOURCE_DESCRIPTOR" "$TARGET_DESCRIPTOR"
+fi
 install_file "$ROOT/third_party/ck2-chinese/base/ck2_chinese.zip" "$MODS_DIR/ck2_chinese.zip"
 install_file "$ROOT/third_party/ck2-chinese/base/ck2_chinese.mod.mod" "$MODS_DIR/ck2_chinese.mod.mod"
 install_file "$ROOT/third_party/ck2-chinese/supplement/ck2_chinese_sup.zip" "$MODS_DIR/ck2_chinese_sup.zip"
 install_file "$ROOT/third_party/ck2-chinese/supplement/ck2_chinese_sup.mod.mod" "$MODS_DIR/ck2_chinese_sup.mod.mod"
 install_file "$ROOT/third_party/ck2-chinese/gui-fix/chinese_gui_fix_3.zip" "$MODS_DIR/chinese_gui_fix_3.zip"
 install_file "$ROOT/third_party/ck2-chinese/gui-fix/chinese_gui_fix_3.mod.mod" "$MODS_DIR/chinese_gui_fix_3.mod.mod"
-printf 'Installed CK2 macOS Chinese Test in %s\n' "$MODS_DIR"
-printf 'Enable "Chinese Language Mod for 3.x" and "CK2 macOS Chinese Test" in the launcher.\n'
+install_generated_file "$ROOT/mod/ck2_macos_chinese_fonts/ck2_chinese_fonts_macos.zip" "$MODS_DIR/ck2_chinese_fonts_macos.zip"
+install_generated_file "$ROOT/launcher/ck2_macos_chinese_fonts.mod" "$MODS_DIR/ck2_macos_chinese_fonts.mod"
+printf 'Installed CK2 macOS Chinese Test and font compatibility patch in %s\n' "$MODS_DIR"
+printf 'Enable "Chinese Language Mod for 3.x", "CK2 Chinese Font macOS Compatibility", and "CK2 macOS Chinese Test" in the launcher.\n'
