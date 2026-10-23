@@ -70,8 +70,8 @@ python3 scripts/build_mac_font_patch.py
 ./scripts/install_test_mod.sh --update
 ```
 
-安装后，脚本会把项目中的中文包、补充包、界面修复包、字体兼容补丁及临时测试 mod 放入 CK2 用户 mod 目录；已有同名但内容不同的文件会导致安装中止，不会被覆盖。在 CK2 启动器中启用 `Chinese Language Mod for 3.x`、`CK2 Chinese Font macOS Compatibility` 和 `CK2 macOS Chinese Test`。测试覆盖从中文包读取同 key 的原生字节编码，并加上 ASCII `T-` 标记，以检查游戏的 mod 覆盖和字形绘制；`core-ui.tsv` 仍是本项目的翻译源。macOS 补丁仅覆盖 6 个字体的 `.fnt` 文件，保留 ASCII 和本次菜单测试所需的字形记录；原始中文包保持不变。第三方素材来源和许可说明见 `third_party/ck2-chinese/README.md`。
+安装后，脚本会把项目中的中文包、补充包、界面修复包、字体兼容补丁及临时测试 mod 放入 CK2 用户 mod 目录；已有同名但内容不同的文件会导致安装中止，不会被覆盖。在 CK2 启动器中启用 `Chinese Language Mod for 3.x`、`CK2 Chinese Font macOS Compatibility` 和 `CK2 macOS Chinese Test`。测试覆盖从中文包读取同 key 的原生字节编码，并加上 ASCII `T-` 标记，以检查游戏的 mod 覆盖和字形绘制；`core-ui.tsv` 仍是本项目的翻译源。macOS 补丁仅覆盖 6 个字体的 `.fnt` 文件，保留完整字形集并清理不兼容的元数据；原始中文包保持不变。第三方素材来源和许可说明见 `third_party/ck2-chinese/README.md`。
 
-游戏日志表明 Mac 版 CK2 不能直接解析 UTF-8 中文 CSV；测试生成器保留了中文包的原生字节编码。字体兼容补丁移除字体文件中的生成器署名行和未用于本次测试的字形记录，并将字体名称元数据改成 ASCII，以适配 CK2 的位图字体解析器。该补丁只覆盖主菜单测试所需字形，不代表完整字体兼容。
+游戏日志表明 Mac 版 CK2 不能直接解析 UTF-8 中文 CSV；测试生成器保留了中文包的原生字节编码。字体兼容补丁移除字体文件中的生成器署名行，并将字体名称元数据改成 ASCII，以适配 CK2 的位图字体解析器。
 
 如果仍在启动阶段闪退，先只启用 `Chinese Language Mod for 3.x` 和 `CK2 Chinese Font macOS Compatibility`，禁用测试覆盖，以区分字体解析与词条覆盖问题。修正编码后，`text.log` 不应再出现由 UTF-8 字节引发的 `TEXT ERROR` 标签错误。

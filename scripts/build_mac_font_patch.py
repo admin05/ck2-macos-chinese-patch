@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a compact macOS bitmap-font test patch from the bundled CK2 Chinese mod."""
+"""Build a normalized macOS bitmap-font patch from the bundled CK2 Chinese mod."""
 
 import argparse
 import csv
@@ -7,6 +7,7 @@ import io
 import re
 import zipfile
 from pathlib import Path
+from typing import Optional
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,7 +49,7 @@ def read_test_glyph_ids() -> set[int]:
     return ids
 
 
-def normalize_font(data: bytes, path: str, required_ids: set[int]) -> bytes:
+def normalize_font(data: bytes, path: str, required_ids: Optional[set[int]]) -> bytes:
     text = data.decode("utf-8")
     lines = text.splitlines()
     normalized: list[str] = []
@@ -61,7 +62,7 @@ def normalize_font(data: bytes, path: str, required_ids: set[int]) -> bytes:
             if match is None:
                 raise ValueError(f"malformed glyph record in {path}: {line[:80]!r}")
             glyph_id = int(match.group(1))
-            if glyph_id not in required_ids:
+            if required_ids is not None and glyph_id not in required_ids:
                 continue
             seen_ids.add(glyph_id)
         if line.startswith("info "):
@@ -81,9 +82,14 @@ def normalize_font(data: bytes, path: str, required_ids: set[int]) -> bytes:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--subset-for-test",
+        action="store_true",
+        help="retain only ASCII and glyphs used by the core menu overlay",
+    )
     args = parser.parse_args()
 
-    required_ids = read_test_glyph_ids()
+    required_ids = read_test_glyph_ids() if args.subset_for_test else None
     args.output.parent.mkdir(parents=True, exist_ok=True)
     count = 0
     with zipfile.ZipFile(SOURCE_ARCHIVE) as source, zipfile.ZipFile(
