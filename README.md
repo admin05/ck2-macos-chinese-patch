@@ -62,4 +62,13 @@ python3 scripts/validate_localisation.py
 python3 scripts/validate_localisation.py --game-dir "/path/to/Crusader Kings II"
 ```
 
-校验会确认 key 在目标版本中存在、英文原文一致、占位符完整且没有重复 key。该文件目前是翻译源，不是已验证可直接加载的游戏 CSV；CK2 的中文编码与字形绘制仍需单独打通。下一步是确定如何将 UTF-8 词条映射到 Mac 游戏可显示的字形，再生成并验证最小运行时 mod。
+校验会确认 key 在目标版本中存在、英文原文一致、占位符完整且没有重复 key。生成带 `【测】` 标记的临时菜单覆盖并安装：
+
+```sh
+python3 scripts/build_test_mod.py
+./scripts/install_test_mod.sh
+```
+
+安装后，在 CK2 启动器中同时启用 `Chinese Language Mod for 3.x` 和 `CK2 macOS Chinese Test`。主菜单显示 `【测】` 前缀即可确认本项目的覆盖词条已加载。测试 mod 依赖本机现有中文包的字体资源，不会复制或分发第三方字体和译文。卸载时，删除用户 mod 目录中的 `ck2_macos_chinese_test` 文件夹和 `ck2_macos_chinese_test.mod` 描述文件即可。
+
+当前仍需在游戏里验证 UTF-8 CSV 是否能通过 Mac 版 CK2 正确显示中文；若出现方框或乱码，就需要先完成运行时编码与字形兼容。
