@@ -87,6 +87,8 @@ check_file "$ROOT/third_party/ck2-chinese/gui-fix/chinese_gui_fix_3.zip" "$MODS_
 check_file "$ROOT/third_party/ck2-chinese/gui-fix/chinese_gui_fix_3.mod.mod" "$MODS_DIR/chinese_gui_fix_3.mod.mod"
 check_generated_file "$ROOT/mod/ck2_macos_chinese_fonts/ck2_chinese_fonts_macos.zip" "$MODS_DIR/ck2_chinese_fonts_macos.zip"
 check_generated_file "$ROOT/launcher/ck2_macos_chinese_fonts.mod" "$MODS_DIR/ck2_macos_chinese_fonts.mod"
+check_generated_file "$ROOT/mod/ck2_macos_chinese_font_only_test/ck2_chinese_font_only_test.zip" "$MODS_DIR/ck2_chinese_font_only_test.zip"
+check_generated_file "$ROOT/launcher/ck2_macos_chinese_font_only_test.mod" "$MODS_DIR/ck2_macos_chinese_font_only_test.mod"
 
 /bin/mkdir -p "$MODS_DIR"
 if [[ ! -e "$TARGET_MOD" ]]; then
@@ -108,5 +110,8 @@ install_file "$ROOT/third_party/ck2-chinese/gui-fix/chinese_gui_fix_3.zip" "$MOD
 install_file "$ROOT/third_party/ck2-chinese/gui-fix/chinese_gui_fix_3.mod.mod" "$MODS_DIR/chinese_gui_fix_3.mod.mod"
 install_generated_file "$ROOT/mod/ck2_macos_chinese_fonts/ck2_chinese_fonts_macos.zip" "$MODS_DIR/ck2_chinese_fonts_macos.zip"
 install_generated_file "$ROOT/launcher/ck2_macos_chinese_fonts.mod" "$MODS_DIR/ck2_macos_chinese_fonts.mod"
-printf 'Installed CK2 macOS Chinese Test and font compatibility patch in %s\n' "$MODS_DIR"
-printf 'Enable "Chinese Language Mod for 3.x", "CK2 Chinese Font macOS Compatibility", and "CK2 macOS Chinese Test" in the launcher.\n'
+install_generated_file "$ROOT/mod/ck2_macos_chinese_font_only_test/ck2_chinese_font_only_test.zip" "$MODS_DIR/ck2_chinese_font_only_test.zip"
+install_generated_file "$ROOT/launcher/ck2_macos_chinese_font_only_test.mod" "$MODS_DIR/ck2_macos_chinese_font_only_test.mod"
+printf 'Installed CK2 macOS Chinese test mods in %s\n' "$MODS_DIR"
+printf 'For font-only diagnosis, disable other mods and enable only "CK2 Chinese Font Only Test".\n'
+printf 'For the translated overlay, enable the Chinese Language Mod, font compatibility, and CK2 macOS Chinese Test.\n'
