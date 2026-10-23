@@ -55,4 +55,11 @@ Windows 社区项目 [CK2DLL](https://github.com/matanki-saito/ck2dll) 可作为
 
 本机基线（2026-10-23）：macOS 15.6，主机架构 `x86_64`；Steam CK2 appmanifest build ID 为 `7399341`；应用可执行文件为 64 位 `x86_64` Mach-O。`Info.plist` 未提供应用版本号。可执行文件动态链接 `PDXBrowser_IPC.dylib`、`libtbb.dylib`、`libsteam_api.dylib` 和 `libpops_api.dylib`，并链接 Cocoa、OpenGL 等系统框架。由此确认目标构建是 Intel 原生程序，SDL 不在其直接动态依赖列表中。
 
-下一步是检查游戏的文本编码和实际绘制路径，并准备少量测试文本验证中文显示。
+已建立 UTF-8 简体中文词条源 `localisation/core-ui.tsv`，首批覆盖主菜单和常用操作。词条以游戏原始 key 为主键，保留英文原文用于版本核对。运行校验：
+
+```sh
+python3 scripts/validate_localisation.py
+python3 scripts/validate_localisation.py --game-dir "/path/to/Crusader Kings II"
+```
+
+校验会确认 key 在目标版本中存在、英文原文一致、占位符完整且没有重复 key。该文件目前是翻译源，不是已验证可直接加载的游戏 CSV；CK2 的中文编码与字形绘制仍需单独打通。下一步是确定如何将 UTF-8 词条映射到 Mac 游戏可显示的字形，再生成并验证最小运行时 mod。

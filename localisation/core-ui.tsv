@@ -1,0 +1,12 @@
+source_file	key	english	zh_hans
+text1.csv	FE_SINGLE_PLAYER	Single Player	单人游戏
+text1.csv	FE_MULTI_PLAYER	Multiplayer	多人游戏
+text1.csv	FE_OPTIONS	Options	选项
+text1.csv	FE_CREDITS	Credits	制作人员
+text1.csv	FE_NEW_GAME	New Game	新游戏
+text1.csv	CONTINUE	Continue	继续
+v2_20.csv	FE_LOAD_GAME	Load Game	载入游戏
+v2_20.csv	START_GAME	Start Game	开始游戏
+v1_11.csv	EXIT	Exit	退出
+text1.csv	FE_BACK	Back	返回
+text1.csv	BACK	Back	返回
