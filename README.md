@@ -1,0 +1,58 @@
+# CK2 macOS 中文补丁
+
+项目代号：`ck2-macos-chinese-patch`
+
+为《Crusader Kings II》（CK2）制作 macOS 可用的中文补丁。项目目前处于方案与可行性验证阶段，目标是先确认原生 Mac 版的文本处理和绘制路径，再选择可维护的补丁实现方式。
+
+## 目标
+
+- 让中文文本能在 CK2 的界面、提示框和地图等位置正确显示。
+- 优先支持 Steam 原生 macOS 版本。
+- 覆盖 Intel Mac；在 Apple 芯片 Mac 上，通过 Rosetta 运行 Intel 版游戏时尽可能兼容。
+- 尽量不分发或重新打包 CK2 的游戏文件；补丁应针对用户自己的合法安装目录工作。
+
+Apple 芯片支持取决于 CK2 的 Intel 版能否在目标 macOS 版本的 Rosetta 环境中运行。仅提供 ARM64 补丁不会让 Intel 版 CK2 变成 ARM 原生应用。
+
+## 当前安装目标
+
+本机 Steam 安装目录：
+
+```text
+/Volumes/Data/SteamLibrary/steamapps/common/Crusader Kings II
+```
+
+此路径仅用于本地开发和验证。补丁不应默认覆盖或删除原始游戏文件；任何需要修改游戏目录的步骤都应提供备份和恢复方式。
+
+## 技术方向
+
+Windows 社区项目 [CK2DLL](https://github.com/matanki-saito/ck2dll) 可作为双字节字符支持和绘制行为的参考。其 Windows DLL 不能直接用于 macOS。Mac 版应先检查实际可执行文件架构、动态库依赖、文本编码和渲染调用，再决定采用原生动态库拦截、启动器辅助或版本限定的程序补丁。
+
+在完成检查前，不预设 SDL 一定是动态链接，也不预设只替换字体或本地化文本就能完成汉化。
+
+## 里程碑
+
+1. 记录 CK2 版本、macOS 版本和 Mac 芯片架构。
+2. 检查 Mac 游戏程序的 Mach-O 架构与动态库依赖。
+3. 准备少量测试文本，验证界面、提示框和地图文字的显示路径。
+4. 做出最小原型，验证中文字符、字宽、换行和字体覆盖。
+5. 根据验证结果实现补丁加载、版本检查、备份与恢复流程。
+6. 扩展汉化内容并在 Intel Mac 和 Apple 芯片 Mac 的 Rosetta 环境中验证。
+
+## 暂不承诺
+
+- 对所有 CK2 版本或所有 macOS 版本兼容。
+- Apple 芯片上的 ARM 原生 CK2 支持；目前目标是 Rosetta 下运行 Intel 版游戏。
+- 汉化包、字体或 Windows 补丁的再分发权限。具体素材及许可证需单独确认。
+
+## 状态
+
+已完成第一轮本机环境盘点，并新增只读检查脚本。运行方式：
+
+```sh
+./scripts/inspect_ck2.sh
+./scripts/inspect_ck2.sh "/path/to/Crusader Kings II"
+```
+
+本机基线（2026-10-23）：macOS 15.6，主机架构 `x86_64`；Steam CK2 appmanifest build ID 为 `7399341`；应用可执行文件为 64 位 `x86_64` Mach-O。`Info.plist` 未提供应用版本号。可执行文件动态链接 `PDXBrowser_IPC.dylib`、`libtbb.dylib`、`libsteam_api.dylib` 和 `libpops_api.dylib`，并链接 Cocoa、OpenGL 等系统框架。由此确认目标构建是 Intel 原生程序，SDL 不在其直接动态依赖列表中。
+
+下一步是检查游戏的文本编码和实际绘制路径，并准备少量测试文本验证中文显示。
