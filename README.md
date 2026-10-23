@@ -42,7 +42,7 @@ Windows 社区项目 [CK2DLL](https://github.com/matanki-saito/ck2dll) 可作为
 
 - 对所有 CK2 版本或所有 macOS 版本兼容。
 - Apple 芯片上的 ARM 原生 CK2 支持；目前目标是 Rosetta 下运行 Intel 版游戏。
-- 汉化包、字体或 Windows 补丁的再分发权限。具体素材及许可证需单独确认。
+- 第三方汉化包、字体或 Windows 补丁的公开再分发权限。随私有开发仓库保存的社区包及来源说明见 `third_party/ck2-chinese/README.md`。
 
 ## 状态
 
@@ -69,6 +69,6 @@ python3 scripts/build_test_mod.py
 ./scripts/install_test_mod.sh
 ```
 
-安装后，在 CK2 启动器中同时启用 `Chinese Language Mod for 3.x` 和 `CK2 macOS Chinese Test`。主菜单显示 `【测】` 前缀即可确认本项目的覆盖词条已加载。测试 mod 依赖本机现有中文包的字体资源，不会复制或分发第三方字体和译文。卸载时，删除用户 mod 目录中的 `ck2_macos_chinese_test` 文件夹和 `ck2_macos_chinese_test.mod` 描述文件即可。
+安装后，脚本会把项目中的中文包、补充包、界面修复包及临时测试 mod 放入 CK2 用户 mod 目录；已有同名但内容不同的文件会导致安装中止，不会被覆盖。在 CK2 启动器中启用 `Chinese Language Mod for 3.x` 和 `CK2 macOS Chinese Test`。主菜单显示 `【测】` 前缀即可确认本项目的覆盖词条已加载。卸载测试 mod 时，删除用户 mod 目录中的 `ck2_macos_chinese_test` 文件夹和 `ck2_macos_chinese_test.mod` 描述文件即可。第三方素材来源和许可说明见 `third_party/ck2-chinese/README.md`。
 
 当前仍需在游戏里验证 UTF-8 CSV 是否能通过 Mac 版 CK2 正确显示中文；若出现方框或乱码，就需要先完成运行时编码与字形兼容。
