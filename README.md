@@ -65,7 +65,7 @@ python3 scripts/validate_localisation.py --game-dir "/path/to/Crusader Kings II"
 校验会确认 key 在目标版本中存在、英文原文一致、占位符完整且没有重复 key。生成带 `【测】` 标记的临时菜单覆盖并安装：
 
 ```sh
-python3 scripts/build_test_mod.py
+python3 scripts/build_test_mod.py --game-dir "/path/to/Crusader Kings II"
 ./scripts/install_test_mod.sh
 ```
 
