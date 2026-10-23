@@ -68,6 +68,7 @@ python3 scripts/validate_localisation.py --game-dir "/path/to/Crusader Kings II"
 python3 scripts/build_test_mod.py --game-dir "/path/to/Crusader Kings II"
 python3 scripts/build_mac_font_patch.py
 python3 scripts/build_font_only_test_mod.py
+python3 scripts/build_font_only_test_mod.py --assets-only
 ./scripts/install_test_mod.sh --update
 ```
 
@@ -75,6 +76,6 @@ python3 scripts/build_font_only_test_mod.py
 
 游戏日志表明 Mac 版 CK2 不能直接解析 UTF-8 中文 CSV；测试生成器保留了中文包的原生字节编码。字体兼容补丁移除字体文件中的生成器署名行，并将字体名称元数据改成 ASCII，以适配 CK2 的位图字体解析器。当前只保留主菜单测试所需字形，并非完整游戏字库。
 
-若基础汉化与兼容补丁仍在绘制阶段退出，可用 `CK2 Chinese Font Only Test` 单独判定主界面字体资源：该诊断 mod 含中文字体图集和 `fonts.gfx`，不含聊天字体定义或中文本地化文本。请在启动器的 Mods 标签中关闭其它 mod，只启用它；若 `setup.log` 仍出现中文包的控制字节文本，说明还有其它本地化 mod 处于启用状态。若该诊断 mod 能进主菜单，故障更可能在聊天字体配置或中文本地化绘制路径。
+诊断依次使用两个独立 mod。先关闭其它 mod，只启用 `CK2 Chinese Font Assets Only Test`（仅 DDS/FNT 文件，没有 GFX 和中文文本），确认 mod archive 本身不会影响原版启动。再只启用 `CK2 Chinese Font Only Test`（增加主界面 `fonts.gfx` 定义）。如果前者能启动而后者退出，问题锁定在字体 GFX/注册；两者都能启动时，再测试中文本地化覆盖。
 
 如果仍在启动阶段闪退，先只启用 `Chinese Language Mod for 3.x` 和 `CK2 Chinese Font macOS Compatibility`，禁用测试覆盖，以区分字体解析与词条覆盖问题。修正编码后，`text.log` 不应再出现由 UTF-8 字节引发的 `TEXT ERROR` 标签错误。
