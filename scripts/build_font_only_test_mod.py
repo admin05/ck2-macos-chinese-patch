@@ -11,7 +11,7 @@ BASE_ARCHIVE = ROOT / "third_party/ck2-chinese/base/ck2_chinese.zip"
 FONT_PATCH = ROOT / "mod/ck2_macos_chinese_fonts/ck2_chinese_fonts_macos.zip"
 DEFAULT_OUTPUT = ROOT / "mod/ck2_macos_chinese_font_only_test/ck2_chinese_font_only_test.zip"
 FONT_PREFIX = "gfx/fonts/zh-hans-"
-GFX_FILES = {"interface/fonts.gfx", "interface/chatfonts.gfx"}
+GFX_FILES = {"interface/fonts.gfx"}
 
 
 def main() -> int:
@@ -34,7 +34,7 @@ def main() -> int:
     dds_count = sum(name.endswith(".dds") for name in files)
     fnt_count = sum(name.endswith(".fnt") for name in files)
     if GFX_FILES - files.keys() or dds_count != 6 or fnt_count != 6:
-        parser.error("expected both font GFX files and six paired DDS/FNT font files")
+        parser.error("expected the main font GFX file and six paired DDS/FNT font files")
     if any(name.startswith("localisation/") for name in files):
         parser.error("font-only diagnostic archive must not include localization")
 
