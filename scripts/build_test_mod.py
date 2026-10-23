@@ -1,17 +1,31 @@
 #!/usr/bin/env python3
-"""Build a marked CK2 CSV overlay from the UTF-8 translation source."""
+"""Build a marked CK2 CSV overlay using the bundled CK2 byte encoding."""
 
 import argparse
 import csv
+import io
 from pathlib import Path
+import zipfile
 
-from validate_localisation import DEFAULT_GAME_DIR
+from validate_localisation import DEFAULT_GAME_DIR, validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "localisation/core-ui.tsv"
 DEFAULT_OUTPUT = ROOT / "mod/ck2_macos_chinese_test/localisation/core_ui_test.csv"
-MARKER = "【测】"
+ENCODED_CHINESE_MOD = ROOT / "third_party/ck2-chinese/base/ck2_chinese.zip"
+MARKER = "T-"
+
+
+def read_encoded_entries(archive: zipfile.ZipFile, source_file: str) -> dict[str, str]:
+    member = f"localisation/{source_file}"
+    with archive.open(member) as stream:
+        handle = io.TextIOWrapper(stream, encoding="latin-1", newline="")
+        return {
+            row[0]: row[1]
+            for row in csv.reader(handle, delimiter=";")
+            if len(row) >= 2 and row[0] and not row[0].startswith("#")
+        }
 
 
 def main() -> int:
@@ -19,6 +33,10 @@ def main() -> int:
     parser.add_argument("--game-dir", type=Path, default=DEFAULT_GAME_DIR)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
+
+    errors = validate(SOURCE, args.game_dir)
+    if errors:
+        parser.error("; ".join(errors))
 
     header_path = args.game_dir / "localisation/text1.csv"
     with header_path.open("r", encoding="cp1252", errors="replace", newline="") as handle:
@@ -29,12 +47,24 @@ def main() -> int:
     with SOURCE.open("r", encoding="utf-8-sig", newline="") as handle:
         entries = list(csv.DictReader(handle, delimiter="\t"))
 
+    with zipfile.ZipFile(ENCODED_CHINESE_MOD) as archive:
+        translations: dict[str, dict[str, str]] = {}
+        for entry in entries:
+            source_file = entry["source_file"]
+            if source_file not in translations:
+                translations[source_file] = read_encoded_entries(archive, source_file)
+            if entry["key"] not in translations[source_file]:
+                parser.error(
+                    f"encoded Chinese entry missing: {source_file}:{entry['key']}"
+                )
+
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("w", encoding="utf-8", newline="") as handle:
+    with args.output.open("w", encoding="latin-1", newline="") as handle:
         writer = csv.writer(handle, delimiter=";", lineterminator="\n")
         writer.writerow(header)
         for entry in entries:
-            row = [entry["key"], MARKER + entry["zh_hans"]]
+            encoded_text = translations[entry["source_file"]][entry["key"]]
+            row = [entry["key"], MARKER + encoded_text]
             row.extend([""] * (len(header) - len(row) - 1))
             row.append("x")
             writer.writerow(row)

@@ -66,9 +66,11 @@ python3 scripts/validate_localisation.py --game-dir "/path/to/Crusader Kings II"
 
 ```sh
 python3 scripts/build_test_mod.py --game-dir "/path/to/Crusader Kings II"
-./scripts/install_test_mod.sh
+./scripts/install_test_mod.sh --update
 ```
 
-安装后，脚本会把项目中的中文包、补充包、界面修复包及临时测试 mod 放入 CK2 用户 mod 目录；已有同名但内容不同的文件会导致安装中止，不会被覆盖。在 CK2 启动器中启用 `Chinese Language Mod for 3.x` 和 `CK2 macOS Chinese Test`。主菜单显示 `【测】` 前缀即可确认本项目的覆盖词条已加载。卸载测试 mod 时，删除用户 mod 目录中的 `ck2_macos_chinese_test` 文件夹和 `ck2_macos_chinese_test.mod` 描述文件即可。第三方素材来源和许可说明见 `third_party/ck2-chinese/README.md`。
+安装后，脚本会把项目中的中文包、补充包、界面修复包及临时测试 mod 放入 CK2 用户 mod 目录；已有同名但内容不同的文件会导致安装中止，不会被覆盖。在 CK2 启动器中启用 `Chinese Language Mod for 3.x` 和 `CK2 macOS Chinese Test`。测试覆盖从中文包读取同 key 的原生字节编码，并加上 ASCII `T-` 标记，以检查游戏的 mod 覆盖和字形绘制；`core-ui.tsv` 仍是本项目的翻译源。卸载测试 mod 时，删除用户 mod 目录中的 `ck2_macos_chinese_test` 文件夹和 `ck2_macos_chinese_test.mod` 描述文件即可。第三方素材来源和许可说明见 `third_party/ck2-chinese/README.md`。
 
-当前仍需在游戏里验证 UTF-8 CSV 是否能通过 Mac 版 CK2 正确显示中文；若出现方框或乱码，就需要先完成运行时编码与字形兼容。
+游戏日志表明 Mac 版 CK2 不能直接解析 UTF-8 中文 CSV；测试生成器保留了本机中文包的原生字节编码。仍需确认该中文包的字体资源能否在当前 Mac 版 CK2 上完成图形初始化。
+
+如果仍在启动阶段闪退，先只禁用 `CK2 macOS Chinese Test`、保留 `Chinese Language Mod for 3.x` 启动一次：这可以区分测试覆盖文件与基础字库的兼容问题。修正编码后，`text.log` 不应再出现由 UTF-8 字节引发的 `TEXT ERROR` 标签错误。
