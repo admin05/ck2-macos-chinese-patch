@@ -18,7 +18,7 @@ VALID_LINE_PREFIXES = ("info ", "common ", "page ", "chars ", "char ", "kernings
 
 
 def read_test_glyph_ids() -> set[int]:
-    ids = set(range(32, 127))
+    ids = {14, 15} | set(range(32, 127))
     with zipfile.ZipFile(SOURCE_ARCHIVE) as archive:
         with (ROOT / "localisation/core-ui.tsv").open(
             "r", encoding="utf-8-sig", newline=""
@@ -83,13 +83,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument(
-        "--subset-for-test",
+        "--full-fonts",
         action="store_true",
-        help="retain only ASCII and glyphs used by the core menu overlay",
+        help="keep all source glyph records (may exceed the Mac CK2 parser's limits)",
     )
     args = parser.parse_args()
 
-    required_ids = read_test_glyph_ids() if args.subset_for_test else None
+    required_ids = None if args.full_fonts else read_test_glyph_ids()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     count = 0
     with zipfile.ZipFile(SOURCE_ARCHIVE) as source, zipfile.ZipFile(
