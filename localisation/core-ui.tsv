@@ -1,7 +1,7 @@
 source_file	key	english	zh_hans
 text1.csv	FE_SINGLE_PLAYER	Single Player	单人游戏
 text1.csv	FE_MULTI_PLAYER	Multiplayer	多人游戏
-text1.csv	FE_OPTIONS	Options	选项
+text1.csv	FE_OPTIONS	Options	设置
 text1.csv	FE_CREDITS	Credits	制作人员
 text1.csv	FE_NEW_GAME	New Game	新游戏
 text1.csv	CONTINUE	Continue	继续
@@ -10,3 +10,41 @@ v2_20.csv	START_GAME	Start Game	开始游戏
 v1_11.csv	EXIT	Exit	退出
 text1.csv	FE_BACK	Back	返回
 text1.csv	BACK	Back	返回
+MonksAndMystics.csv	NO	No	不
+ReapersDue.csv	SM_EFFECT_VOLUME	Effect	音效
+ReapersDue.csv	SM_MASTER_VOLUME	Master	主音量
+ReapersDue.csv	SM_MUSIC_VOLUME	Music	音乐
+ReapersDue.csv	SM_DEATH_SOUND	Death Sounds	角色死亡音效
+RedKing.csv	YES	Yes	是
+text1.csv	FE_CANCEL	Cancel	取消
+text1.csv	OK	Ok	好的
+text1.csv	CANCEL	Cancel	取消
+text1.csv	HOST_BUTTON	Host	建立主机
+text1.csv	JOIN_BUTTON	Join	加入
+text1.csv	SM_SETTINGS	Settings	设置
+text1.csv	SM_GAME	Game	游戏
+text1.csv	SM_VIDEO	Video	图像
+text1.csv	SM_AUDIO	Audio	声音
+text1.csv	SM_CONTROLS	Controls	控制
+text1.csv	SM_SCROLL_SPEED	Scroll Speed	滚动速度
+text1.csv	SM_ZOOM_SPEED	Zoom Speed	缩放速度
+text1.csv	SM_RESOLUTION	Resolution	分辨率
+text1.csv	SM_REFRESH_RATE	Refresh Rate	刷新率
+text1.csv	SM_GAMMA	Gamma	伽马值
+text1.csv	SM_DIFFICULTY	Difficulty	难度
+text1.csv	SM_AUTOSAVE_INTERVAL	Autosave Interval	自动保存间隔
+text1.csv	SM_APPLY	Apply	应用
+text1.csv	SM_BACK	Back	后退
+text1.csv	SM_ALERT	Alert	提醒
+text1.csv	AMBIENT	Ambient	周边环境
+text1.csv	CLOSE	Close	关闭
+text1.csv	SM_CAMERA_SPEED	Camera Smoothness	视角平滑
+text1.csv	SM_CENTERED_ZOOM_IN	Zoom in to Cursor	向光标缩放
+text1.csv	SM_CAMERA_TILT	Camera Tilt	视角倾斜
+text1.csv	SM_LANGUAGE	Language	语言
+text2.csv	FE_EXIT	Quit	退出游戏
+v2_00.csv	FE_LOCAL	Local	本地
+v2_00.csv	FE_REMOTE	Cloud	云端
+v2_10.csv	SM_WINDOWMODE	Window Mode	视窗模式
+v2_42.csv	SM_CONTEXTSOUND	Dynamic Ambient Sounds	动态环境音效
+v2_52.csv	SM_CONTEXTMUSIC	Context Sensitive Music	情景相关音乐

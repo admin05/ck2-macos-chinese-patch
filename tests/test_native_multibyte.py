@@ -14,12 +14,14 @@ from build_native_multibyte_test import (
     build_hook, build_mod, convert_localisation, patch_native_fonts, SOURCE_LOCALISATION,
     write_glyph_header,
 )
+from build_font_common_test_mod import BASE_ARCHIVE
 
 VANILLA = '''spriteTypes = { spriteType = { name = "gold" texturefile = "gold.tga" } }
 bitmapfonts = {
  bitmapfont = { name = "common" fontname = "common" fontname_gui_scaled = "vic_18" color = 0xff000000 }
  bitmapfont = { name = "vic_18_black" fontname = "vic_18" color = 0xff000000 }
  bitmapfont = { name = "vic_22" fontname = "vic_22" colorcodes = { R = { 255 50 50 } } }
+ bitmapfont = { name = "small_white" fontname = "arial15" color = 0xffffffff }
  bitmapfont = { name = "decorative" fontname = "decorative" color = 0xffffffff }
 }
 '''
@@ -31,6 +33,7 @@ class NativeMultibyteTests(unittest.TestCase):
         expected = VANILLA.replace('fontname = "common"', 'fontname = "zh-hans-16"')
         expected = expected.replace('= "vic_18"', '= "zh-hans-18"')
         expected = expected.replace('fontname = "vic_22"', 'fontname = "zh-hans-24"')
+        expected = expected.replace('fontname = "arial15"', 'fontname = "zh-hans-14"')
         self.assertEqual(result, expected)
         with self.assertRaises(ValueError):
             patch_native_fonts(VANILLA.replace('fontname = "vic_22"', 'fontname = "missing"'))
@@ -55,6 +58,15 @@ class NativeMultibyteTests(unittest.TestCase):
                     self.assertTrue(set(mapping.values()).issubset(ids), name)
                     for filler in (160, 161):
                         self.assertRegex(text, rf'char id={filler} .*xadvance=0 page=')
+                    # Every translated glyph must retain the source atlas rectangle
+                    # and advance, even when the larger corpus changes byte IDs.
+                    with zipfile.ZipFile(BASE_ARCHIVE) as source:
+                        original = dict(re.findall(r'^char id=(\d+)([^\r\n]*)',
+                                                   source.read(name).decode('utf-8'), re.M))
+                    remapped = dict(re.findall(r'^char id=(\d+)([^\r\n]*)', text, re.M))
+                    for glyph, byte_id in mapping.items():
+                        self.assertEqual(remapped[str(byte_id)], original[str(glyph)],
+                                         f'{name}: U+{glyph:04X}')
 
     @unittest.skipUnless(sys.platform == 'darwin', 'macOS x86_64 frame fixture (Rosetta on Apple Silicon)')
     def test_native_call_routing_and_bounds(self):
@@ -72,6 +84,15 @@ class NativeMultibyteTests(unittest.TestCase):
 
     @unittest.skipUnless(sys.platform == 'darwin', 'macOS dyld bootstrap regression')
     def test_real_dyld_bootstrap(self):
+        self._check_dyld_fixture('native_bootstrap_smoke.c',
+                                 'dyld bootstrap interposition: reached main')
+
+    @unittest.skipUnless(sys.platform == 'darwin', 'macOS memcpy/memmove alias regression')
+    def test_real_dyld_overlapping_moves(self):
+        self._check_dyld_fixture('native_overlap_smoke.c',
+                                 'dyld overlap interposition: both directions')
+
+    def _check_dyld_fixture(self, source, expected_output):
         _, mapping = convert_localisation(SOURCE_LOCALISATION)
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory)
@@ -82,8 +103,8 @@ class NativeMultibyteTests(unittest.TestCase):
             binary = directory / 'bootstrap-smoke'
             subprocess.run([
                 'clang', '-arch', 'x86_64', '-O2', '-fno-builtin-memcpy',
-                '-fno-builtin-strncpy', '-mmacosx-version-min=10.13',
-                str(ROOT / 'tests/native_bootstrap_smoke.c'), '-o', str(binary),
+                '-fno-builtin-memmove', '-fno-builtin-strncpy', '-mmacosx-version-min=10.13',
+                str(ROOT / 'tests' / source), '-o', str(binary),
             ], check=True)
             for namespace in ('0', '1'):
                 result = subprocess.run([str(binary)], env={
@@ -91,7 +112,7 @@ class NativeMultibyteTests(unittest.TestCase):
                     'DYLD_FORCE_FLAT_NAMESPACE': namespace,
                 }, capture_output=True, text=True, timeout=20)
                 self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertIn('dyld bootstrap interposition: reached main', result.stdout)
+                self.assertIn(expected_output, result.stdout)
             # Unsupported images must stop before reading CK2-specific offsets.
             self.assertIn('main image UUID/text range mismatch; hook disabled', log.read_text())
             assembly = subprocess.run(['otool', '-tvV', str(library)],

@@ -28,10 +28,21 @@ int main(void) {
         'T', '-', 0x10, 0x55, 0x53, 0x11, 0x6b, 0x4f,
         0x12, 0xe7, 0x75, 0x13, 0x0f, 0x56, 0
     };
-    const unsigned char expected[] = {
-        'T', '-', 0x85, 0xa0, 0xa1, 0x81, 0xa0, 0xa1,
-        0x8e, 0xa0, 0xa1, 0x8a, 0xa0, 0xa1, 0
+    unsigned char expected[] = {
+        'T', '-', 0, 0xa0, 0xa1, 0, 0xa0, 0xa1,
+        0, 0xa0, 0xa1, 0, 0xa0, 0xa1, 0
     };
+    const uint16_t glyphs[] = {0x5355, 0x4f5c, 0x7ee7, 0x5f00};
+    for (size_t index = 0; index < 4; index++) {
+        assert(lookup_byte_glyph(glyphs[index], &expected[2 + index * 3]));
+    }
+    for (size_t index = 0; index < CK2_GLYPH_MAP_COUNT; index++) {
+        uint16_t glyph = CK2_GLYPH_MAP[index].glyph_id;
+        unsigned char token[] = {0x10, (unsigned char)glyph, (unsigned char)(glyph >> 8)};
+        assert(convert_glyphs(token, sizeof(token)) == 1);
+        assert(token[0] == CK2_GLYPH_MAP[index].byte_id);
+        assert(token[1] == FILLER_GLYPH_A && token[2] == FILLER_GLYPH_B);
+    }
     unsigned char out[sizeof(input) + 1];
     memset(out, 0xcc, sizeof(out));
     assert(fixture_texture_copy(out, input, sizeof(input)) == out);

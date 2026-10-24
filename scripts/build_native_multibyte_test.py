@@ -9,7 +9,8 @@ import subprocess
 import zipfile
 
 from build_byte_glyph_test_mod import convert_localisation, remap_font
-from build_font_common_test_mod import BASE_ARCHIVE, FONT_PATCH, FONT_PREFIX, find_block_end
+from build_font_common_test_mod import BASE_ARCHIVE, FONT_PREFIX, find_block_end
+from build_mac_font_patch import normalize_font
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,7 @@ FILLER_IDS = (0xA0, 0xA1)
 def patch_native_fonts(gfx: str) -> str:
     """Keep vanilla registrations and map both screen and button font resources."""
     resources = {"common": "zh-hans-16", "vic_18": "zh-hans-18", "vic_22": "zh-hans-24"}
+    resources["arial15"] = "zh-hans-14"
     fontname = re.compile(r'(fontname(?:_gui_scaled)?[ \t]*=[ \t]*)"([^"\r\n]+)"')
     start = re.compile(r"bitmapfont\s*=\s*\{")
     position = 0
@@ -45,8 +47,9 @@ def patch_native_fonts(gfx: str) -> str:
 
         patched.extend((gfx[position:match.start()], fontname.sub(replace_resource, block)))
         position = end
-    if seen != set(resources):
-        raise ValueError(f"missing vanilla font resources: {sorted(set(resources) - seen)}")
+    required = {"common", "vic_18", "vic_22"}
+    if not required.issubset(seen):
+        raise ValueError(f"missing vanilla font resources: {sorted(required - seen)}")
     patched.append(gfx[position:])
     return "".join(patched)
 
@@ -110,13 +113,13 @@ def build_mod(game_dir: Path, output: Path, mapping: dict[int, int]) -> None:
         "localisation/core_ui_test.csv": SOURCE_LOCALISATION.read_bytes(),
     }
     with zipfile.ZipFile(BASE_ARCHIVE) as archive:
+        required_ids = set(mapping) | set(range(32, 127)) | {14, 15}
         for name in archive.namelist():
             if name.startswith(FONT_PREFIX) and name.endswith(".dds"):
                 files[name] = archive.read(name)
-    with zipfile.ZipFile(FONT_PATCH) as archive:
-        for name in archive.namelist():
             if name.startswith(FONT_PREFIX) and name.endswith(".fnt"):
-                converted, source_ids = remap_font(archive.read(name), mapping, name)
+                subset = normalize_font(archive.read(name), name, required_ids)
+                converted, source_ids = remap_font(subset, mapping, name)
                 if missing := set(mapping) - source_ids:
                     raise ValueError(f"{name} is missing glyphs: {sorted(missing)}")
                 files[name] = add_filler_glyphs(converted, name)

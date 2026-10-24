@@ -128,14 +128,26 @@ static unsigned int convert_glyphs(unsigned char *text, size_t length) {
 }
 
 static void *hooked_memcpy(void *destination, const void *source, size_t size) {
-    /* This x86_64-only hook must also copy safely before dyld constructors.
-       REP MOVSB avoids symbol recursion and a byte-at-a-time C fallback. */
-    void *copy_out = destination;
-    const void *copy_in = source;
-    size_t remaining = size;
-    __asm__ volatile("rep movsb"
-                     : "+D"(copy_out), "+S"(copy_in), "+c"(remaining)
-                     : : "memory");
+    /* macOS aliases memcpy and memmove: dyld interposes both symbols here.
+       Preserve overlapping moves even for unrelated system/game callers.
+       No libc calls or TLS access are allowed during dyld bootstrap. */
+    uintptr_t output_address = (uintptr_t)destination;
+    uintptr_t input_address = (uintptr_t)source;
+    if (output_address > input_address && output_address - input_address < size) {
+        volatile unsigned char *out = destination;
+        const unsigned char *in = source;
+        for (size_t index = size; index != 0;) {
+            index--;
+            out[index] = in[index];
+        }
+    } else {
+        void *copy_out = destination;
+        const void *copy_in = source;
+        size_t remaining = size;
+        __asm__ volatile("rep movsb"
+                         : "+D"(copy_out), "+S"(copy_in), "+c"(remaining)
+                         : : "memory");
+    }
     uintptr_t caller = (uintptr_t)__builtin_return_address(0);
     if (!__atomic_load_n(&hook_ready, __ATOMIC_ACQUIRE) || caller != target_memcpy_return) {
         return destination;
@@ -403,7 +415,7 @@ static void initialize_hook(void) {
     target_memcpy_return = main_image_base + CSTRING_MEMCPY_RETURN_OFFSET;
     target_texture_copy_return = main_image_base + TEXTURE_COPY_RETURN_OFFSET;
     __atomic_store_n(&hook_ready, 1, __ATOMIC_RELEASE);
-    log_message("CK2 3.3.5.1 RenderToScreen and RenderToTexture hooks armed (v3 bootstrap-safe)");
+    log_message("CK2 3.3.5.1 RenderToScreen and RenderToTexture hooks armed (v4 overlap-safe)");
 }
 
 __attribute__((used, section("__DATA,__interpose")))

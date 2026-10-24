@@ -2,7 +2,7 @@
 
 项目代号：`ck2-macos-chinese-patch`
 
-为《Crusader Kings II》（CK2）制作 macOS 可用的中文补丁。项目目前处于方案与可行性验证阶段，目标是先确认原生 Mac 版的文本处理和绘制路径，再选择可维护的补丁实现方式。
+为《Crusader Kings II》（CK2）制作 macOS 可用的中文补丁。2026-10-25 用户实测已确认最小菜单中文显示成功，当前正在扩展菜单词条和验证更多文本场景。
 
 ## 目标
 
@@ -18,7 +18,7 @@ Apple 芯片支持取决于 CK2 的 Intel 版能否在目标 macOS 版本的 Ros
 本机 Steam 安装目录：
 
 ```text
-/Volumes/Data/SteamLibrary/steamapps/common/Crusader Kings II
+/Users/cen/Library/Application Support/Steam/steamapps/common/Crusader Kings II
 ```
 
 此路径仅用于本地开发和验证。补丁不应默认覆盖或删除原始游戏文件；任何需要修改游戏目录的步骤都应提供备份和恢复方式。
@@ -89,3 +89,7 @@ python3 scripts/build_native_multibyte_test.py --game-dir "/path/to/Crusader Kin
 可用 `./scripts/install_test_mod.sh --native-only --update` 只安装原生测试包，避免依赖其它诊断包。运行 `python3 -m unittest discover -s tests -v` 复现回归检查。当前本机游戏位于 `$HOME/Library/Application Support/Steam/steamapps/common/Crusader Kings II`，构建及启动预检时应传入此路径。
 
 v3 修正了 v2 在 libSystem 初始化早期访问线程局部变量导致的启动崩溃。两个 interpose 入口将 TLV 访问隔离到禁止内联的处理函数，并增加主程序 UUID/范围检查。四项回归测试包含真实 dyld 注入启动及入口反汇编检查；游戏主菜单画面仍待从 Steam 启动核对。现有 Steam wrapper 启动参数可继续使用。
+
+v4 修正后续 DLC 文件列表阶段的内存破坏：macOS 的 `memcpy/memmove` 共用被拦截的入口，现在同时保留重叠内存移动语义。五项回归测试包含双向重叠移动及文件名指针列表插入、释放检查；真实游戏启动画面仍待验证。现有启动参数和测试 mod 选择保持有效。
+
+2026-10-25 用户实测和照片确认 v4 主菜单已正常显示中文，实际日志也记录到对应解码。当前环境为 Apple Silicon、macOS 26.5.1、Rosetta x86_64。新一轮测试覆盖扩展至 49 条菜单/设置词条及 95 个中文字形，补齐 `FE_EXIT` 和小字体；扩展版仍待实机复测。构建原生包时会直接生成匹配的字库子集，无需先更新其它字体诊断包。必须同时更新生成的 dylib 与测试 zip，不可混用旧映射。完整汉化仍需解决 123 字形容量、更多绘制路径及长文本布局。
