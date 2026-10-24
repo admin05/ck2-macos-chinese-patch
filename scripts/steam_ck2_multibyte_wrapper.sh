@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+
+ROOT=$(cd "$(/usr/bin/dirname "$0")/.." && pwd)
+HOOK="$ROOT/native/build/libck2_multibyte_hook.dylib"
+APP_BUNDLE=${1:?Steam must pass the CK2 app bundle as the first argument}
+
+if [[ ! -f "$HOOK" || ! -d "$APP_BUNDLE" ]]; then
+  printf 'CK2 hook library or app bundle is missing. Run scripts/run_ck2_multibyte_test.sh first.\n' >&2
+  exit 1
+fi
+
+DYLD_LIBRARIES="$HOOK"
+if [[ -n ${STEAM_DYLD_INSERT_LIBRARIES:-} ]]; then
+  DYLD_LIBRARIES="$STEAM_DYLD_INSERT_LIBRARIES:$DYLD_LIBRARIES"
+fi
+
+exec /usr/bin/open --env "DYLD_INSERT_LIBRARIES=$DYLD_LIBRARIES" -nW "$APP_BUNDLE"
