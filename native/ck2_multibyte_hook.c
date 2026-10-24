@@ -36,7 +36,6 @@ static __thread int inside_hook;
 static unsigned int hook_call_count;
 static unsigned int target_probe_count;
 static unsigned int render_sample_count;
-static unsigned int unmapped_glyph_count;
 static unsigned int marked_text_count;
 static unsigned int texture_sample_count;
 static unsigned int texture_decode_count;
@@ -270,59 +269,17 @@ static char *process_screen_copy(char *destination, const char *source, size_t s
         log_message(message);
     }
 
-    unsigned char converted[STRNCPY_SIZE];
+    /* Copy exactly as strncpy first, then decode only the copied bytes.
+       No temporary terminator is written past a full 2048-byte input. */
     size_t source_length = strnlen(source, size);
-    size_t input = 0;
-    size_t output = 0;
-    unsigned int converted_count = 0;
-    uint16_t first_glyph = 0;
-
-    while (input < source_length && output + 1 < size) {
-        uint16_t glyph_id;
-        uint8_t byte_id;
-        if (input + 2 < source_length &&
-            decode_token((const unsigned char *)source + input, &glyph_id)) {
-            if (lookup_byte_glyph(glyph_id, &byte_id)) {
-                if (converted_count == 0) {
-                    first_glyph = glyph_id;
-                }
-                converted[output++] = byte_id;
-                converted[output++] = FILLER_GLYPH_A;
-                converted[output++] = FILLER_GLYPH_B;
-                converted_count++;
-            } else {
-                unsigned int unmapped_number =
-                    __sync_fetch_and_add(&unmapped_glyph_count, 1);
-                if (unmapped_number < 32) {
-                    char message[96];
-                    snprintf(message, sizeof(message),
-                             "unmapped glyph token #%u: U+%04X",
-                             unmapped_number + 1, glyph_id);
-                    log_message(message);
-                }
-                converted[output++] = (unsigned char)source[input];
-                converted[output++] = (unsigned char)source[input + 1];
-                converted[output++] = (unsigned char)source[input + 2];
-            }
-            input += 3;
-        } else {
-            converted[output++] = (unsigned char)source[input++];
-        }
+    char *result = call_original_strncpy(destination, source, size);
+    unsigned int converted_count = convert_glyphs((unsigned char *)destination, source_length);
+    if (converted_count != 0) {
+        char message[128];
+        snprintf(message, sizeof(message), "decoded %u glyph tokens, input %zu bytes",
+                 converted_count, source_length);
+        log_message(message);
     }
-    converted[output] = 0;
-
-    if (converted_count == 0) {
-        char *result = call_original_strncpy(destination, source, size);
-        inside_hook = 0;
-        return result;
-    }
-
-    char message[160];
-    snprintf(message, sizeof(message),
-             "decoded %u glyph tokens (first glyph U+%04X), input %zu bytes",
-             converted_count, first_glyph, source_length);
-    log_message(message);
-    char *result = call_original_strncpy(destination, (const char *)converted, size);
     inside_hook = 0;
     return result;
 }
@@ -415,7 +372,7 @@ static void initialize_hook(void) {
     target_memcpy_return = main_image_base + CSTRING_MEMCPY_RETURN_OFFSET;
     target_texture_copy_return = main_image_base + TEXTURE_COPY_RETURN_OFFSET;
     __atomic_store_n(&hook_ready, 1, __ATOMIC_RELEASE);
-    log_message("CK2 3.3.5.1 RenderToScreen and RenderToTexture hooks armed (v4 overlap-safe)");
+    log_message("CK2 3.3.5.1 RenderToScreen and RenderToTexture hooks armed (v5 clean Chinese)");
 }
 
 __attribute__((used, section("__DATA,__interpose")))

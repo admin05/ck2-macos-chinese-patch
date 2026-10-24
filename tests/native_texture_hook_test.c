@@ -84,6 +84,35 @@ int main(void) {
     char padded[6];
     assert(copy_strncpy_semantics(padded, "ok", sizeof(padded)) == padded);
     assert(memcmp(padded, "ok\0\0\0\0", sizeof(padded)) == 0);
+    /* Screen path: exact-size buffers, tokens ending at the boundary,
+       incomplete tokens and a full input without NUL must retain guards. */
+    unsigned char *screen_input = malloc(STRNCPY_SIZE);
+    unsigned char *screen_output = malloc(STRNCPY_SIZE + 1);
+    unsigned char *screen_expected = malloc(STRNCPY_SIZE);
+    assert(screen_input && screen_output && screen_expected);
+    for (size_t tail = 0; tail <= 3; tail++) {
+        memset(screen_input, 'x', STRNCPY_SIZE);
+        memcpy(screen_input, input + 2, 3);
+        if (tail != 0) {
+            memcpy(screen_input + STRNCPY_SIZE - tail, input + 2, tail);
+        }
+        memcpy(screen_expected, screen_input, STRNCPY_SIZE);
+        convert_glyphs(screen_expected, STRNCPY_SIZE);
+        screen_output[STRNCPY_SIZE] = 0xcc;
+        assert(process_screen_copy((char *)screen_output, (char *)screen_input,
+                                   STRNCPY_SIZE, target_strncpy_return) == (char *)screen_output);
+        assert(memcmp(screen_output, screen_expected, STRNCPY_SIZE) == 0);
+        assert(screen_output[STRNCPY_SIZE] == 0xcc);
+    }
+    screen_input[0] = 0;
+    process_screen_copy((char *)screen_output, (char *)screen_input,
+                        STRNCPY_SIZE, target_strncpy_return);
+    for (size_t index = 0; index < STRNCPY_SIZE; index++) {
+        assert(screen_output[index] == 0);
+    }
+    free(screen_input);
+    free(screen_output);
+    free(screen_expected);
     puts("Native texture hook: call routing, four token modes, guards and copy semantics passed");
     return 0;
 }

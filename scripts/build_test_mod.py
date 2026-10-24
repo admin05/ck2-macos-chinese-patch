@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a marked CK2 CSV overlay using the bundled CK2 byte encoding."""
+"""Build a CK2 Chinese CSV overlay, optionally marked for diagnosis."""
 
 import argparse
 import csv
@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "localisation/core-ui.tsv"
 DEFAULT_OUTPUT = ROOT / "mod/ck2_macos_chinese_test/localisation/core_ui_test.csv"
 ENCODED_CHINESE_MOD = ROOT / "third_party/ck2-chinese/base/ck2_chinese.zip"
-MARKER = "T-"
 
 
 def read_encoded_entries(archive: zipfile.ZipFile, source_file: str) -> dict[str, str]:
@@ -32,6 +31,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game-dir", type=Path, default=DEFAULT_GAME_DIR)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--marker", default="", help="optional diagnostic prefix, e.g. T-")
     args = parser.parse_args()
 
     errors = validate(SOURCE, args.game_dir)
@@ -64,12 +64,12 @@ def main() -> int:
         writer.writerow(header)
         for entry in entries:
             encoded_text = translations[entry["source_file"]][entry["key"]]
-            row = [entry["key"], MARKER + encoded_text]
+            row = [entry["key"], args.marker + encoded_text]
             row.extend([""] * (len(header) - len(row) - 1))
             row.append("x")
             writer.writerow(row)
 
-    print(f"Built {len(entries)} marked translations: {args.output}")
+    print(f"Built {len(entries)} translations (prefix={args.marker!r}): {args.output}")
     return 0
 
 

@@ -7,7 +7,7 @@ text1.csv	FE_NEW_GAME	New Game	新游戏
 text1.csv	CONTINUE	Continue	继续
 v2_20.csv	FE_LOAD_GAME	Load Game	载入游戏
 v2_20.csv	START_GAME	Start Game	开始游戏
-v1_11.csv	EXIT	Exit	退出
+v1_11.csv	EXIT	Exit	关闭
 text1.csv	FE_BACK	Back	返回
 text1.csv	BACK	Back	返回
 MonksAndMystics.csv	NO	No	不
@@ -48,3 +48,25 @@ v2_00.csv	FE_REMOTE	Cloud	云端
 v2_10.csv	SM_WINDOWMODE	Window Mode	视窗模式
 v2_42.csv	SM_CONTEXTSOUND	Dynamic Ambient Sounds	动态环境音效
 v2_52.csv	SM_CONTEXTMUSIC	Context Sensitive Music	情景相关音乐
+text1.csv	MENU_BAR_SAVE_GAME	Save Game	储存游戏
+text1.csv	MENU_BAR_GAME_OPTIONS	Game Options	游戏选项
+text1.csv	MENU_BAR_GAME_RESIGN	Resign	放弃游戏
+text1.csv	MENU_BAR_MESSAGE_SETTINGS	Message Settings	消息设置
+text1.csv	MENU_BAR_QUIT	Quit	退出游戏
+text1.csv	MENU_BAR_CLOSE	Close	返回游戏
+text1.csv	MENU_BAR_SAVE	Save	储存
+text1.csv	MENU_BAR_QUICK_SAVE	Quick Save	快速保存
+text2.csv	MENU_BAR_SAVE_AND_EXIT	Save & Quit	储存并退出
+text3.csv	MENU_BAR_EXIT_DEL	Quit to Desktop	退出至桌面
+text3.csv	MENU_BAR_RESIGN_DEL	Resign and return to the Main Menu	放弃游戏并返回主菜单
+text3.csv	MENU_BAR_GAME_OPTIONS_DEL	Configure the game options	设置游戏选项
+text3.csv	MENU_BAR_SAVE_GAME_DEL	Save the game	储存游戏
+text3.csv	MENU_BAR_QUICK_SAVE_DEL	Quick Save	快速保存
+text2.csv	MENU_BAR_SAVE_AND_EXIT_DEL	Does a Quick Save and then quits the game	快速存档并退出游戏
+v2_10.csv	CHECKBOX_COMPRESSED_SAVEGAMES	Compress game data	压缩游戏数据
+text3.csv	MENU_BAR_MESSAGE_SETTINGS_DEL	Configure how messages are displayed	设置消息显示
+text1.csv	MENU_MESSAGES_RESET	Reset defaults	恢复默认值
+text1.csv	MENU_MESSAGES_TAB_ALL	All	全部
+text1.csv	SAVE	Save	存档
+text1.csv	START	Start	开始
+text1.csv	QUIT	Quit	退出

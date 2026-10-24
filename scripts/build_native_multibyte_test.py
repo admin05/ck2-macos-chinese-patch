@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a version-locked native hook and its marked CK2 test mod."""
+"""Build a version-locked native hook and its matching CK2 Chinese overlay."""
 
 import argparse
 import hashlib
@@ -29,6 +29,7 @@ def patch_native_fonts(gfx: str) -> str:
     """Keep vanilla registrations and map both screen and button font resources."""
     resources = {"common": "zh-hans-16", "vic_18": "zh-hans-18", "vic_22": "zh-hans-24"}
     resources["arial15"] = "zh-hans-14"
+    resources["Arial12"] = "zh-hans-14"
     fontname = re.compile(r'(fontname(?:_gui_scaled)?[ \t]*=[ \t]*)"([^"\r\n]+)"')
     start = re.compile(r"bitmapfont\s*=\s*\{")
     position = 0
@@ -104,7 +105,7 @@ def write_glyph_header(mapping: dict[int, int], output: Path = MAP_HEADER) -> No
 def build_mod(game_dir: Path, output: Path, mapping: dict[int, int]) -> None:
     gfx_path = game_dir / "interface/fonts.gfx"
     if not gfx_path.is_file() or not SOURCE_LOCALISATION.is_file():
-        raise FileNotFoundError("game fonts.gfx or marked localization source is missing")
+        raise FileNotFoundError("game fonts.gfx or localization source is missing")
 
     files: dict[str, bytes] = {
         "interface/fonts.gfx": patch_native_fonts(
@@ -186,7 +187,7 @@ def main() -> int:
     except (OSError, ValueError, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
         parser.error(str(error))
 
-    print(f"Built native hook and marked test mod with {len(mapping)} glyph mappings")
+    print(f"Built native hook and Chinese overlay with {len(mapping)} glyph mappings")
     print(f"Test mod: {args.output}")
     print(f"Hook library: {HOOK_OUTPUT}")
     return 0

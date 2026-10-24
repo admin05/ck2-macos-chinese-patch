@@ -1,5 +1,7 @@
 """Regression checks for the version-locked macOS button rendering prototype."""
 from pathlib import Path
+import csv
+import io
 import os
 import re
 import subprocess
@@ -15,6 +17,7 @@ from build_native_multibyte_test import (
     write_glyph_header,
 )
 from build_font_common_test_mod import BASE_ARCHIVE
+from ck2_localisation_encoding import decode_glyph_tokens
 
 VANILLA = '''spriteTypes = { spriteType = { name = "gold" texturefile = "gold.tga" } }
 bitmapfonts = {
@@ -22,6 +25,7 @@ bitmapfonts = {
  bitmapfont = { name = "vic_18_black" fontname = "vic_18" color = 0xff000000 }
  bitmapfont = { name = "vic_22" fontname = "vic_22" colorcodes = { R = { 255 50 50 } } }
  bitmapfont = { name = "small_white" fontname = "arial15" color = 0xffffffff }
+ bitmapfont = { name = "Arial12" fontname = "Arial12" color = 0xffffffff }
  bitmapfont = { name = "decorative" fontname = "decorative" color = 0xffffffff }
 }
 '''
@@ -34,9 +38,44 @@ class NativeMultibyteTests(unittest.TestCase):
         expected = expected.replace('= "vic_18"', '= "zh-hans-18"')
         expected = expected.replace('fontname = "vic_22"', 'fontname = "zh-hans-24"')
         expected = expected.replace('fontname = "arial15"', 'fontname = "zh-hans-14"')
+        expected = expected.replace('fontname = "Arial12"', 'fontname = "zh-hans-14"')
         self.assertEqual(result, expected)
         with self.assertRaises(ValueError):
             patch_native_fonts(VANILLA.replace('fontname = "vic_22"', 'fontname = "missing"'))
+
+    def test_unmarked_and_diagnostic_csv_mapping(self):
+        header = ['#CODE', 'ENGLISH', 'FRENCH', 'x']
+        token = bytes((0x10, 0x55, 0x53)).decode('latin-1')
+        with tempfile.TemporaryDirectory() as directory:
+            mappings = []
+            for prefix in ('', 'T-'):
+                path = Path(directory) / 'probe.csv'
+                with path.open('w', encoding='latin-1', newline='') as handle:
+                    csv.writer(handle, delimiter=';', lineterminator='\n').writerows([
+                        header, ['PROBE', prefix + token, '', 'x'],
+                        ['ASCII', 'Save $NAME$ §Y10§!', '', 'x'],
+                    ])
+                data, mapping = convert_localisation(path)
+                rows = list(csv.reader(io.StringIO(data.decode('latin-1')), delimiter=';'))
+                self.assertEqual(mapping, {0x5355: 0x80})
+                self.assertEqual(rows[0], header)
+                self.assertEqual(rows[1][1], prefix + chr(0x80))
+                self.assertEqual(rows[2][1], 'Save $NAME$ §Y10§!')
+                mappings.append(mapping)
+            self.assertEqual(mappings[0], mappings[1])
+
+    def test_clean_corpus_matches_translation_source(self):
+        rows = list(csv.reader(io.StringIO(SOURCE_LOCALISATION.read_bytes().decode('latin-1')),
+                               delimiter=';'))
+        actual = {row[0]: row[1] for row in rows[1:] if len(row) >= 2}
+        with (ROOT / 'localisation/core-ui.tsv').open(encoding='utf-8', newline='') as handle:
+            source = list(csv.DictReader(handle, delimiter='\t'))
+        self.assertEqual(len(actual), len(source))
+        for entry in source:
+            encoded = actual[entry['key']]
+            self.assertFalse(encoded.startswith('T-'), entry['key'])
+            self.assertEqual(''.join(chr(point) for point in decode_glyph_tokens(encoded.encode('latin-1'))),
+                             entry['zh_hans'], entry['key'])
 
     def test_archive_glyphs_and_localisation(self):
         _, mapping = convert_localisation(SOURCE_LOCALISATION)

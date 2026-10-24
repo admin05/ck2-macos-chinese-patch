@@ -14,7 +14,7 @@ from build_font_common_test_mod import (
     FONT_PREFIX,
     patch_common_font,
 )
-from ck2_localisation_encoding import decode_glyph_tokens
+from ck2_localisation_encoding import iter_glyph_tokens
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,10 +29,9 @@ def convert_localisation(path: Path) -> tuple[bytes, dict[int, int]]:
         rows = list(csv.reader(handle, delimiter=";"))
     required: set[int] = set()
     for row in rows[1:]:
-        if len(row) < 2 or not row[1].startswith("T-"):
+        if len(row) < 2 or not row[0] or row[0].startswith("#"):
             continue
-        points = decode_glyph_tokens(row[1][2:].encode("latin-1"))
-        required.update(point for point in points if point > 0x7F)
+        required.update(point for _, point in iter_glyph_tokens(row[1].encode("latin-1")))
 
     reserved_ids = {0xA0, 0xA1, 0xA3, 0xA4, 0xA7}
     available_ids = [
@@ -47,10 +46,16 @@ def convert_localisation(path: Path) -> tuple[bytes, dict[int, int]]:
 
     output = [rows[0]]
     for row in rows[1:]:
-        if len(row) >= 2 and row[1].startswith("T-"):
-            points = decode_glyph_tokens(row[1][2:].encode("latin-1"))
-            encoded = bytes(mapping.get(point, point) for point in points)
-            row[1] = "T-" + encoded.decode("latin-1")
+        if len(row) >= 2 and row[0] and not row[0].startswith("#"):
+            data = row[1].encode("latin-1")
+            chunks = []
+            previous = 0
+            for offset, point in iter_glyph_tokens(data):
+                chunks.extend((data[previous:offset], bytes((mapping[point],))))
+                previous = offset + 3
+            chunks.append(data[previous:])
+            encoded = b"".join(chunks)
+            row[1] = encoded.decode("latin-1")
         output.append(row)
 
     buffer = io.StringIO(newline="")
