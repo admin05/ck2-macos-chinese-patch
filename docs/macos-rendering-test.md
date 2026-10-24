@@ -49,3 +49,5 @@ Assets Only 测试包含字体 DDS/FNT 资源，不包含字体 GFX 定义；Fon
 第一次运行 hook 在 2026-10-24 12:21:23 崩溃。崩溃报告显示调用栈位于 `SteamAPI_Init` -> `CIPCToolMachClient::GetSteamPath`，`strncpy` 长度为 1024；`hooked_strncpy` 连续递归 1778 层后栈溢出，尚未进入字体渲染函数。原因是强制 flat namespace 后，`dlsym(RTLD_NEXT, "strncpy")` 又解析回 interpose 本身。移除 flat namespace 后，dyld 环境仍把查询重定向到 hook；hook 现检测这种情况并自行实现 `strncpy` 的有界复制和 NUL 填充，避免递归。
 
 从 Codex shell 直接执行游戏二进制时，即使不注入 hook，也会在 `InitializeLogging` 抛出 `CFileException`；这证明该错误来自绕过 Steam 的启动方式。之前建议的 `DYLD_INSERT_LIBRARIES="..." %command%` 不是 macOS Steam 可执行的 shell 赋值语法，因此 Steam 把赋值字符串当作程序路径并报告 OS Error 260。现加入 `steam_ck2_multibyte_wrapper.sh`：Steam 启动该 wrapper 后，它用 `open --env` 启动 CK2 app bundle，并合并 Steam 自身和补丁的 `DYLD_INSERT_LIBRARIES`。运行预检脚本，将输出的 wrapper 路径填入 Steam Launch Options；从 Steam 启动并保持只启用 hook 测试 mod。随后检查 hook 日志是否记录 `decoded ... glyph tokens`，再验证菜单字形。
+
+2026-10-24 14:00 的测试已进入菜单，但截图仍乱码。hook 日志只有 `CK2 3.3.5.1 RenderToScreen hook armed`，没有 `decoded ... glyph tokens`，说明 dylib 已加载但 interpose 没有接管 CK2 的 `strncpy` 调用。wrapper 现增加 `DYLD_FORCE_FLAT_NAMESPACE=1`；需要重启 Steam 游戏，确认 hook 日志出现解码计数后再检查菜单字形。
