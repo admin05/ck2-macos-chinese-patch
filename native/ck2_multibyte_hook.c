@@ -31,6 +31,7 @@ static __thread int inside_hook;
 static unsigned int hook_call_count;
 static unsigned int target_probe_count;
 static unsigned int render_sample_count;
+static unsigned int unmapped_glyph_count;
 
 static char *hooked_strncpy(char *destination, const char *source, size_t size);
 
@@ -128,7 +129,7 @@ static char *hooked_strncpy(char *destination, const char *source, size_t size) 
     }
 
     unsigned int sample_number = __sync_fetch_and_add(&render_sample_count, 1);
-    if (sample_number < 12) {
+    if (sample_number < 128) {
         char message[192];
         size_t sample_length = strnlen(source, 24);
         int position = snprintf(message, sizeof(message),
@@ -163,6 +164,15 @@ static char *hooked_strncpy(char *destination, const char *source, size_t size) 
                 converted[output++] = FILLER_GLYPH_B;
                 converted_count++;
             } else {
+                unsigned int unmapped_number =
+                    __sync_fetch_and_add(&unmapped_glyph_count, 1);
+                if (unmapped_number < 32) {
+                    char message[96];
+                    snprintf(message, sizeof(message),
+                             "unmapped glyph token #%u: U+%04X",
+                             unmapped_number + 1, glyph_id);
+                    log_message(message);
+                }
                 converted[output++] = (unsigned char)source[input];
                 converted[output++] = (unsigned char)source[input + 1];
                 converted[output++] = (unsigned char)source[input + 2];
