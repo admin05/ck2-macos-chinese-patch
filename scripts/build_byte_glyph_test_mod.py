@@ -92,6 +92,10 @@ def main() -> int:
         localisation, mapping = convert_localisation(SOURCE_LOCALISATION)
     except ValueError as error:
         parser.error(str(error))
+    font_mapping = {
+        codepoint: ord(bytes((byte_id,)).decode("mac_roman"))
+        for codepoint, byte_id in mapping.items()
+    }
 
     files: dict[str, bytes] = {
         "interface/fonts.gfx": patch_common_font(
@@ -108,7 +112,9 @@ def main() -> int:
         for name in archive.namelist():
             if name.startswith(FONT_PREFIX) and name.endswith(".fnt"):
                 try:
-                    converted, source_ids = remap_font(archive.read(name), mapping, name)
+                    converted, source_ids = remap_font(
+                        archive.read(name), font_mapping, name
+                    )
                 except ValueError as error:
                     parser.error(str(error))
                 files[name] = converted
