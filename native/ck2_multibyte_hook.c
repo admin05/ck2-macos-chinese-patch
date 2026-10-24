@@ -15,6 +15,11 @@
 #define STRNCPY_SIZE 0x800
 #define FILLER_GLYPH_A 0xa0
 #define FILLER_GLYPH_B 0xa1
+#define CSTRING_MEMCPY_RETURN_OFFSET 0x000a9c40
+#define TEXTURE_COPY_RETURN_OFFSET 0x00e3ee04
+#ifndef CK2_HOOK_LOG_PATH
+#define CK2_HOOK_LOG_PATH "/private/tmp/ck2-multibyte-hook.log"
+#endif
 
 typedef struct {
     const void *replacement;
@@ -33,11 +38,17 @@ static unsigned int target_probe_count;
 static unsigned int render_sample_count;
 static unsigned int unmapped_glyph_count;
 static unsigned int marked_text_count;
+static unsigned int texture_sample_count;
+static unsigned int texture_decode_count;
+static uintptr_t target_memcpy_return;
+static uintptr_t target_texture_copy_return;
 
 static char *hooked_strncpy(char *destination, const char *source, size_t size);
+static void *hooked_memcpy(void *destination, const void *source, size_t size)
+    __attribute__((used, noinline));
 
 static void log_message(const char *message) {
-    int fd = open("/private/tmp/ck2-multibyte-hook.log", O_CREAT | O_APPEND | O_WRONLY, 0644);
+    int fd = open(CK2_HOOK_LOG_PATH, O_CREAT | O_APPEND | O_WRONLY, 0644);
     if (fd < 0) {
         return;
     }
@@ -89,6 +100,74 @@ static int decode_token(const unsigned char *source, uint16_t *glyph_id) {
     }
     *glyph_id = (uint16_t)value;
     return 1;
+}
+
+/* Preserve CString's stored length and allocation, including short strings. */
+static unsigned int convert_glyphs(unsigned char *text, size_t length) {
+    unsigned int count = 0;
+    for (size_t index = 0; index < length;) {
+        uint16_t glyph_id;
+        uint8_t byte_id;
+        if (length - index >= 3 && decode_token(text + index, &glyph_id)) {
+            if (lookup_byte_glyph(glyph_id, &byte_id)) {
+                text[index] = byte_id;
+                text[index + 1] = FILLER_GLYPH_A;
+                text[index + 2] = FILLER_GLYPH_B;
+                count++;
+            }
+            index += 3;
+        } else {
+            index++;
+        }
+    }
+    return count;
+}
+
+static void *hooked_memcpy(void *destination, const void *source, size_t size) {
+    /* This x86_64-only hook must also copy safely before dyld constructors.
+       REP MOVSB avoids symbol recursion and a byte-at-a-time C fallback. */
+    void *copy_out = destination;
+    const void *copy_in = source;
+    size_t remaining = size;
+    __asm__ volatile("rep movsb"
+                     : "+D"(copy_out), "+S"(copy_in), "+c"(remaining)
+                     : : "memory");
+    const unsigned char *out = destination;
+    uintptr_t caller = (uintptr_t)__builtin_return_address(0);
+    if (!hook_ready || inside_hook || caller != target_memcpy_return) {
+        return destination;
+    }
+    /* Only inspect frame 1 after checking the version-locked CString
+       frame-pointer prologue. Other memcpy callers may omit frames. */
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wframe-address"
+    uintptr_t parent = (uintptr_t)__builtin_return_address(1);
+#pragma clang diagnostic pop
+    if (parent != target_texture_copy_return) {
+        return destination;
+    }
+    inside_hook = 1;
+    unsigned int sample = __sync_fetch_and_add(&texture_sample_count, 1);
+    if (sample < 8 || (size >= 2 && out[0] == 'T' && out[1] == '-' && sample < 64)) {
+        char message[224];
+        int position = snprintf(message, sizeof(message),
+                                "texture input #%u (%zu bytes):", sample + 1, size);
+        for (size_t index = 0; index < size && index < 48 && position > 0 &&
+             (size_t)position + 4 < sizeof(message); index++) {
+            position += snprintf(message + position, sizeof(message) - (size_t)position,
+                                 " %02X", ((unsigned char *)destination)[index]);
+        }
+        log_message(message);
+    }
+    unsigned int count = convert_glyphs(destination, size);
+    if (count && __sync_fetch_and_add(&texture_decode_count, 1) < 32) {
+        char message[96];
+        snprintf(message, sizeof(message), "texture decoded %u glyph tokens, input %zu bytes",
+                 count, size);
+        log_message(message);
+    }
+    inside_hook = 0;
+    return destination;
 }
 
 static char *hooked_strncpy(char *destination, const char *source, size_t size) {
@@ -219,6 +298,7 @@ static char *hooked_strncpy(char *destination, const char *source, size_t size) 
     return result;
 }
 
+#ifndef CK2_HOOK_TEST
 static void initialize_hook(void) __attribute__((constructor));
 
 static void initialize_hook(void) {
@@ -253,8 +333,23 @@ static void initialize_hook(void) {
     }
 
     target_strncpy_return = (uintptr_t)render_to_screen + STRNCPY_RETURN_OFFSET;
+    const unsigned char cstring_prologue[] = {
+        0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56,
+        0x41, 0x54, 0x53, 0x49, 0x89, 0xf6, 0x49, 0x89, 0xfc,
+    };
+    const unsigned char memcpy_call[] = {0xe8, 0xee, 0x6e, 0xef, 0x00};
+    const unsigned char texture_copy_call[] = {0xe8, 0xac, 0xad, 0x26, 0xff};
+    const unsigned char *base = (const unsigned char *)header;
+    if (memcmp(base + 0xa9bb0, cstring_prologue, sizeof(cstring_prologue)) != 0 ||
+        memcmp(base + CSTRING_MEMCPY_RETURN_OFFSET - 5, memcpy_call, sizeof(memcpy_call)) != 0 ||
+        memcmp(base + TEXTURE_COPY_RETURN_OFFSET - 5, texture_copy_call, sizeof(texture_copy_call)) != 0) {
+        log_message("CString/RenderToTexture signature mismatch; hook disabled");
+        return;
+    }
+    target_memcpy_return = main_image_base + CSTRING_MEMCPY_RETURN_OFFSET;
+    target_texture_copy_return = main_image_base + TEXTURE_COPY_RETURN_OFFSET;
     hook_ready = 1;
-    log_message("CK2 3.3.5.1 RenderToScreen hook armed");
+    log_message("CK2 3.3.5.1 RenderToScreen and RenderToTexture hooks armed (v2)");
 }
 
 __attribute__((used, section("__DATA,__interpose")))
@@ -262,3 +357,10 @@ static const interpose_tuple strncpy_interpose = {
     (const void *)(uintptr_t)hooked_strncpy,
     (const void *)(uintptr_t)strncpy,
 };
+
+__attribute__((used, section("__DATA,__interpose")))
+static const interpose_tuple memcpy_interpose = {
+    (const void *)(uintptr_t)hooked_memcpy,
+    (const void *)(uintptr_t)memcpy,
+};
+#endif

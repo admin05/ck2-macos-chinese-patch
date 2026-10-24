@@ -59,3 +59,26 @@ Assets Only 测试包含字体 DDS/FNT 资源，不包含字体 GFX 定义；Fon
 2026-10-24 19:03 日志显示 `size=2048` 的调用确实来自目标返回地址 `0xe40ff5`，与静态反汇编相符，但没有 glyph 解码记录。`system.log` 已到 `Running application...`，未发现同一时段的 CK2 `.ips` 崩溃报告。前 12 条渲染输入只是 DLC 英文名，采样窗口扩大到前 128 条，并会记录无法映射的 glyph ID，以覆盖主菜单按钮。
 
 后续日志的前 128 条样本仍是启动页面英文/DLC 文本，无法判断测试按钮文本在进入 renderer 时的字节内容。hook 现会单独记录前 32 个以 `T-` 开头的输入字节，验证测试覆盖是否到达这个渲染入口。
+
+## 2026-10-24 按钮纹理渲染修正（v2）
+
+20:24 的真实游戏日志仍未出现 `T-` 输入或解码记录。检查本机 Steam 安装的同一 SHA-256 二进制及原版 GUI 后，发现原有测试有两个遗漏：
+
+- 主菜单按钮使用 `vic_22`，部分菜单使用 `vic_18`；原测试只替换 `common` 字体资源。因此原版按钮字体没有对应的重映射中文字形。
+- `CBitmapFont::RenderToTexture`（偏移 `0xe3edbc`）在入口通过 `CString` 复制文本，随后自己计算字宽并绘制按钮纹理，没有经过被拦截的 `RenderToScreen/strncpy` 路径。只扩大后者的日志采样无法覆盖按钮。
+
+v2 保留原版完整字体定义及颜色等属性，把资源 `common/vic_18/vic_22` 分别映射到 `zh-hans-16/18/24`，同时处理 GUI 缩放的资源引用。构建时检查六个字体都包含全部 21 个测试中文字形。
+
+新增的 `memcpy` interpose 只在直接返回地址为 `0xa9c40`、上一层返回地址为 `0xe3ee04` 时转换，即 `RenderToTexture` 的初始 `CString` 复制。四种 glyph token 都转成一个重映射字形加两个零宽填充字节，保持字符串长度、分配及索引一致。对其它调用保持复制语义；启用前另检查构造函数的栈帧序言及两个调用点的指令字节。不修改磁盘上的游戏程序。
+
+验证已通过：三项回归测试（字体属性保留、六个字体和 CSV 打包检查、原生双层调用路由），其中原生测试开启 AddressSanitizer 和 UndefinedBehaviorSanitizer，覆盖四种编码、短尾 token、长缓冲区、边界哨兵、关闭 hook 和非目标调用；dylib 通过 `-Wall -Wextra -Werror` 构建；11 条本地化词条通过目标游戏版本校验。
+
+原生测试包及 dylib 已在本机更新。自动读取 Steam 窗口时 ScreenCaptureKit 返回 `-3811`，未能继续游戏画面验证，因此目前只确认构建和自动测试通过，不能声称真实游戏中文已显示正确。下次须从 Steam 启动，保持只选中 `CK2 Chinese Native Multibyte Hook Test`，在 `hooks armed (v2)` 之后检查 `texture input` 与 `texture decoded`，并核对实际按钮画面。原生模拟测试使用独立的 `/private/tmp/ck2-multibyte-fixture.log`。
+
+当前游戏目录为 `/Users/cen/Library/Application Support/Steam/steamapps/common/Crusader Kings II`，旧的 `/Volumes/Data/SteamLibrary` 路径当前不存在。可以单独安装本轮测试包，避免依赖未构建的其它诊断包：
+
+```sh
+python3 scripts/build_native_multibyte_test.py --game-dir "$HOME/Library/Application Support/Steam/steamapps/common/Crusader Kings II"
+./scripts/install_test_mod.sh --native-only --update
+python3 -m unittest discover -s tests -v
+```

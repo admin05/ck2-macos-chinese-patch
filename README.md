@@ -84,4 +84,6 @@ python3 scripts/build_native_multibyte_test.py --game-dir "/path/to/Crusader Kin
 
 如果仍在启动阶段闪退，先只启用 `Chinese Language Mod for 3.x` 和 `CK2 Chinese Font macOS Compatibility`，禁用测试覆盖，以区分字体解析与词条覆盖问题。修正编码后，`text.log` 不应再出现由 UTF-8 字节引发的 `TEXT ERROR` 标签错误。
 
-本机字体和多字节文本诊断结果见 [`docs/macos-rendering-test.md`](docs/macos-rendering-test.md)。当前验证已确认词条与字形资源均加载，但 Mac 游戏没有将中文包中的 UTF-16LE glyph token 转成单个字形；后续应先研究 macOS 原生文本解码/绘制支持，再扩展翻译覆盖。
+本机字体和多字节文本诊断结果见 [`docs/macos-rendering-test.md`](docs/macos-rendering-test.md)。2026-10-24 的 v2 原生测试补上按钮的 `RenderToTexture/CString` 解码路径，以及 `vic_18/vic_22` 和 GUI 缩放字体资源映射；原有 `RenderToScreen` 路径继续保留。三项回归测试与原生内存检查已通过，真实游戏画面仍待重新启动核对；当前字体子集和单字节重映射仍只用于 11 条菜单词条测试。
+
+可用 `./scripts/install_test_mod.sh --native-only --update` 只安装原生测试包，避免依赖其它诊断包。运行 `python3 -m unittest discover -s tests -v` 复现回归检查。当前本机游戏位于 `$HOME/Library/Application Support/Steam/steamapps/common/Crusader Kings II`，构建及启动预检时应传入此路径。

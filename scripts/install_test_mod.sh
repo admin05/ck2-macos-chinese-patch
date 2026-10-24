@@ -3,10 +3,15 @@ set -euo pipefail
 
 ROOT=$(cd "$(/usr/bin/dirname "$0")/.." && pwd)
 UPDATE_TEST_MOD=0
-if [[ ${1:-} == "--update" ]]; then
-  UPDATE_TEST_MOD=1
+NATIVE_ONLY=0
+while [[ ${1:-} == --* ]]; do
+  case "$1" in
+    --update) UPDATE_TEST_MOD=1 ;;
+    --native-only) NATIVE_ONLY=1 ;;
+    *) printf 'Unknown option: %s\n' "$1" >&2; exit 1 ;;
+  esac
   shift
-fi
+done
 USER_DATA=${1:-"$HOME/Documents/Paradox Interactive/Crusader Kings II"}
 MODS_DIR="$USER_DATA/mod"
 SOURCE_MOD="$ROOT/mod/ck2_macos_chinese_test"
@@ -57,6 +62,18 @@ install_generated_file() {
     /bin/cp -p "$source_file" "$target_file"
   fi
 }
+
+if [[ "$NATIVE_ONLY" == 1 ]]; then
+  NATIVE_ARCHIVE="$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_native_hook_test.zip"
+  NATIVE_DESCRIPTOR="$ROOT/launcher/ck2_macos_chinese_native_hook_test.mod"
+  check_generated_file "$NATIVE_ARCHIVE" "$MODS_DIR/ck2_chinese_native_hook_test.zip"
+  check_generated_file "$NATIVE_DESCRIPTOR" "$MODS_DIR/ck2_macos_chinese_native_hook_test.mod"
+  /bin/mkdir -p "$MODS_DIR"
+  install_generated_file "$NATIVE_ARCHIVE" "$MODS_DIR/ck2_chinese_native_hook_test.zip"
+  install_generated_file "$NATIVE_DESCRIPTOR" "$MODS_DIR/ck2_macos_chinese_native_hook_test.mod"
+  printf 'Installed native hook test mod in %s\n' "$MODS_DIR"
+  exit 0
+fi
 
 if [[ ! -f "$SOURCE_MOD/localisation/core_ui_test.csv" ]]; then
   printf 'Test mod is not built. Run scripts/build_test_mod.py first.\n' >&2

@@ -9,7 +9,7 @@ import subprocess
 import zipfile
 
 from build_byte_glyph_test_mod import convert_localisation, remap_font
-from build_font_common_test_mod import BASE_ARCHIVE, FONT_PATCH, FONT_PREFIX, patch_common_font
+from build_font_common_test_mod import BASE_ARCHIVE, FONT_PATCH, FONT_PREFIX, find_block_end
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +22,33 @@ HOOK_SOURCE = ROOT / "native/ck2_multibyte_hook.c"
 HOOK_OUTPUT = ROOT / "native/build/libck2_multibyte_hook.dylib"
 FONT_LINE = re.compile(r"^char id=32\s+x=(\d+)\s+y=(\d+)\s+width=(\d+)\s+height=(\d+).*page=(\d+)\s*$")
 FILLER_IDS = (0xA0, 0xA1)
+
+
+def patch_native_fonts(gfx: str) -> str:
+    """Keep vanilla registrations and map both screen and button font resources."""
+    resources = {"common": "zh-hans-16", "vic_18": "zh-hans-18", "vic_22": "zh-hans-24"}
+    fontname = re.compile(r'(fontname(?:_gui_scaled)?[ \t]*=[ \t]*)"([^"\r\n]+)"')
+    start = re.compile(r"bitmapfont\s*=\s*\{")
+    position = 0
+    patched = []
+    seen = set()
+    while match := start.search(gfx, position):
+        end = find_block_end(gfx, gfx.index("{", match.start(), match.end()))
+        block = gfx[match.start():end]
+
+        def replace_resource(match: re.Match) -> str:
+            resource = match.group(2)
+            if resource in resources:
+                seen.add(resource)
+                return f'{match.group(1)}"{resources[resource]}"'
+            return match.group(0)
+
+        patched.extend((gfx[position:match.start()], fontname.sub(replace_resource, block)))
+        position = end
+    if seen != set(resources):
+        raise ValueError(f"missing vanilla font resources: {sorted(set(resources) - seen)}")
+    patched.append(gfx[position:])
+    return "".join(patched)
 
 
 def add_filler_glyphs(data: bytes, path: str) -> bytes:
@@ -49,7 +76,7 @@ def add_filler_glyphs(data: bytes, path: str) -> bytes:
     return ("\r\n".join(lines) + "\r\n").encode("ascii")
 
 
-def write_glyph_header(mapping: dict[int, int]) -> None:
+def write_glyph_header(mapping: dict[int, int], output: Path = MAP_HEADER) -> None:
     lines = [
         "#pragma once",
         "#include <stdint.h>",
@@ -67,8 +94,8 @@ def write_glyph_header(mapping: dict[int, int]) -> None:
             "",
         ]
     )
-    MAP_HEADER.parent.mkdir(parents=True, exist_ok=True)
-    MAP_HEADER.write_text("\n".join(lines), encoding="ascii")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text("\n".join(lines), encoding="ascii")
 
 
 def build_mod(game_dir: Path, output: Path, mapping: dict[int, int]) -> None:
@@ -77,7 +104,7 @@ def build_mod(game_dir: Path, output: Path, mapping: dict[int, int]) -> None:
         raise FileNotFoundError("game fonts.gfx or marked localization source is missing")
 
     files: dict[str, bytes] = {
-        "interface/fonts.gfx": patch_common_font(
+        "interface/fonts.gfx": patch_native_fonts(
             gfx_path.read_bytes().decode("utf-8")
         ).encode("utf-8"),
         "localisation/core_ui_test.csv": SOURCE_LOCALISATION.read_bytes(),
@@ -89,7 +116,9 @@ def build_mod(game_dir: Path, output: Path, mapping: dict[int, int]) -> None:
     with zipfile.ZipFile(FONT_PATCH) as archive:
         for name in archive.namelist():
             if name.startswith(FONT_PREFIX) and name.endswith(".fnt"):
-                converted, _ = remap_font(archive.read(name), mapping, name)
+                converted, source_ids = remap_font(archive.read(name), mapping, name)
+                if missing := set(mapping) - source_ids:
+                    raise ValueError(f"{name} is missing glyphs: {sorted(missing)}")
                 files[name] = add_filler_glyphs(converted, name)
 
     if sum(name.endswith(".dds") for name in files) != 6 or sum(
@@ -113,6 +142,10 @@ def build_hook() -> None:
             "-arch",
             "x86_64",
             "-dynamiclib",
+            "-O2",
+            "-fno-omit-frame-pointer",
+            "-fno-optimize-sibling-calls",
+            "-fno-builtin-memcpy",
             "-mmacosx-version-min=10.13",
             "-I",
             str(MAP_HEADER.parent),

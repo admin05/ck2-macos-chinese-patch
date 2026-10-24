@@ -1,0 +1,78 @@
+#define CK2_HOOK_TEST
+#define CK2_HOOK_LOG_PATH "/private/tmp/ck2-multibyte-fixture.log"
+#include "../native/ck2_multibyte_hook.c"
+#include <assert.h>
+
+/* Reproduce the two frame-pointer call frames in CK2 without launching it. */
+extern void *fixture_cstring_copy(void *, const void *, size_t);
+extern void *fixture_texture_copy(void *, const void *, size_t);
+extern char fixture_memcpy_return, fixture_texture_return;
+__asm__(
+    ".text\n"
+    "_fixture_cstring_copy:\n"
+    "pushq %rbp\nmovq %rsp, %rbp\ncallq _hooked_memcpy\n"
+    ".globl _fixture_memcpy_return\n_fixture_memcpy_return:\n"
+    "popq %rbp\nretq\n"
+    "_fixture_texture_copy:\n"
+    "pushq %rbp\nmovq %rsp, %rbp\ncallq _fixture_cstring_copy\n"
+    ".globl _fixture_texture_return\n_fixture_texture_return:\n"
+    "popq %rbp\nretq\n"
+);
+
+int main(void) {
+    target_memcpy_return = (uintptr_t)&fixture_memcpy_return;
+    target_texture_copy_return = (uintptr_t)&fixture_texture_return;
+    hook_ready = 1;
+    /* All four modes: 单, 作, 继, 开. Non-token ASCII and guards survive. */
+    const unsigned char input[] = {
+        'T', '-', 0x10, 0x55, 0x53, 0x11, 0x6b, 0x4f,
+        0x12, 0xe7, 0x75, 0x13, 0x0f, 0x56, 0
+    };
+    const unsigned char expected[] = {
+        'T', '-', 0x85, 0xa0, 0xa1, 0x81, 0xa0, 0xa1,
+        0x8e, 0xa0, 0xa1, 0x8a, 0xa0, 0xa1, 0
+    };
+    unsigned char out[sizeof(input) + 1];
+    memset(out, 0xcc, sizeof(out));
+    assert(fixture_texture_copy(out, input, sizeof(input)) == out);
+    assert(memcmp(out, expected, sizeof(input)) == 0);
+    assert(out[sizeof(input)] == 0xcc);
+    /* Same constructor from a different parent must remain a plain copy. */
+    fixture_cstring_copy(out, input, sizeof(input));
+    assert(memcmp(out, input, sizeof(input)) == 0);
+    hooked_memcpy(out, input, sizeof(input));
+    assert(memcmp(out, input, sizeof(input)) == 0);
+    inside_hook = 1;
+    fixture_texture_copy(out, input, sizeof(input));
+    assert(memcmp(out, input, sizeof(input)) == 0);
+    inside_hook = 0;
+    unsigned char long_input[4096], long_output[4096];
+    memset(long_input, 'x', sizeof(long_input));
+    memcpy(long_input + 4092, input + 2, 3);
+    fixture_texture_copy(long_output, long_input, sizeof(long_input));
+    assert(memcmp(long_output, long_input, 4092) == 0);
+    assert(memcmp(long_output + 4092, expected + 2, 3) == 0);
+    assert(long_output[4095] == 'x');
+    hook_ready = 0;
+    fixture_texture_copy(out, input, sizeof(input));
+    assert(memcmp(out, input, sizeof(input)) == 0);
+    hook_ready = 1;
+    const unsigned char ordinary[] = {'A', 0x10, 0x01, 0x02, 0x10, 0x55};
+    fixture_texture_copy(out, ordinary, sizeof(ordinary));
+    assert(memcmp(out, ordinary, sizeof(ordinary)) == 0);
+    /* Exact-size heap inputs let ASan detect reads beyond partial tokens. */
+    for (size_t size = 0; size <= 2; size++) {
+        unsigned char *short_input = malloc(size ? size : 1);
+        memset(short_input, 0x10, size);
+        assert(convert_glyphs(short_input, size) == 0);
+        fixture_texture_copy(out, short_input, size);
+        assert(memcmp(out, short_input, size) == 0);
+        free(short_input);
+    }
+    assert(fixture_texture_copy(NULL, NULL, 0) == NULL);
+    char padded[6];
+    assert(copy_strncpy_semantics(padded, "ok", sizeof(padded)) == padded);
+    assert(memcmp(padded, "ok\0\0\0\0", sizeof(padded)) == 0);
+    puts("Native texture hook: call routing, four token modes, guards and copy semantics passed");
+    return 0;
+}

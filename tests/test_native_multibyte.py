@@ -1,0 +1,74 @@
+"""Regression checks for the version-locked macOS button rendering prototype."""
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_native_multibyte_test import (
+    build_mod, convert_localisation, patch_native_fonts, SOURCE_LOCALISATION,
+    write_glyph_header,
+)
+
+VANILLA = '''spriteTypes = { spriteType = { name = "gold" texturefile = "gold.tga" } }
+bitmapfonts = {
+ bitmapfont = { name = "common" fontname = "common" fontname_gui_scaled = "vic_18" color = 0xff000000 }
+ bitmapfont = { name = "vic_18_black" fontname = "vic_18" color = 0xff000000 }
+ bitmapfont = { name = "vic_22" fontname = "vic_22" colorcodes = { R = { 255 50 50 } } }
+ bitmapfont = { name = "decorative" fontname = "decorative" color = 0xffffffff }
+}
+'''
+
+
+class NativeMultibyteTests(unittest.TestCase):
+    def test_font_definitions_preserve_properties(self):
+        result = patch_native_fonts(VANILLA)
+        expected = VANILLA.replace('fontname = "common"', 'fontname = "zh-hans-16"')
+        expected = expected.replace('= "vic_18"', '= "zh-hans-18"')
+        expected = expected.replace('fontname = "vic_22"', 'fontname = "zh-hans-24"')
+        self.assertEqual(result, expected)
+        with self.assertRaises(ValueError):
+            patch_native_fonts(VANILLA.replace('fontname = "vic_22"', 'fontname = "missing"'))
+
+    def test_archive_glyphs_and_localisation(self):
+        _, mapping = convert_localisation(SOURCE_LOCALISATION)
+        with tempfile.TemporaryDirectory() as directory:
+            game = Path(directory)
+            (game / "interface").mkdir()
+            (game / "interface/fonts.gfx").write_text(VANILLA)
+            output = game / "test.zip"
+            build_mod(game, output, mapping)
+            with zipfile.ZipFile(output) as archive:
+                self.assertEqual(archive.read('localisation/core_ui_test.csv'), SOURCE_LOCALISATION.read_bytes())
+                self.assertEqual(archive.read('interface/fonts.gfx').decode(), patch_native_fonts(VANILLA))
+                fonts = [name for name in archive.namelist() if name.endswith('.fnt')]
+                self.assertEqual(len(fonts), 6)
+                for name in fonts:
+                    text = archive.read(name).decode('ascii')
+                    ids = [int(value) for value in re.findall(r'^char id=(\d+)', text, re.M)]
+                    self.assertEqual(len(ids), len(set(ids)), name)
+                    self.assertTrue(set(mapping.values()).issubset(ids), name)
+                    for filler in (160, 161):
+                        self.assertRegex(text, rf'char id={filler} .*xadvance=0 page=')
+
+    @unittest.skipUnless(sys.platform == 'darwin', 'macOS x86_64 frame fixture (Rosetta on Apple Silicon)')
+    def test_native_call_routing_and_bounds(self):
+        _, mapping = convert_localisation(SOURCE_LOCALISATION)
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            write_glyph_header(mapping, directory / 'ck2_glyph_map.h')
+            binary = directory / 'test-native'
+            subprocess.run([
+                'clang', '-arch', 'x86_64', '-O2', '-g', '-fsanitize=address,undefined',
+                '-fno-omit-frame-pointer', '-fno-optimize-sibling-calls', '-fno-builtin-memcpy',
+                '-I', str(directory), str(ROOT / 'tests/native_texture_hook_test.c'), '-o', str(binary),
+            ], check=True)
+            subprocess.run([str(binary)], check=True)
+
+
+if __name__ == '__main__':
+    unittest.main()
