@@ -27,3 +27,9 @@ Assets Only 测试包含字体 DDS/FNT 资源，不包含字体 GFX 定义；Fon
 4. 当字体 GFX 定义能够稳定进入主菜单后，再单独恢复中文词条覆盖，继续验证双字节字符的解析、字形绘制、字宽与换行。
 
 这次仅记录测试结果与计划；没有修改补丁代码或诊断构建逻辑。
+
+## 2026-10-24 最小字体定义复测准备
+
+用户启用 `CK2 Chinese Font Common Only Test` 后报告启动闪退。对应日志更新时间为 08:39：`error.log` 只有分辨率低于最小值的提示；`setup.log` 加载完 GUI 定义并记录两个 Portrait Offset 文件后结束；`text.log` 没有字体或 GFX 解析错误。`settings.txt` 的 `last_mods` 确认本次只启用了这个诊断 mod。未找到对应的 macOS DiagnosticReports 崩溃报告，因此日志不足以确认退出原因。
+
+复核发现初版最小测试包只包含一个 `common` bitmapfont 定义，可能遮蔽同路径下原版 `interface/fonts.gfx` 的其它定义。该次闪退不能用于判断单独的 `common` 字体映射是否可用。构建器现改为读取用户本机原版 `fonts.gfx`，保留完整原版内容，只将 `common` 的 `fontname` 改为 `zh-hans-16`；需要用更新后的 `CK2 Chinese Font Common Only Test` 重测。
