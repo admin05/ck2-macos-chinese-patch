@@ -35,3 +35,11 @@ Assets Only 测试包含字体 DDS/FNT 资源，不包含字体 GFX 定义；Fon
 复核发现初版最小测试包只包含一个 `common` bitmapfont 定义，可能遮蔽同路径下原版 `interface/fonts.gfx` 的其它定义。该次闪退不能用于判断单独的 `common` 字体映射是否可用。构建器现改为读取用户本机原版 `fonts.gfx`，保留完整原版内容，只将 `common` 的 `fontname` 改为 `zh-hans-16`。用户使用修正后的 `CK2 Chinese Font Common Only Test` 可以进入游戏；该包不含本地化词条，因此不会显示中文，结果符合测试包预期。
 
 下一步启用独立的 `CK2 Chinese Common Font and Text Test`。它在同一字体映射和资源基础上加入 11 条带 `T-` 标记的中文菜单覆盖，不依赖完整中文字体注册表。关闭其它 mod 后单独启用该包，观察主菜单文字是否以 `T-` 加中文显示。
+
+## 2026-10-24 多字节文本显示结果
+
+用户启用 `CK2 Chinese Common Font and Text Test` 后可以进入游戏，但菜单中文显示为类似 `T-US~N8nb` 的乱码。`settings.txt` 确认只启用了该测试 mod；`text.log` 中出现测试 key 的重复定义记录，且没有 `TEXT ERROR`，说明本地化覆盖已被读取。
+
+测试 CSV 中“单人游戏”的内容以 `0x10` 控制字节加 UTF-16LE 字符 ID 保存：`10 55 53 10 BA 4E 10 38 6E 10 0F 62`。macOS 测试字体中已包含对应 glyph ID 21333、20154、28216、25103。画面却显示每个字符 ID 的两个原始字节，表明当前 Mac 游戏文本路径没有把该序列合成为一个位图字形 ID。问题不在翻译 key 缺失，也不在这些字形缺失。
+
+因此，单独的本地化 CSV、`fonts.gfx` 映射和 BMFont 资源不足以完成汉化；下一步必须研究 macOS 原生的多字节文本转换/绘制路径，并在该路径具备支持后再扩展翻译覆盖。Windows 参考项目 CK2DLL 通过额外的二进制补丁实现多字节文本绘制，不能直接用于 macOS。

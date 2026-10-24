@@ -82,4 +82,4 @@ python3 scripts/build_common_font_text_test_mod.py --game-dir "/path/to/Crusader
 
 如果仍在启动阶段闪退，先只启用 `Chinese Language Mod for 3.x` 和 `CK2 Chinese Font macOS Compatibility`，禁用测试覆盖，以区分字体解析与词条覆盖问题。修正编码后，`text.log` 不应再出现由 UTF-8 字节引发的 `TEXT ERROR` 标签错误。
 
-本机字体启动诊断结果和后续排查步骤见 [`docs/macos-rendering-test.md`](docs/macos-rendering-test.md)。
+本机字体和多字节文本诊断结果见 [`docs/macos-rendering-test.md`](docs/macos-rendering-test.md)。当前验证已确认词条与字形资源均加载，但 Mac 游戏没有将中文包中的 UTF-16LE glyph token 转成单个字形；后续应先研究 macOS 原生文本解码/绘制支持，再扩展翻译覆盖。
