@@ -51,3 +51,5 @@ Assets Only 测试包含字体 DDS/FNT 资源，不包含字体 GFX 定义；Fon
 从 Codex shell 直接执行游戏二进制时，即使不注入 hook，也会在 `InitializeLogging` 抛出 `CFileException`；这证明该错误来自绕过 Steam 的启动方式。之前建议的 `DYLD_INSERT_LIBRARIES="..." %command%` 不是 macOS Steam 可执行的 shell 赋值语法，因此 Steam 把赋值字符串当作程序路径并报告 OS Error 260。现加入 `steam_ck2_multibyte_wrapper.sh`：Steam 启动该 wrapper 后，它用 `open --env` 启动 CK2 app bundle，并合并 Steam 自身和补丁的 `DYLD_INSERT_LIBRARIES`。运行预检脚本，将输出的 wrapper 路径填入 Steam Launch Options；从 Steam 启动并保持只启用 hook 测试 mod。随后检查 hook 日志是否记录 `decoded ... glyph tokens`，再验证菜单字形。
 
 2026-10-24 14:00 的测试已进入菜单，但截图仍乱码。hook 日志只有 `CK2 3.3.5.1 RenderToScreen hook armed`，没有 `decoded ... glyph tokens`，说明 dylib 已加载但 interpose 没有接管 CK2 的 `strncpy` 调用。wrapper 现增加 `DYLD_FORCE_FLAT_NAMESPACE=1`；需要重启 Steam 游戏，确认 hook 日志出现解码计数后再检查菜单字形。
+
+为定位 interpose 是否生效，hook 现会记录启动时 `DYLD_FORCE_FLAT_NAMESPACE` 值以及前 32 次 `strncpy` 调用的返回地址偏移、长度和是否匹配目标调用点。下一次测试后检查 `/private/tmp/ck2-multibyte-hook.log`；若没有 `strncpy hit` 行，表示 interpose 仍未进入；若有但没有 `target=yes`，则需调整调用点定位；若出现 `decoded`，再看截图确认字形映射。

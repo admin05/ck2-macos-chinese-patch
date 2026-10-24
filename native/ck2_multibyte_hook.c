@@ -4,6 +4,7 @@
 #include <mach-o/loader.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -23,9 +24,11 @@ typedef struct {
 typedef char *(*strncpy_fn)(char *, const char *, size_t);
 
 static strncpy_fn next_strncpy;
+static uintptr_t main_image_base;
 static uintptr_t target_strncpy_return;
 static int hook_ready;
 static __thread int inside_hook;
+static unsigned int hook_call_count;
 
 static char *hooked_strncpy(char *destination, const char *source, size_t size);
 
@@ -91,6 +94,16 @@ static char *hooked_strncpy(char *destination, const char *source, size_t size) 
 
     inside_hook = 1;
     uintptr_t caller = (uintptr_t)__builtin_return_address(0);
+    unsigned int call_number = __sync_fetch_and_add(&hook_call_count, 1);
+    if (call_number < 32) {
+        char message[160];
+        snprintf(message, sizeof(message),
+                 "strncpy hit #%u caller+0x%lx size=%zu target=%s",
+                 call_number + 1,
+                 caller >= main_image_base ? caller - main_image_base : caller,
+                 size, caller == target_strncpy_return ? "yes" : "no");
+        log_message(message);
+    }
     if (!hook_ready || caller != target_strncpy_return || size != STRNCPY_SIZE) {
         char *result = call_original_strncpy(destination, source, size);
         inside_hook = 0;
@@ -159,6 +172,12 @@ static void initialize_hook(void) {
         log_message("main image is not 64-bit Mach-O; hook disabled");
         return;
     }
+    main_image_base = (uintptr_t)header;
+    const char *flat_namespace = getenv("DYLD_FORCE_FLAT_NAMESPACE");
+    char environment_message[96];
+    snprintf(environment_message, sizeof(environment_message),
+             "flat namespace=%s", flat_namespace ? flat_namespace : "unset");
+    log_message(environment_message);
 
     const unsigned char expected_prologue[] = {
         0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55,
