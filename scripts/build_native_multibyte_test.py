@@ -134,8 +134,12 @@ def build_mod(game_dir: Path, output: Path, mapping: dict[int, int]) -> None:
             target.writestr(item, files[name])
 
 
-def build_hook() -> None:
-    HOOK_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+def build_hook(
+    output: Path = HOOK_OUTPUT,
+    include_dir: Path = MAP_HEADER.parent,
+    extra_flags: tuple[str, ...] = (),
+) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
             "clang",
@@ -147,11 +151,12 @@ def build_hook() -> None:
             "-fno-optimize-sibling-calls",
             "-fno-builtin-memcpy",
             "-mmacosx-version-min=10.13",
+            *extra_flags,
             "-I",
-            str(MAP_HEADER.parent),
+            str(include_dir),
             str(HOOK_SOURCE),
             "-o",
-            str(HOOK_OUTPUT),
+            str(output),
         ],
         check=True,
     )

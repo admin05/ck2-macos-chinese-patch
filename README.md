@@ -87,3 +87,5 @@ python3 scripts/build_native_multibyte_test.py --game-dir "/path/to/Crusader Kin
 本机字体和多字节文本诊断结果见 [`docs/macos-rendering-test.md`](docs/macos-rendering-test.md)。2026-10-24 的 v2 原生测试补上按钮的 `RenderToTexture/CString` 解码路径，以及 `vic_18/vic_22` 和 GUI 缩放字体资源映射；原有 `RenderToScreen` 路径继续保留。三项回归测试与原生内存检查已通过，真实游戏画面仍待重新启动核对；当前字体子集和单字节重映射仍只用于 11 条菜单词条测试。
 
 可用 `./scripts/install_test_mod.sh --native-only --update` 只安装原生测试包，避免依赖其它诊断包。运行 `python3 -m unittest discover -s tests -v` 复现回归检查。当前本机游戏位于 `$HOME/Library/Application Support/Steam/steamapps/common/Crusader Kings II`，构建及启动预检时应传入此路径。
+
+v3 修正了 v2 在 libSystem 初始化早期访问线程局部变量导致的启动崩溃。两个 interpose 入口将 TLV 访问隔离到禁止内联的处理函数，并增加主程序 UUID/范围检查。四项回归测试包含真实 dyld 注入启动及入口反汇编检查；游戏主菜单画面仍待从 Steam 启动核对。现有 Steam wrapper 启动参数可继续使用。

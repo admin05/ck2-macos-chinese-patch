@@ -82,3 +82,15 @@ python3 scripts/build_native_multibyte_test.py --game-dir "$HOME/Library/Applica
 ./scripts/install_test_mod.sh --native-only --update
 python3 -m unittest discover -s tests -v
 ```
+
+## 2026-10-24 20:49 启动崩溃与 v3 修正
+
+用户提供的报告显示，v2 在 Rosetta 下启动约 0.11 秒后退出，调用栈为 `__malloc_init -> malloc_zone_register_while_locked -> hooked_memcpy + 61 -> _tlv_bootstrap_error`。程序尚未进入游戏或字体初始化。
+
+反汇编确认 `-O2` 把 `inside_hook` 的线程局部变量解析调用提前到了 `hook_ready` 的条件跳转之前。即使源码写了短路条件，系统内存分配器在 libSystem 初始化早期调用被拦截的 `memcpy` 时，仍会触发尚未可用的 TLV 引导入口。此前的原生模拟测试在运行时初始化后执行，未覆盖这个阶段。
+
+v3 将线程局部变量访问、解码和日志封装到禁止内联的处理函数。`memcpy` 与 `strncpy` 两个 interpose 入口均先检查原子就绪标记及目标返回地址，只有已初始化的游戏渲染调用才能进入处理函数。新增主映像 UUID 与 TEXT 覆盖范围校验，在读取游戏固定偏移前排除其它程序。日志版本标记为 `v3 bootstrap-safe`。
+
+新增真实 dyld 注入回归：把生产编译选项构建的 dylib 注入独立 x86_64 程序，覆盖普通及 flat namespace，并验证 memcpy、strncpy、malloc、构造函数和 TLS 能正常运行至 main。修复前 dylib 在同一测试中返回 `-6/SIGABRT`；修复后返回 `0`。测试也检查非目标程序被安全禁用，并检查两个入口的反汇编不含 TLV 访问。当前共四项回归测试通过，原有 ASan/UBSan 测试及严格编译继续通过。
+
+本机 Steam wrapper 引用的 dylib 已重新构建为 v3，测试 mod 保持安装。Steam 启动参数无需变更。此次确认的是启动回归的复现和修正；CK2 主菜单画面及中文显示仍需从 Steam 重新启动核对。

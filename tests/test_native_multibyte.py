@@ -1,5 +1,6 @@
 """Regression checks for the version-locked macOS button rendering prototype."""
 from pathlib import Path
+import os
 import re
 import subprocess
 import sys
@@ -10,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_native_multibyte_test import (
-    build_mod, convert_localisation, patch_native_fonts, SOURCE_LOCALISATION,
+    build_hook, build_mod, convert_localisation, patch_native_fonts, SOURCE_LOCALISATION,
     write_glyph_header,
 )
 
@@ -68,6 +69,38 @@ class NativeMultibyteTests(unittest.TestCase):
                 '-I', str(directory), str(ROOT / 'tests/native_texture_hook_test.c'), '-o', str(binary),
             ], check=True)
             subprocess.run([str(binary)], check=True)
+
+    @unittest.skipUnless(sys.platform == 'darwin', 'macOS dyld bootstrap regression')
+    def test_real_dyld_bootstrap(self):
+        _, mapping = convert_localisation(SOURCE_LOCALISATION)
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            write_glyph_header(mapping, directory / 'ck2_glyph_map.h')
+            library = directory / 'libck2-bootstrap.dylib'
+            log = directory / 'bootstrap.log'
+            build_hook(library, directory, (f'-DCK2_HOOK_LOG_PATH="{log}"',))
+            binary = directory / 'bootstrap-smoke'
+            subprocess.run([
+                'clang', '-arch', 'x86_64', '-O2', '-fno-builtin-memcpy',
+                '-fno-builtin-strncpy', '-mmacosx-version-min=10.13',
+                str(ROOT / 'tests/native_bootstrap_smoke.c'), '-o', str(binary),
+            ], check=True)
+            for namespace in ('0', '1'):
+                result = subprocess.run([str(binary)], env={
+                    **os.environ, 'DYLD_INSERT_LIBRARIES': str(library),
+                    'DYLD_FORCE_FLAT_NAMESPACE': namespace,
+                }, capture_output=True, text=True, timeout=20)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn('dyld bootstrap interposition: reached main', result.stdout)
+            # Unsupported images must stop before reading CK2-specific offsets.
+            self.assertIn('main image UUID/text range mismatch; hook disabled', log.read_text())
+            assembly = subprocess.run(['otool', '-tvV', str(library)],
+                                      check=True, capture_output=True, text=True).stdout
+            for symbol in ('hooked_memcpy', 'hooked_strncpy'):
+                body = assembly.split(f'_{symbol}:\n', 1)[1]
+                body = re.split(r'(?m)^\S[^:\n]*:\s*$', body, maxsplit=1)[0]
+                self.assertNotIn('_inside_hook', body, symbol)
+                self.assertNotIn('tlv', body.lower(), symbol)
 
 
 if __name__ == '__main__':

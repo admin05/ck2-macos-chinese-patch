@@ -46,6 +46,10 @@ static uintptr_t target_texture_copy_return;
 static char *hooked_strncpy(char *destination, const char *source, size_t size);
 static void *hooked_memcpy(void *destination, const void *source, size_t size)
     __attribute__((used, noinline));
+static void process_texture_copy(void *destination, size_t size)
+    __attribute__((noinline));
+static char *process_screen_copy(char *destination, const char *source, size_t size,
+                                 uintptr_t caller) __attribute__((noinline));
 
 static void log_message(const char *message) {
     int fd = open(CK2_HOOK_LOG_PATH, O_CREAT | O_APPEND | O_WRONLY, 0644);
@@ -132,9 +136,8 @@ static void *hooked_memcpy(void *destination, const void *source, size_t size) {
     __asm__ volatile("rep movsb"
                      : "+D"(copy_out), "+S"(copy_in), "+c"(remaining)
                      : : "memory");
-    const unsigned char *out = destination;
     uintptr_t caller = (uintptr_t)__builtin_return_address(0);
-    if (!hook_ready || inside_hook || caller != target_memcpy_return) {
+    if (!__atomic_load_n(&hook_ready, __ATOMIC_ACQUIRE) || caller != target_memcpy_return) {
         return destination;
     }
     /* Only inspect frame 1 after checking the version-locked CString
@@ -146,6 +149,18 @@ static void *hooked_memcpy(void *destination, const void *source, size_t size) {
     if (parent != target_texture_copy_return) {
         return destination;
     }
+    process_texture_copy(destination, size);
+    return destination;
+}
+
+/* Keep TLV access in separate, non-inlined functions. Clang can otherwise
+   hoist the TLV resolver ahead of a short-circuit readiness check at -O2,
+   aborting during libSystem/malloc initialization before TLS is available. */
+static void process_texture_copy(void *destination, size_t size) {
+    if (inside_hook) {
+        return;
+    }
+    const unsigned char *out = destination;
     inside_hook = 1;
     unsigned int sample = __sync_fetch_and_add(&texture_sample_count, 1);
     if (sample < 8 || (size >= 2 && out[0] == 'T' && out[1] == '-' && sample < 64)) {
@@ -167,16 +182,24 @@ static void *hooked_memcpy(void *destination, const void *source, size_t size) {
         log_message(message);
     }
     inside_hook = 0;
-    return destination;
 }
 
 static char *hooked_strncpy(char *destination, const char *source, size_t size) {
+    uintptr_t caller = (uintptr_t)__builtin_return_address(0);
+    if (!__atomic_load_n(&hook_ready, __ATOMIC_ACQUIRE) ||
+        caller != target_strncpy_return || size != STRNCPY_SIZE) {
+        return call_original_strncpy(destination, source, size);
+    }
+    return process_screen_copy(destination, source, size, caller);
+}
+
+static char *process_screen_copy(char *destination, const char *source, size_t size,
+                                 uintptr_t caller) {
     if (inside_hook) {
         return call_original_strncpy(destination, source, size);
     }
 
     inside_hook = 1;
-    uintptr_t caller = (uintptr_t)__builtin_return_address(0);
     unsigned int call_number = __sync_fetch_and_add(&hook_call_count, 1);
     if (call_number < 32) {
         char message[160];
@@ -202,12 +225,6 @@ static char *hooked_strncpy(char *destination, const char *source, size_t size) 
             log_message(message);
         }
     }
-    if (!hook_ready || caller != target_strncpy_return || size != STRNCPY_SIZE) {
-        char *result = call_original_strncpy(destination, source, size);
-        inside_hook = 0;
-        return result;
-    }
-
     if (source[0] == 'T' && source[1] == '-') {
         unsigned int marked_number = __sync_fetch_and_add(&marked_text_count, 1);
         if (marked_number < 32) {
@@ -299,6 +316,39 @@ static char *hooked_strncpy(char *destination, const char *source, size_t size) 
 }
 
 #ifndef CK2_HOOK_TEST
+static int supported_main_image(const struct mach_header_64 *header) {
+    const unsigned char expected_uuid[16] = {
+        0x11, 0x7e, 0x15, 0xba, 0x77, 0xec, 0x34, 0x14,
+        0x96, 0xd9, 0xfb, 0x34, 0xe1, 0x05, 0xec, 0x37,
+    };
+    const unsigned char *command = (const unsigned char *)(header + 1);
+    const unsigned char *end = command + header->sizeofcmds;
+    int uuid_matches = 0;
+    int text_covers_targets = 0;
+    for (uint32_t index = 0; index < header->ncmds; index++) {
+        if ((size_t)(end - command) < sizeof(struct load_command)) {
+            return 0;
+        }
+        const struct load_command *load = (const struct load_command *)command;
+        if (load->cmdsize < sizeof(*load) || load->cmdsize > (size_t)(end - command)) {
+            return 0;
+        }
+        if (load->cmd == LC_UUID && load->cmdsize >= sizeof(struct uuid_command)) {
+            uuid_matches = memcmp(((const struct uuid_command *)load)->uuid,
+                                  expected_uuid, sizeof(expected_uuid)) == 0;
+        }
+        if (load->cmd == LC_SEGMENT_64 && load->cmdsize >= sizeof(struct segment_command_64)) {
+            const struct segment_command_64 *segment = (const struct segment_command_64 *)load;
+            if (memcmp(segment->segname, "__TEXT", 7) == 0 && segment->fileoff == 0 &&
+                segment->filesize >= RENDER_TO_SCREEN_VM_OFFSET + STRNCPY_RETURN_OFFSET) {
+                text_covers_targets = 1;
+            }
+        }
+        command += load->cmdsize;
+    }
+    return uuid_matches && text_covers_targets;
+}
+
 static void initialize_hook(void) __attribute__((constructor));
 
 static void initialize_hook(void) {
@@ -311,6 +361,10 @@ static void initialize_hook(void) {
     const struct mach_header *header = _dyld_get_image_header(0);
     if (header == NULL || header->magic != MH_MAGIC_64) {
         log_message("main image is not 64-bit Mach-O; hook disabled");
+        return;
+    }
+    if (!supported_main_image((const struct mach_header_64 *)header)) {
+        log_message("main image UUID/text range mismatch; hook disabled");
         return;
     }
     main_image_base = (uintptr_t)header;
@@ -348,8 +402,8 @@ static void initialize_hook(void) {
     }
     target_memcpy_return = main_image_base + CSTRING_MEMCPY_RETURN_OFFSET;
     target_texture_copy_return = main_image_base + TEXTURE_COPY_RETURN_OFFSET;
-    hook_ready = 1;
-    log_message("CK2 3.3.5.1 RenderToScreen and RenderToTexture hooks armed (v2)");
+    __atomic_store_n(&hook_ready, 1, __ATOMIC_RELEASE);
+    log_message("CK2 3.3.5.1 RenderToScreen and RenderToTexture hooks armed (v3 bootstrap-safe)");
 }
 
 __attribute__((used, section("__DATA,__interpose")))
