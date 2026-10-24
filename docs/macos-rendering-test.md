@@ -44,4 +44,8 @@ Assets Only 测试包含字体 DDS/FNT 资源，不包含字体 GFX 定义；Fon
 
 单字节探针的 MacRoman 对齐版仍显示拉丁/标点字形。日志确认本次只启用了该探针且本地化 key 已加载，因此单字节资源方案不能解决问题。
 
-已构建一个版本限定的原生 hook 原型。它只在 CK2 3.3.5.1 指定的 `CBitmapFont::RenderToScreen` 内部 `strncpy` 调用处生效，将匹配的 glyph token 改写为一个字形 ID 和两个零宽填充字节，保持字符串长度不变。hook 检查主函数序言及调用点字节；启动脚本另校验可执行文件 SHA-256。测试 mod 使用重映射字体，不修改 Steam 游戏文件。原型已编译但尚未在游戏中运行验证。选中 `CK2 Chinese Native Multibyte Hook Test` 后，需退出启动器并通过 `scripts/run_ck2_multibyte_test.sh` 直接启动；hook 状态记录在 `/private/tmp/ck2-multibyte-hook.log`。
+已构建一个版本限定的原生 hook 原型。它只在 CK2 3.3.5.1 指定的 `CBitmapFont::RenderToScreen` 内部 `strncpy` 调用处生效，将匹配的 glyph token 改写为一个字形 ID 和两个零宽填充字节，保持字符串长度不变。hook 检查主函数序言及调用点字节；启动脚本另校验可执行文件 SHA-256。测试 mod 使用重映射字体，不修改 Steam 游戏文件。选中 `CK2 Chinese Native Multibyte Hook Test` 后，须从 Steam 启动；`scripts/run_ck2_multibyte_test.sh` 仅做版本预检并输出 Steam Launch Options 参数。hook 状态记录在 `/private/tmp/ck2-multibyte-hook.log`。
+
+第一次运行 hook 在 2026-10-24 12:21:23 崩溃。崩溃报告显示调用栈位于 `SteamAPI_Init` -> `CIPCToolMachClient::GetSteamPath`，`strncpy` 长度为 1024；`hooked_strncpy` 连续递归 1778 层后栈溢出，尚未进入字体渲染函数。原因是强制 flat namespace 后，`dlsym(RTLD_NEXT, "strncpy")` 又解析回 interpose 本身。移除 flat namespace 后，dyld 环境仍把查询重定向到 hook；hook 现检测这种情况并自行实现 `strncpy` 的有界复制和 NUL 填充，避免递归。
+
+从 Codex shell 直接执行游戏二进制时，即使不注入 hook，也会在 `InitializeLogging` 抛出 `CFileException`；这证明该错误来自绕过 Steam 的启动方式。`run_ck2_multibyte_test.sh` 现只做目标二进制 SHA-256 预检并输出 Steam Launch Options 参数，不再直接启动游戏。应通过 Steam 启动并保持只启用 hook 测试 mod；启动后检查 hook 日志是否记录 `decoded ... glyph tokens`，再验证菜单字形。

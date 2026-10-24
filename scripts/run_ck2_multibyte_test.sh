@@ -18,8 +18,8 @@ if [[ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]]; then
   exit 1
 fi
 
-cd "$GAME_DIR"
-export SteamAppId=203770
-export DYLD_FORCE_FLAT_NAMESPACE=1
-export DYLD_INSERT_LIBRARIES="$HOOK"
-exec "$GAME_BIN"
+printf 'Binary version check passed. Do not launch ck2.app directly; it must be started by Steam.\n\n'
+printf 'In Steam > Crusader Kings II > Properties > General > Launch Options, set:\n\n'
+printf 'DYLD_INSERT_LIBRARIES="%s" %%command%%\n\n' "$HOOK"
+printf 'Select only "CK2 Chinese Native Multibyte Hook Test" in the launcher, then press Play.\n'
+printf 'Hook diagnostics: /private/tmp/ck2-multibyte-hook.log\n'

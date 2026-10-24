@@ -1,5 +1,5 @@
-#include <dlfcn.h>
 #include <fcntl.h>
+#include <dlfcn.h>
 #include <mach-o/dyld.h>
 #include <mach-o/loader.h>
 #include <stdint.h>
@@ -15,15 +15,19 @@
 #define FILLER_GLYPH_A 0xa0
 #define FILLER_GLYPH_B 0xa1
 
-typedef char *(*strncpy_fn)(char *, const char *, size_t);
 typedef struct {
     const void *replacement;
     const void *replacee;
 } interpose_tuple;
 
+typedef char *(*strncpy_fn)(char *, const char *, size_t);
+
 static strncpy_fn next_strncpy;
 static uintptr_t target_strncpy_return;
 static int hook_ready;
+static __thread int inside_hook;
+
+static char *hooked_strncpy(char *destination, const char *source, size_t size);
 
 static void log_message(const char *message) {
     int fd = open("/private/tmp/ck2-multibyte-hook.log", O_CREAT | O_APPEND | O_WRONLY, 0644);
@@ -45,6 +49,25 @@ static int lookup_byte_glyph(uint16_t glyph_id, uint8_t *byte_id) {
     return 0;
 }
 
+static char *copy_strncpy_semantics(char *destination, const char *source, size_t size) {
+    size_t copied = 0;
+    while (copied < size && source[copied] != '\0') {
+        copied++;
+    }
+    memcpy(destination, source, copied);
+    for (size_t index = copied; index < size; index++) {
+        destination[index] = '\0';
+    }
+    return destination;
+}
+
+static char *call_original_strncpy(char *destination, const char *source, size_t size) {
+    if (next_strncpy != NULL && next_strncpy != hooked_strncpy) {
+        return next_strncpy(destination, source, size);
+    }
+    return copy_strncpy_semantics(destination, source, size);
+}
+
 static int decode_token(const unsigned char *source, uint16_t *glyph_id) {
     unsigned char marker = source[0];
     if (marker < 0x10 || marker > 0x13) {
@@ -62,16 +85,16 @@ static int decode_token(const unsigned char *source, uint16_t *glyph_id) {
 }
 
 static char *hooked_strncpy(char *destination, const char *source, size_t size) {
-    if (next_strncpy == NULL) {
-        next_strncpy = (strncpy_fn)dlsym(RTLD_NEXT, "strncpy");
-    }
-    if (next_strncpy == NULL) {
-        return destination;
+    if (inside_hook) {
+        return call_original_strncpy(destination, source, size);
     }
 
+    inside_hook = 1;
     uintptr_t caller = (uintptr_t)__builtin_return_address(0);
     if (!hook_ready || caller != target_strncpy_return || size != STRNCPY_SIZE) {
-        return next_strncpy(destination, source, size);
+        char *result = call_original_strncpy(destination, source, size);
+        inside_hook = 0;
+        return result;
     }
 
     unsigned char converted[STRNCPY_SIZE];
@@ -107,7 +130,9 @@ static char *hooked_strncpy(char *destination, const char *source, size_t size) 
     converted[output] = 0;
 
     if (converted_count == 0) {
-        return next_strncpy(destination, source, size);
+        char *result = call_original_strncpy(destination, source, size);
+        inside_hook = 0;
+        return result;
     }
 
     char message[160];
@@ -115,16 +140,18 @@ static char *hooked_strncpy(char *destination, const char *source, size_t size) 
              "decoded %u glyph tokens (first glyph U+%04X), input %zu bytes",
              converted_count, first_glyph, source_length);
     log_message(message);
-    return next_strncpy(destination, (const char *)converted, size);
+    char *result = call_original_strncpy(destination, (const char *)converted, size);
+    inside_hook = 0;
+    return result;
 }
 
 static void initialize_hook(void) __attribute__((constructor));
 
 static void initialize_hook(void) {
     next_strncpy = (strncpy_fn)dlsym(RTLD_NEXT, "strncpy");
-    if (next_strncpy == NULL) {
-        log_message("unable to resolve original strncpy; hook disabled");
-        return;
+    if (next_strncpy == hooked_strncpy) {
+        next_strncpy = NULL;
+        log_message("RTLD_NEXT resolved to hook; using local strncpy-compatible copy");
     }
 
     const struct mach_header *header = _dyld_get_image_header(0);
