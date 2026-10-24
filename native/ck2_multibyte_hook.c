@@ -32,6 +32,7 @@ static unsigned int hook_call_count;
 static unsigned int target_probe_count;
 static unsigned int render_sample_count;
 static unsigned int unmapped_glyph_count;
+static unsigned int marked_text_count;
 
 static char *hooked_strncpy(char *destination, const char *source, size_t size);
 
@@ -126,6 +127,24 @@ static char *hooked_strncpy(char *destination, const char *source, size_t size) 
         char *result = call_original_strncpy(destination, source, size);
         inside_hook = 0;
         return result;
+    }
+
+    if (source[0] == 'T' && source[1] == '-') {
+        unsigned int marked_number = __sync_fetch_and_add(&marked_text_count, 1);
+        if (marked_number < 32) {
+            char message[192];
+            size_t sample_length = strnlen(source, 48);
+            int position = snprintf(message, sizeof(message),
+                                    "marked input #%u (%zu bytes):",
+                                    marked_number + 1, sample_length);
+            for (size_t index = 0; index < sample_length && position > 0 &&
+                                    (size_t)position + 4 < sizeof(message); index++) {
+                position += snprintf(message + position,
+                                     sizeof(message) - (size_t)position,
+                                     " %02X", (unsigned char)source[index]);
+            }
+            log_message(message);
+        }
     }
 
     unsigned int sample_number = __sync_fetch_and_add(&render_sample_count, 1);
