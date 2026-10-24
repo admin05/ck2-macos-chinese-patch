@@ -93,6 +93,8 @@ check_generated_file "$ROOT/mod/ck2_macos_chinese_font_only_test/ck2_chinese_fon
 check_generated_file "$ROOT/launcher/ck2_macos_chinese_font_assets_only.mod" "$MODS_DIR/ck2_macos_chinese_font_assets_only.mod"
 check_generated_file "$ROOT/mod/ck2_macos_chinese_font_only_test/ck2_chinese_font_common_test.zip" "$MODS_DIR/ck2_chinese_font_common_test.zip"
 check_generated_file "$ROOT/launcher/ck2_macos_chinese_font_common_test.mod" "$MODS_DIR/ck2_macos_chinese_font_common_test.mod"
+check_generated_file "$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_byte_glyph_test.zip" "$MODS_DIR/ck2_chinese_byte_glyph_test.zip"
+check_generated_file "$ROOT/launcher/ck2_macos_chinese_byte_glyph_test.mod" "$MODS_DIR/ck2_macos_chinese_byte_glyph_test.mod"
 check_generated_file "$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_font_text_test.zip" "$MODS_DIR/ck2_chinese_font_text_test.zip"
 check_generated_file "$ROOT/launcher/ck2_macos_chinese_font_text_test.mod" "$MODS_DIR/ck2_macos_chinese_font_text_test.mod"
 
@@ -124,9 +126,12 @@ install_generated_file "$ROOT/mod/ck2_macos_chinese_font_only_test/ck2_chinese_f
 install_generated_file "$ROOT/launcher/ck2_macos_chinese_font_common_test.mod" "$MODS_DIR/ck2_macos_chinese_font_common_test.mod"
 install_generated_file "$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_font_text_test.zip" "$MODS_DIR/ck2_chinese_font_text_test.zip"
 install_generated_file "$ROOT/launcher/ck2_macos_chinese_font_text_test.mod" "$MODS_DIR/ck2_chinese_font_text_test.mod"
+install_generated_file "$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_byte_glyph_test.zip" "$MODS_DIR/ck2_chinese_byte_glyph_test.zip"
+install_generated_file "$ROOT/launcher/ck2_macos_chinese_byte_glyph_test.mod" "$MODS_DIR/ck2_macos_chinese_byte_glyph_test.mod"
 printf 'Installed CK2 macOS Chinese test mods in %s\n' "$MODS_DIR"
 printf 'For font-only diagnosis, disable other mods and enable only "CK2 Chinese Font Only Test".\n'
 printf 'For archive-only control, disable other mods and enable only "CK2 Chinese Font Assets Only Test".\n'
 printf 'For minimal GFX diagnosis, disable other mods and enable only "CK2 Chinese Font Common Only Test".\n'
 printf 'For marked localization, disable other mods and enable only "CK2 Chinese Common Font and Text Test".\n'
+printf 'For the single-byte glyph probe, disable other mods and enable only "CK2 Chinese Byte Glyph Test".\n'
 printf 'For the translated overlay, enable the Chinese Language Mod, font compatibility, and CK2 macOS Chinese Test.\n'

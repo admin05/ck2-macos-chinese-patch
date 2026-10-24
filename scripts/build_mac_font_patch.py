@@ -9,6 +9,8 @@ import zipfile
 from pathlib import Path
 from typing import Optional
 
+from ck2_localisation_encoding import decode_glyph_tokens
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ARCHIVE = ROOT / "third_party/ck2-chinese/base/ck2_chinese.zip"
@@ -36,16 +38,12 @@ def read_test_glyph_ids() -> set[int]:
                     )
                 if encoded is None:
                     raise ValueError(f"missing encoded entry: {member}:{entry['key']}")
-                data = encoded.encode("latin-1")
-                index = 0
-                while index < len(data):
-                    if 0x10 <= data[index] <= 0x13:
-                        if index + 2 >= len(data):
-                            raise ValueError(f"truncated glyph token in {member}:{entry['key']}")
-                        ids.add(int.from_bytes(data[index + 1 : index + 3], "little"))
-                        index += 3
-                    else:
-                        index += 1
+                try:
+                    ids.update(decode_glyph_tokens(encoded.encode("latin-1")))
+                except ValueError as error:
+                    raise ValueError(
+                        f"invalid glyph token in {member}:{entry['key']}: {error}"
+                    ) from error
     return ids
 
 
