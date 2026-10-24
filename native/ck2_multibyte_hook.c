@@ -29,6 +29,7 @@ static uintptr_t target_strncpy_return;
 static int hook_ready;
 static __thread int inside_hook;
 static unsigned int hook_call_count;
+static unsigned int target_probe_count;
 
 static char *hooked_strncpy(char *destination, const char *source, size_t size);
 
@@ -103,6 +104,21 @@ static char *hooked_strncpy(char *destination, const char *source, size_t size) 
                  caller >= main_image_base ? caller - main_image_base : caller,
                  size, caller == target_strncpy_return ? "yes" : "no");
         log_message(message);
+    }
+    if (size == STRNCPY_SIZE) {
+        unsigned int probe_number = __sync_fetch_and_add(&target_probe_count, 1);
+        if (probe_number < 32) {
+            char message[192];
+            snprintf(message, sizeof(message),
+                     "size-2048 probe #%u caller+0x%lx expected+0x%lx match=%s",
+                     probe_number + 1,
+                     caller >= main_image_base ? caller - main_image_base : caller,
+                     target_strncpy_return >= main_image_base
+                         ? target_strncpy_return - main_image_base
+                         : target_strncpy_return,
+                     caller == target_strncpy_return ? "yes" : "no");
+            log_message(message);
+        }
     }
     if (!hook_ready || caller != target_strncpy_return || size != STRNCPY_SIZE) {
         char *result = call_original_strncpy(destination, source, size);

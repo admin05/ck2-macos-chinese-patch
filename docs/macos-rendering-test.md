@@ -53,3 +53,5 @@ Assets Only 测试包含字体 DDS/FNT 资源，不包含字体 GFX 定义；Fon
 2026-10-24 14:00 的测试已进入菜单，但截图仍乱码。hook 日志只有 `CK2 3.3.5.1 RenderToScreen hook armed`，没有 `decoded ... glyph tokens`，说明 dylib 已加载但 interpose 没有接管 CK2 的 `strncpy` 调用。wrapper 现增加 `DYLD_FORCE_FLAT_NAMESPACE=1`；需要重启 Steam 游戏，确认 hook 日志出现解码计数后再检查菜单字形。
 
 为定位 interpose 是否生效，hook 现会记录启动时 `DYLD_FORCE_FLAT_NAMESPACE` 值以及前 32 次 `strncpy` 调用的返回地址偏移、长度和是否匹配目标调用点。下一次测试后检查 `/private/tmp/ck2-multibyte-hook.log`；若没有 `strncpy hit` 行，表示 interpose 仍未进入；若有但没有 `target=yes`，则需调整调用点定位；若出现 `decoded`，再看截图确认字形映射。
+
+2026-10-24 15:30 的日志确认 interpose 生效且 `flat namespace=1`，但前 32 次命中均为启动期的小缓冲区调用，没有解码记录。诊断版 hook 现另记录前 32 次 `size=2048` 的调用及其相对地址；需重启游戏取得这些记录，以确认目标字体函数的调用地址是否与静态反汇编位置一致。
