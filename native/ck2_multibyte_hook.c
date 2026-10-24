@@ -1,0 +1,157 @@
+#include <dlfcn.h>
+#include <fcntl.h>
+#include <mach-o/dyld.h>
+#include <mach-o/loader.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+
+#include "ck2_glyph_map.h"
+
+#define RENDER_TO_SCREEN_VM_OFFSET 0x00e40f6e
+#define STRNCPY_RETURN_OFFSET 0x87
+#define STRNCPY_SIZE 0x800
+#define FILLER_GLYPH_A 0xa0
+#define FILLER_GLYPH_B 0xa1
+
+typedef char *(*strncpy_fn)(char *, const char *, size_t);
+typedef struct {
+    const void *replacement;
+    const void *replacee;
+} interpose_tuple;
+
+static strncpy_fn next_strncpy;
+static uintptr_t target_strncpy_return;
+static int hook_ready;
+
+static void log_message(const char *message) {
+    int fd = open("/private/tmp/ck2-multibyte-hook.log", O_CREAT | O_APPEND | O_WRONLY, 0644);
+    if (fd < 0) {
+        return;
+    }
+    write(fd, message, strlen(message));
+    write(fd, "\n", 1);
+    close(fd);
+}
+
+static int lookup_byte_glyph(uint16_t glyph_id, uint8_t *byte_id) {
+    for (size_t index = 0; index < CK2_GLYPH_MAP_COUNT; index++) {
+        if (CK2_GLYPH_MAP[index].glyph_id == glyph_id) {
+            *byte_id = CK2_GLYPH_MAP[index].byte_id;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int decode_token(const unsigned char *source, uint16_t *glyph_id) {
+    unsigned char marker = source[0];
+    if (marker < 0x10 || marker > 0x13) {
+        return 0;
+    }
+    unsigned int value = (unsigned int)source[1] | ((unsigned int)source[2] << 8);
+    unsigned int mode = marker - 0x10;
+    value += (mode & 0x2) ? 0x900 : 0;
+    value -= (mode & 0x1) ? 0x0f : 0;
+    if (value > 0xffff) {
+        return 0;
+    }
+    *glyph_id = (uint16_t)value;
+    return 1;
+}
+
+static char *hooked_strncpy(char *destination, const char *source, size_t size) {
+    if (next_strncpy == NULL) {
+        next_strncpy = (strncpy_fn)dlsym(RTLD_NEXT, "strncpy");
+    }
+    if (next_strncpy == NULL) {
+        return destination;
+    }
+
+    uintptr_t caller = (uintptr_t)__builtin_return_address(0);
+    if (!hook_ready || caller != target_strncpy_return || size != STRNCPY_SIZE) {
+        return next_strncpy(destination, source, size);
+    }
+
+    unsigned char converted[STRNCPY_SIZE];
+    size_t source_length = strnlen(source, size);
+    size_t input = 0;
+    size_t output = 0;
+    unsigned int converted_count = 0;
+    uint16_t first_glyph = 0;
+
+    while (input < source_length && output + 1 < size) {
+        uint16_t glyph_id;
+        uint8_t byte_id;
+        if (input + 2 < source_length &&
+            decode_token((const unsigned char *)source + input, &glyph_id)) {
+            if (lookup_byte_glyph(glyph_id, &byte_id)) {
+                if (converted_count == 0) {
+                    first_glyph = glyph_id;
+                }
+                converted[output++] = byte_id;
+                converted[output++] = FILLER_GLYPH_A;
+                converted[output++] = FILLER_GLYPH_B;
+                converted_count++;
+            } else {
+                converted[output++] = (unsigned char)source[input];
+                converted[output++] = (unsigned char)source[input + 1];
+                converted[output++] = (unsigned char)source[input + 2];
+            }
+            input += 3;
+        } else {
+            converted[output++] = (unsigned char)source[input++];
+        }
+    }
+    converted[output] = 0;
+
+    if (converted_count == 0) {
+        return next_strncpy(destination, source, size);
+    }
+
+    char message[160];
+    snprintf(message, sizeof(message),
+             "decoded %u glyph tokens (first glyph U+%04X), input %zu bytes",
+             converted_count, first_glyph, source_length);
+    log_message(message);
+    return next_strncpy(destination, (const char *)converted, size);
+}
+
+static void initialize_hook(void) __attribute__((constructor));
+
+static void initialize_hook(void) {
+    next_strncpy = (strncpy_fn)dlsym(RTLD_NEXT, "strncpy");
+    if (next_strncpy == NULL) {
+        log_message("unable to resolve original strncpy; hook disabled");
+        return;
+    }
+
+    const struct mach_header *header = _dyld_get_image_header(0);
+    if (header == NULL || header->magic != MH_MAGIC_64) {
+        log_message("main image is not 64-bit Mach-O; hook disabled");
+        return;
+    }
+
+    const unsigned char expected_prologue[] = {
+        0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55,
+        0x41, 0x54, 0x53, 0x48, 0x81, 0xec, 0x58, 0x03, 0x00, 0x00,
+    };
+    const unsigned char *render_to_screen =
+        (const unsigned char *)(uintptr_t)header + RENDER_TO_SCREEN_VM_OFFSET;
+    if (memcmp(render_to_screen, expected_prologue, sizeof(expected_prologue)) != 0 ||
+        render_to_screen[0x82] != 0xe8) {
+        log_message("CK2 binary signature mismatch; hook disabled");
+        return;
+    }
+
+    target_strncpy_return = (uintptr_t)render_to_screen + STRNCPY_RETURN_OFFSET;
+    hook_ready = 1;
+    log_message("CK2 3.3.5.1 RenderToScreen hook armed");
+}
+
+__attribute__((used, section("__DATA,__interpose")))
+static const interpose_tuple strncpy_interpose = {
+    (const void *)(uintptr_t)hooked_strncpy,
+    (const void *)(uintptr_t)strncpy,
+};

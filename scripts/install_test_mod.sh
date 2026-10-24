@@ -97,6 +97,8 @@ check_generated_file "$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_byte_glyph_te
 check_generated_file "$ROOT/launcher/ck2_macos_chinese_byte_glyph_test.mod" "$MODS_DIR/ck2_macos_chinese_byte_glyph_test.mod"
 check_generated_file "$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_font_text_test.zip" "$MODS_DIR/ck2_chinese_font_text_test.zip"
 check_generated_file "$ROOT/launcher/ck2_macos_chinese_font_text_test.mod" "$MODS_DIR/ck2_macos_chinese_font_text_test.mod"
+check_generated_file "$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_native_hook_test.zip" "$MODS_DIR/ck2_chinese_native_hook_test.zip"
+check_generated_file "$ROOT/launcher/ck2_macos_chinese_native_hook_test.mod" "$MODS_DIR/ck2_macos_chinese_native_hook_test.mod"
 
 /bin/mkdir -p "$MODS_DIR"
 if [[ ! -e "$TARGET_MOD" ]]; then
@@ -128,10 +130,13 @@ install_generated_file "$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_font_text_t
 install_generated_file "$ROOT/launcher/ck2_macos_chinese_font_text_test.mod" "$MODS_DIR/ck2_chinese_font_text_test.mod"
 install_generated_file "$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_byte_glyph_test.zip" "$MODS_DIR/ck2_chinese_byte_glyph_test.zip"
 install_generated_file "$ROOT/launcher/ck2_macos_chinese_byte_glyph_test.mod" "$MODS_DIR/ck2_macos_chinese_byte_glyph_test.mod"
+install_generated_file "$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_native_hook_test.zip" "$MODS_DIR/ck2_chinese_native_hook_test.zip"
+install_generated_file "$ROOT/launcher/ck2_macos_chinese_native_hook_test.mod" "$MODS_DIR/ck2_macos_chinese_native_hook_test.mod"
 printf 'Installed CK2 macOS Chinese test mods in %s\n' "$MODS_DIR"
 printf 'For font-only diagnosis, disable other mods and enable only "CK2 Chinese Font Only Test".\n'
 printf 'For archive-only control, disable other mods and enable only "CK2 Chinese Font Assets Only Test".\n'
 printf 'For minimal GFX diagnosis, disable other mods and enable only "CK2 Chinese Font Common Only Test".\n'
 printf 'For marked localization, disable other mods and enable only "CK2 Chinese Common Font and Text Test".\n'
 printf 'For the single-byte glyph probe, disable other mods and enable only "CK2 Chinese Byte Glyph Test".\n'
+printf 'For the native hook, enable only "CK2 Chinese Native Multibyte Hook Test" and launch with scripts/run_ck2_multibyte_test.sh.\n'
 printf 'For the translated overlay, enable the Chinese Language Mod, font compatibility, and CK2 macOS Chinese Test.\n'

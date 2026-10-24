@@ -42,4 +42,6 @@ Assets Only 测试包含字体 DDS/FNT 资源，不包含字体 GFX 定义；Fon
 
 测试 CSV 中“单人游戏”的内容使用 glyph token：`10 55 53 10 BA 4E 10 38 6E 10 0F 62`。`0x10` 前缀后的值直接对应字形 ID；其它前缀还带有编码偏移，计算方式为原始 little-endian 值，加上 `0x12/0x13` 模式的 `0x900`，再减去 `0x11/0x13` 模式的 `0x0F`。例如“继续”的 `0x12 E7 75` 解码为 glyph ID 32487（U+7EE7）。字体子集生成器原先忽略了这些偏移，现已修正并重新生成字体包。
 
-单字节探针仍显示拉丁/标点字形。测试 CSV 的首个词条字节 `85 80 8D 8B` 按 MacRoman 对应 U+00D6、U+00C4、U+00E7、U+00E3；截图结果与游戏按 MacRoman 解码相符。初版探针把字体记录重映射到原始字节 ID，和游戏实际查找的 Unicode ID 不一致。现已调整 `CK2 Chinese Byte Glyph Test`，将 21 个汉字字形挂到对应 MacRoman Unicode ID，并更新用户 mod 目录中的 ZIP。需要再单独启动验证；若仍乱码，再进入 macOS 原生文本绘制 hook 原型阶段。
+单字节探针的 MacRoman 对齐版仍显示拉丁/标点字形。日志确认本次只启用了该探针且本地化 key 已加载，因此单字节资源方案不能解决问题。
+
+已构建一个版本限定的原生 hook 原型。它只在 CK2 3.3.5.1 指定的 `CBitmapFont::RenderToScreen` 内部 `strncpy` 调用处生效，将匹配的 glyph token 改写为一个字形 ID 和两个零宽填充字节，保持字符串长度不变。hook 检查主函数序言及调用点字节；启动脚本另校验可执行文件 SHA-256。测试 mod 使用重映射字体，不修改 Steam 游戏文件。原型已编译但尚未在游戏中运行验证。选中 `CK2 Chinese Native Multibyte Hook Test` 后，需退出启动器并通过 `scripts/run_ck2_multibyte_test.sh` 直接启动；hook 状态记录在 `/private/tmp/ck2-multibyte-hook.log`。

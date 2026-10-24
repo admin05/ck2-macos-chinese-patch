@@ -34,7 +34,10 @@ def convert_localisation(path: Path) -> tuple[bytes, dict[int, int]]:
         points = decode_glyph_tokens(row[1][2:].encode("latin-1"))
         required.update(point for point in points if point > 0x7F)
 
-    available_ids = [value for value in range(0x80, 0x100) if value != 0xA7]
+    reserved_ids = {0xA0, 0xA1, 0xA3, 0xA4, 0xA7}
+    available_ids = [
+        value for value in range(0x80, 0x100) if value not in reserved_ids
+    ]
     if len(required) > len(available_ids):
         raise ValueError(f"{len(required)} unique glyphs exceed one-byte test capacity")
     mapping = {
