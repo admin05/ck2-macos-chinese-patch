@@ -30,6 +30,7 @@ static int hook_ready;
 static __thread int inside_hook;
 static unsigned int hook_call_count;
 static unsigned int target_probe_count;
+static unsigned int render_sample_count;
 
 static char *hooked_strncpy(char *destination, const char *source, size_t size);
 
@@ -124,6 +125,21 @@ static char *hooked_strncpy(char *destination, const char *source, size_t size) 
         char *result = call_original_strncpy(destination, source, size);
         inside_hook = 0;
         return result;
+    }
+
+    unsigned int sample_number = __sync_fetch_and_add(&render_sample_count, 1);
+    if (sample_number < 12) {
+        char message[192];
+        size_t sample_length = strnlen(source, 24);
+        int position = snprintf(message, sizeof(message),
+                                "render input #%u (%zu bytes):",
+                                sample_number + 1, sample_length);
+        for (size_t index = 0; index < sample_length && position > 0 &&
+                                (size_t)position + 4 < sizeof(message); index++) {
+            position += snprintf(message + position, sizeof(message) - (size_t)position,
+                                 " %02X", (unsigned char)source[index]);
+        }
+        log_message(message);
     }
 
     unsigned char converted[STRNCPY_SIZE];

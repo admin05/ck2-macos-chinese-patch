@@ -55,3 +55,5 @@ Assets Only 测试包含字体 DDS/FNT 资源，不包含字体 GFX 定义；Fon
 为定位 interpose 是否生效，hook 现会记录启动时 `DYLD_FORCE_FLAT_NAMESPACE` 值以及前 32 次 `strncpy` 调用的返回地址偏移、长度和是否匹配目标调用点。下一次测试后检查 `/private/tmp/ck2-multibyte-hook.log`；若没有 `strncpy hit` 行，表示 interpose 仍未进入；若有但没有 `target=yes`，则需调整调用点定位；若出现 `decoded`，再看截图确认字形映射。
 
 2026-10-24 15:30 的日志确认 interpose 生效且 `flat namespace=1`，但前 32 次命中均为启动期的小缓冲区调用，没有解码记录。诊断版 hook 现另记录前 32 次 `size=2048` 的调用及其相对地址；需重启游戏取得这些记录，以确认目标字体函数的调用地址是否与静态反汇编位置一致。
+
+2026-10-24 19:03 日志显示 `size=2048` 的调用确实来自目标返回地址 `0xe40ff5`，与静态反汇编相符，但没有 glyph 解码记录。`system.log` 已到 `Running application...`，未发现同一时段的 CK2 `.ips` 崩溃报告。hook 现会记录前 12 条目标渲染字符串的首 24 个原始字节，用于判断本地化 token 是否在进入字体函数前已被转换。
