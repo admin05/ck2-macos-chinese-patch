@@ -162,6 +162,15 @@ class ExtendedRuntimeTests(unittest.TestCase):
             self.assertEqual(struct.unpack_from('<HH', background, 12), (PROBE_PANEL_WIDTH, PROBE_PANEL_HEIGHT))
             self.assertEqual(len(background), 18 + PROBE_PANEL_WIDTH * PROBE_PANEL_HEIGHT * 4)
             gui = archive.read('interface/frontend.gui').decode('latin-1')
+            # The CK3 card is in a separate window and covered group 3 in
+            # IMG_4417 despite the probe's position in frontend.gui.
+            promotion = archive.read('interface/mainmenu_rtt.gui').decode('latin-1')
+            original = (GAME / 'interface/mainmenu_rtt.gui').read_bytes().decode('latin-1')
+            name = re.search(r'name\s*=\s*"rtt_browser_window"', original)
+            position = re.search(r'position\s*=\s*\{[^}]+\}', original[name.end():])
+            start, end = name.end() + position.start(), name.end() + position.end()
+            expected = original[:start] + 'position = { x=-10000 y=-10000 }' + original[end:]
+            self.assertEqual(promotion, expected)
             rows = list(csv.reader(io.StringIO(archive.read('localisation/ck2_wide_probe.csv').decode('latin-1')), delimiter=';'))
             for key, value, *_ in rows:
                 match = re.fullmatch(r'CK2_WIDE_PROBE_G(\d+)_ROW_(\d+)', key)

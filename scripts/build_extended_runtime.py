@@ -86,14 +86,29 @@ def probe_background() -> bytes:
     return header + bytes((24, 20, 18, 232)) * PROBE_PANEL_WIDTH * PROBE_PANEL_HEIGHT
 
 
+def move_probe_promotion_offscreen(gui: str) -> str:
+    """Keep the CK3 card's named controls alive without covering group 3."""
+    match = re.search(r'name\s*=\s*"rtt_browser_window"', gui)
+    if not match:
+        raise ValueError('main menu promotion window missing')
+    # Limit the edit to this window's header, before its nested browser.
+    end = gui.index('browserType', match.end())
+    header, count = re.subn(
+        r'position\s*=\s*\{\s*x\s*=\s*-?\d+\s+y\s*=\s*-?\d+\s*\}',
+        'position = { x=-10000 y=-10000 }', gui[match.end():end], count=1)
+    if count != 1:
+        raise ValueError('main menu promotion position missing')
+    return gui[:match.end()] + header + gui[end:]
+
+
 def add_probe_panel(gui: str, groups: list[dict]) -> str:
     match = re.search(r'name\s*=\s*"mainmenu_panel"', gui)
     if not match:
         raise ValueError('main menu panel missing')
     start = gui.rfind('windowType', 0, match.start())
     position = find_block_end(gui, gui.index('{', start, match.start())) - 1
-    # Append after the normal menu children so diagnostic backgrounds/text
-    # remain visible. The middle columns are reserved for the menu buttons.
+    # The separate mainmenu_rtt window is handled independently: it can draw
+    # above this entire panel, regardless of this panel's child order.
     panel = '''instantTextBoxType = {
         name = "ck2_wide_probe_title"
         position = { x = 16 y = 180 }
@@ -234,6 +249,8 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
     files['interface/fonts.gfx'] = patch_native_fonts((game_dir / 'interface/fonts.gfx').read_text()).encode('utf-8')
     files['interface/frontend.gui'] = add_probe_panel(
         (game_dir / 'interface/frontend.gui').read_bytes().decode('latin-1'), groups).encode('latin-1')
+    files['interface/mainmenu_rtt.gui'] = move_probe_promotion_offscreen(
+        (game_dir / 'interface/mainmenu_rtt.gui').read_bytes().decode('latin-1')).encode('latin-1')
     files['interface/ck2_wide_probe.gfx'] = (
         'spriteTypes = { spriteType = { name = "GFX_ck2_wide_probe_background" '
         'texturefile = "gfx/interface/ck2_wide_probe_background.tga" noOfFrames = 1 } }\n').encode('ascii')
