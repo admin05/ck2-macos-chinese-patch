@@ -70,3 +70,17 @@ text1.csv	MENU_MESSAGES_TAB_ALL	All	全部
 text1.csv	SAVE	Save	存档
 text1.csv	START	Start	开始
 text1.csv	QUIT	Quit	退出
+text1.csv	CHAR_NAME	Name	姓名
+text1.csv	FE_SAVE_GAME	Save Games	存档
+text1.csv	FE_SAVED_GAMES	Saved Games	游戏存档
+text1.csv	LEDGER_HEADER_CHARACTERS	Characters	角色
+text1.csv	MESSPOPUP_SETTINGS	Message Settings	消息设置
+text1.csv	FAM_RIVALS	Rivals	对手
+text1.csv	MAIN_MENU	Main Menu	主菜单
+text1.csv	LEDGER_CHARACTER_OVERVIEW	Characters	角色
+text1.csv	CHARACTERS_MENU	Characters	角色
+text1.csv	MESSAGERULES	Message Rules	消息设置
+text1.csv	OPINION	Opinion	好感
+text1.csv	CHAR_CHARACTERS	Characters	角色
+text1.csv	FE_CHARACTER	Character	角色
+v1_10.csv	FAM_LOVER	Lovers	情人
