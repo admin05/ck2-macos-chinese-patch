@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Build the independent CK2 wide renderer experiment, preserving the v5 build."""
+from __future__ import annotations
+import argparse
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import zipfile
+
+from audit_extended_glyphs import ARCHIVE, audit
+from build_extended_glyph_prototype import parse_font
+from build_mac_font_patch import normalize_font
+from build_native_multibyte_test import GAME_BINARY, GAME_SHA256, patch_native_fonts
+from ck2_localisation_encoding import iter_glyph_tokens
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / 'native/build/extended-runtime'
+FIELDS = ('x', 'y', 'width', 'height', 'xoffset', 'yoffset', 'xadvance')
+PROBE_COUNT = 600
+
+
+def encode_legacy(glyph: int) -> bytes:
+    for mode in range(4):
+        value = glyph - (0x900 if mode & 2 else 0) + (15 if mode & 1 else 0)
+        if not 0 <= value <= 65535:
+            continue
+        data = bytes((0x10 + mode, value & 255, value >> 8))
+        if not any(byte in data for byte in (0, 10, 13, 34, 59)):
+            return data
+    raise ValueError(f'cannot safely encode U+{glyph:04X} in CSV')
+
+
+def add_probe_panel(gui: str) -> str:
+    match = re.search(r'name\s*=\s*"mainmenu_top_panel"', gui)
+    if not match:
+        raise ValueError('main menu panel missing')
+    # Insert two new children immediately before the existing first icon.
+    position = gui.index('iconType', match.end())
+    panel = '''instantTextBoxType = {
+        name = "ck2_wide_probe_title"
+        position = { x = 20 y = 200 }
+        font = "vic_18"
+        text = "CK2_WIDE_PROBE_TITLE"
+        maxWidth = 370
+        maxHeight = 26
+    }
+    instantTextBoxType = {
+        name = "ck2_wide_probe_600"
+        position = { x = 20 y = 230 }
+        font = "small"
+        text = "CK2_WIDE_PROBE_GRID"
+        format = left
+        maxWidth = 370
+        maxHeight = 480
+    }
+    '''
+    return gui[:position] + panel + gui[position:]
+
+
+def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private/tmp/ck2-wide-hook.log')) -> dict:
+    binary = (game_dir / GAME_BINARY).read_bytes()
+    if hashlib.sha256(binary).hexdigest() != GAME_SHA256:
+        raise ValueError('unsupported CK2 binary SHA-256')
+    output.mkdir(parents=True, exist_ok=True)
+    report = audit()
+    fonts = []
+    files = {}
+    with zipfile.ZipFile(ARCHIVE) as archive:
+        for name in sorted(archive.namelist()):
+            if not name.startswith('gfx/fonts/zh-hans-') or not name.endswith('.fnt'):
+                continue
+            _, glyphs = parse_font(archive.read(name))
+            if any(g['page'] != 0 for g in glyphs):
+                raise ValueError('multiple atlas pages unsupported')
+            fonts.append((Path(name).stem, glyphs))
+            # Only byte IDs are passed to CK2's unsafe inline-table parser.
+            normalized = normalize_font(archive.read(name), name, set(range(256)))
+            lines = [line for line in normalized.decode('ascii').splitlines()
+                     if not line.startswith(('kernings ', 'kerning ', 'chars '))]
+            count = sum(line.startswith('char id=') for line in lines)
+            first_char = next(i for i, line in enumerate(lines) if line.startswith('char id='))
+            lines.insert(first_char, f'chars count={count}')
+            files[name] = ('\r\n'.join(lines) + '\r\n').encode('ascii')
+            atlas = name[:-4] + '.dds'
+            files[atlas] = archive.read(atlas)
+    all_ids = sorted({g['id'] for _, glyphs in fonts for g in glyphs})
+    if len(all_ids) > 123 ** 2:
+        raise ValueError('wide internal encoding capacity exceeded')
+    common = set.intersection(*[{g['id'] for g in glyphs} for _, glyphs in fonts])
+    probe_ids = [g for g in report['glyph_ids'] if 0x4e00 <= g <= 0x9fff and g in common][:PROBE_COUNT]
+    if len(probe_ids) != PROBE_COUNT:
+        raise ValueError('insufficient actual corpus probe glyphs')
+    grid = b'\\n'.join(b''.join(encode_legacy(g) for g in probe_ids[i:i + 20])
+                        for i in range(0, PROBE_COUNT, 20))
+    if len(grid) >= 2048:
+        raise ValueError('probe exceeds screen buffer')
+    files['localisation/core_ui_test.csv'] = (ROOT / 'mod/ck2_macos_chinese_test/localisation/core_ui_test.csv').read_bytes()
+    header = next(csv.reader(io.StringIO(files['localisation/core_ui_test.csv'].decode('latin-1')), delimiter=';'))
+    stream = io.StringIO(newline='')
+    writer = csv.writer(stream, delimiter=';', lineterminator='\n')
+    writer.writerow(header)
+    for key, value in [('CK2_WIDE_PROBE_TITLE', b'WIDE GLYPH TEST: 600'), ('CK2_WIDE_PROBE_GRID', grid)]:
+        writer.writerow([key, value.decode('latin-1'), *([''] * (len(header) - 3)), 'x'])
+    files['localisation/ck2_wide_probe.csv'] = stream.getvalue().encode('latin-1')
+    files['interface/fonts.gfx'] = patch_native_fonts((game_dir / 'interface/fonts.gfx').read_text()).encode('utf-8')
+    files['interface/frontend.gui'] = add_probe_panel((game_dir / 'interface/frontend.gui').read_bytes().decode('latin-1')).encode('latin-1')
+
+    lines = ['#pragma once', 'static const uint16_t WIDE_IDS[] = {' + ','.join(map(str, all_ids)) + '};']
+    for i, (_, glyphs) in enumerate(fonts):
+        lines.append(f'static const WideMetric WIDE_METRICS_{i}[] = {{')
+        for g in glyphs:
+            lines.append('    {' + str(g['id']) + ', {' + ','.join(str(g[f]) for f in FIELDS) + '}},')
+        lines.append('};')
+    lines.append('static const WideFontSource WIDE_FONTS[] = {')
+    for i, (name, glyphs) in enumerate(fonts):
+        lines.append(f'    {{"{name}", WIDE_METRICS_{i}, {len(glyphs)}}},')
+    lines.append('};')
+    (output / 'ck2_extended_fonts.h').write_text('\n'.join(lines) + '\n')
+    # The stable source includes this header, but its map is unused in wide mode.
+    (output / 'ck2_glyph_map.h').write_text('#pragma once\n')
+    library = output / 'libck2_extended_hook.dylib'
+    subprocess.run([
+        'clang', '-arch', 'x86_64', '-dynamiclib', '-O2', '-fno-omit-frame-pointer',
+        '-fno-optimize-sibling-calls', '-fno-builtin-memcpy', '-mmacosx-version-min=10.13',
+        '-Wall', '-Wextra', '-Werror', '-DCK2_EXPERIMENTAL_WIDE',
+        f'-DCK2_HOOK_LOG_PATH="{log_path}"', f'-DCK2_WIDE_LOG_PATH="{log_path}"', '-I', str(output),
+        str(ROOT / 'native/ck2_multibyte_hook.c'), str(ROOT / 'native/extended/ck2_extended_runtime.c'),
+        str(ROOT / 'native/extended/ck2_extended_bridge.S'), '-o', str(library),
+    ], check=True)
+    archive_path = output / 'ck2_chinese_wide_experiment.zip'
+    with zipfile.ZipFile(archive_path, 'w') as target:
+        for name in sorted(files):
+            item = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            item.compress_type = zipfile.ZIP_DEFLATED
+            target.writestr(item, files[name])
+    (output / 'ck2_chinese_wide_experiment.mod').write_text(
+        'name="CK2 Chinese Wide Glyph Experiment (600)"\n'
+        'archive="mod/ck2_chinese_wide_experiment.zip"\ntags={ Translation }\n')
+    # Local-only original width code for executing the real game loop in tests.
+    (output / 'ck2_width_fixture.h').write_text(
+        '#pragma once\nstatic const unsigned char CK2_ORIGINAL_WIDTH[] = {' +
+        ','.join(f'0x{byte:02x}' for byte in binary[0xe42c74:0xe42e3a]) + '};\n')
+    fixture_lines = ['#pragma once']
+    for name, start, end in [('REQUIRED', 0xe444b4, 0xe447da),
+                              ('CSTRING_INDEX', 0xf801ea, 0xf80204),
+                              ('CSTRING_SIZE', 0xf80b10, 0xf80b26)]:
+        fixture_lines.append(f'static const unsigned char CK2_ORIGINAL_{name}[] = {{' +
+                             ','.join(f'0x{byte:02x}' for byte in binary[start:end]) + '};')
+    (output / 'ck2_required_fixture.h').write_text('\n'.join(fixture_lines) + '\n')
+    (output / 'ck2_runtime_probe.h').write_text(
+        '#pragma once\nstatic const uint16_t RUNTIME_PROBE_IDS[] = {' + ','.join(map(str, probe_ids)) + '};\n')
+    manifest = {'game_sha256': GAME_SHA256, 'glyph_ids': len(all_ids), 'probe_ids': probe_ids,
+                'fonts': {name: len(glyphs) for name, glyphs in fonts}, 'probe_bytes': len(grid),
+                'status': 'experimental; in-game visual verification required',
+                'scope': '600-glyph main menu panel plus existing 85 translations; no full translation',
+                'unhandled': ['3D/map renderer', 'FillVertexBuffer', 'English kerning in external records']}
+    (output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    return manifest
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--game-dir', type=Path, required=True)
+    parser.add_argument('--output', type=Path, default=OUTPUT)
+    parser.add_argument('--log-path', type=Path, default=Path('/private/tmp/ck2-wide-hook.log'))
+    args = parser.parse_args()
+    manifest = build(args.game_dir, args.output, args.log_path)
+    print(f"Built independent CK2 wide experiment: {manifest['glyph_ids']} IDs, {PROBE_COUNT} distinct CJK probe glyphs")
+    print(args.output)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

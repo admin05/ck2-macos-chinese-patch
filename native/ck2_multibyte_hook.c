@@ -9,6 +9,9 @@
 #include <unistd.h>
 
 #include "ck2_glyph_map.h"
+#ifdef CK2_EXPERIMENTAL_WIDE
+#include "extended/ck2_extended_runtime.h"
+#endif
 
 #define RENDER_TO_SCREEN_VM_OFFSET 0x00e40f6e
 #define STRNCPY_RETURN_OFFSET 0x87
@@ -60,6 +63,7 @@ static void log_message(const char *message) {
     close(fd);
 }
 
+#ifndef CK2_EXPERIMENTAL_WIDE
 static int lookup_byte_glyph(uint16_t glyph_id, uint8_t *byte_id) {
     for (size_t index = 0; index < CK2_GLYPH_MAP_COUNT; index++) {
         if (CK2_GLYPH_MAP[index].glyph_id == glyph_id) {
@@ -69,6 +73,7 @@ static int lookup_byte_glyph(uint16_t glyph_id, uint8_t *byte_id) {
     }
     return 0;
 }
+#endif
 
 static char *copy_strncpy_semantics(char *destination, const char *source, size_t size) {
     size_t copied = 0;
@@ -89,6 +94,7 @@ static char *call_original_strncpy(char *destination, const char *source, size_t
     return copy_strncpy_semantics(destination, source, size);
 }
 
+#ifndef CK2_EXPERIMENTAL_WIDE
 static int decode_token(const unsigned char *source, uint16_t *glyph_id) {
     unsigned char marker = source[0];
     if (marker < 0x10 || marker > 0x13) {
@@ -125,6 +131,11 @@ static unsigned int convert_glyphs(unsigned char *text, size_t length) {
     }
     return count;
 }
+#else
+static unsigned int convert_glyphs(unsigned char *text, size_t length) {
+    return ck2_extended_encode(text, length);
+}
+#endif
 
 static void *hooked_memcpy(void *destination, const void *source, size_t size) {
     /* macOS aliases memcpy and memmove: dyld interposes both symbols here.
@@ -371,8 +382,18 @@ static void initialize_hook(void) {
     }
     target_memcpy_return = main_image_base + CSTRING_MEMCPY_RETURN_OFFSET;
     target_texture_copy_return = main_image_base + TEXTURE_COPY_RETURN_OFFSET;
+#ifdef CK2_EXPERIMENTAL_WIDE
+    if (!ck2_extended_install(main_image_base)) {
+        log_message("wide patch installation failed; copy hooks disabled");
+        return;
+    }
+#endif
     __atomic_store_n(&hook_ready, 1, __ATOMIC_RELEASE);
+#ifdef CK2_EXPERIMENTAL_WIDE
+    log_message("CK2 experimental wide hooks armed (v6, independent 16-bit table)");
+#else
     log_message("CK2 3.3.5.1 RenderToScreen and RenderToTexture hooks armed (v5 clean Chinese)");
+#endif
 }
 
 __attribute__((used, section("__DATA,__interpose")))

@@ -1,0 +1,161 @@
+/* Game bytes are extracted locally from the SHA-256 checked installed game.
+   They are deliberately absent from Git and from the experimental mod. */
+#include "../native/extended/ck2_extended_runtime.c"
+#include "ck2_width_fixture.h"
+#include "ck2_required_fixture.h"
+#include "ck2_runtime_probe.h"
+#include <assert.h>
+#include <sys/mman.h>
+
+static int special_chars(void *font) { (void)font; return 1; }
+
+static void make_font(unsigned char *font, size_t f) {
+    memset(font, 0, 0x900);
+    static uintptr_t vtable[32];
+    vtable[0xa0 / 8] = (uintptr_t)special_chars;
+    uintptr_t pointer = (uintptr_t)vtable;
+    memcpy(font, &pointer, 8);
+    const char *name = WIDE_FONTS[f].name;
+    size_t length = strlen(name);
+    assert(length < 23);
+    font[0x88] = (unsigned char)(length << 1);
+    memcpy(font + 0x89, name, length + 1);
+    for (size_t i = 0; i < WIDE_FONTS[f].count; i++) {
+        uint16_t id = WIDE_FONTS[f].metrics[i].id;
+        if (id < 256) {
+            pointer = (uintptr_t)&font_records[f][i];
+            memcpy(font + 0xb8 + id * 8, &pointer, 8);
+        }
+    }
+    int32_t line_height = 37;
+    memcpy(font + 0x8b8, &line_height, 4);
+}
+
+static void raw_token(unsigned char *out, uint16_t id, unsigned int mode) {
+    int value = id - ((mode & 2) ? 0x900 : 0) + ((mode & 1) ? 15 : 0);
+    assert(value >= 0 && value <= 65535);
+    out[0] = (unsigned char)(0x10 + mode);
+    out[1] = (unsigned char)value;
+    out[2] = (unsigned char)(value >> 8);
+}
+
+static void check_six_sites(unsigned char *font, size_t f, unsigned char *image) {
+    unsigned char stack[0x1000] = {0};
+    for (size_t g = 0; g < sizeof(RUNTIME_PROBE_IDS) / sizeof(RUNTIME_PROBE_IDS[0]); g++) {
+        unsigned char text[4]; raw_token(text, RUNTIME_PROBE_IDS[g], 0); text[3] = 0;
+        assert(ck2_extended_encode(text, 3) == 1);
+        uintptr_t cstring[] = {5, 3, (uintptr_t)text};
+        memcpy(stack + 0x1000 - 0x900, cstring, 24);
+        memcpy(stack + 0x1000 - 0x8d8, cstring, 24);
+        memcpy(image + 0x12b2520, text, 4);
+        memcpy(image + 0x12b2d20, text, 4);
+        const CK2GameGlyph *expected = full_glyph((int)f, RUNTIME_PROBE_IDS[g]);
+        assert(expected != &empty_glyph && expected->xadvance > 0);
+        for (size_t site = 0; site < 6; site++) {
+            for (size_t index = 0; index < 3; index++) {
+                CK2RegisterFrame r; memset(&r, 0x53, sizeof(r));
+                r.return_address = (uintptr_t)image + sites[site].offset + 5;
+                r.rbp = (uintptr_t)(stack + sizeof(stack)); r.rax = text[index];
+                r.r12 = index; r.r13 = index;
+                uintptr_t *destination;
+                if (site == 0) { r.rcx = (uintptr_t)font; destination = &r.rbx; }
+                else if (site == 1) { r.r14 = (uintptr_t)font; destination = &r.rbx; }
+                else if (site == 2) { r.rcx = (uintptr_t)font; destination = &r.rcx; }
+                else if (site == 3) { r.r13 = (uintptr_t)font; destination = &r.r13; }
+                else if (site == 4) {
+                    r.rdi = (uintptr_t)font; r.r15 = (uintptr_t)text;
+                    r.rdx = text[index]; r.rbx = 3; destination = &r.rcx;
+                } else {
+                    r.r14 = (uintptr_t)font; r.r13 = (uintptr_t)cstring; destination = &r.r14;
+                }
+                CK2RegisterFrame before = r;
+                ck2_extended_resolve(&r);
+                const CK2GameGlyph *actual = (void *)*destination;
+                assert(actual == (index ? &empty_glyph : expected));
+                /* Every saved field except the MOV destination stays exact. */
+                *destination = ((uintptr_t *)((unsigned char *)&before +
+                    ((unsigned char *)destination - (unsigned char *)&r)))[0];
+                assert(memcmp(&before, &r, sizeof(r)) == 0);
+            }
+        }
+    }
+}
+
+int main(void) {
+    size_t image_size = 0x12b4000;
+    unsigned char *image = mmap(NULL, image_size, PROT_READ | PROT_WRITE,
+                                MAP_PRIVATE | MAP_ANON, -1, 0);
+    assert(image != MAP_FAILED);
+    for (size_t i = 0; i < SITE_COUNT; i++)
+        memcpy(image + sites[i].offset, sites[i].original, sites[i].length);
+    memcpy(image + 0xe42c74, CK2_ORIGINAL_WIDTH, sizeof(CK2_ORIGINAL_WIDTH));
+    memcpy(image + 0xe444b4, CK2_ORIGINAL_REQUIRED, sizeof(CK2_ORIGINAL_REQUIRED));
+    memcpy(image + 0xf801ea, CK2_ORIGINAL_CSTRING_INDEX, sizeof(CK2_ORIGINAL_CSTRING_INDEX));
+    memcpy(image + 0xf80b10, CK2_ORIGINAL_CSTRING_SIZE, sizeof(CK2_ORIGINAL_CSTRING_SIZE));
+    /* Wrong signature must fail before changing any other instruction. */
+    image[sites[1].offset] ^= 1;
+    assert(!ck2_extended_install((uintptr_t)image));
+    assert(memcmp(image + sites[0].offset, sites[0].original, 8) == 0);
+    image[sites[1].offset] ^= 1;
+    assert(mprotect(image, 0x1000000, PROT_READ | PROT_EXEC) == 0);
+    assert(ck2_extended_install((uintptr_t)image));
+    int (*width)(void *, const char *, int) = (void *)(image + 0xe42c74);
+    RequiredFn required = (void *)(image + 0xe444b4);
+    unsigned char font[0x900];
+    unsigned char raw[1801], encoded[1801];
+    for (size_t g = 0; g < 600; g++) raw_token(raw + g * 3, RUNTIME_PROBE_IDS[g], g % 4);
+    raw[1800] = 0;
+    memcpy(encoded, raw, sizeof(raw));
+    assert(ck2_extended_encode(encoded, 1800) == 600);
+    assert(ck2_extended_encode(encoded, 1800) == 0); /* Idempotent. */
+    for (size_t f = 0; f < FONT_COUNT; f++) {
+        make_font(font, f);
+        int expected = 0;
+        for (size_t g = 0; g < 600; g++) expected += full_glyph((int)f, RUNTIME_PROBE_IDS[g])->xadvance;
+        /* Execute the ORIGINAL game's width instructions through the entry
+           trampoline and register bridge, rather than a rewritten loop. */
+        assert(width(font, (char *)raw, 1800) == expected);
+        assert(width(font, (char *)encoded, 1800) == expected);
+        uintptr_t str[] = {1803, 1800, (uintptr_t)raw};
+        uint32_t border[2] = {0, 0}; int16_t size[2] = {-1, -1};
+        required(font, str, expected + 1, 0, border, size);
+        /* The original output vector stores signed 16-bit dimensions. */
+        assert(size[0] == (int16_t)expected && size[1] == 37);
+        check_six_sites(font, f, image);
+        /* ASCII/color controls retain original behavior. */
+        const char color[] = {'A', (char)0xa7, 'Y', 'B', 0};
+        assert(width(font, color, 4) == width(font, "AB", 2));
+        /* Native newlines: 30 rows of 20 different glyphs. */
+        unsigned char grid[1900]; size_t pos = 0; int max_width = 0;
+        for (size_t row = 0; row < 30; row++) {
+            int row_width = 0;
+            for (size_t col = 0; col < 20; col++) {
+                uint16_t id = RUNTIME_PROBE_IDS[row * 20 + col];
+                raw_token(grid + pos, id, 0); pos += 3;
+                row_width += full_glyph((int)f, id)->xadvance;
+            }
+            if (row_width > max_width) max_width = row_width;
+            if (row != 29) grid[pos++] = '\n';
+        }
+        grid[pos] = 0;
+        assert(width(font, (char *)grid, (int)pos) == max_width);
+        uintptr_t lines[] = {(pos + 1) | 1, pos, (uintptr_t)grid};
+        required(font, lines, max_width + 1, 0, border, size);
+        assert(size[0] == max_width && size[1] == 30 * 37);
+    }
+    /* Exhaustive dense alphabet roundtrip; every byte avoids control codes. */
+    for (unsigned int b = 0; b < RADIX; b++)
+        assert(alphabet_value(alphabet_byte(b)) == (int)b);
+    for (size_t g = 0; g < sizeof(WIDE_IDS) / sizeof(WIDE_IDS[0]); g++) {
+        unsigned char token[3]; raw_token(token, WIDE_IDS[g], 0);
+        assert(ck2_extended_encode(token, 3) == 1);
+        uint16_t id; assert(encoded_id(token, 3, 0, &id) && id == WIDE_IDS[g]);
+    }
+    for (size_t length = 0; length < 3; length++) {
+        unsigned char *tail = malloc(length ? length : 1);
+        memset(tail, 0x10, length);
+        assert(!ck2_extended_encode(tail, length)); free(tail);
+    }
+    puts("real CK2 width/required loops: 600 distinct CJK x six fonts; six lookup routes; bounds OK");
+    return 0;
+}

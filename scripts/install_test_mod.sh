@@ -4,10 +4,12 @@ set -euo pipefail
 ROOT=$(cd "$(/usr/bin/dirname "$0")/.." && pwd)
 UPDATE_TEST_MOD=0
 NATIVE_ONLY=0
+WIDE_EXPERIMENT=0
 while [[ ${1:-} == --* ]]; do
   case "$1" in
     --update) UPDATE_TEST_MOD=1 ;;
     --native-only) NATIVE_ONLY=1 ;;
+    --wide-experiment) WIDE_EXPERIMENT=1 ;;
     *) printf 'Unknown option: %s\n' "$1" >&2; exit 1 ;;
   esac
   shift
@@ -62,6 +64,21 @@ install_generated_file() {
     /bin/cp -p "$source_file" "$target_file"
   fi
 }
+
+if [[ "$WIDE_EXPERIMENT" == 1 ]]; then
+  if [[ "$NATIVE_ONLY" == 1 ]]; then
+    printf 'Choose either --wide-experiment or --native-only.\n' >&2
+    exit 1
+  fi
+  WIDE_BUILD=${CK2_WIDE_BUILD_DIR:-"$ROOT/native/build/extended-runtime"}
+  check_generated_file "$WIDE_BUILD/ck2_chinese_wide_experiment.zip" "$MODS_DIR/ck2_chinese_wide_experiment.zip"
+  check_generated_file "$WIDE_BUILD/ck2_chinese_wide_experiment.mod" "$MODS_DIR/ck2_chinese_wide_experiment.mod"
+  /bin/mkdir -p "$MODS_DIR"
+  install_generated_file "$WIDE_BUILD/ck2_chinese_wide_experiment.zip" "$MODS_DIR/ck2_chinese_wide_experiment.zip"
+  install_generated_file "$WIDE_BUILD/ck2_chinese_wide_experiment.mod" "$MODS_DIR/ck2_chinese_wide_experiment.mod"
+  printf 'Installed independent 600-glyph experiment in %s\n' "$MODS_DIR"
+  exit 0
+fi
 
 if [[ "$NATIVE_ONLY" == 1 ]]; then
   NATIVE_ARCHIVE="$ROOT/mod/ck2_macos_chinese_test/ck2_chinese_native_hook_test.zip"
