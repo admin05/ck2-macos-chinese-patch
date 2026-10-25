@@ -1,0 +1,129 @@
+"""Checks for the actual-game UI profile and its reviewed translation source."""
+import csv
+import io
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from build_extended_runtime import build, encode_legacy, GAME_BINARY, LOCALISATION_META_BYTES
+from build_gameplay_localisation import SOURCES, encode_text, MAX_ENCODED_BYTES
+from ck2_localisation_encoding import decode_glyph_tokens, iter_glyph_tokens
+from validate_localisation import validate
+from check_wide_probe import check
+
+GAME = Path(os.environ.get('CK2_GAME_DIR', str(Path.home() /
+    'Library/Application Support/Steam/steamapps/common/Crusader Kings II')))
+
+
+class GameplaySourceTests(unittest.TestCase):
+    def test_text_encoding_preserves_real_formatting(self):
+        text = '$AMOUNT|Y%0$ [Actor.GetName] §Y汉字§! £gold£¤\\n'
+        encoded = encode_text(text, encode_legacy, {ord('汉'), ord('字')})
+        self.assertEqual(''.join(map(chr, decode_glyph_tokens(encoded))), text)
+        for offset, _ in iter_glyph_tokens(encoded):
+            self.assertFalse(LOCALISATION_META_BYTES.intersection(encoded[offset:offset + 3]))
+        for text, available in [('缺', set()), ('a~b', set()), ('\n', set()),
+                                ('a' * (MAX_ENCODED_BYTES + 1), set())]:
+            with self.assertRaises(ValueError):
+                encode_text(text, encode_legacy, available)
+
+    def test_format_modifiers_and_duplicate_placeholders_are_validated(self):
+        with tempfile.TemporaryDirectory() as directory:
+            game = Path(directory)
+            (game / 'localisation').mkdir()
+            english = '$VALUE|Y%0$ [Actor.GetName] $VALUE|Y%0$'
+            with (game / 'localisation/reference.csv').open('w', newline='') as handle:
+                csv.writer(handle, delimiter=';').writerow(['KEY', english])
+            source = game / 'source.tsv'
+            for translation, valid in [('$VALUE|Y%0$ [Actor.GetName] $VALUE|Y%0$ 汉', True),
+                                       ('$VALUE|Y%0$ [Actor.GetName] $VALUE|Y%0$ 汉' + r'\n', True),
+                                       ('$VALUE|Y%0$ [Actor.GetName] $VALUE|Y%0$ 汉' + r'\\n', False),
+                                       ('$VALUE|R%0$ [Actor.GetName] $VALUE|Y%0$ 汉', False),
+                                       ('$VALUE|Y%0$ [Actor.GetName] 汉', False)]:
+                with source.open('w', newline='') as handle:
+                    writer = csv.writer(handle, delimiter='\t')
+                    writer.writerow(['source_file', 'key', 'english', 'zh_hans'])
+                    writer.writerow(['reference.csv', 'KEY', english, translation])
+                self.assertEqual(not validate(source, game), valid)
+
+
+@unittest.skipUnless(sys.platform == 'darwin' and (GAME / GAME_BINARY).is_file(),
+                     'requires the supported local CK2 game and Rosetta')
+class GameplayProfileTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temporary = tempfile.TemporaryDirectory()
+        cls.output = Path(cls.temporary.name)
+        cls.log = cls.output / 'gameplay.log'
+        cls.manifest = build(GAME, cls.output, cls.log, mode='gameplay')
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temporary.cleanup()
+
+    def test_play_profile_contains_reviewed_source_without_probe_overlay(self):
+        expected = {}
+        for source in SOURCES:
+            self.assertEqual(validate(source, GAME), [], source.name)
+            with source.open(encoding='utf-8-sig', newline='') as handle:
+                for entry in csv.DictReader(handle, delimiter='\t'):
+                    self.assertNotIn(entry['key'], expected)
+                    expected[entry['key']] = entry['zh_hans']
+        with zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as archive:
+            self.assertNotIn('interface/frontend.gui', archive.namelist())
+            self.assertNotIn('interface/mainmenu_rtt.gui', archive.namelist())
+            self.assertNotIn('localisation/ck2_wide_probe.csv', archive.namelist())
+            self.assertNotIn('gfx/interface/ck2_wide_probe_background.tga', archive.namelist())
+            fonts = archive.read('interface/fonts.gfx').decode('utf-8')
+            for resource in ('Arial12_bold', 'arial15bold', 'headline', 'vic_36', 'decorative'):
+                self.assertNotRegex(fonts, rf'\bfontname(?:_gui_scaled)?\s*=\s*"{resource}"')
+            self.assertRegex(fonts, r'\bfontname\s*=\s*"zh-hans-decorative"')
+            rows = list(csv.reader(io.StringIO(archive.read('localisation/gameplay_ui.csv').decode('latin-1')),
+                                   delimiter=';'))
+            self.assertEqual(len(rows) - 1, len(expected))
+            self.assertTrue(all(len(row) == len(rows[0]) for row in rows))
+            actual = {}
+            for row in rows[1:]:
+                data = row[1].encode('latin-1')
+                actual[row[0]] = ''.join(map(chr, decode_glyph_tokens(data)))
+                for offset, _ in iter_glyph_tokens(data):
+                    self.assertFalse(LOCALISATION_META_BYTES.intersection(data[offset:offset + 3]))
+            self.assertEqual(actual, expected)
+        for key in ['IMPRISON_INTERACTION_TITLE', 'OFFER_MARRIGE_INTERACTION_TITLE',
+                    'DECLARE_WAR_INTERACTION_TITLE', 'COUNCIL_JOBS_DELAYED', 'PV_HOSPITAL',
+                    'CHAR_RELATION_HEIR', 'CHAR_STATUS_IMPRISONED']:
+            self.assertIn(key, expected)
+        report = self.manifest['translation_report']
+        self.assertEqual(report['entries'], len(expected))
+        self.assertGreater(report['entries'], 400)
+        self.assertGreater(report['unique_cjk'], 123)
+        self.assertGreater(len(report['dynamic_entries']), 50)
+        self.assertGreater(len(report['long_entries']), 5)
+        self.assertEqual(self.manifest['probe_layout'], 'none')
+        self.assertEqual(self.manifest['probe_expectations'], [])
+        self.assertTrue(check('CK2 experimental wide hooks armed', self.manifest))
+        self.assertIn('Gameplay UI Test', (self.output / 'ck2_chinese_wide_experiment.mod').read_text())
+
+    def test_real_game_layout_with_resolved_ui_samples(self):
+        binary = self.output / 'test-gameplay-layout'
+        subprocess.run([
+            'clang', '-arch', 'x86_64', '-O2', '-g', '-Wall', '-Wextra', '-Werror',
+            '-fsanitize=address,undefined', '-DCK2_GAMEPLAY_LAYOUT',
+            f'-DCK2_WIDE_LOG_PATH="{self.log}"', '-I', str(self.output),
+            str(ROOT / 'tests/native_extended_runtime_test.c'),
+            str(ROOT / 'native/extended/ck2_extended_bridge.S'), '-o', str(binary),
+        ], check=True)
+        result = subprocess.run([str(binary)], capture_output=True, text=True, timeout=45)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.count('gameplay layout:'), 4)
+        self.assertIn(f"{self.manifest['translation_report']['entries']} samples", result.stdout)
+
+
+if __name__ == '__main__':
+    unittest.main()

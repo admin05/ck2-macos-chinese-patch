@@ -10,6 +10,8 @@ STARTUP = 'CK2 experimental wide hooks armed'
 
 
 def check(log: str, manifest: dict) -> list[str]:
+    if manifest.get('mode') == 'gameplay' or not manifest.get('probe_expectations'):
+        return ['this build has no glyph probe; use the gameplay UI test checklist']
     if STARTUP not in log:
         return ['no wide game session found']
     session = log.rsplit(STARTUP, 1)[1]

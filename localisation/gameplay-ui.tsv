@@ -1,0 +1,311 @@
+source_file	key	english	zh_hans
+HolyFury.csv	ASK_FOR_CLAIM_DISABLED	§RCannot Request a Claim§!\n(§RX§!) A valid title must be available	§R无法请求宣称§!\n（§RX§!）必须存在有效目标
+HolyFury.csv	ASK_FOR_DIVORCE_DISABLED_HEADER	§RCannot Request a Divorce§!	§R无法请求离婚§!
+HolyFury.csv	ASK_FOR_DIVORCE_NEEDS_LIVING_SPOUSE	(§RX§!) Must be Married	（§RX§!）必须已婚
+HolyFury.csv	ASK_FOR_EXCOMMUNICATION_DISABLED	§RCannot Request an Excommunication§!\n(§RX§!) A valid target must be available	§R无法请求绝罚§!\n（§RX§!）必须存在有效目标
+HolyFury.csv	ASK_FOR_INVASION_DISABLED	§RCannot Request an Invasion§!\n(§RX§!) A valid target must be available	§R无法请求入侵§!\n（§RX§!）必须存在有效目标
+HolyFury.csv	ASK_FOR_MONEY_DISABLED_HEADER	§RCannot Ask for Money§!	§R无法请求资助§!
+HolyFury.csv	CHANGE_CRUSADE_TARGET_INTERACTION_TITLE	New Crusade Objective	新的十字军目标
+HolyFury.csv	DECLARE_WAR_INTERACTION_REL_HEAD_DEFENSE	§RNearby [Recipient.Religion.GetName] rulers are likely to ask to join [Recipient.GetTitledName] in defense of their religious head.§!	§R附近的[Recipient.Religion.GetName]统治者可能会请求与[Recipient.GetTitledName]一同保卫他们的宗教领袖。§!
+HolyFury.csv	DISMISS_CONSORT_INTERACTION_TITLE	Set [Actor.GetOppositeConsortSexCap] Aside	弃置[Actor.GetOppositeConsortSexCap]
+HolyFury.csv	LEDGER_HEADER_BLOODLINE	Bloodlines	血脉
+HolyFury.csv	LEDGER_HEADER_KILL_LIST	Kill List	杀人清单
+HolyFury.csv	MAKE_CONSORT_INTERACTION_TITLE	Take [Actor.GetOppositeConsortSexCap]	纳娶[Actor.GetOppositeConsortSexCap]
+HolyFury.csv	OFFER_CONSORT_INTERACTION_TITLE	Offer [Recipient.GetOppositeConsortSexCap]	提供[Recipient.GetOppositeConsortSexCap]
+HolyFury.csv	RENAME_ADJECTIVE	Adjective:	形容词：
+JadeDragon.csv	ADULT_ONLY	Only adults	仅成人
+JadeDragon.csv	DIPLOMACY_TRIGGER	Has §YDiplomacy§! $COMPARISON$ $VALUE|Y$	§Y外交§!$COMPARISON$ $VALUE|Y$
+JadeDragon.csv	MARRIAGE_AI_NOT_VASSAL	§RRestrict Marriage can NOT be enabled as they do not owe allegiance to you§!	§R限定婚姻无法启用，因为他们不忠于你§!
+JadeDragon.csv	MARRIAGE_AI_RULER_TOO_LONG	§RRestrict Marriage can NOT be enabled as they have been a ruler for more than $YEARS$ years§!	§R限定婚姻无法启用，因为他们已经统治了超过 $YEARS$ 年§!
+JadeDragon.csv	SETTLEMENT_AGE_TRIGGER	Holding is $COMPARISON$ $VALUE|Y$ years old	地产已存在$COMPARISON$ $VALUE|Y$年
+JadeDragon.csv	SETTLEMENT_MAX_REINFORCEMENT_RATE	Max reinforcement: $AMOUNT|Y$/month	最大补员速度：$AMOUNT|Y$/月
+LT.csv	CHAR_COURTIER_FEMALE	A courtier named §Y$NAME$§! appears at the court of §Y$EMPLOYER$§!.	一个名为§Y$NAME$§!的廷臣来到§Y$EMPLOYER$§!的宫廷。
+LT.csv	CHAR_COURTIER_MALE	A courtier named §Y$NAME$§! appears at the court of §Y$EMPLOYER$§!.	一个名为§Y$NAME$§!的廷臣来到§Y$EMPLOYER$§!的宫廷。
+LT.csv	CHAR_IS_INDEPENDENT	§Y[This.GetTitledFirstName]§! is independent	§Y[This.GetTitledFirstName]§!是独立的
+LT.csv	LEDGER_HEADER_WONDER	Wonders of the World	世界奇迹
+MonksAndMystics.csv	ASK_TO_JOIN_AMBITION_INTERACTION_TITLE	Ask to Join Plot	请求加入阴谋
+MonksAndMystics.csv	AUTO_ASSIGN_COMMANDERS	Auto-assign Commanders	自动分配指挥官
+MonksAndMystics.csv	CHAR_STATUS_JOBACTION_OFFMAP	$NAME|Y$ is in $LIEGE|Y$'s court of $LOCATION|Y$ to $ACTION|Y$	$NAME|Y$在$LIEGE|Y$位于$LOCATION|Y$的宫廷中进行$ACTION|Y$
+MonksAndMystics.csv	COUNCIL_CONSIDERATION_LAW	The council is currently considering:\n $LAW|Y$	内阁正在审议：\n$LAW|Y$
+MonksAndMystics.csv	COUNCIL_CONSIDER_INTERACTION	§GRight-click to have the council consider the issue§!	§G点击右键使内阁成员们审议这个议案§!
+MonksAndMystics.csv	COUNCIL_END_CONSIDERATION	§YEnd Consideration§!	§Y结束审议§!
+MonksAndMystics.csv	COUNCIL_END_CONSIDERATION_DELAYED	Have the council stop considering the issue at hand.	让内阁停止审议当前的问题。
+MonksAndMystics.csv	COUNCIL_POSITION_HUMAN	§YLikely Council Position§!\nThe council position of a human player cannot be predicted.	§Y可能的内阁立场§!\n一位人类玩家的内阁立场是不可预料的。
+MonksAndMystics.csv	COUNCIL_POSITION_SCORES	§YLikely Council Positions§!\nThe higher the score, the more likely it is the character will choose the given council position. Note that the actual appointment to the council may change some of the factors involved.\n--------------	§Y可能的内阁立场§!\n得分越高，角色越可能选择相应立场。实际任命可能改变影响立场的相关因素。\n--------------
+MonksAndMystics.csv	COUNCIL_START_VOTE	§YStart Vote§!	§Y开始投票§!
+MonksAndMystics.csv	COUNCIL_TAKE_ACTION	§YTake Action§!	§Y采取行动§!
+MonksAndMystics.csv	COUNCIL_TAKE_ACTION_DELAYED	Take the action the council is currently considering. Note that if the council votes no, this will incur tyranny.	采取内阁目前正在审议的行动。请注意，如果内阁投票否决，这将被视作暴政。
+MonksAndMystics.csv	COUNCIL_VOTER_IS_UNDECIDED	$WHO|Y$ is §YUndecided§! on $WHAT|Y$	$WHO|Y$对$WHAT|Y$§Y意见不明§!
+MonksAndMystics.csv	COUNCIL_VOTER_IS_VOTING	$WHO|Y$ is voting $HOW$ on $WHAT|Y$	$WHO|Y$投$HOW$票给$WHAT|Y$
+MonksAndMystics.csv	COUNCIL_VOTER_WOULD_VOTE	$WHO|Y$ would vote $HOW$ on $WHAT|Y$	$WHO|Y$会投$HOW$票给$WHAT|Y$
+MonksAndMystics.csv	COUNCIL_VOTE_LAW	The council is currently voting on: $LAW|Y$	内阁正在投票表决：$LAW|Y$
+MonksAndMystics.csv	EDUCATE_CHARACTER_INTERACTION_TITLE	Assign Guardian	指定监护人
+MonksAndMystics.csv	FILTER_DIPLO_RANGE	Diplo Range	外交范围
+MonksAndMystics.csv	FILTER_EXECUTION_PIETY	Execution Piety	处决需要虔诚
+MonksAndMystics.csv	FILTER_EXECUTION_TYRANNY	Execution Tyranny	处决引起不满
+MonksAndMystics.csv	FILTER_FOREIGN	Foreigner	外国人
+MonksAndMystics.csv	FILTER_FOREIGN_TYRANNY	Abroad	只有国外不满
+MonksAndMystics.csv	FILTER_NONE	None	无
+MonksAndMystics.csv	FILTER_NOT_MY_DYNASTY	Not Mine	不是我的
+MonksAndMystics.csv	FILTER_RANSOM	Ransomable	可索要赎金
+MonksAndMystics.csv	FILTER_WILL_JOIN_COURT	Join Court	加入宫廷
+MonksAndMystics.csv	LOAD_FILTERS	Load Filters	读取过滤器
+MonksAndMystics.csv	RESET_BROWSER_FILTERS	Reset Browser Filters	重置查找器过滤
+MonksAndMystics.csv	SAVE_FILTERS	Save Filters	存储过滤器
+MonksAndMystics.csv	SETTLEMENT_DEFENDERS_TOTAL	Total: $NUM$/$TOTAL|G$	总计：$NUM$/$TOTAL|G$
+MonksAndMystics.csv	SETTLEMENT_GARRISON_LEVY	Levy: $NUM$/$TOTAL|G$	征召兵：$NUM$/$TOTAL|G$
+MonksAndMystics.csv	SHOW_COMMANDERS_ONLY	Show Commanders Only	仅显示指挥官
+ReapersDue.csv	CHARACTER_FAVOR_INDICATOR_TOOLTIP	This character owes you a favor	这个角色欠你一个人情
+ReapersDue.csv	CHAR_STATUS_IN_SECLUSION	§Y$NAME$§! is in seclusion with their court	§Y$NAME$§!及其宫廷正处于隔离中
+ReapersDue.csv	FILTER_MY_DYNASTY	My Dynasty	我的家族
+ReapersDue.csv	PV_HOSPITAL	Hospital	医院
+SwordOfIslam.csv	DECLARE_WAR_INTERACTION_5	§RWhile attacking a fellow [Recipient.Religion.GetName] [Recipient.Religion.GetGroupName], we will lose §Y$PIETY$§R Piety per month!§!	§R因为攻击同样信仰[Recipient.Religion.GetName]的[Recipient.Religion.GetGroupName]同胞，我们每个月会失去 §Y$PIETY$§R 虔诚！§!
+text1.csv	ABANDON_AMBITION_INTERACTION_TITLE	End Plot	终止阴谋
+text1.csv	APPOINT	Appoint	任命
+text1.csv	APPOINT_TO_OFFICE_INTERACTION_TITLE	Appoint to office	任命为内阁
+text1.csv	ARRANGE_BETROTHAL_INTERACTION_TITLE	Arrange Betrothal	安排订婚
+text1.csv	ASK_FOR_DIVORCE_INTERACTION_TITLE	Request Divorce	请求离婚
+text1.csv	ASK_FOR_EXCOMMUNICATION_INTERACTION_TITLE	Request Excommunication	请求绝罚
+text1.csv	ASK_FOR_INVASION_INTERACTION_TITLE	Request Invasion	请求入侵
+text1.csv	ASK_FOR_VASSALIZATION_INTERACTION_TITLE	Swear Fealty	宣誓效忠
+text1.csv	ASK_TO_LIFT_EXCOMMUNICATION_INTERACTION_TITLE	Lift Excommunication	撤销绝罚
+text1.csv	ASK_TO_RANSOM_CHARACTER_INTERACTION_TITLE	Ask to Ransom Prisoner	请求将囚犯赎身
+text1.csv	AWARD_HONORARY_TITLE_INTERACTION_TITLE	Award Honorary Title	授予荣誉头衔
+text1.csv	BREAK_BETROTHAL_INTERACTION_TITLE	Break Betrothal	撕毁婚约
+text1.csv	CHAR_AGE	Age	年龄
+text1.csv	CHAR_DIPLOMAT	A diplomat	一位外交家
+text1.csv	CHAR_DYNASTY	Dynasty	家族
+text1.csv	CHAR_IMPRISONED	Imprisoned	在狱中
+text1.csv	CHAR_INTRIGUER	An intriguer	一位间谍
+text1.csv	CHAR_IS_BUILDING_A_NEW	§Y[GetBestName]§! is building a new §Y$HOLDING$§! holding. It should be finished on §Y$DATE$§!.	§Y[GetBestName]§!正在建设一座新的§Y$HOLDING$§!地产。完成日期：§Y$DATE$§!。
+text1.csv	CHAR_LIEGE	Liege	领主
+text1.csv	CHAR_MEN	Men	男性
+text1.csv	CHAR_PRIEST	A priest	一位司祭
+text1.csv	CHAR_REALM	Realm	领地
+text1.csv	CHAR_RELATION_BASTARD_DYNASTY	§Y$NAME$§! is a Bastard of your Dynasty	§Y$NAME$§!是你家族的私生子
+text1.csv	CHAR_RELATION_DYNASTY	§Y$NAME$§! is of your Dynasty	§Y$NAME$§!是你的家族成员
+text1.csv	CHAR_RELATION_HEIR	§Y$NAME$§! is your Heir	§Y$NAME$§!是你的继承人
+text1.csv	CHAR_RELATION_YOU	This is you	这是你自己
+text1.csv	CHAR_SETTLEMENTS	Demesne Holdings	直辖地产
+text1.csv	CHAR_SOLDIER	A soldier	一位战士
+text1.csv	CHAR_STATUS_EDUCATED	§Y$NAME$§! is being tutored by §Y$OTHER$§! in §Y$LOCATION$§!	§Y$NAME$§! 在 §Y$LOCATION$§! 接受 §Y$OTHER$§! 教育
+text1.csv	CHAR_STATUS_IMPRISONED	§Y$NAME$§! is Imprisoned by §Y$JAILOR$§!	§Y$NAME$§!被§Y$JAILOR$§!拘禁
+text1.csv	CHAR_STATUS_INCAPABLE	§Y$NAME$§! is Incapable	§Y$NAME$§!没有能力治理领地
+text1.csv	CHAR_STATUS_JOBACTION	§Y$NAME$§! is in §Y$LOCATION$§! to §Y$ACTION$§!	§Y$NAME$§!正在§Y$LOCATION$§!§Y$ACTION$§!
+text1.csv	CHAR_STATUS_LEADING_TROOPS	§Y$NAME$§! is leading troops in §Y$LOCATION$§!	§Y$NAME$§!正在§Y$LOCATION$§!指挥部队
+text1.csv	CHAR_STEWARD	A steward	一位官员
+text1.csv	CHAR_WOMEN	Women	女性
+text1.csv	CLAIM_TITLE_INTERACTION_TITLE	Claim Title	宣称头衔
+text1.csv	COUNCIL_VIEW	Council	内阁
+text1.csv	CULTURE	Culture	文化
+text1.csv	DECLARE_WAR_INTERACTION_2	Attacking an ally would cost us §R$PRESTIGE$§! prestige	攻击盟友会花费 §R$PRESTIGE$§! 威望
+text1.csv	DECLARE_WAR_INTERACTION_DESC	Declare War on a character.	对此人宣战。
+text1.csv	DECLARE_WAR_INTERACTION_TITLE	Declare War	宣战
+text1.csv	DEMAND_RELIGIOUS_CONVERSION_INTERACTION_TITLE	Demand Religious Conversion	要求改信
+text1.csv	DIPLOMACYEFFECT	$DIRECTION$ $VALUE$ Diplomacy\n	$DIRECTION$ $VALUE$ 外交\n
+text1.csv	DIPLOMACY_MENU	Diplomacy	外交
+text1.csv	DIPLOMACY_MOD	Diplomacy	外交
+text1.csv	DIPLOMATIC_ACTION	Diplomacy	外交
+text1.csv	DIPLOMATIC_COURT_SKILL	Personal Diplomacy	个人外交能力
+text1.csv	DIPLOMATIC_SKILL	State Diplomacy	国家外交能力
+text1.csv	DIPLOMESSAGEICON_INSTANT	A message about [GetName] has been received from [Actor.GetDynName]	收到来自[Actor.GetDynName]、关于[GetName]的消息
+text1.csv	DIPLOOPENING_LIEGE	My Liege,\n	领主，\n
+text1.csv	DIPLOOPENING_OTHER	To the $ADJ$ $TO$,\n	致$ADJ$$TO$，\n
+text1.csv	DIPLOOPENING_RELATIVE	Dear $RELATION$,\n	亲爱的$RELATION$，\n
+text1.csv	DIP_SEND	Send	发送
+text1.csv	DIVORCE_INTERACTION_TITLE	Arrange a Divorce	安排离婚
+text1.csv	EXECUTE_IMPRISONED_INTERACTION_TITLE	Execute Imprisoned	处决囚犯
+text1.csv	EXILE_IMPRISONED_INTERACTION_TITLE	Banish Imprisoned	驱逐囚犯
+text1.csv	FILTER_ADULT	Adult	成年
+text1.csv	FILTER_ANY	Any	所有
+text1.csv	FILTER_GENDER	Gender	性别
+text1.csv	FILTER_LANDED_DYNASTY	Great House	伟大家族
+text1.csv	FILTER_MARRIAGE	Married	已婚
+text1.csv	FILTER_NO	No	否
+text1.csv	FILTER_PRISON	In Prison	监禁中
+text1.csv	FILTER_RULER	Ruler	统治者
+text1.csv	FILTER_YES	Yes	是
+text1.csv	FORT_LEVEL	Fort Level	要塞等级
+text1.csv	GARRISON_SIZE	Garrison Size	守备部队规模
+text1.csv	GOTO	Goto	转到
+text1.csv	GRANT_LANDED_TITLE_INTERACTION_TITLE	Grant Landed Title	授予实地头衔
+text1.csv	HOLDING_COURT_DESC	Reigning in §Y$BARONY$§!, §Y$LOCATION$§!	在§Y$LOCATION$§! §Y$BARONY$§!统治
+text1.csv	IMPRISONED_BY_DESC	Imprisoned by §Y$JAILOR$§! in §Y$LOCATION$§!	被§Y$JAILOR$§!关押在§Y$LOCATION$§!
+text1.csv	IMPRISONED_YEARS	Imprisoned for §Y$YEARS$§! years	监禁 §Y$YEARS$§! 年
+text1.csv	IMPRISON_INTERACTION_0	Try to imprison §Y[Recipient.GetBestName]§W. We have a §Y$CHANCE$%§W chance of success based on our relative §YState Intrigue§W.\nIf we fail, [Recipient.GetSubjectPronoun] might declare war on us or flee to another court.	尝试逮捕§Y[Recipient.GetBestName]§W。我们有§Y$CHANCE$%§W的成功率，这取决于我们的§Y国家密谋能力§W。\n如果失败，[Recipient.GetSubjectPronoun]可能对我们宣战或者逃往国外。
+text1.csv	IMPRISON_INTERACTION_2	Since §Y[Recipient.GetTitledFirstName]§W is excommunicated, no one will care.	由于 §Y[Recipient.GetTitledFirstName]§W被绝罚，没有人会关心。
+text1.csv	IMPRISON_INTERACTION_3	Since §Y[Recipient.GetTitledFirstName]§W has acted dishonorably toward you, no one will care.	由于§Y[Recipient.GetTitledFirstName]§W对你做出了不名誉的行为，所以没人有意见。
+text1.csv	IMPRISON_INTERACTION_4	Since we have evidence that §Y[Recipient.GetTitledFirstName]§W is the leader of a plot, no one will object.	由于我们有证据证明§Y[Recipient.GetTitledFirstName]§W是一个阴谋的策划者，所以没有人会反对。
+text1.csv	IMPRISON_INTERACTION_5	Since §Y[Recipient.GetTitledFirstName]§! is from an enemy country, no one will object.	由于§Y[Recipient.GetTitledFirstName]§!来自敌国，所以没有人会反对。
+text1.csv	IMPRISON_INTERACTION_TITLE	Imprison	逮捕
+text1.csv	INTERACTION_MESSAGE_ACTOR_PORTRAIT	A message from [Actor.GetBestName]	来自[Actor.GetBestName]的消息
+text1.csv	INVITE_TO_COURT_INTERACTION_TITLE	Invite to Court	邀请来到宫廷
+text1.csv	JOIN_AMBITION_INTERACTION_TITLE	Invite to Plot	邀请参加阴谋
+text1.csv	LEDGER_HEADER_DEMESNE	Demesne	直辖领地
+text1.csv	LEDGER_HEADER_DYNASTY	Your Dynasty	你的家族
+text1.csv	LEDGER_HEADER_IND_STATES	Independent States	独立国家
+text1.csv	LEDGER_HEADER_REALM	Realm	领地
+text1.csv	LEDGER_HEADER_RELIGIONS	Religions	信仰
+text1.csv	LEDGER_HEADER_WARS	Wars	战争
+text1.csv	MESSPOPUP_SETTINGS_DELAYED	Open Message Settings window so you can change how to show this message	打开消息设置窗口，你可以改变此消息的显示设置。
+text1.csv	NEW_SETTLEMENT	New Holding	新地产
+text1.csv	OFFER_MARRIGE_INTERACTION_TITLE	Arrange Marriage	安排婚姻
+text1.csv	OFFER_PEACE_INTERACTION_TITLE	Offer Peace	议和
+text1.csv	OFFER_SUCCESSION_MARRIGE_INTERACTION_TITLE	Arrange Matrilineal Marriage	安排入赘婚姻
+text1.csv	OFFER_VASSALIZATION_INTERACTION_TITLE	Offer Vassalization	要求臣服
+text1.csv	PLOTS_REVOLTRISK	Revolt Risk	叛乱几率
+text1.csv	PROV_BUILD_NEW	Build New	建造新的
+text1.csv	RANSOM_CHARACTER_INTERACTION_TITLE	Ransom Prisoner	囚犯赎身
+text1.csv	RELEASE_FROM_PRISON_INTERACTION_TITLE	Release from Prison	释放囚犯
+text1.csv	RELIGION	Religion	宗教
+text1.csv	RESIGN	Resign	辞职
+text1.csv	RESIGN_FROM_OFFICE_INTERACTION_TITLE	Resign from Council	辞去内阁职位
+text1.csv	REVOKE_TITLE_INTERACTION_TITLE	Revoke Title	剥夺头衔
+text1.csv	SEARCH_ALL	Search All	搜索全部
+text1.csv	SEND_ASSASSIN_INTERACTION_TITLE	Assassinate	暗杀
+text1.csv	SEND_GIFT_INTERACTION_TITLE	Send Gift	赠送礼物
+text1.csv	SETTLEMENT_GARRISON	Garrison: $NUM$/§G$TOTAL$§W	守备部队：$NUM$/§G$TOTAL$§!
+text1.csv	SETTLEMENT_LEVY	Levy:	征召兵：
+text1.csv	SIEGE_ATTACKERS	Attackers	攻击方
+text1.csv	SIEGE_DEFENDERS	Defenders	防御方
+text1.csv	STOP_BACKING_AMBITION_INTERACTION_TITLE	Stop Backing Plot	制止支持阴谋
+text1.csv	SUPPLY	Supply	补给
+text1.csv	TITLE_HISTORY	History	历史
+text1.csv	TRANSFER_VASSAL_INTERACTION_TITLE	Transfer Vassalage	转封封臣
+text1.csv	Take Action	Take Action	行动
+text1.csv	castle	Castle	城堡
+text1.csv	city	City	城市
+text1.csv	family	Family	家族
+text1.csv	temple	Temple	神殿
+text1.csv	trade_post	Trade Post	贸易站
+text2.csv	CHAR_OPINION_OF_CHAR	§Y$CHAR1$'s§! opinion of §Y$CHAR2$§!	§Y$CHAR1$§!对§Y$CHAR2$§!的好感
+text2.csv	CHAR_RELATION_CLOSE_DYNASTY	§Y$NAME$§! is a close member (§Y$REL$§!) of your Dynasty	§Y$NAME$§!是你的家族的近亲（§Y$REL$§!）
+text2.csv	IMPRISON_INTERACTION_1	Using this option is viewed as tyrannical, and will lower all of your subjects' opinion of you by §R$OPINION$§!.	这种行为是暴君所为，这会让你所有下属对你的好感度下降 §R$OPINION$§!。
+text2.csv	INCLUDE_ALL_VASSALS	Include Lower Titles	包括下属头衔
+text4.csv	DIPLO_ALREADY_CONSIDERING	§Y$NAME$§! is currently considering a $INTERACTION$ offer from us	§Y$NAME$§!已经在考虑我们$INTERACTION$的提议
+text4.csv	DIPLO_ALREADY_CONSIDERING_DAYS	, we are expecting an answer in §Y$DAYS$§! days	，预期回复会在§Y$DAYS$§!日内送达
+text8.csv	ARRANGE_SUCC_BETROTHAL_INTERACTION_TITLE	Arrange Matrilineal Betrothal	安排入赘订婚
+text8.csv	ASK_TO_JOIN_WAR_INTERACTION_TITLE	Offer to Join War	提议加入战争
+text8.csv	CALL_ALLY_INTERACTION_TITLE	Call to Arms	召唤盟友参战
+text8.csv	CHARACTER_DEAD_TOOLTIP	[GetDeathReasonCap] on §Y[GetDeathDate]§! at age §Y[GetAgeYears]§! (born §Y[GetBirthDate]§!).	于§Y[GetDeathDate]§! [GetDeathReasonCap]，时年§Y[GetAgeYears]§!岁（出生于§Y[GetBirthDate]§!）
+text8.csv	DECLARE_WAR_INTERACTION_3	§R[Recipient.GetTitledFirstName] is currently revolting against [Recipient.GetPossPronoun] liege. If that conflict ends, our war will end too! The forces of the liege and any other revolters will be hostile to our armies.§!	§R[Recipient.GetTitledFirstName]正在反抗[Recipient.GetPossPronoun]领主。如果这场冲突结束了，我们的战争也会结束！敌方领主军队和敌方领主的其他叛军也与我军敌对。§!
+text8.csv	DECLARE_WAR_INTERACTION_4	§RNearby [Recipient.Religion.GetName] rulers might ask to join [Recipient.GetTitledName] in defense of their faith.§!	§R附近的[Recipient.Religion.GetName]地区的统治者可能会要求加入[Recipient.GetTitledName]，以捍卫他们的信仰。§!
+text8.csv	HOLDING_TYPE_IS	Holding Type is 	地产类型是
+text8.csv	HOLDING_TYPE_IS_NOT	Holding Type is NOT 	地产类型不是
+text8.csv	MATRILINEAL	Matrilineal	入赘
+text8.csv	MATRILINEAL_MARRIAGE	Matrilineal Marriage	入赘婚姻
+text9.csv	CHAR_EXISTS	Character exists	角色存在
+text9.csv	CHAR_IS	Character is	角色是
+text9.csv	CHAR_IS_NOT	Character is NOT	角色不是
+v1_06a.csv	CHAR_STATUS_PILGRIM	§Y$NAME$§! is on a Pilgrimage	§Y$NAME$§!正在出行
+v1_09.csv	FC_FIND_CHARACTERS	Find Characters	找到角色
+v1_09.csv	RELEASE_VASSAL_INTERACTION_TITLE	Grant Independence	准许独立
+v1_09.csv	TOTAL_TRADE_FAMILY	Family Total:	家族总收入：
+v1_09.csv	TRADE_ZONE	Trade Zone:	贸易区：
+v1_091.csv	DECLARE_WAR_INTERACTION_6	§RIf we become independent now, we will become a lesser republic and the game will end!§!	§R如果我们现在独立，我们将成为一个更弱小的共和国，游戏将会结束！§!
+v1_092.csv	DECLARE_WAR_INTERACTION_0	Breaking the Truce (ends on §Y$DATE$§!) would cost you §R$PRESTIGE$§! Prestige. You would be considered a '§YTruce Breaker§!', lowering all §Y[Recipient.Religion.GetGroupName]§! rulers' opinion of you by §R$OPINION$§!.	打破和约（将在§Y$DATE$§!结束）会消耗你§R$PRESTIGE$§!威望。你会被认为是一个「§Y不遵守和约的人§!」，降低所有§Y[Recipient.Religion.GetGroupName]§!统治者对你的好感§R$OPINION$§!。
+v1_092.csv	IMPRISON_INTERACTION_1B	Using this option is viewed as tyrannical, and will lower the opinions of all characters in the Republic of you by §R$OPINION$§!	按下这个按钮后你就会被视为暴君，并且共和国内的所有角色都会对你的好感度下降§R$OPINION$§!。
+v1_09c.csv	ASK_TO_EMBARGO_INTERACTION_TITLE	Ask to Embargo	要求下达封港令
+v1_10.csv	HOLDING_DESTROYED_BY_LOOTING_CONSTRUCTION	construction of a $TYPE$ in $PROVINCE$	在$PROVINCE$修建的$TYPE$
+v1_10.csv	HOLDING_DESTROYED_BY_LOOTING_FINISHED	$TYPE$ of $NAME$ in $PROVINCE$	在$PROVINCE$的$TYPE$$NAME$
+v1_10.csv	PREPARE_INVASION_INTERACTION_TITLE	Prepare Invasion	准备入侵
+v1_10.csv	SEARCH_COURT	Search Court	搜索宫廷
+v1_101.csv	RETRACT_VASSAL_INTERACTION_TITLE	Retract Vassalage	收回封臣
+v2_00.csv	ASK_FOR_CLAIM_INTERACTION_TITLE	Request Claim	请求宣称权
+v2_00.csv	ASK_FOR_CRUSADE_INTERACTION_TITLE	Request Crusade	请求发动十字军
+v2_00.csv	ASK_FOR_MONEY_INTERACTION_DESC	Ask §Y[Actor.RelHead.GetTitledFirstName]§W for §Y$WEALTH$§!¤ money at the cost of §Y$PIETY$§! [Player.Religion.GetPietyName].	花费 §Y$PIETY$§W [Player.Religion.GetPietyName]，向§Y[Actor.RelHead.GetTitledFirstName]§W请求资助 §Y$WEALTH$§!¤。
+v2_00.csv	ASK_FOR_MONEY_INTERACTION_TITLE	Request Money	请求资助
+v2_00.csv	NOMINATE_BISHOP_TO_POPE_INTERACTION_TITLE	Nominate Bishop	提名主教
+v2_00.csv	RETIRE_TO_MONASTERY_INTERACTION_TITLE	Order to Take the Vows	要求宣誓
+v2_10c.csv	REVOKE_HONORARY_TITLE_INTERACTION_TITLE	Revoke Honorary Title	剥夺荣誉头衔
+v2_20.csv	CHAR_STATUS_IN_HIDING	§Y$NAME$§! is in hiding	§Y$NAME$§!正在藏匿之中
+v2_20.csv	FILTER_ANY_CUL	Any Culture	任意文化
+v2_20.csv	FILTER_ANY_REL	Any Religion	任意宗教
+v2_20.csv	FILTER_NOT_SAME_CUL	Not My Culture	不同文化
+v2_20.csv	FILTER_NOT_SAME_CUL_GROUP	Not My Culture Group	不同文化组
+v2_20.csv	FILTER_NOT_SAME_REL	Not My Religion	不同宗教
+v2_20.csv	FILTER_NOT_SAME_REL_GROUP	Not My Religion Group	不同宗教组
+v2_20.csv	FILTER_SAME_CUL	My Culture	同文化
+v2_20.csv	FILTER_SAME_CUL_GROUP	My Culture Group	同文化组
+v2_20.csv	FILTER_SAME_REL	My Religion	同宗教
+v2_20.csv	FILTER_SAME_REL_GROUP	My Religion Group	同宗教组
+v2_20.csv	GRANT_VICE_ROYALTY_INTERACTION_TITLE	Grant Viceroyalty	授予总督
+v2_20.csv	SEARCH	Search:	搜索：
+v2_30.csv	DIP_PERFORM_ACTION	Do it!	执行
+v2_40.csv	SETTLEMENT_DECISION_ALLOWED	Can take §Y$DECISION$§! decision in §Y$SETTLEMENT$§!	能采用在§Y$SETTLEMENT$§!的决议§Y$DECISION$§!
+v2_40.csv	SETTLEMENT_DECISION_NOT_ALLOWED	Can NOT take §Y$DECISION$§! decision in §Y$SETTLEMENT$§!	不能采用在§Y$SETTLEMENT$§!的决议§Y$DECISION$§!
+v2_40.csv	SETTLEMENT_DECISION_NOT_POTENTIAL	NOT eligible to take §Y$DECISION$§! decision in §Y$SETTLEMENT$§!	不满足条件采用在§Y$SETTLEMENT$§!的决议§Y$DECISION$§!
+v2_40.csv	SETTLEMENT_DECISION_POTENTIAL	Eligible to take §Y$DECISION$§! decision in §Y$SETTLEMENT$§!	满足条件采用在§Y$SETTLEMENT$§!的决议§Y$DECISION$§!
+v2_40.csv	SETTLE_ADVENTURER_INTERACTION_TITLE	Settle Adventurer	安置冒险者
+v2_40b.csv	APPOINT_COMMANDER_INTERACTION_TITLE	Appoint Commander	任命指挥官
+v2_40b.csv	RESIGN_COMMANDER_INTERACTION_TITLE	Relieve Commander	解除指挥官职务
+v2_40b.csv	SETTLEMENT_TYPE_ALLOWED	Allowed to hold §Y$TYPE$§! in §Y$LOCATION$§!	准许拥有在§Y$LOCATION$§!的§Y$TYPE$§!
+v2_40b.csv	SETTLEMENT_TYPE_NOT_ALLOWED	Not allowed to hold §Y$TYPE$§! in §Y$LOCATION$§!	不准许拥有在§Y$LOCATION$§!的§Y$TYPE$§!
+v2_40b.csv	SETTLEMENT_TYPE_NOT_PREFERRED	Do not have §Y$TYPE$§! as preferred holding type	不将§Y$TYPE$§!作为首选地产类型
+v2_40b.csv	SETTLEMENT_TYPE_PREFERRED	Has §Y$TYPE$§! as preferred holding type	将§Y$TYPE$§!作为首选地产类型
+v2_40d.csv	ABSORB_CLAN_INTERACTION_TITLE	Absorb Clan	同化部族
+v2_40d.csv	FORM_BLOOD_OATH_INTERACTION_TITLE	Form a Blood Oath	达成血誓
+v2_40d.csv	IMPRISON_INTERACTION_FORCED	Because of their different way of governance, none of your Clans will object to the imprisonment of this outsider.	因为他们的政体与我们大相径庭，你的部族中不会有人反对把这个外人扔进大牢。
+v2_40d.csv	MARRIAGE_TIES	Marriage ties	婚姻关系
+v2_40d.csv	MINOR_TITLES	Minor Titles	荣誉头衔
+v2_40d.csv	PV_FORT	Fort	堡垒
+v2_40d.csv	PV_TRADE_POST	Trade Post	贸易站
+v2_40d.csv	RESIGN_AS_COMMANDER_INTERACTION_TITLE	Resign As Commander	辞去指挥官
+v2_40d.csv	SETTLE_FEUD_INTERACTION_TITLE	Settle Feud	调解世仇
+v2_40d.csv	SPLIT_CLAN_INTERACTION_TITLE	Split Clan	分裂部族
+v2_50.csv	ASSIGN_VOTER_TITLE_INTERACTION_TITLE	Appoint Councilor	任命为内阁成员
+v2_50.csv	BUY_FAVOR_INTERACTION_TITLE	Buy Favor	购买人情
+v2_50.csv	COUNCIL_CHANGE_POSITION	It's possible to change council position by clicking the positions in the top of the interface.	通过点击界面顶部的立场可以改变内阁立场。
+v2_50.csv	COUNCIL_CHANGE_POSITION_CLICK	§GClick to change your position on the council to $POSITION|Y$§!	§G通过点击来改变你的内阁立场为$POSITION|Y$§!
+v2_50.csv	COUNCIL_CHANGE_POSITION_CONFIRM	After you've changed position, you'll not be able to change again for another $NUM|Y$ months.\nDo you want change your position on the Council to $POSITION|Y$?	在你改变立场后，你将在 $NUM|Y$ 个月内无法再次改变。\n你确定改变内阁立场为$POSITION|Y$？
+v2_50.csv	COUNCIL_CHANGE_POSITION_COOLDOWN	You'll be able to change position again in $NUM|Y$ months.	你将能在 $NUM|Y$ 月后再次改变立场。
+v2_50.csv	COUNCIL_CHANGE_POSITION_TITLE	Change Council Position?	是否改变内阁立场？
+v2_50.csv	COUNCIL_EMPTY_VOTER_TITLE	Empty voter title	空投票者头衔
+v2_50.csv	COUNCIL_POSITION_NUM_VOTERS	Number of voters: $NUM|Y$	投票者人数：$NUM|Y$
+v2_50.csv	COUNCIL_TABS_LIEGE_COUNCIL	Liege Council	领主内阁
+v2_50.csv	COUNCIL_TABS_MY_COUNCIL	My Council	我的内阁
+v2_50.csv	DECLARE_WAR_INTERACTION_DISCONTENT_REASON	the declaration of the $WAR$ on [Recipient.GetBestName]	对[Recipient.GetBestName]发起$WAR$
+v2_50.csv	DISSOLVE_ALLIANCE_INTERACTION_TITLE	Dissolve Alliance	同盟解散
+v2_50.csv	FORM_ALLIANCE_INTERACTION_TITLE	Form Alliance	建立同盟
+v2_50.csv	MARRIAGE_TIE	Marriage between $FIRST|Y$ and $SECOND|Y$\n	$FIRST|Y$和$SECOND|Y$的婚姻\n
+v2_50.csv	MARRIAGE_TIES_DESC	The Pact is made with the following ties:	这个条约因以下关系签订：
+v2_50.csv	REVOKE_VOTER_TITLE_INTERACTION_TITLE	Fire Councilor	开除内阁成员
+v2_50b.csv	CANNOT_DECLINE_FAVOR	You cannot decline because §Y[Actor.GetBestName]§! called in the favor you owed [Actor.GetObjectPronoun]	你不能拒绝，因为§Y[Actor.GetBestName]§!兑现了你欠[Actor.GetObjectPronoun]人情
+v2_50b.csv	CHARACTER_POWERFUL_TOOLTIP	§YPowerful Vassal§!	§Y强力封臣§!
+v2_50b.csv	COUNCIL_CONTENT	Council is Content	内阁表示满意
+v2_50b.csv	COUNCIL_DISCONTENT	Discontent until $UNTIL$	内阁不满直到 $UNTIL$
+v2_50b.csv	COUNCIL_DISCONTENT_FROM_SUCCESSION	Succession always makes the council discontent.	继承问题总是让内阁不满意。
+v2_50b.csv	COUNCIL_JOBS_DELAYED	The advisors have specialized jobs in your realm that affect its stats. Your advisors perform their jobs better if the appropriate stats are higher.	内阁成员在领地中各司其职，影响领地的各项属性。成员对应的能力越高，执行内阁任务的效果越好。
+v2_50b.csv	COUNCIL_JOBS_INSTANT	This view shows the advisors that affect the stats of your realm.	这里列出影响领地属性的内阁成员。
+v2_50b.csv	COUNCIL_JOBS_TITLE	§YPositions§!	§Y职位§!
+v2_50b.csv	COUNCIL_LAW_VOTING_DISABLED	§RYou may not suggest a law change under the current law§!	§R你在当前法律下不可建议法律更改§!
+v2_50b.csv	COUNCIL_LAW_VOTING_DISABLED_BY_FAVOR_OWNER	§RYou may not suggest a law change while under a favor§!	§R你不可在欠着人情的时候建议法律更改§!
+v2_50b.csv	COUNCIL_LAW_VOTING_DISABLED_FOR_GROUP	\n§YThe council is not allowed to initiate voting for this type of law.§!	\n§Y内阁不被允许发起这类法律的投票。§!
+v2_50b.csv	COUNCIL_LAW_VOTING_ENABLED_FOR_GROUP	\n§YA councilor is allowed to initiate voting for this type of law by spending a Favor on their liege.§!	\n§Y一位内阁成员可以发起对这种法律的投票，但需消耗对他们领主的人情。§!
+v2_50b.csv	COUNCIL_MUST_AGREE	The council must agree	内阁必须同意
+v2_50b.csv	COUNCIL_REASON_FOR_DISCONTENT	Reason for being discontent:\n$REASON|Y$\n\n	不满的原因：\n$REASON|Y$ \n\n
+v2_50b.csv	COUNCIL_TABS_JOBS	Positions	席位
+v2_50b.csv	DIPLO_USE_FAVOR	Call in the favor §Y[Recipient.GetBestName]§! owes you to make [Recipient.GetObjectPronoun] accept	兑现§Y[Recipient.GetBestName]§!欠你的人情使得[Recipient.GetObjectPronoun]接受
+v2_50b.csv	ENFORCE_PEACE	Realm Peace	全境和平
+v2_50b.csv	GRANT_TITLE_DISCONTENT_REASON	[Actor.GetBestName] granted the [ThirdPartyTitle.GetFullName] to [Recipient.GetBestName] even though the Council voted no.	[Actor.GetBestName]授予了[Recipient.GetBestName][ThirdPartyTitle.GetFullName]的头衔，尽管内阁投票反对。
+v2_50b.csv	IMPRISON_DISCONTENT_REASON	[Actor.GetBestName] tried to imprison [Recipient.GetBestName] even though the Council voted no.	[Actor.GetBestName]尝试逮捕[Recipient.GetBestName]，尽管内阁投票反对。
+v2_50b.csv	REPLACE_MERCENARY_CAPTAIN_INTERACTION_TITLE	Replace Mercenary Captain	更换佣兵队长
+v2_50b.csv	STOP_ENFORCE_PEACE_INTERACTION_TITLE	Prevent Realm Peace	阻止全境和平
+v2_50b.csv	enemy_allies	§YAllies joining on the enemy's side.§!	§Y加入敌方阵营的盟友。§!
+v2_50b.csv	enforce_realm_peace	Enforce Realm Peace	执行全境和平
+v2_50b.csv	your_allies	§YAllies joining on your side.§!	§Y加入你方阵营的盟友。§!
+v2_51.csv	ASK_COUNCIL_POSITION_INTERACTION_TITLE	Demand Council Position	索要内阁职位
+v2_51.csv	ASK_REALM_PEACE_INTERACTION_TITLE	Ask for Realm Peace	请求全境和平
+v2_51.csv	ASK_TO_DECLARE_WAR_INTERACTION_TITLE	Ask to Press Claims	要求索取宣称
+v2_51.csv	CALL_IN_FAVOR_INTERACTION_TITLE	Call in Council Support	请求内阁支持
+v2_51.csv	COUNCIL_POSITION_FIRED	, getting $FIRED|Y$ fired in the process.	，与此同时$FIRED|Y$被解雇。
+v2_51.csv	FORCE_JOIN_FACTION_INTERACTION_TITLE	Ask to Join Factions	请求加入派系
+v2_51.csv	REQUEST_SUPPORT_INTERACTION_TITLE	Request Council Support	要求内阁支持
+v2_52.csv	COUNCIL_DISCONTENT_EFFECT	Councilors cannot join or start §YFactions§! while the council is §YContent§! and the §YWar Declaration§! law is set to §YCouncil§! (Nomadic and Tribal councilors can always join and start factions).\nThe liege cannot §YEnforce Realm Peace§! while the council is §YDiscontent§!.	在内阁处于§Y满意§!状态并且§Y宣战§!法被设定为§Y内阁§!的时候，内阁成员将无法加入或者组织§Y派系§!（游牧和部落的内阁成员无论何时都可加入或者组织派系）。\n在内阁处于 §Y不满§! 状态的时候，领主无法§Y强制领内和平§!。
+v2_52.csv	COUNCIL_SUCCESSION_VOTE_ON	Enables council voting on succession	允许内阁针对继承法投票
+v2_52.csv	FORM_NON_AGGRESSION_PACT_INTERACTION_TITLE	Offer Non-Aggression Pact	提出互不侵犯条约
+v2_70.csv	FILTER_HAS_SECRET_RELIGION	Has Secret Religion	拥有秘密宗教
+v2_70.csv	GIVE_ARTIFACT_INTERACTION_TITLE	Give Artifact	赠予宝物
+v2_82.csv	HOLDING_GARRISON_PERCENT_TRIGGER	Holding Garrison is $COMPARISON|Y$ $PERC|Y%0$	地产守备部队$COMPARISON|Y$$PERC|Y%0$
+v2_82.csv	HOLDING_RAISABLE_LEVY_PERCENT_TRIGGER	Holding Raisable Levy is $COMPARISON|Y$ $PERC|Y%0$	地产可召集征召兵$COMPARISON|Y$$PERC|Y%0$
+v2_82.csv	HOLDING_TOTAL_LEVY_PERCENT_TRIGGER	Holding Total Levy is $COMPARISON|Y$ $PERC|Y%0$	地产总征召兵$COMPARISON|Y$$PERC|Y%0$

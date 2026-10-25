@@ -11,7 +11,7 @@ from pathlib import Path
 DEFAULT_GAME_DIR = Path(
     "/Volumes/Data/SteamLibrary/steamapps/common/Crusader Kings II"
 )
-PLACEHOLDER_RE = re.compile(r"\$[A-Za-z0-9_.]+\$|\[[^\]]+\]")
+PLACEHOLDER_RE = re.compile(r"\$[^$\s]+\$|\[[^\]\r\n]+\]")
 
 
 def read_localisation(path: Path) -> dict[str, str]:
@@ -69,6 +69,8 @@ def validate(source_path: Path, game_dir: Path) -> list[str]:
             translated_tokens = sorted(PLACEHOLDER_RE.findall(row["zh_hans"]))
             if expected_tokens != translated_tokens:
                 errors.append(f"line {line_number}: placeholder mismatch for {key}")
+            if r'\\n' in row['zh_hans'] and r'\\n' not in row['english']:
+                errors.append(f"line {line_number}: double-escaped newline for {key}")
 
     return errors
 

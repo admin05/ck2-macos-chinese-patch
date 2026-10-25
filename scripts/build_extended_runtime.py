@@ -18,6 +18,7 @@ from build_mac_font_patch import normalize_font
 from build_native_multibyte_test import GAME_BINARY, GAME_SHA256, patch_native_fonts
 from build_test_mod import read_encoded_entries
 from build_font_common_test_mod import find_block_end
+from build_gameplay_localisation import build as build_gameplay_localisation, FONT_RESOURCES
 from ck2_localisation_encoding import iter_glyph_tokens
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -171,7 +172,11 @@ def build_wide_localisation() -> bytes:
 
 
 def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private/tmp/ck2-wide-hook.log'),
-          probe_page: int | None = None) -> dict:
+          probe_page: int | None = None, *, mode: str = 'probe') -> dict:
+    if mode not in ('probe', 'gameplay'):
+        raise ValueError('mode must be probe or gameplay')
+    if mode == 'gameplay' and probe_page is not None:
+        raise ValueError('probe page cannot be selected in gameplay mode')
     binary = (game_dir / GAME_BINARY).read_bytes()
     if hashlib.sha256(binary).hexdigest() != GAME_SHA256:
         raise ValueError('unsupported CK2 binary SHA-256')
@@ -217,7 +222,8 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
     if probe_page is not None and not 1 <= probe_page <= page_count:
         raise ValueError(f'probe page must be between 1 and {page_count}')
     groups, probe_rows, probe_ids = [], [], []
-    for number in ([probe_page] if probe_page is not None else range(1, page_count + 1)):
+    selected_pages = ([probe_page] if probe_page is not None else range(1, page_count + 1)) if mode == 'probe' else []
+    for number in selected_pages:
         start = (number - 1) * PROBE_COUNT
         ids = corpus_ids[start:start + PROBE_COUNT]
         column, band = divmod(number - 1, 2) if probe_page is None else (0, 0)
@@ -246,7 +252,9 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
     for key, value in [*labels, *((key, value) for key, value, _, _ in probe_rows)]:
         writer.writerow([key, value.decode('latin-1'), *([''] * (len(header) - 3)), 'x'])
     files['localisation/ck2_wide_probe.csv'] = stream.getvalue().encode('latin-1')
-    files['interface/fonts.gfx'] = patch_native_fonts((game_dir / 'interface/fonts.gfx').read_text()).encode('utf-8')
+    files['interface/fonts.gfx'] = patch_native_fonts(
+        (game_dir / 'interface/fonts.gfx').read_text(),
+        extra_resources=FONT_RESOURCES if mode == 'gameplay' else None).encode('utf-8')
     files['interface/frontend.gui'] = add_probe_panel(
         (game_dir / 'interface/frontend.gui').read_bytes().decode('latin-1'), groups).encode('latin-1')
     files['interface/mainmenu_rtt.gui'] = move_probe_promotion_offscreen(
@@ -255,6 +263,19 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
         'spriteTypes = { spriteType = { name = "GFX_ck2_wide_probe_background" '
         'texturefile = "gfx/interface/ck2_wide_probe_background.tga" noOfFrames = 1 } }\n').encode('ascii')
     files['gfx/interface/ck2_wide_probe_background.tga'] = probe_background()
+
+    gameplay_report, gameplay_samples = None, []
+    if mode == 'gameplay':
+        data, gameplay_report, gameplay_samples = build_gameplay_localisation(
+            game_dir, encode_legacy, {name: {g['id'] for g in glyphs} for name, glyphs in fonts})
+        files['localisation/gameplay_ui.csv'] = data
+        # The normal-play profile uses vanilla menu geometry. Keep the font
+        # registrations and external metrics from the verified wide runtime.
+        for name in ('localisation/core_ui_test.csv', 'localisation/wide_ui_test.csv',
+                     'localisation/ck2_wide_probe.csv', 'interface/frontend.gui',
+                     'interface/mainmenu_rtt.gui', 'interface/ck2_wide_probe.gfx',
+                     'gfx/interface/ck2_wide_probe_background.tga'):
+            del files[name]
 
     lines = ['#pragma once', 'static const uint16_t WIDE_IDS[] = {' + ','.join(map(str, all_ids)) + '};']
     for i, (_, glyphs) in enumerate(fonts):
@@ -284,8 +305,10 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
             item = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             item.compress_type = zipfile.ZIP_DEFLATED
             target.writestr(item, files[name])
+    mod_name = (f"CK2 Chinese Gameplay UI Test ({gameplay_report['entries']})" if mode == 'gameplay'
+                else 'CK2 Chinese Wide Glyph Experiment (4084 All Groups)')
     (output / 'ck2_chinese_wide_experiment.mod').write_text(
-        'name="CK2 Chinese Wide Glyph Experiment (4084 All Groups)"\n'
+        f'name="{mod_name}"\n'
         'archive="mod/ck2_chinese_wide_experiment.zip"\ntags={ Translation }\n')
     # Local-only original width code for executing the real game loop in tests.
     (output / 'ck2_width_fixture.h').write_text(
@@ -304,16 +327,28 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
         '#pragma once\nstatic const unsigned char CK2_ORIGINAL_FORMAT[] = {' +
         ','.join(f'0x{byte:02x}' for byte in binary[0xec9474:0xeca2bc]) + '};\n')
     (output / 'ck2_runtime_probe.h').write_text(
-        '#pragma once\nstatic const uint16_t RUNTIME_PROBE_IDS[] = {' + ','.join(map(str, probe_ids)) + '};\n' +
+        '#pragma once\nstatic const uint16_t RUNTIME_PROBE_IDS[] = {' + ','.join(map(str, probe_ids or corpus_ids)) + '};\n' +
         'static const uint16_t RUNTIME_CORPUS_IDS[] = {' + ','.join(map(str, corpus_ids)) + '};\n' +
         'static const unsigned char RUNTIME_CORPUS_TOKENS[] = {' +
         ','.join(str(b) for g in corpus_ids for b in encode_legacy(g)) + '};\n')
+    if gameplay_samples:
+        sample_header = ['#pragma once']
+        for i, (_, value) in enumerate(gameplay_samples):
+            sample_header.append(f'static const unsigned char GAMEPLAY_SAMPLE_{i}[] = {{' +
+                                 ','.join(map(str, value)) + ',0};')
+        sample_header.append('static const struct { const char *key; const unsigned char *text; size_t length; } GAMEPLAY_SAMPLES[] = {')
+        for i, (key, value) in enumerate(gameplay_samples):
+            sample_header.append('    {' + json.dumps(key) + f', GAMEPLAY_SAMPLE_{i}, {len(value)}' + '},')
+        sample_header.append('};')
+        (output / 'ck2_gameplay_samples.h').write_text('\n'.join(sample_header) + '\n')
     manifest = {'game_sha256': GAME_SHA256, 'glyph_ids': len(all_ids), 'probe_ids': probe_ids,
                 'fonts': {name: len(glyphs) for name, glyphs in fonts},
                 'probe_bytes': sum(len(value) for _, value, _, _ in probe_rows),
                 'probe_rows': len(probe_rows), 'probe_row_size': PROBE_ROW_SIZE,
                 'probe_page': probe_page, 'probe_pages': page_count,
-                'probe_layout': 'all' if probe_page is None else 'page', 'probe_groups': groups,
+                'mode': mode, 'translation_report': gameplay_report,
+                'probe_layout': ('all' if probe_page is None else 'page') if mode == 'probe' else 'none',
+                'probe_groups': groups,
                 'probe_viewport': {'width': 1920, 'height': 1200, 'gui_scale': 1},
                 'corpus_ids': corpus_ids, 'corpus_cjk_count': len(corpus_ids),
                 'coverage': coverage,
@@ -322,7 +357,8 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
                      'bytes': len(value), 'hash': probe_hash(value)}
                     for _, value, group, row in probe_rows],
                 'status': 'experimental; in-game visual verification required',
-                'scope': 'all shared corpus CJK in seven main menu groups plus 85 existing and 20 new translations; no full translation',
+                'scope': (f"{gameplay_report['entries']} gameplay UI translations; in-game validation pending" if mode == 'gameplay' else
+                          'all shared corpus CJK in seven main menu groups plus 85 existing and 20 new translations; no full translation'),
                 'unhandled': ['3D/map renderer', 'FillVertexBuffer', 'English kerning in external records']}
     (output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     return manifest
@@ -335,11 +371,17 @@ def main() -> int:
     parser.add_argument('--log-path', type=Path, default=Path('/private/tmp/ck2-wide-hook.log'))
     parser.add_argument('--probe-page', type=int,
                         help='optional single-group diagnostic; default displays all seven groups together')
+    parser.add_argument('--mode', choices=('probe', 'gameplay'), default='probe',
+                        help='probe shows the glyph grid; gameplay enables the reviewed UI expansion')
     args = parser.parse_args()
-    manifest = build(args.game_dir, args.output, args.log_path, args.probe_page)
-    print(f"Built independent CK2 wide experiment: {manifest['glyph_ids']} IDs, "
-          f"{len(manifest['probe_ids'])}/{manifest['corpus_cjk_count']} CJK glyphs, "
-          f"{len(manifest['probe_groups'])} visible groups, {manifest['probe_rows']} rows")
+    manifest = build(args.game_dir, args.output, args.log_path, args.probe_page, mode=args.mode)
+    if manifest['translation_report']:
+        print(f"Built gameplay UI profile: {manifest['translation_report']['entries']} translations, "
+              f"{manifest['translation_report']['unique_cjk']} CJK glyphs; game verification required")
+    else:
+        print(f"Built independent CK2 wide experiment: {manifest['glyph_ids']} IDs, "
+              f"{len(manifest['probe_ids'])}/{manifest['corpus_cjk_count']} CJK glyphs, "
+              f"{len(manifest['probe_groups'])} visible groups, {manifest['probe_rows']} rows")
     coverage = manifest['coverage']
     print(f"Corpus coverage: {manifest['corpus_cjk_count']}/{coverage['corpus_cjk_total']} "
           f"CJK shared by all six fonts; {len(coverage['missing_from_all_fonts'])} absent from all fonts. "

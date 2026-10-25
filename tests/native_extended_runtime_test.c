@@ -6,13 +6,19 @@
 #include "ck2_runtime_probe.h"
 #include <assert.h>
 #include <sys/mman.h>
+#ifdef CK2_GAMEPLAY_LAYOUT
+#include "ck2_gameplay_samples.h"
+#endif
 
 static int special_chars(void *font) { (void)font; return 1; }
+static int icon_width(void *font) { (void)font; return 8; }
 
 static void make_font(unsigned char *font, size_t f) {
     memset(font, 0, 0x900);
     static uintptr_t vtable[32];
     vtable[0xa0 / 8] = (uintptr_t)special_chars;
+    vtable[0xe0 / 8] = (uintptr_t)icon_width;
+    vtable[0xe8 / 8] = (uintptr_t)icon_width;
     uintptr_t pointer = (uintptr_t)vtable;
     memcpy(font, &pointer, 8);
     const char *name = WIDE_FONTS[f].name;
@@ -156,6 +162,38 @@ int main(void) {
         uintptr_t lines[] = {(pos + 1) | 1, pos, (uintptr_t)grid};
         required(font, lines, max_width + 1, 0, border, size);
         assert(size[0] == max_width && size[1] == 30 * 37);
+#ifdef CK2_GAMEPLAY_LAYOUT
+        if (strcmp(WIDE_FONTS[f].name, "zh-hans-decorative") &&
+            strcmp(WIDE_FONTS[f].name, "zh-hans-map")) {
+            size_t wrapped = 0;
+            for (size_t s = 0; s < sizeof(GAMEPLAY_SAMPLES) / sizeof(GAMEPLAY_SAMPLES[0]); s++) {
+                const unsigned char *sample = GAMEPLAY_SAMPLES[s].text;
+                size_t length = GAMEPLAY_SAMPLES[s].length;
+                int natural = width(font, (const char *)sample, (int)length);
+                assert(natural > 0);
+                unsigned char *converted = malloc(length + 1); assert(converted);
+                memcpy(converted, sample, length + 1); ck2_extended_encode(converted, length);
+                assert(width(font, (const char *)converted, (int)length) == natural);
+                uintptr_t content[] = {(length + 1) | 1, length, (uintptr_t)sample};
+                int16_t dimensions[2] = {-1, -1};
+                required(font, content, 300, 0, border, dimensions);
+                if (dimensions[0] <= 0 || dimensions[0] > 324 || dimensions[1] <= 0) {
+                    fprintf(stderr, "gameplay layout %s/%s: %d x %d (natural %d)\n",
+                            WIDE_FONTS[f].name, GAMEPLAY_SAMPLES[s].key,
+                            dimensions[0], dimensions[1], natural);
+                    abort();
+                }
+                if (natural > 300) {
+                    assert(dimensions[1] > 37);
+                    wrapped++;
+                }
+                free(converted);
+            }
+            assert(wrapped > 0);
+            printf("gameplay layout: %zu samples in %s; %zu wrapped\n",
+                   sizeof(GAMEPLAY_SAMPLES) / sizeof(GAMEPLAY_SAMPLES[0]), WIDE_FONTS[f].name, wrapped);
+        }
+#endif
     }
     /* Exhaustive dense alphabet roundtrip; every byte avoids control codes. */
     for (unsigned int b = 0; b < RADIX; b++)

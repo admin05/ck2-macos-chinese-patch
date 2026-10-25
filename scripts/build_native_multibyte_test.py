@@ -25,11 +25,12 @@ FONT_LINE = re.compile(r"^char id=32\s+x=(\d+)\s+y=(\d+)\s+width=(\d+)\s+height=
 FILLER_IDS = (0xA0, 0xA1)
 
 
-def patch_native_fonts(gfx: str) -> str:
+def patch_native_fonts(gfx: str, extra_resources=None) -> str:
     """Keep vanilla registrations and map both screen and button font resources."""
     resources = {"common": "zh-hans-16", "vic_18": "zh-hans-18", "vic_22": "zh-hans-24"}
     resources["arial15"] = "zh-hans-14"
     resources["Arial12"] = "zh-hans-14"
+    resources.update(extra_resources or {})
     fontname = re.compile(r'(fontname(?:_gui_scaled)?[ \t]*=[ \t]*)"([^"\r\n]+)"')
     start = re.compile(r"bitmapfont\s*=\s*\{")
     position = 0

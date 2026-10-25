@@ -1,0 +1,65 @@
+# 下一阶段：游戏界面汉化测试
+
+2026-10-25：在 IMG_4418 已通过的 4,084 字主菜单扩容基线上，新增正常游戏界面测试模式。共 **415 条译文**：原稳定版 85 条、此前扩容版 20 条、本轮新增 310 条。使用 566 个不同汉字，全部属于上一轮六字体共有的已验证字集；另有中文标点等字形，总计 576 个不同非 ASCII 字形。
+
+本轮内容以现有社区译文为基础，核对本机 CK2 3.3.5.1 的原始英文和实际 key，并调整少量术语及语序。所有实际输出以 UTF-8 TSV 的 `zh_hans` 字段为准，构建时转为安全三字节 token。尚需游戏画面确认。
+
+## 本轮范围
+
+- 人物查找：性别、婚姻、成年、统治者、监禁、文化、宗教、外交范围、加入宫廷等筛选。
+- 人物资料：领主、年龄、继承人、家族关系、监禁、统军、教育、藏匿等状态。
+- 宫廷与内阁：成员、席位、任免、投票、立场、满意与不满、工作说明。
+- 地产面板：城堡、城市、神殿、贸易站、医院、堡垒、驻军、征召兵、补给等界面词条。
+- 外交：婚姻与订婚、监护人、送礼、宣战、议和、领地头衔、臣服、囚犯和人情等操作标题，以及部分确认说明和提示。
+
+415 条中包含 **90 条动态文本、17 条带换行的文本、8 条较长说明**。最长编码记录 298 字节；构建器拒绝超过 1,536 字节的原始译文，为姓名等展开保留空间。较长说明包括逮捕与暴政、宣战与停战、内阁立场和工作说明。
+
+字体注册在已有 common/vic_18/vic_22/arial15/Arial12 映射之外，加入 Arial12_bold、arial15bold、headline、vic_36 和 decorative。粗体使用相同大小的常规中文字形，36 号标题使用现有 24 号字库；具体外观和行高仍需实机检查。
+
+## Steam 测试
+
+1. 退出 CK2。Steam 启动选项沿用：
+
+   ```text
+   "/Users/cen/Documents/编程/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" %command%
+   ```
+
+2. 启动器只启用 **CK2 Chinese Gameplay UI Test (415)**。它使用原实验 mod 的同一个描述文件，更新后名称会改变。
+3. 主菜单应回到正常游戏布局。进入单人游戏，选角色开局或读取存档。
+4. 打开人物查找，检查筛选名称和按钮；打开自己或另一角色的资料，检查年龄、关系、能力、领主和状态等文字。实际人名、头衔名和许多内容仍使用原版语言。
+5. 右键点击角色头像，查看“安排婚姻”“指定监护人”“赠送礼物”“宣战”“逮捕”等外交选项。悬停查看较长说明，确认对象姓名、数值、颜色和换行正常，没有原样显示 `$NAME$` 或 `[Recipient.GetBestName]` 等模板。
+6. 打开一处省份/地产面板，检查类型、驻军、征召兵和补给等文字；打开内阁，悬停能力/工作或立场说明，检查多行提示。最后按 Esc 检查原有中文菜单。
+
+请优先保留三类截图：**人物查找/资料、外交列表与长提示、地产/内阁面板**。人物状态、可用外交动作及内阁立场会随角色和 DLC 变化。
+
+本模式没有七区字形探针；`check_wide_probe.py` 会明确提示使用本页的游戏界面检查流程。运行日志仍为 `/private/tmp/ck2-wide-hook.log`，构建 manifest 的 `mode` 为 `gameplay`，`translation_report` 记录条数、字形、动态词条和最长记录等信息。
+
+## 构建与验证
+
+```sh
+PYTHONPYCACHEPREFIX=/private/tmp/ck2-pycache python3 scripts/build_extended_runtime.py \
+  --game-dir "$HOME/Library/Application Support/Steam/steamapps/common/Crusader Kings II" \
+  --mode gameplay
+./scripts/install_test_mod.sh --wide-experiment --update
+PYTHONPYCACHEPREFIX=/private/tmp/ck2-pycache python3 -m unittest discover -s tests -v
+```
+
+可审阅的翻译来源：
+
+| 文件 | 条数 | 用途 |
+| --- | ---: | --- |
+| `localisation/core-ui.tsv` | 85 | 已有菜单与设置 |
+| `localisation/wide-ui.tsv` | 20 | 此前扩容短标签 |
+| `localisation/gameplay-ui.tsv` | 310 | 本轮界面、状态、外交和长说明 |
+
+正常界面模式输出一份 `localisation/gameplay_ui.csv`，完整保留实际模板语法。构建检查原版英文、重复 key、所有变量及其格式修饰符（如 `$VALUE|Y%0$`）、四套常用 UI 字体的覆盖、编码往返、颜色及图标控制字节。415 条文本的已替代变量样本，在隔离 x86_64 fixture 中执行原游戏字宽和所需尺寸指令，检查四个字号下的测量及自动换行，启用 ASan/UBSan。样本中的变量替代用于测量检查，真实变量求值和界面尺寸需以上述实机步骤验收。
+
+本轮完整回归共 22 项通过，包含原稳定版和七区探针检查。换行转义也加入来源校验，拒绝将原版单次 `\n` 误写成双重转义。
+
+本轮使用独立扩容运行时，原 123 字形稳定版及 IMG_4418 的本地验证基线保留。61 字源字体缺口、事件叙事的批量汉化、地图/3D 文字及更多版面属于后续工作。
+
+## 恢复字形探针或稳定版
+
+重新构建七区字形探针：将构建命令中的 `--mode gameplay` 改为 `--mode probe`，再运行同一安装命令，Steam 启动脚本不变。步骤见 `docs/wide-experiment.md`。
+
+恢复原稳定版：Steam 启动脚本改为 `steam_ck2_multibyte_wrapper.sh`，启用 **CK2 Chinese Native Multibyte Hook Test**。
