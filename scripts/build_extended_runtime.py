@@ -15,12 +15,14 @@ from audit_extended_glyphs import ARCHIVE, audit
 from build_extended_glyph_prototype import parse_font
 from build_mac_font_patch import normalize_font
 from build_native_multibyte_test import GAME_BINARY, GAME_SHA256, patch_native_fonts
+from build_test_mod import read_encoded_entries
 from ck2_localisation_encoding import iter_glyph_tokens
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'native/build/extended-runtime'
 FIELDS = ('x', 'y', 'width', 'height', 'xoffset', 'yoffset', 'xadvance')
 PROBE_COUNT = 600
+WIDE_SOURCE = ROOT / 'localisation/wide-ui.tsv'
 
 
 def encode_legacy(glyph: int) -> bytes:
@@ -61,6 +63,27 @@ def add_probe_panel(gui: str) -> str:
     return gui[:position] + panel + gui[position:]
 
 
+def build_wide_localisation() -> bytes:
+    with WIDE_SOURCE.open(encoding='utf-8-sig', newline='') as handle:
+        entries = list(csv.DictReader(handle, delimiter='\t'))
+    if not entries:
+        raise ValueError('wide localisation source is empty')
+    stream = io.StringIO(newline='')
+    writer = csv.writer(stream, delimiter=';', lineterminator='\n')
+    writer.writerow(['#CODE', 'ENGLISH', 'FRENCH', 'x'])
+    cache = {}
+    with zipfile.ZipFile(ARCHIVE) as archive:
+        for entry in entries:
+            source_file = entry['source_file']
+            if source_file not in cache:
+                cache[source_file] = read_encoded_entries(archive, source_file)
+            encoded = cache[source_file].get(entry['key'])
+            if encoded is None:
+                raise ValueError(f"encoded Chinese entry missing: {source_file}:{entry['key']}")
+            writer.writerow([entry['key'], encoded, '', 'x'])
+    return stream.getvalue().encode('latin-1')
+
+
 def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private/tmp/ck2-wide-hook.log')) -> dict:
     binary = (game_dir / GAME_BINARY).read_bytes()
     if hashlib.sha256(binary).hexdigest() != GAME_SHA256:
@@ -99,6 +122,7 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
     if len(grid) >= 2048:
         raise ValueError('probe exceeds screen buffer')
     files['localisation/core_ui_test.csv'] = (ROOT / 'mod/ck2_macos_chinese_test/localisation/core_ui_test.csv').read_bytes()
+    files['localisation/wide_ui_test.csv'] = build_wide_localisation()
     header = next(csv.reader(io.StringIO(files['localisation/core_ui_test.csv'].decode('latin-1')), delimiter=';'))
     stream = io.StringIO(newline='')
     writer = csv.writer(stream, delimiter=';', lineterminator='\n')

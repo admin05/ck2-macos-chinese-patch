@@ -1,0 +1,21 @@
+source_file	key	english	zh_hans
+text1.csv	SEARCH_REALM	Search Realm	搜索领地
+text1.csv	SEARCH_VASSALS	Search Vassals	搜索封臣
+text1.csv	YOUR_RELATION	Your $RELATION$	你的$RELATION$
+text1.csv	CHAR_DIPLOMACY	Diplomacy: §Y[GetDiplomacy]§W	外交：§Y[GetDiplomacy]§W
+text1.csv	CHAR_MARTIAL	Martial: §Y[GetMartial]§W	军事：§Y[GetMartial]§W
+text1.csv	CHAR_STEWARDSHIP	Stewardship: §Y[GetStewardship]§W	管理：§Y[GetStewardship]§W
+text1.csv	CHAR_INTRIGUE	Intrigue: §Y[GetIntrigue]§W	谋略：§Y[GetIntrigue]§W
+text1.csv	CHAR_LEARNING	Learning: §Y[GetLearning]§W	学识：§Y[GetLearning]§W
+text1.csv	DIPLOWINDOW_ACCEPT	Accept	接受
+text1.csv	DIPLOWINDOW_REJECT	Decline	拒绝
+text1.csv	ALL_COURTIERS	All Courtiers	所有宫廷成员
+text1.csv	ALL_VASSALS	All Vassals	所有封臣
+text1.csv	FE_DIPLOMACY	Diplomacy	外交
+text1.csv	FE_WARS	Wars	战争
+text3.csv	LEDGER_HEADER_VASSALS	Your Direct Vassals	你的直属封臣
+text3.csv	LEDGER_HEADER_ALL_VASSALS	All Vassals In Realm	领地内所有封臣
+text3.csv	LEDGER_HEADER_COURTIERS	Your Court	你的宫廷
+text3.csv	LEDGER_COUNCILLOR	Councilor	内阁成员
+text3.csv	LEDGER_COURTIER	Courtier	宫廷成员
+text3.csv	LEDGER_HEADER_REALM_LEVIES	Your Realm Levies	你的领地征召兵

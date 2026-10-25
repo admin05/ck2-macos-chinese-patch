@@ -68,6 +68,10 @@ class ExtendedRuntimeTests(unittest.TestCase):
             self.assertIn(b'text = "CK2_WIDE_PROBE_GRID"', gui)
             self.assertEqual(archive.read('localisation/core_ui_test.csv'),
                 (ROOT / 'mod/ck2_macos_chinese_test/localisation/core_ui_test.csv').read_bytes())
+            wide_rows = list(csv.reader(io.StringIO(
+                archive.read('localisation/wide_ui_test.csv').decode('latin-1')), delimiter=';'))
+            self.assertEqual(len(wide_rows) - 1, 20)
+            self.assertEqual(wide_rows[0], ['#CODE', 'ENGLISH', 'FRENCH', 'x'])
         self.assertGreater(self.manifest['glyph_ids'], 512)
 
     def test_wide_dyld_bootstrap_and_overlap(self):
