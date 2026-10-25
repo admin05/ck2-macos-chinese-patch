@@ -41,15 +41,15 @@ static void raw_token(unsigned char *out, uint16_t id, unsigned int mode) {
 
 static void check_six_sites(unsigned char *font, size_t f, unsigned char *image) {
     unsigned char stack[0x1000] = {0};
-    for (size_t g = 0; g < sizeof(RUNTIME_PROBE_IDS) / sizeof(RUNTIME_PROBE_IDS[0]); g++) {
-        unsigned char text[4]; raw_token(text, RUNTIME_PROBE_IDS[g], 0); text[3] = 0;
+    for (size_t g = 0; g < sizeof(RUNTIME_CORPUS_IDS) / sizeof(RUNTIME_CORPUS_IDS[0]); g++) {
+        unsigned char text[4]; raw_token(text, RUNTIME_CORPUS_IDS[g], 0); text[3] = 0;
         assert(ck2_extended_encode(text, 3) == 1);
         uintptr_t cstring[] = {5, 3, (uintptr_t)text};
         memcpy(stack + 0x1000 - 0x900, cstring, 24);
         memcpy(stack + 0x1000 - 0x8d8, cstring, 24);
         memcpy(image + 0x12b2520, text, 4);
         memcpy(image + 0x12b2d20, text, 4);
-        const CK2GameGlyph *expected = full_glyph((int)f, RUNTIME_PROBE_IDS[g]);
+        const CK2GameGlyph *expected = full_glyph((int)f, RUNTIME_CORPUS_IDS[g]);
         assert(expected != &empty_glyph && expected->xadvance > 0);
         for (size_t site = 0; site < 6; site++) {
             for (size_t index = 0; index < 3; index++) {
@@ -122,6 +122,20 @@ int main(void) {
         /* The original output vector stores signed 16-bit dimensions. */
         assert(size[0] == (int16_t)expected && size[1] == 37);
         check_six_sites(font, f, image);
+        /* Every translated CJK glyph also passes through the ORIGINAL width
+           and required-size loops in bounded rows, beyond the first 600. */
+        size_t corpus_count = sizeof(RUNTIME_CORPUS_IDS) / sizeof(RUNTIME_CORPUS_IDS[0]);
+        for (size_t g = 0; g < corpus_count; g += 20) {
+            size_t count = corpus_count - g < 20 ? corpus_count - g : 20;
+            int row_width = 0;
+            for (size_t c = 0; c < count; c++)
+                row_width += full_glyph((int)f, RUNTIME_CORPUS_IDS[g + c])->xadvance;
+            const unsigned char *tokens = RUNTIME_CORPUS_TOKENS + g * 3;
+            assert(width(font, (const char *)tokens, (int)(count * 3)) == row_width);
+            uintptr_t row[] = {(count * 3 + 1) | 1, count * 3, (uintptr_t)tokens};
+            required(font, row, row_width + 1, 0, border, size);
+            assert(size[0] == row_width && size[1] == 37);
+        }
         /* ASCII/color controls retain original behavior. */
         const char color[] = {'A', (char)0xa7, 'Y', 'B', 0};
         assert(width(font, color, 4) == width(font, "AB", 2));
@@ -156,6 +170,8 @@ int main(void) {
         memset(tail, 0x10, length);
         assert(!ck2_extended_encode(tail, length)); free(tail);
     }
-    puts("real CK2 width/required loops: 600 distinct CJK x six fonts; six lookup routes; bounds OK");
+    printf("real CK2 width/required loops: 600 distinct CJK x six fonts; "
+           "%zu corpus CJK x six fonts and lookup routes; bounds OK\n",
+           sizeof(RUNTIME_CORPUS_IDS) / sizeof(RUNTIME_CORPUS_IDS[0]));
     return 0;
 }

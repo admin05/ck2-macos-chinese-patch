@@ -12,11 +12,47 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from build_extended_runtime import build, GAME_BINARY
+from build_extended_runtime import (build, encode_legacy, reencode_localisation,
+                                    GAME_BINARY, LOCALISATION_META_BYTES, PROBE_COUNT)
 from ck2_localisation_encoding import iter_glyph_tokens
+from check_wide_probe import check, STARTUP
 
 GAME = Path(os.environ.get('CK2_GAME_DIR', str(Path.home() /
     'Library/Application Support/Steam/steamapps/common/Crusader Kings II')))
+
+
+class ProbeEncodingTests(unittest.TestCase):
+    def test_cjk_tokens_survive_localisation_syntax(self):
+        # The old encoder emitted $, backslashes, brackets and color controls
+        # inside glyph payloads, where localisation can consume them before
+        # the render hooks run.
+        for glyph in range(0x4e00, 0xa000):
+            token = encode_legacy(glyph)
+            self.assertFalse(LOCALISATION_META_BYTES.intersection(token))
+            self.assertFalse(set(b'$[\\]\xa7').intersection(token))
+            self.assertEqual(list(iter_glyph_tokens(token)), [(0, glyph)])
+
+    def test_reencoding_preserves_variables_colors_and_text(self):
+        unsafe = bytes((0x10, 0x80, 0x50, 0x10, 0xbd, 0x54))
+        prefix = b'ASCII $NAME$ [Root.GetName] \xa7Y'
+        suffix = b'\xa7!\\nEnd'
+        data = b'#CODE;ENGLISH;FRENCH;x\nKEY;' + prefix + unsafe + suffix + b';;x\n'
+        value = list(csv.reader(io.StringIO(reencode_localisation(data).decode('latin-1')),
+                                delimiter=';'))[1][1].encode('latin-1')
+        self.assertEqual(value, prefix + encode_legacy(0x5080) + encode_legacy(0x54bd) + suffix)
+
+    def test_probe_log_requires_complete_current_page(self):
+        rows = [{'row': 1, 'decoded': 20, 'bytes': 64, 'hash': '12345678'},
+                {'row': 2, 'decoded': 20, 'bytes': 64, 'hash': 'abcdef12'}]
+        manifest = {'probe_expectations': rows}
+        first = 'wide probe row=01 decoded=20 bytes=64 hash=12345678\n'
+        second = 'wide probe row=02 decoded=20 bytes=64 hash=abcdef12\n'
+        self.assertEqual(check(STARTUP + first + second, manifest), [])
+        self.assertIn('row 02: missing', check(STARTUP + first, manifest))
+        self.assertTrue(check(STARTUP + first + second.replace('abcdef12', '00000000'), manifest))
+        self.assertTrue(check(STARTUP + first + second.replace('decoded=20', 'decoded=18'), manifest))
+        self.assertTrue(check(STARTUP + first + second + STARTUP + first, manifest))
+        self.assertTrue(check(first + second, manifest))
 
 
 @unittest.skipUnless(sys.platform == 'darwin' and (GAME / GAME_BINARY).is_file(),
@@ -55,24 +91,83 @@ class ExtendedRuntimeTests(unittest.TestCase):
                 ids = set(map(int, re.findall(r'^char id=(\d+)', text, re.M)))
                 self.assertTrue(ids and max(ids) < 256)
                 self.assertIn(32, ids)
-                count = int(re.search(r'^chars count=(\d+)', text, re.M)[1])
-                self.assertEqual(count, len(ids))
+                self.assertNotRegex(text, r'(?m)^(?:chars|kernings|page) ')
+                lines = text.splitlines()
+                self.assertTrue(lines[0].startswith('info '))
+                self.assertTrue(lines[1].startswith('common '))
+                self.assertTrue(all(line.startswith('char id=') for line in lines[2:]))
+                if 'decorative' not in name:
+                    self.assertTrue(set(range(32, 127)).issubset(ids))
+            coverage = self.manifest['coverage']
+            common = set(self.manifest['corpus_ids'])
+            excluded = set(coverage['unprobeable_cjk'])
+            self.assertFalse(common & excluded)
+            self.assertEqual(len(common | excluded), coverage['corpus_cjk_total'])
+            missing = [set(ids) for ids in coverage['missing_cjk_by_font'].values()]
+            self.assertEqual(set.union(*missing), excluded)
+            self.assertEqual(set.intersection(*missing), set(coverage['missing_from_all_fonts']))
+            self.assertEqual(coverage['common_cjk_count'], len(common))
             rows = list(csv.reader(io.StringIO(archive.read('localisation/ck2_wide_probe.csv').decode('latin-1')), delimiter=';'))
-            grid = next(row[1].encode('latin-1') for row in rows if row[0] == 'CK2_WIDE_PROBE_GRID')
-            ids = [g for _, g in iter_glyph_tokens(grid)]
+            probe_rows = [row for row in rows if row[0].startswith('CK2_WIDE_PROBE_ROW_')]
+            self.assertEqual(len(probe_rows), 30)
+            ids = []
+            for number, row in enumerate(probe_rows, 1):
+                self.assertEqual(row[0], f'CK2_WIDE_PROBE_ROW_{number:02}')
+                value = row[1].encode('latin-1')
+                self.assertTrue(value.startswith(f'{number:02}: '.encode('ascii')))
+                row_ids = [g for _, g in iter_glyph_tokens(value)]
+                self.assertEqual(len(row_ids), 20)
+                self.assertFalse(LOCALISATION_META_BYTES.intersection(value))
+                self.assertLess(len(value), 128)
+                ids.extend(row_ids)
             self.assertEqual(len(ids), 600)
             self.assertEqual(len(set(ids)), 600)
-            self.assertLess(len(grid), 2048)
-            self.assertEqual(grid.count(b'\\n'), 29)
+            self.assertEqual(ids, self.manifest['probe_ids'])
             gui = archive.read('interface/frontend.gui')
-            self.assertIn(b'text = "CK2_WIDE_PROBE_GRID"', gui)
-            self.assertEqual(archive.read('localisation/core_ui_test.csv'),
-                (ROOT / 'mod/ck2_macos_chinese_test/localisation/core_ui_test.csv').read_bytes())
+            self.assertNotIn(b'CK2_WIDE_PROBE_GRID', gui)
+            gui_rows = re.findall(rb'text = "(CK2_WIDE_PROBE_ROW_\d+)"', gui)
+            self.assertEqual(gui_rows, [row[0].encode('ascii') for row in probe_rows])
+            self.assertEqual(archive.read('localisation/core_ui_test.csv'), reencode_localisation(
+                (ROOT / 'mod/ck2_macos_chinese_test/localisation/core_ui_test.csv').read_bytes()))
             wide_rows = list(csv.reader(io.StringIO(
                 archive.read('localisation/wide_ui_test.csv').decode('latin-1')), delimiter=';'))
             self.assertEqual(len(wide_rows) - 1, 20)
             self.assertEqual(wide_rows[0], ['#CODE', 'ENGLISH', 'FRENCH', 'x'])
         self.assertGreater(self.manifest['glyph_ids'], 512)
+
+    def test_real_localisation_format_parser(self):
+        binary = self.output / 'test-format'
+        subprocess.run([
+            'clang', '-arch', 'x86_64', '-O2', '-g', '-Wall', '-Wextra', '-Werror',
+            '-fsanitize=address,undefined', '-I', str(self.output),
+            str(ROOT / 'tests/native_localisation_format_test.c'), '-o', str(binary),
+        ], check=True)
+        result = subprocess.run([str(binary)], capture_output=True, text=True, timeout=45)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"{self.manifest['corpus_cjk_count']} CJK tokens unchanged", result.stdout)
+        self.assertIn('unsafe 80/BD rejected', result.stdout)
+
+    def test_all_corpus_pages_are_disjoint_and_complete(self):
+        ids = []
+        for page in range(1, self.manifest['probe_pages'] + 1):
+            manifest = build(GAME, self.output / f'page-{page}', self.log, page)
+            expected = manifest['corpus_ids'][(page - 1) * PROBE_COUNT:page * PROBE_COUNT]
+            self.assertEqual(manifest['probe_ids'], expected)
+            with zipfile.ZipFile(self.output / f'page-{page}/ck2_chinese_wide_experiment.zip') as archive:
+                rows = list(csv.reader(io.StringIO(archive.read('localisation/ck2_wide_probe.csv').decode('latin-1')),
+                                       delimiter=';'))
+                actual = [g for row in rows[2:] for _, g in iter_glyph_tokens(row[1].encode('latin-1'))]
+                self.assertEqual(actual, expected)
+                gui_rows = re.findall(rb'text = "CK2_WIDE_PROBE_ROW_\d+"', archive.read('interface/frontend.gui'))
+                self.assertEqual(len(gui_rows), (len(expected) + 19) // 20)
+            ids.extend(manifest['probe_ids'])
+        self.assertEqual(ids, self.manifest['corpus_ids'])
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertGreater(len(ids), 4000)
+        with self.assertRaises(ValueError):
+            build(GAME, self.output, self.log, 0)
+        with self.assertRaises(ValueError):
+            build(GAME, self.output, self.log, self.manifest['probe_pages'] + 1)
 
     def test_wide_dyld_bootstrap_and_overlap(self):
         # Existing bootstrap fixtures verify interposition using this basename.

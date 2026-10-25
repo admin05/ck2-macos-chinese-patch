@@ -44,6 +44,10 @@ static unsigned int texture_sample_count;
 static unsigned int texture_decode_count;
 static uintptr_t target_memcpy_return;
 static uintptr_t target_texture_copy_return;
+#ifdef CK2_EXPERIMENTAL_WIDE
+static unsigned int probe_rows_seen;
+static unsigned int wide_decode_samples;
+#endif
 
 static char *hooked_strncpy(char *destination, const char *source, size_t size);
 static void *hooked_memcpy(void *destination, const void *source, size_t size)
@@ -284,8 +288,34 @@ static char *process_screen_copy(char *destination, const char *source, size_t s
        No temporary terminator is written past a full 2048-byte input. */
     size_t source_length = strnlen(source, size);
     char *result = call_original_strncpy(destination, source, size);
+#ifdef CK2_EXPERIMENTAL_WIDE
+    uint32_t content_hash = 0x811c9dc5;
+    for (size_t i = 0; i < source_length; i++) {
+        content_hash ^= (unsigned char)destination[i];
+        content_hash *= 0x01000193;
+    }
+#endif
     unsigned int converted_count = convert_glyphs((unsigned char *)destination, source_length);
+#ifdef CK2_EXPERIMENTAL_WIDE
+    /* Log each numbered probe once, including damaged rows with zero tokens.
+       The previous per-frame messages hid row identity and grew without bound. */
+    if (source_length >= 4 && source[0] >= '0' && source[0] <= '9' &&
+        source[1] >= '0' && source[1] <= '9' && source[2] == ':' && source[3] == ' ') {
+        unsigned int row = (unsigned int)(source[0] - '0') * 10 + (unsigned int)(source[1] - '0');
+        if (row >= 1 && row <= 30) {
+            unsigned int mask = 1u << (row - 1);
+            if (!(__sync_fetch_and_or(&probe_rows_seen, mask) & mask)) {
+                char message[128];
+                snprintf(message, sizeof(message), "wide probe row=%02u decoded=%u bytes=%zu hash=%08x",
+                         row, converted_count, source_length, content_hash);
+                log_message(message);
+            }
+        }
+    }
+    if (converted_count != 0 && __sync_fetch_and_add(&wide_decode_samples, 1) < 64) {
+#else
     if (converted_count != 0) {
+#endif
         char message[128];
         snprintf(message, sizeof(message), "decoded %u glyph tokens, input %zu bytes",
                  converted_count, source_length);
