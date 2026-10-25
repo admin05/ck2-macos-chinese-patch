@@ -8,6 +8,28 @@
 
 下一阶段已加入正常游戏界面测试模式：共 415 条译文，本轮新增 310 条，覆盖人物筛选与状态、宫廷/内阁、地产和外交操作，包含动态文本与较长提示。使用的 566 个汉字均来自已验证字集，编码和原始字宽/尺寸检查通过；实际控件、姓名数值替换及版面仍需进游戏确认。此模式使用正常主菜单布局。启动与复测步骤见 [游戏界面汉化测试](docs/gameplay-ui-test.md)。
 
+游戏界面测试包、对应 x86_64 dylib、manifest 和字体覆盖报告已保存在 Git 跟踪的 `native/prebuilt/gameplay-ui-test/`，新电脑可以直接运行，不必在新电脑从源码编译。`scripts/install_test_mod.sh --wide-experiment --update` 和 Steam wrapper 会在没有本机 build 目录时回退到这个预编译包。
+
+**新电脑直接安装**
+
+1. 在 macOS 克隆此私有仓库。仓库包含当前开发使用的第三方中文字体资源；不要把仓库改为公开。
+2. 安装 Steam 版 CK2 3.3.5.1。游戏可执行文件必须与已验证版本一致，SHA-256 为 `d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f`。本包的 dylib 为 Intel `x86_64`；Apple 芯片 Mac 需通过 Rosetta 2 运行 Intel 版 CK2。
+3. 在仓库根目录确认预编译文件：`shasum -a 256 -c native/prebuilt/gameplay-ui-test/SHA256SUMS`，然后安装 mod：
+
+   ```sh
+   ./scripts/install_test_mod.sh --wide-experiment --update
+   ```
+
+4. 在 Steam 的 CK2 → 属性 → 通用 → 启动选项中，填入下面一行；把仓库路径换成新电脑上的实际克隆路径：
+
+   ```text
+   "/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" %command%
+   ```
+
+5. 从 Steam 启动 CK2，在启动器中只启用 **CK2 Chinese Gameplay UI Test (415)**。
+
+这套预编译包针对上述 CK2 二进制和调用签名。构建时要求游戏 SHA-256 完全匹配；运行时还会核对主程序 UUID 和目标指令签名。不同版本可以安装 mod 文件，但 hook 会拒绝修改未支持的游戏进程并在 `/private/tmp/ck2-wide-hook.log` 记录禁用原因。需要支持新版本时，再在源码机更新偏移并重新构建、验证。当前 415 条译文仍待游戏内复测通过后再作为正式汉化发布。第三方资源许可说明见 `third_party/ck2-chinese/README.md`。
+
 ## 目标
 
 - 让中文文本能在 CK2 的界面、提示框和地图等位置正确显示。

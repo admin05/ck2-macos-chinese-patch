@@ -36,6 +36,29 @@
 
 ## 构建与验证
 
+### 新电脑免编译安装
+
+当前已验证环境生成的预编译候选包位于 `native/prebuilt/gameplay-ui-test/`，包含 mod ZIP、描述文件、x86_64 hook、manifest 和覆盖报告。新电脑 clone 仓库后，校验并安装：
+
+```sh
+shasum -a 256 -c native/prebuilt/gameplay-ui-test/SHA256SUMS
+./scripts/install_test_mod.sh --wide-experiment --update
+```
+
+Steam 启动项：
+
+```text
+"/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" %command%
+```
+
+替换成仓库的真实路径。启动器只选择 **CK2 Chinese Gameplay UI Test (415)**。必须安装与包内 SHA-256 `d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f` 完全相同的 CK2 3.3.5.1 可执行文件。dylib 为 x86_64，Apple 芯片电脑需使用 Rosetta 2。
+
+wrapper 和安装器会先使用本机 `native/build/extended-runtime`，当它不存在时自动使用跟踪的预编译目录。源码构建要求 CK2 SHA-256 匹配；游戏运行时 hook 还会核对 UUID 和目标指令签名。其他版本可能仍打开游戏，但 hook 会拒绝修改未支持的进程，并在 `/private/tmp/ck2-wide-hook.log` 记录原因。
+
+此目录中的预编译文件包含由仓库第三方中文补丁提供的字体资源，仓库须保持私有。预编译包目前是待实机审核的候选，不代表 415 条译文已完成画面验收。
+
+### 本机从源码构建
+
 ```sh
 PYTHONPYCACHEPREFIX=/private/tmp/ck2-pycache python3 scripts/build_extended_runtime.py \
   --game-dir "$HOME/Library/Application Support/Steam/steamapps/common/Crusader Kings II" \

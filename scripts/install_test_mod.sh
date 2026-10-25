@@ -70,7 +70,14 @@ if [[ "$WIDE_EXPERIMENT" == 1 ]]; then
     printf 'Choose either --wide-experiment or --native-only.\n' >&2
     exit 1
   fi
-  WIDE_BUILD=${CK2_WIDE_BUILD_DIR:-"$ROOT/native/build/extended-runtime"}
+  if [[ -n ${CK2_WIDE_BUILD_DIR:-} ]]; then
+    WIDE_BUILD=$CK2_WIDE_BUILD_DIR
+  elif [[ -f "$ROOT/native/build/extended-runtime/ck2_chinese_wide_experiment.zip" && \
+          -f "$ROOT/native/build/extended-runtime/ck2_chinese_wide_experiment.mod" ]]; then
+    WIDE_BUILD="$ROOT/native/build/extended-runtime"
+  else
+    WIDE_BUILD="$ROOT/native/prebuilt/gameplay-ui-test"
+  fi
   check_generated_file "$WIDE_BUILD/ck2_chinese_wide_experiment.zip" "$MODS_DIR/ck2_chinese_wide_experiment.zip"
   check_generated_file "$WIDE_BUILD/ck2_chinese_wide_experiment.mod" "$MODS_DIR/ck2_chinese_wide_experiment.mod"
   /bin/mkdir -p "$MODS_DIR"

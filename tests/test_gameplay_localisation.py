@@ -3,6 +3,7 @@ import csv
 import io
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -123,6 +124,36 @@ class GameplayProfileTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.count('gameplay layout:'), 4)
         self.assertIn(f"{self.manifest['translation_report']['entries']} samples", result.stdout)
+
+    def test_prebuilt_bundle_installs_without_compilation(self):
+        bundle = ROOT / 'native/prebuilt/gameplay-ui-test'
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                ['bash', str(ROOT / 'scripts/install_test_mod.sh'), '--wide-experiment', '--update', directory],
+                capture_output=True, text=True,
+                env={**os.environ, 'CK2_WIDE_BUILD_DIR': str(bundle)})
+            self.assertEqual(result.returncode, 0, result.stderr)
+            target = Path(directory) / 'mod'
+            for name in ['ck2_chinese_wide_experiment.zip', 'ck2_chinese_wide_experiment.mod']:
+                self.assertEqual((target / name).read_bytes(), (bundle / name).read_bytes())
+            self.assertTrue((bundle / 'libck2_extended_hook.dylib').is_file())
+
+    def test_clean_checkout_defaults_to_tracked_prebuilt_bundle(self):
+        bundle = ROOT / 'native/prebuilt/gameplay-ui-test'
+        with tempfile.TemporaryDirectory() as directory:
+            checkout = Path(directory) / 'checkout'
+            (checkout / 'scripts').mkdir(parents=True)
+            (checkout / 'native/prebuilt').mkdir(parents=True)
+            shutil.copy2(ROOT / 'scripts/install_test_mod.sh', checkout / 'scripts/install_test_mod.sh')
+            shutil.copytree(bundle, checkout / 'native/prebuilt/gameplay-ui-test')
+            user_data = Path(directory) / 'user-data'
+            result = subprocess.run(
+                ['bash', str(checkout / 'scripts/install_test_mod.sh'), '--wide-experiment', '--update', str(user_data)],
+                capture_output=True, text=True, env=os.environ.copy())
+            self.assertEqual(result.returncode, 0, result.stderr)
+            for name in ['ck2_chinese_wide_experiment.zip', 'ck2_chinese_wide_experiment.mod']:
+                self.assertEqual((user_data / 'mod' / name).read_bytes(),
+                                 (bundle / name).read_bytes())
 
 
 if __name__ == '__main__':

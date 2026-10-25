@@ -3,10 +3,13 @@ set -euo pipefail
 
 ROOT=$(cd "$(/usr/bin/dirname "$0")/.." && pwd)
 HOOK="$ROOT/native/build/extended-runtime/libck2_extended_hook.dylib"
+if [[ ! -f "$HOOK" ]]; then
+  HOOK="$ROOT/native/prebuilt/gameplay-ui-test/libck2_extended_hook.dylib"
+fi
 APP_BUNDLE=${1:?Steam must pass the CK2 app bundle as the first argument}
 
 if [[ ! -f "$HOOK" || ! -d "$APP_BUNDLE" ]]; then
-  printf 'Wide experiment library or app bundle is missing. Build the experiment first.\n' >&2
+  printf 'Wide experiment library or app bundle is missing.\n' >&2
   exit 1
 fi
 DYLD_LIBRARIES="$HOOK"
