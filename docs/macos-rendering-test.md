@@ -134,3 +134,13 @@ v4 对向高地址移动的重叠区域从尾部逐字节复制，其余路径�
 渲染到屏幕的解码改为先执行原有有界复制，再原地转换已复制字节，避免旧临时缓冲区在满 2048 字节输入尾部写终止符越界。ASan/UBSan 检查新增完整/截断 token、无 NUL 的 2048 字节缓冲区和尾部哨兵；同时保留 dyld 引导、memcpy/memmove 重叠复制和文件列表释放测试。新增无前缀与可选前缀 CSV、颜色控制码保持、TSV 与全部实际译文一致性检查，共七项测试通过。
 
 本机 49 词条成功基线在修改前已保存至 `native/build/verified-settings-49/`，包含动态库、zip、CSV、映射头。新配套 zip 已安装，动态库标记为 `v5 clean Chinese`。下一轮从 Steam 启动，保持同一 mod 与启动参数，确认主菜单不再出现 `T-`，并在游戏内按 Escape 检查保存、快速保存、返回游戏等按钮及短提示。本轮自动检查通过，新增游戏内画面尚未由用户实测。
+
+## 2026-10-25 16 位字形扩容原型
+
+只读反汇编确认，CBitmapFont::ParseFontFile 会把字体记录按 char id 写入对象内部的 256 项指针表；RenderToScreen、RenderToTexture、GetWidthOfString 和 GetActualRequiredSize 均从输入中取一个无符号字节，再用 table[byte] 查字形。因此，当前 123 个可映射位置是游戏寻址路径的限制，而不是 BMFont 文件只能保存 123 个字形。
+
+全量社区包审计结果：约 83,547 条含 glyph token 的记录，4,174 个不同字形；普通 16 号字体包含 7,368 条字形记录，除少量缺字外足以覆盖主要汉化字集。审计脚本为 scripts/audit_extended_glyphs.py，仅读取归档和字体，不改游戏。
+
+已建立独立 16 位原型 native/extended/ck2_wide_text.c：字形 ID 使用完整 uint16_t，按升序二分查找；布局使用原始 x/y、offset、advance、lineHeight；支持四种 CK2 token、颜色控制、显式换行、CJK 宽度换行、测量模式、缺字和溢出报告。scripts/build_extended_glyph_prototype.py 从真实字体和真实本地化记录生成 7,368 字形 fixture，并选出 512 个实际汉字作为扩容探针。tests/native_wide_text_test.c 在 ASan/UBSan 下验证 512 个不同 CJK 字符、全 BMP ID 查找、四种 token、颜色、换行、截断 token、缺字、未解析变量、输出容量和随机输入；测试结果通过。
+
+原型输出是独立动态库和数据 fixture，不通过 DYLD_INSERT_LIBRARIES 注入 CK2，也不改变当前可运行补丁。下一步应针对同一 SHA-256 的 CK2 3.3.5.1，先在宽度函数和屏幕绘制函数中验证扩展字形表，再接入纹理绘制和所需尺寸计算；任何一个路径仍按单字节索引时，都不能加载完整汉化。
