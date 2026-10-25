@@ -14,20 +14,23 @@ def check(log: str, manifest: dict) -> list[str]:
         return ['no wide game session found']
     session = log.rsplit(STARTUP, 1)[1]
     actual = {}
-    for row, decoded, length, digest in re.findall(
-            r'wide probe row=(\d+) decoded=(\d+) bytes=(\d+) hash=([0-9a-f]{8})', session):
-        actual[int(row)] = {'row': int(row), 'decoded': int(decoded),
-                            'bytes': int(length), 'hash': digest}
+    for group, row, decoded, length, digest in re.findall(
+            r'wide probe (?:group=(\d+) )?row=(\d+) decoded=(\d+) bytes=(\d+) hash=([0-9a-f]{8})', session):
+        actual[(int(group or 1), int(row))] = {'row': int(row), 'decoded': int(decoded),
+                                               'bytes': int(length), 'hash': digest}
     errors = []
     for expected in manifest['probe_expectations']:
-        row = expected['row']
-        if row not in actual:
-            errors.append(f'row {row:02}: missing')
-        elif actual[row] != expected:
-            errors.append(f'row {row:02}: expected {expected}, received {actual[row]}')
-    expected_rows = {row['row'] for row in manifest['probe_expectations']}
-    for row in sorted(actual.keys() - expected_rows):
-        errors.append(f'row {row:02}: unexpected (wrong probe page or stale build)')
+        group, row = expected.get('group', 1), expected['row']
+        key = (group, row)
+        fields = {k: v for k, v in expected.items() if k != 'group'}
+        label = f'group {group} row {row:02}' if 'group' in expected else f'row {row:02}'
+        if key not in actual:
+            errors.append(f'{label}: missing')
+        elif actual[key] != fields:
+            errors.append(f'{label}: expected {fields}, received {actual[key]}')
+    expected_rows = {(row.get('group', 1), row['row']) for row in manifest['probe_expectations']}
+    for group, row in sorted(actual.keys() - expected_rows):
+        errors.append(f'group {group} row {row:02}: unexpected (wrong probe selection or stale build)')
     return errors
 
 
@@ -43,7 +46,7 @@ def main() -> int:
         print('\n'.join(errors))
         return 1
     print(f"Probe transport OK: {len(manifest['probe_ids'])} glyphs, "
-          f"{manifest['probe_rows']} rows, page {manifest['probe_page']}/{manifest['probe_pages']}.")
+          f"{manifest['probe_rows']} rows, {len(manifest['probe_groups'])} groups.")
     print('This verifies input bytes and decoding; check the game image for drawing/layout errors.')
     return 0
 

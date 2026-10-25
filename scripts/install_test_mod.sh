@@ -76,7 +76,7 @@ if [[ "$WIDE_EXPERIMENT" == 1 ]]; then
   /bin/mkdir -p "$MODS_DIR"
   install_generated_file "$WIDE_BUILD/ck2_chinese_wide_experiment.zip" "$MODS_DIR/ck2_chinese_wide_experiment.zip"
   install_generated_file "$WIDE_BUILD/ck2_chinese_wide_experiment.mod" "$MODS_DIR/ck2_chinese_wide_experiment.mod"
-  printf 'Installed independent 600-glyph experiment in %s\n' "$MODS_DIR"
+  printf 'Installed independent wide-glyph experiment in %s\n' "$MODS_DIR"
   exit 0
 fi
 

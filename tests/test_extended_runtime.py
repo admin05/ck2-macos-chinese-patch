@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -13,7 +14,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build_extended_runtime import (build, encode_legacy, reencode_localisation,
-                                    GAME_BINARY, LOCALISATION_META_BYTES, PROBE_COUNT)
+                                    GAME_BINARY, LOCALISATION_META_BYTES, PROBE_COUNT,
+                                    PROBE_PANEL_WIDTH, PROBE_PANEL_HEIGHT, ARCHIVE, parse_font)
 from ck2_localisation_encoding import iter_glyph_tokens
 from check_wide_probe import check, STARTUP
 
@@ -29,7 +31,7 @@ class ProbeEncodingTests(unittest.TestCase):
         for glyph in range(0x4e00, 0xa000):
             token = encode_legacy(glyph)
             self.assertFalse(LOCALISATION_META_BYTES.intersection(token))
-            self.assertFalse(set(b'$[\\]\xa7').intersection(token))
+            self.assertFalse(set(b'$[\\]~\xa7').intersection(token))
             self.assertEqual(list(iter_glyph_tokens(token)), [(0, glyph)])
 
     def test_reencoding_preserves_variables_colors_and_text(self):
@@ -81,7 +83,7 @@ class ExtendedRuntimeTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('600 distinct CJK x six fonts', result.stdout)
 
-    def test_archive_uses_safe_parser_ids_and_600_unique_glyphs(self):
+    def test_archive_uses_safe_parser_ids_and_all_corpus_glyphs(self):
         with zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as archive:
             fonts = [name for name in archive.namelist() if name.endswith('.fnt')]
             self.assertEqual(len(fonts), 6)
@@ -108,24 +110,25 @@ class ExtendedRuntimeTests(unittest.TestCase):
             self.assertEqual(set.intersection(*missing), set(coverage['missing_from_all_fonts']))
             self.assertEqual(coverage['common_cjk_count'], len(common))
             rows = list(csv.reader(io.StringIO(archive.read('localisation/ck2_wide_probe.csv').decode('latin-1')), delimiter=';'))
-            probe_rows = [row for row in rows if row[0].startswith('CK2_WIDE_PROBE_ROW_')]
-            self.assertEqual(len(probe_rows), 30)
+            probe_rows = [row for row in rows if re.fullmatch(r'CK2_WIDE_PROBE_G\d+_ROW_\d+', row[0])]
+            self.assertEqual(len(probe_rows), 205)
             ids = []
-            for number, row in enumerate(probe_rows, 1):
-                self.assertEqual(row[0], f'CK2_WIDE_PROBE_ROW_{number:02}')
+            for row in probe_rows:
+                group, number = map(int, re.fullmatch(r'CK2_WIDE_PROBE_G(\d+)_ROW_(\d+)', row[0]).groups())
                 value = row[1].encode('latin-1')
-                self.assertTrue(value.startswith(f'{number:02}: '.encode('ascii')))
+                self.assertTrue(value.startswith(f'{group}.{number:02}: '.encode('ascii')))
                 row_ids = [g for _, g in iter_glyph_tokens(value)]
-                self.assertEqual(len(row_ids), 20)
+                self.assertEqual(len(row_ids), 4 if (group, number) == (7, 25) else 20)
                 self.assertFalse(LOCALISATION_META_BYTES.intersection(value))
                 self.assertLess(len(value), 128)
                 ids.extend(row_ids)
-            self.assertEqual(len(ids), 600)
-            self.assertEqual(len(set(ids)), 600)
+            self.assertEqual(len(ids), self.manifest['corpus_cjk_count'])
+            self.assertEqual(len(set(ids)), len(ids))
             self.assertEqual(ids, self.manifest['probe_ids'])
+            self.assertEqual(ids, self.manifest['corpus_ids'])
             gui = archive.read('interface/frontend.gui')
             self.assertNotIn(b'CK2_WIDE_PROBE_GRID', gui)
-            gui_rows = re.findall(rb'text = "(CK2_WIDE_PROBE_ROW_\d+)"', gui)
+            gui_rows = re.findall(rb'text = "(CK2_WIDE_PROBE_G\d+_ROW_\d+)"', gui)
             self.assertEqual(gui_rows, [row[0].encode('ascii') for row in probe_rows])
             self.assertEqual(archive.read('localisation/core_ui_test.csv'), reencode_localisation(
                 (ROOT / 'mod/ck2_macos_chinese_test/localisation/core_ui_test.csv').read_bytes()))
@@ -134,6 +137,48 @@ class ExtendedRuntimeTests(unittest.TestCase):
             self.assertEqual(len(wide_rows) - 1, 20)
             self.assertEqual(wide_rows[0], ['#CODE', 'ENGLISH', 'FRENCH', 'x'])
         self.assertGreater(self.manifest['glyph_ids'], 512)
+
+    def test_all_groups_fit_viewport_and_keep_menu_clear(self):
+        self.assertEqual(self.manifest['probe_layout'], 'all')
+        self.assertEqual(len(self.manifest['probe_groups']), 7)
+        viewport = self.manifest['probe_viewport']
+        rectangles = []
+        for group in self.manifest['probe_groups']:
+            x, y = group['x'], group['y']
+            self.assertGreaterEqual(x, 0)
+            self.assertGreaterEqual(y, 0)
+            self.assertLessEqual(x + PROBE_PANEL_WIDTH, viewport['width'])
+            self.assertLessEqual(y + PROBE_PANEL_HEIGHT, viewport['height'])
+            self.assertTrue(x + PROBE_PANEL_WIDTH <= 735 or x >= 1185)
+            rectangle = (x, y, x + PROBE_PANEL_WIDTH, y + PROBE_PANEL_HEIGHT)
+            for left, top, right, bottom in rectangles:
+                self.assertTrue(rectangle[2] <= left or x >= right or rectangle[3] <= top or y >= bottom)
+            rectangles.append(rectangle)
+        with zipfile.ZipFile(ARCHIVE) as source:
+            _, metrics = parse_font(source.read('gfx/fonts/zh-hans-14.fnt'))
+        metrics = {g['id']: g for g in metrics}
+        with zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as archive:
+            background = archive.read('gfx/interface/ck2_wide_probe_background.tga')
+            self.assertEqual(struct.unpack_from('<HH', background, 12), (PROBE_PANEL_WIDTH, PROBE_PANEL_HEIGHT))
+            self.assertEqual(len(background), 18 + PROBE_PANEL_WIDTH * PROBE_PANEL_HEIGHT * 4)
+            gui = archive.read('interface/frontend.gui').decode('latin-1')
+            rows = list(csv.reader(io.StringIO(archive.read('localisation/ck2_wide_probe.csv').decode('latin-1')), delimiter=';'))
+            for key, value, *_ in rows:
+                match = re.fullmatch(r'CK2_WIDE_PROBE_G(\d+)_ROW_(\d+)', key)
+                if not match:
+                    continue
+                group_number, row_number = map(int, match.groups())
+                group = self.manifest['probe_groups'][group_number - 1]
+                pos = gui.index(f'text = "{key}"')
+                block = gui[gui.rfind('instantTextBoxType', 0, pos):gui.index('}', pos) + 1]
+                x, y = map(int, re.search(r'position = \{ x = (\d+) y = (\d+) \}', block).groups())
+                self.assertEqual(x, group['x'] + 8)
+                self.assertLessEqual(y + 15, group['y'] + PROBE_PANEL_HEIGHT)
+                width = sum(metrics[ord(c)]['xadvance'] for c in f'{group_number}.{row_number:02}: ')
+                glyphs = [g for _, g in iter_glyph_tokens(value.encode('latin-1'))]
+                width += sum(metrics[g]['xadvance'] for g in glyphs)
+                self.assertLessEqual(width, PROBE_PANEL_WIDTH - 16)
+                self.assertLessEqual(max(metrics[g]['height'] + metrics[g]['yoffset'] for g in glyphs), 15)
 
     def test_real_localisation_format_parser(self):
         binary = self.output / 'test-format'
@@ -147,6 +192,27 @@ class ExtendedRuntimeTests(unittest.TestCase):
         self.assertIn(f"{self.manifest['corpus_cjk_count']} CJK tokens unchanged", result.stdout)
         self.assertIn('unsafe 80/BD rejected', result.stdout)
 
+    def test_seven_group_copy_logging_and_transport_checker(self):
+        binary = self.output / 'test-probe-log'
+        log = self.output / 'probe-copy.log'
+        subprocess.run([
+            'clang', '-arch', 'x86_64', '-O2', '-g', '-Wall', '-Wextra', '-Werror',
+            '-fsanitize=address,undefined', '-fno-omit-frame-pointer',
+            '-fno-optimize-sibling-calls', '-fno-builtin-memcpy',
+            f'-DCK2_HOOK_LOG_PATH="{log}"', '-I', str(self.output),
+            str(ROOT / 'tests/native_wide_probe_log_test.c'),
+            str(ROOT / 'native/extended/ck2_extended_bridge.S'), '-o', str(binary),
+        ], check=True)
+        result = subprocess.run([str(binary)], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(check(log.read_text(), self.manifest), [])
+        self.assertEqual(len(re.findall(r'wide probe group=', log.read_text())), 205)
+        result = subprocess.run([str(binary), '--truncate'], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        errors = check(log.read_text(), self.manifest)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('group 1 row 04:', errors[0])
+
     def test_all_corpus_pages_are_disjoint_and_complete(self):
         ids = []
         for page in range(1, self.manifest['probe_pages'] + 1):
@@ -156,9 +222,10 @@ class ExtendedRuntimeTests(unittest.TestCase):
             with zipfile.ZipFile(self.output / f'page-{page}/ck2_chinese_wide_experiment.zip') as archive:
                 rows = list(csv.reader(io.StringIO(archive.read('localisation/ck2_wide_probe.csv').decode('latin-1')),
                                        delimiter=';'))
-                actual = [g for row in rows[2:] for _, g in iter_glyph_tokens(row[1].encode('latin-1'))]
+                actual = [g for row in rows if '_ROW_' in row[0]
+                          for _, g in iter_glyph_tokens(row[1].encode('latin-1'))]
                 self.assertEqual(actual, expected)
-                gui_rows = re.findall(rb'text = "CK2_WIDE_PROBE_ROW_\d+"', archive.read('interface/frontend.gui'))
+                gui_rows = re.findall(rb'text = "CK2_WIDE_PROBE_G\d+_ROW_\d+"', archive.read('interface/frontend.gui'))
                 self.assertEqual(len(gui_rows), (len(expected) + 19) // 20)
             ids.extend(manifest['probe_ids'])
         self.assertEqual(ids, self.manifest['corpus_ids'])

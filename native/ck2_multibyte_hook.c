@@ -45,7 +45,7 @@ static unsigned int texture_decode_count;
 static uintptr_t target_memcpy_return;
 static uintptr_t target_texture_copy_return;
 #ifdef CK2_EXPERIMENTAL_WIDE
-static unsigned int probe_rows_seen;
+static unsigned int probe_rows_seen[7];
 static unsigned int wide_decode_samples;
 #endif
 
@@ -299,15 +299,17 @@ static char *process_screen_copy(char *destination, const char *source, size_t s
 #ifdef CK2_EXPERIMENTAL_WIDE
     /* Log each numbered probe once, including damaged rows with zero tokens.
        The previous per-frame messages hid row identity and grew without bound. */
-    if (source_length >= 4 && source[0] >= '0' && source[0] <= '9' &&
-        source[1] >= '0' && source[1] <= '9' && source[2] == ':' && source[3] == ' ') {
-        unsigned int row = (unsigned int)(source[0] - '0') * 10 + (unsigned int)(source[1] - '0');
+    if (source_length >= 6 && source[0] >= '1' && source[0] <= '7' && source[1] == '.' &&
+        source[2] >= '0' && source[2] <= '9' && source[3] >= '0' && source[3] <= '9' &&
+        source[4] == ':' && source[5] == ' ') {
+        unsigned int group = (unsigned int)(source[0] - '1');
+        unsigned int row = (unsigned int)(source[2] - '0') * 10 + (unsigned int)(source[3] - '0');
         if (row >= 1 && row <= 30) {
             unsigned int mask = 1u << (row - 1);
-            if (!(__sync_fetch_and_or(&probe_rows_seen, mask) & mask)) {
+            if (!(__sync_fetch_and_or(&probe_rows_seen[group], mask) & mask)) {
                 char message[128];
-                snprintf(message, sizeof(message), "wide probe row=%02u decoded=%u bytes=%zu hash=%08x",
-                         row, converted_count, source_length, content_hash);
+                snprintf(message, sizeof(message), "wide probe group=%u row=%02u decoded=%u bytes=%zu hash=%08x",
+                         group + 1, row, converted_count, source_length, content_hash);
                 log_message(message);
             }
         }

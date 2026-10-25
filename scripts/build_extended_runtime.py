@@ -8,6 +8,7 @@ import io
 import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 import zipfile
 
@@ -16,6 +17,7 @@ from build_extended_glyph_prototype import parse_font
 from build_mac_font_patch import normalize_font
 from build_native_multibyte_test import GAME_BINARY, GAME_SHA256, patch_native_fonts
 from build_test_mod import read_encoded_entries
+from build_font_common_test_mod import find_block_end
 from ck2_localisation_encoding import iter_glyph_tokens
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,11 +25,17 @@ OUTPUT = ROOT / 'native/build/extended-runtime'
 FIELDS = ('x', 'y', 'width', 'height', 'xoffset', 'yoffset', 'xadvance')
 PROBE_COUNT = 600
 PROBE_ROW_SIZE = 20
+PROBE_COLUMN_X = (16, 330, 1260, 1574)
+PROBE_GROUP_Y = (208, 700)
+PROBE_PANEL_WIDTH = 300
+PROBE_PANEL_HEIGHT = 480
+PROBE_LINE_HEIGHT = 15
 # These bytes are interpreted by CSV/localisation before our renderer sees a
 # glyph token. In particular, $...$ and [...] can consume many other tokens.
 # ParseFromString also treats 0x80 and 0xbd as format delimiters, even
 # inside a legacy token. Whitespace includes vertical tab and form feed.
-LOCALISATION_META_BYTES = frozenset(b'\x00\t\n\x0b\x0c\r"#$;@[\\]\x80\xa0\xa1\xa3\xa4\xa7\xbd')
+# IMG_4415's two shortened rows end exactly at their first '~' payload byte.
+LOCALISATION_META_BYTES = frozenset(b'\x00\t\n\x0b\x0c\r"#$;@[\\]~\x80\xa0\xa1\xa3\xa4\xa7\xbd')
 WIDE_SOURCE = ROOT / 'localisation/wide-ui.tsv'
 
 
@@ -71,31 +79,56 @@ def reencode_localisation(data: bytes) -> bytes:
     return stream.getvalue().encode('latin-1')
 
 
-def add_probe_panel(gui: str, row_count: int = PROBE_COUNT // PROBE_ROW_SIZE) -> str:
-    match = re.search(r'name\s*=\s*"mainmenu_top_panel"', gui)
+def probe_background() -> bytes:
+    """A flat, translucent TGA shared by the seven diagnostic text blocks."""
+    header = struct.pack('<BBBHHBHHHHBB', 0, 0, 2, 0, 0, 0, 0, 0,
+                         PROBE_PANEL_WIDTH, PROBE_PANEL_HEIGHT, 32, 0x28)
+    return header + bytes((24, 20, 18, 232)) * PROBE_PANEL_WIDTH * PROBE_PANEL_HEIGHT
+
+
+def add_probe_panel(gui: str, groups: list[dict]) -> str:
+    match = re.search(r'name\s*=\s*"mainmenu_panel"', gui)
     if not match:
         raise ValueError('main menu panel missing')
-    # Separate short rows avoid long localisation expansion and make missing
-    # rows visible. Keep the existing menu buttons clear on the right.
-    position = gui.index('iconType', match.end())
+    start = gui.rfind('windowType', 0, match.start())
+    position = find_block_end(gui, gui.index('{', start, match.start())) - 1
+    # Append after the normal menu children so diagnostic backgrounds/text
+    # remain visible. The middle columns are reserved for the menu buttons.
     panel = '''instantTextBoxType = {
         name = "ck2_wide_probe_title"
-        position = { x = 20 y = 200 }
+        position = { x = 16 y = 180 }
         font = "vic_18"
         text = "CK2_WIDE_PROBE_TITLE"
-        maxWidth = 370
+        maxWidth = 620
         maxHeight = 26
     }
     '''
-    for row in range(row_count):
-        panel += f'''instantTextBoxType = {{
-        name = "ck2_wide_probe_row_{row + 1:02}"
-        position = {{ x = 20 y = {230 + row * 16} }}
-        font = "small"
-        text = "CK2_WIDE_PROBE_ROW_{row + 1:02}"
-        format = left
-        maxWidth = 370
+    for group in groups:
+        number, x, y = group['group'], group['x'], group['y']
+        panel += f'''iconType = {{
+        name = "ck2_wide_probe_g{number}_background"
+        spriteType = "GFX_ck2_wide_probe_background"
+        position = {{ x = {x} y = {y} }}
+        alwaystransparent = yes
+    }}
+    instantTextBoxType = {{
+        name = "ck2_wide_probe_g{number}_title"
+        position = {{ x = {x + 8} y = {y + 8} }}
+        font = "small_white"
+        text = "CK2_WIDE_PROBE_G{number}_TITLE"
+        maxWidth = {PROBE_PANEL_WIDTH - 16}
         maxHeight = 16
+    }}
+    '''
+        for row in range(group['row_count']):
+            panel += f'''instantTextBoxType = {{
+        name = "ck2_wide_probe_g{number}_row_{row + 1:02}"
+        position = {{ x = {x + 8} y = {y + 26 + row * PROBE_LINE_HEIGHT} }}
+        font = "small_white"
+        text = "CK2_WIDE_PROBE_G{number}_ROW_{row + 1:02}"
+        format = left
+        maxWidth = {PROBE_PANEL_WIDTH - 16}
+        maxHeight = {PROBE_LINE_HEIGHT}
     }}
     '''
     return gui[:position] + panel + gui[position:]
@@ -123,7 +156,7 @@ def build_wide_localisation() -> bytes:
 
 
 def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private/tmp/ck2-wide-hook.log'),
-          probe_page: int = 1) -> dict:
+          probe_page: int | None = None) -> dict:
     binary = (game_dir / GAME_BINARY).read_bytes()
     if hashlib.sha256(binary).hexdigest() != GAME_SHA256:
         raise ValueError('unsupported CK2 binary SHA-256')
@@ -166,16 +199,23 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
     if len(corpus_ids) < PROBE_COUNT:
         raise ValueError('insufficient actual corpus probe glyphs')
     page_count = (len(corpus_ids) + PROBE_COUNT - 1) // PROBE_COUNT
-    if not 1 <= probe_page <= page_count:
+    if probe_page is not None and not 1 <= probe_page <= page_count:
         raise ValueError(f'probe page must be between 1 and {page_count}')
-    start = (probe_page - 1) * PROBE_COUNT
-    probe_ids = corpus_ids[start:start + PROBE_COUNT]
-    probe_rows = [
-        (f'CK2_WIDE_PROBE_ROW_{i // PROBE_ROW_SIZE + 1:02}',
-         f'{i // PROBE_ROW_SIZE + 1:02}: '.encode('ascii') +
-         b''.join(encode_legacy(g) for g in probe_ids[i:i + PROBE_ROW_SIZE]))
-        for i in range(0, len(probe_ids), PROBE_ROW_SIZE)
-    ]
+    groups, probe_rows, probe_ids = [], [], []
+    for number in ([probe_page] if probe_page is not None else range(1, page_count + 1)):
+        start = (number - 1) * PROBE_COUNT
+        ids = corpus_ids[start:start + PROBE_COUNT]
+        column, band = divmod(number - 1, 2) if probe_page is None else (0, 0)
+        group = {'group': number, 'glyph_count': len(ids),
+                 'row_count': (len(ids) + PROBE_ROW_SIZE - 1) // PROBE_ROW_SIZE,
+                 'x': PROBE_COLUMN_X[column], 'y': PROBE_GROUP_Y[band]}
+        groups.append(group)
+        probe_ids.extend(ids)
+        for i in range(0, len(ids), PROBE_ROW_SIZE):
+            row = i // PROBE_ROW_SIZE + 1
+            value = f'{number}.{row:02}: '.encode('ascii') + b''.join(
+                encode_legacy(g) for g in ids[i:i + PROBE_ROW_SIZE])
+            probe_rows.append((f'CK2_WIDE_PROBE_G{number}_ROW_{row:02}', value, number, row))
     files['localisation/core_ui_test.csv'] = reencode_localisation(
         (ROOT / 'mod/ck2_macos_chinese_test/localisation/core_ui_test.csv').read_bytes())
     files['localisation/wide_ui_test.csv'] = reencode_localisation(build_wide_localisation())
@@ -183,13 +223,21 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
     stream = io.StringIO(newline='')
     writer = csv.writer(stream, delimiter=';', lineterminator='\n')
     writer.writerow(header)
-    title = f'WIDE {len(probe_ids)} / {len(corpus_ids)} - PAGE {probe_page}/{page_count}'
-    for key, value in [('CK2_WIDE_PROBE_TITLE', title.encode('ascii')), *probe_rows]:
+    title = (f'WIDE {len(probe_ids)} - ALL {len(groups)} GROUPS' if probe_page is None else
+             f'WIDE {len(probe_ids)} / {len(corpus_ids)} - GROUP {probe_page}/{page_count}')
+    labels = [('CK2_WIDE_PROBE_TITLE', title.encode('ascii'))]
+    labels += [(f"CK2_WIDE_PROBE_G{g['group']}_TITLE",
+                f"GROUP {g['group']}/{page_count}: {g['glyph_count']} CJK".encode('ascii')) for g in groups]
+    for key, value in [*labels, *((key, value) for key, value, _, _ in probe_rows)]:
         writer.writerow([key, value.decode('latin-1'), *([''] * (len(header) - 3)), 'x'])
     files['localisation/ck2_wide_probe.csv'] = stream.getvalue().encode('latin-1')
     files['interface/fonts.gfx'] = patch_native_fonts((game_dir / 'interface/fonts.gfx').read_text()).encode('utf-8')
     files['interface/frontend.gui'] = add_probe_panel(
-        (game_dir / 'interface/frontend.gui').read_bytes().decode('latin-1'), len(probe_rows)).encode('latin-1')
+        (game_dir / 'interface/frontend.gui').read_bytes().decode('latin-1'), groups).encode('latin-1')
+    files['interface/ck2_wide_probe.gfx'] = (
+        'spriteTypes = { spriteType = { name = "GFX_ck2_wide_probe_background" '
+        'texturefile = "gfx/interface/ck2_wide_probe_background.tga" noOfFrames = 1 } }\n').encode('ascii')
+    files['gfx/interface/ck2_wide_probe_background.tga'] = probe_background()
 
     lines = ['#pragma once', 'static const uint16_t WIDE_IDS[] = {' + ','.join(map(str, all_ids)) + '};']
     for i, (_, glyphs) in enumerate(fonts):
@@ -220,7 +268,7 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
             item.compress_type = zipfile.ZIP_DEFLATED
             target.writestr(item, files[name])
     (output / 'ck2_chinese_wide_experiment.mod').write_text(
-        'name="CK2 Chinese Wide Glyph Experiment (600)"\n'
+        'name="CK2 Chinese Wide Glyph Experiment (4084 All Groups)"\n'
         'archive="mod/ck2_chinese_wide_experiment.zip"\ntags={ Translation }\n')
     # Local-only original width code for executing the real game loop in tests.
     (output / 'ck2_width_fixture.h').write_text(
@@ -245,17 +293,19 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
         ','.join(str(b) for g in corpus_ids for b in encode_legacy(g)) + '};\n')
     manifest = {'game_sha256': GAME_SHA256, 'glyph_ids': len(all_ids), 'probe_ids': probe_ids,
                 'fonts': {name: len(glyphs) for name, glyphs in fonts},
-                'probe_bytes': sum(len(value) for _, value in probe_rows),
+                'probe_bytes': sum(len(value) for _, value, _, _ in probe_rows),
                 'probe_rows': len(probe_rows), 'probe_row_size': PROBE_ROW_SIZE,
                 'probe_page': probe_page, 'probe_pages': page_count,
+                'probe_layout': 'all' if probe_page is None else 'page', 'probe_groups': groups,
+                'probe_viewport': {'width': 1920, 'height': 1200, 'gui_scale': 1},
                 'corpus_ids': corpus_ids, 'corpus_cjk_count': len(corpus_ids),
                 'coverage': coverage,
                 'probe_expectations': [
-                    {'row': i + 1, 'decoded': len(list(iter_glyph_tokens(value))),
+                    {'group': group, 'row': row, 'decoded': len(list(iter_glyph_tokens(value))),
                      'bytes': len(value), 'hash': probe_hash(value)}
-                    for i, (_, value) in enumerate(probe_rows)],
+                    for _, value, group, row in probe_rows],
                 'status': 'experimental; in-game visual verification required',
-                'scope': '600-glyph numbered main menu rows plus 85 existing and 20 new translations; no full translation',
+                'scope': 'all shared corpus CJK in seven main menu groups plus 85 existing and 20 new translations; no full translation',
                 'unhandled': ['3D/map renderer', 'FillVertexBuffer', 'English kerning in external records']}
     (output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     return manifest
@@ -266,13 +316,13 @@ def main() -> int:
     parser.add_argument('--game-dir', type=Path, required=True)
     parser.add_argument('--output', type=Path, default=OUTPUT)
     parser.add_argument('--log-path', type=Path, default=Path('/private/tmp/ck2-wide-hook.log'))
-    parser.add_argument('--probe-page', type=int, default=1,
-                        help='600-glyph page from the complete translated CJK corpus (default: 1)')
+    parser.add_argument('--probe-page', type=int,
+                        help='optional single-group diagnostic; default displays all seven groups together')
     args = parser.parse_args()
     manifest = build(args.game_dir, args.output, args.log_path, args.probe_page)
     print(f"Built independent CK2 wide experiment: {manifest['glyph_ids']} IDs, "
           f"{len(manifest['probe_ids'])}/{manifest['corpus_cjk_count']} CJK glyphs, "
-          f"page {manifest['probe_page']}/{manifest['probe_pages']}")
+          f"{len(manifest['probe_groups'])} visible groups, {manifest['probe_rows']} rows")
     coverage = manifest['coverage']
     print(f"Corpus coverage: {manifest['corpus_cjk_count']}/{coverage['corpus_cjk_total']} "
           f"CJK shared by all six fonts; {len(coverage['missing_from_all_fonts'])} absent from all fonts. "
