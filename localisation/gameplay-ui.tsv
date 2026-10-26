@@ -399,6 +399,31 @@ text1.csv	HINTS_CLOSE	Close	关闭
 text1.csv	HINT_DIPLO_VIEW_TEXT_1	This view lists all the actions you can take towards another character. Note that, unless a character is a ruler, it is usually their liege who actually responds to your proposals.	这里列出你对其他角色可采取的行动。\n除非目标是统治者，通常由其领主回应你的提议。
 text1.csv	HINT_DIPLO_VIEW_TEXT_2	When you have sent a proposal to a character, it will take them some time to respond. However, you can see their likely answer, and their reasoning, even before you send your proposal.	提出建议后，对方需要一段时间回应。\n你可以在发送前查看可能的答复及理由。
 text1.csv	HINT_DIPLO_VIEW_TEXT_3	In the tooltip for the target's acceptance, if the number of green plus signs (§G+§!) exceeds the number of red minus signs (§R-§!), the proposal will be accepted.	在目标接受度提示中，绿色加号（§G+§!）多于红色减号（§R-§!）时，\n提议会被接受。
+text1.csv	HINT_BROWSER_VIEW_TEXT_1	The Character Browser allows you to search for various categories of characters.	角色浏览器允许你按不同分类寻找角色。
+text1.csv	HINT_BROWSER_VIEW_TEXT_2	'Search All' includes absolutely every character in the game, except dead ones.	“搜索全部”包括游戏中的所有角色，除了已死亡者。
+text1.csv	HINT_BROWSER_VIEW_TEXT_3	'Search Realm' includes all characters under your top liege.	“搜索领地”包括你最高领主治下的所有角色。
+text1.csv	HINT_BROWSER_VIEW_TEXT_4	'Search Vassals' includes all characters under you.	“搜索封臣”包括你属下的所有角色。
+text1.csv	HINT_BROWSER_VIEW_TITLE	The Character Browser	角色浏览器
+text1.csv	HINT_CHAR_VIEW_TEXT_3	Every character in the game has an opinion of every other character. The tooltip for the opinion explains the reasons in detail. Computer controlled characters will act in accordance with their opinions.	游戏里的每个角色都有对其他角色的好感度。好感度提示会详细解释原因。电脑控制的角色会按照好感度行动。
+text1.csv	HINT_CHAR_VIEW_TEXT_4	The Dynasty of the character is shown in the top right of the screen. A valid heir always has to be of your own Dynasty. You should strive to expand your dynasty and make sure members hold as many titles as possible.	角色的家族显示在界面右上方。有效继承人必须属于你的家族。你应努力扩大家族，并让成员拥有尽可能多的头衔。
+text1.csv	HINT_CHAR_VIEW_TEXT_5	Some portraits have little symbols on them. A star means it is the character you currently play, a crown signifies your heir, and a little drop means the character is of your dynasty.	有些头像带有小图标：星星表示你当前扮演的角色，王冠表示继承人，小水滴表示该角色属于你的家族。
+text1.csv	HINT_CHAR_VIEW_TITLE	The Character View	角色界面
+text1.csv	HINT_COUNCIL_VIEW_TEXT_2	Councilors can be sent to a county on the map to perform various jobs. For example, the Court Chaplain can be dispatched to convert counties and the characters in them to your religion.	内阁成员可以派往地图上的省份执行各种任务。例如，宫廷司祭可以把省份及其中的角色转为你的宗教。
+text1.csv	HINT_COUNCIL_VIEW_TEXT_3	Characters will like you better for being entrusted with a position on the Council, but they will also resent being dismissed from it.	被任命为内阁成员的角色会更喜欢你，但被解职时也会感到不满。
+v2_50b.csv	HINT_COUNCIL_VIEW_TEXT_4	Some characters dream of attaining a Council position. Granting them their wish will make them grateful towards you.	有些角色梦想获得内阁职位。满足他们的愿望会让他们感激你。
+text1.csv	HINT_COUNCIL_VIEW_TITLE	The Council View	内阁界面
+text1.csv	HINT_HOLDING_VIEW_TEXT_1	This view shows details about a Holding and allows its owner to build various improvements.	这里显示地产详情，并允许拥有者建造各种设施。
+text1.csv	HINT_HOLDING_VIEW_TEXT_2	The collection of Holdings held by a single character is called a Demesne. You can cycle through the holdings in your demesne with the arrows.	单个角色拥有的地产集合称为直辖领。你可以用箭头切换直辖领中的地产。
+text1.csv	HINT_HOLDING_VIEW_TEXT_3	Some buildings cannot be built until a certain technology exists in the county. Others might have another building as a prerequisite.	一些建筑要等省份拥有相应科技才能建造，另一些建筑需要其他建筑作为前置。
+text1.csv	HINT_HOLDING_VIEW_TEXT_4	The owner the Holding, or his liege and above, can change the name of the Holding by clicking the name and editing it.	地产拥有者及其领主或更高领主，可以点击地产名称进行编辑。
+text1.csv	HINT_HOLDING_VIEW_TITLE	The Holding View	地产界面
+text1.csv	HINT_MIL_VIEW_TEXT_1	This screen gives you an overview of all your military assets and allows you to raise your levies and those of your vassals, either one by one or all at once.	这里概览你的军事力量，并可逐一或一次性征召你和封臣的征召兵。
+text1.csv	HINT_MIL_VIEW_TITLE	The Military View	军事界面
+text1.csv	HINT_PROV_VIEW_TEXT_1	The map is divided into a number of Counties, each containing a number of landed Holdings - Castles, Cities and Temples. Counties are ruled by Counts, and holdings are ruled by Barons (or cultural equivalents.)	地图分为许多省份，每个省份包含城堡、城市和神殿等地产。省份由伯爵统治，地产由男爵或文化对应的称谓统治。
+text1.csv	HINT_PROV_VIEW_TEXT_3	Counties have a religion and a culture, representing the broad population layers. The people of a county tend to dislike rulers of a foreign culture or religion, which can cause peasant uprisings.	省份拥有代表人口构成的宗教和文化。省民往往厌恶异文化或异宗教统治者，这可能引发农民起义。
+text1.csv	HINT_PROV_VIEW_TEXT_4	Counties also have different levels of technological advancement, which tend to spread from one county to its neighbors.	省份拥有不同的科技等级，科技通常会从一个省份传播到邻近省份。
+text1.csv	HINT_PROV_VIEW_TEXT_5	The capital Holding of a County is always held by the count. The other holdings can be held by anyone.	省份首府地产总由伯爵持有，其他地产则可以由任何人持有。
+text1.csv	HINT_PROV_VIEW_TITLE	The County View	省份界面
 text3.csv	FAM_IN_LAWS	Marriage Ties	姻亲关系
 v2_10b.csv	CHARVIEW_RELATIONS	Relations	人际关系
 v2_40.csv	HINT_DIPLO_VIEW_TITLE	The Diplomacy Menu	外交界面
