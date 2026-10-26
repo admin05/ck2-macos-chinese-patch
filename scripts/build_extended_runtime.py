@@ -135,6 +135,16 @@ def effective_localisation_coverage(game_dir: Path, overlay_data: bytes,
                        else 'supported UI/map fonts still miss glyphs')}
 
 
+def replace_gui_localisation_literal(game_dir: Path, path: str, old: str, new: str,
+                                     expected_count: int) -> bytes:
+    text = (game_dir / path).read_bytes().decode('latin-1')
+    pattern = re.compile(r'(\btext\s*=\s*)"' + re.escape(old) + r'"')
+    text, count = pattern.subn(lambda match: match.group(1) + f'"{new}"', text)
+    if count != expected_count:
+        raise ValueError(f'{path}: expected {expected_count} hard-coded {old!r} labels, found {count}')
+    return text.encode('latin-1')
+
+
 def probe_background() -> bytes:
     """A flat, translucent TGA shared by the seven diagnostic text blocks."""
     header = struct.pack('<BBBHHBHHHHBB', 0, 0, 2, 0, 0, 0, 0, 0,
@@ -323,6 +333,10 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
         data, gameplay_report, gameplay_samples = build_gameplay_localisation(
             game_dir, encode_legacy, {name: {g['id'] for g in glyphs} for name, glyphs in fonts})
         files['localisation/gameplay_ui.csv'] = data
+        files['interface/frontend_subscription.gui'] = replace_gui_localisation_literal(
+            game_dir, 'interface/frontend_subscription.gui', 'Test', 'SUB_MESSAGES_HEADER', 1)
+        files['interface/highlighted_ruler.gui'] = replace_gui_localisation_literal(
+            game_dir, 'interface/highlighted_ruler.gui', 'UI_ MISSING_TEXT', 'UI_MISSING_TEXT', 2)
         coverage['effective_localisation'] = effective_localisation_coverage(
             game_dir, data, {name: {g['id'] for g in glyphs} for name, glyphs in fonts})
         # The normal-play profile uses vanilla menu geometry. Keep the font

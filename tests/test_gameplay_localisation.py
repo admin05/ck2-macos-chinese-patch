@@ -81,6 +81,12 @@ class GameplayProfileTests(unittest.TestCase):
             self.assertNotIn('interface/mainmenu_rtt.gui', archive.namelist())
             self.assertNotIn('localisation/ck2_wide_probe.csv', archive.namelist())
             self.assertNotIn('gfx/interface/ck2_wide_probe_background.tga', archive.namelist())
+            subscription_gui = archive.read('interface/frontend_subscription.gui').decode('latin-1')
+            self.assertNotIn('text = "Test"', subscription_gui)
+            self.assertIn('text = "SUB_MESSAGES_HEADER"', subscription_gui)
+            highlighted_gui = archive.read('interface/highlighted_ruler.gui').decode('latin-1')
+            self.assertNotIn('UI_ MISSING_TEXT', highlighted_gui)
+            self.assertEqual(highlighted_gui.count('text = "UI_MISSING_TEXT"'), 19)
             fonts = archive.read('interface/fonts.gfx').decode('utf-8')
             for resource in ('Arial12_bold', 'arial15bold', 'headline', 'vic_36',
                              'decorative', 'decorative_color'):
