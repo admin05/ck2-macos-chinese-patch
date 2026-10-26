@@ -37,7 +37,7 @@ static CK2GameGlyph *font_records[FONT_COUNT];
 /* CK2 treats height==0 as a word/line separator. A negative height skips
    drawing (height<=0), while remaining a non-separator in all width loops. */
 static const CK2GameGlyph empty_glyph = {.height = -1};
-static unsigned int resolved_counts[6];
+static unsigned int resolved_counts[9];
 static int (*original_width)(void *, const char *, int);
 typedef intptr_t (*RequiredFn)(void *, const void *, int, int, void *, void *);
 static RequiredFn original_required;
@@ -139,7 +139,16 @@ static const CK2GameGlyph *full_glyph(int font, uint16_t id) {
 }
 
 static int encoded_id(const unsigned char *text, size_t length, size_t i, uint16_t *id) {
-    if (i >= length || length - i < 3 || text[i] != MARKER) return 0;
+    if (!text || i >= length || length - i < 3) return 0;
+    if (text[i] >= 0x10 && text[i] <= 0x13) {
+        unsigned int mode = text[i] - 0x10;
+        unsigned int value = text[i + 1] | ((unsigned int)text[i + 2] << 8);
+        int glyph = (int)value + ((mode & 2) ? 0x900 : 0) - ((mode & 1) ? 15 : 0);
+        if (glyph < 0 || glyph > 65535) return 0;
+        *id = (uint16_t)glyph;
+        return 1;
+    }
+    if (text[i] != MARKER) return 0;
     int a = alphabet_value(text[i + 1]), b = alphabet_value(text[i + 2]);
     if (a < 0 || b < 0) return 0;
     size_t dense = (size_t)(a * RADIX + b);
@@ -153,7 +162,7 @@ static const CK2GameGlyph *resolve_glyph(void *font, const unsigned char *text,
                                        unsigned int site) {
     uint16_t id;
     if (text && index < length) {
-        int f = font_index(font);
+        int f = site == 8 ? (int)FONT_COUNT - 1 : font_index(font);
         if (f >= 0) {
             if (encoded_id(text, length, index, &id)) {
                 if (__sync_fetch_and_add(&resolved_counts[site], 1) == 0) {
@@ -200,6 +209,18 @@ void ck2_extended_resolve(CK2RegisterFrame *r) {
         case 0xe4460d:
             font = (void *)r->r14; output = &r->r14; index = (uint32_t)r->r12; number = 5;
             text = string_data((void *)r->r13, &length); break;
+        case 0xe43cfd:
+            memcpy(&font, (const void *)(r->rbp - 0x228), sizeof(font));
+            text = string_data((const void *)r->r14, &length);
+            output = &r->r13; index = (uint32_t)r->r12; number = 6; break;
+        case 0xe43fc1:
+            memcpy(&font, (const void *)(r->rbp - 0x228), sizeof(font));
+            text = string_data((const void *)(r->rbp - 0x240), &length);
+            output = &r->r14; index = (uint32_t)r->r12; number = 7; break;
+        case 0x33785e:
+            text = string_data((const void *)r->r15, &length);
+            memcpy(&index, (const void *)(r->rbp - 0x70), sizeof(uint32_t));
+            output = &r->r12; number = 8; break;
         default: abort(); /* A bridge may only be called by verified sites. */
     }
     *output = (uintptr_t)resolve_glyph(font, text, length, index, byte, number);
@@ -253,6 +274,9 @@ static const PatchSite sites[] = {
     {0xe4460d, {0x4d,0x8b,0xb4,0xc6,0xb8,0,0,0}, 8},
     {0xe42c74, {0x55,0x48,0x89,0xe5,0x41,0x57}, 6},
     {0xe444b4, {0x55,0x48,0x89,0xe5,0x41,0x57}, 6},
+    {0xe43cfd, {0x4c,0x8b,0xac,0xc1,0xb8,0,0,0}, 8},
+    {0xe43fc1, {0x4c,0x8b,0xb4,0xc1,0xb8,0,0,0}, 8},
+    {0x33785e, {0x4d,0x8b,0x64,0xc5,0x00}, 5},
 };
 #define SITE_COUNT (sizeof(sites) / sizeof(sites[0]))
 
@@ -293,7 +317,7 @@ int ck2_extended_install(uintptr_t base) {
     if (!relay) { wide_log("wide relay allocation failed"); goto fail_fonts; }
     unsigned char *code = (void *)relay;
     for (size_t i = 0; i < SITE_COUNT; i++) {
-        uintptr_t target = i < 6 ? (uintptr_t)ck2_extended_bridge
+        uintptr_t target = (i < 6 || i >= 8) ? (uintptr_t)ck2_extended_bridge
             : i == 6 ? (uintptr_t)wide_width : (uintptr_t)wide_required;
         absolute_jump(code + i * 32, target);
         if (i >= 6) {
@@ -321,7 +345,7 @@ int ck2_extended_install(uintptr_t base) {
     }
     for (size_t i = 0; i < SITE_COUNT; i++) {
         unsigned char patch[8]; memset(patch, 0x90, sizeof(patch));
-        patch[0] = i < 6 ? 0xe8 : 0xe9;
+        patch[0] = (i < 6 || i >= 8) ? 0xe8 : 0xe9;
         intptr_t relative = (intptr_t)(relay + i * 32) - (intptr_t)(base + sites[i].offset + 5);
         if (relative < INT32_MIN || relative > INT32_MAX) abort(); /* Allocation invariant. */
         int32_t displacement = (int32_t)relative;
@@ -344,7 +368,7 @@ int ck2_extended_install(uintptr_t base) {
             wide_log("wide RX restoration failed; rolled back"); goto fail_relay;
         }
     }
-    wide_log("wide six glyph sites and two measurement entries installed");
+    wide_log("wide nine glyph sites and two measurement entries installed");
     return 1;
 fail_relay:
     mach_vm_deallocate(mach_task_self(), relay, vm_page_size);

@@ -85,6 +85,8 @@ class GameplayProfileTests(unittest.TestCase):
             for resource in ('Arial12_bold', 'arial15bold', 'headline', 'vic_36', 'decorative'):
                 self.assertNotRegex(fonts, rf'\bfontname(?:_gui_scaled)?\s*=\s*"{resource}"')
             self.assertRegex(fonts, r'\bfontname\s*=\s*"zh-hans-decorative"')
+            self.assertNotRegex(fonts, r'\bfontname\s*=\s*"Mapfont"')
+            self.assertRegex(fonts, r'\bfontname\s*=\s*"zh-hans-map"')
             rows = list(csv.reader(io.StringIO(archive.read('localisation/gameplay_ui.csv').decode('latin-1')),
                                    delimiter=';'))
             self.assertEqual(len(rows) - 1, len(expected))

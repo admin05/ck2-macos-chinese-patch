@@ -346,7 +346,8 @@
       "arial15bold": "zh-hans-14",
       "headline": "zh-hans-24",
       "vic_36": "zh-hans-24",
-      "decorative": "zh-hans-decorative"
+      "decorative": "zh-hans-decorative",
+      "Mapfont": "zh-hans-map"
     },
     "status": "source and encoding validated; in-game UI verification required"
   },
@@ -4646,8 +4647,8 @@
   "status": "experimental; in-game visual verification required",
   "scope": "851 gameplay UI translations; in-game validation pending",
   "unhandled": [
-    "3D/map renderer",
-    "FillVertexBuffer",
+    "curved province text via CBitmapCharacterSet",
+    "other 3D text rendering",
     "English kerning in external records"
   ]
 }

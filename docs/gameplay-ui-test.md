@@ -20,7 +20,7 @@
 
 ## 完整汉化依赖
 
-测试 mod 依赖社区基础汉化、补充汉化和界面修复包。安装脚本会将三者一并放入 CK2 用户 mod 目录，启动器只需启用本测试 mod，依赖项会自动加载。对本机 CK2 3.3.5.1 的英语本地化表按 key 审计，社区基础包覆盖了 83,036 / 83,691 个有效 key；本项目再补足 110 个原包缺失 key。覆盖合计 83,146 / 83,691 个 key（99.3%）。剩余 545 个 key 的静态值均为脚本函数、变量、图标、空白或格式片段；审计没有发现固定英文片段。可用 `python3 scripts/audit_localisation_coverage.py --game-dir "/path/to/Crusader Kings II"` 复核。该比例统计 key，不等于逐字审阅完所有游戏画面；地图和 3D 渲染文字也尚未验证。
+测试 mod 依赖社区基础汉化、补充汉化和界面修复包。安装脚本会将三者一并放入 CK2 用户 mod 目录，启动器只需启用本测试 mod，依赖项会自动加载。对本机 CK2 3.3.5.1 的英语本地化表按 key 审计，社区基础包覆盖了 83,036 / 83,691 个有效 key；本项目再补足 110 个原包缺失 key。覆盖合计 83,146 / 83,691 个 key（99.3%）。剩余 545 个 key 的静态值均为脚本函数、变量、图标、空白或格式片段；审计没有发现固定英文片段。另检查了 734 个英语 scripted-localisation 函数、3,795 次本地化 key 引用和 3,303 个最终输出 key，未发现缺少中文的英文文本叶节点。可用 `python3 scripts/audit_localisation_coverage.py --game-dir "/path/to/Crusader Kings II"` 复核。普通地图名称使用的 `Mapfont` 已指向扩展字库，并新增 `CBitmapFont::FillVertexBuffer` 的两个字形查询入口；实机地图标签画面尚待验证。弯曲省名和其它 3D 绘字路径仍未接入。
 
 ## Steam 测试
 

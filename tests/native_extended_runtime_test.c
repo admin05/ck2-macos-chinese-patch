@@ -45,6 +45,46 @@ static void raw_token(unsigned char *out, uint16_t id, unsigned int mode) {
     out[2] = (unsigned char)(value >> 8);
 }
 
+static void check_fill_vertex_sites(unsigned char *font, size_t f, unsigned char *image,
+                                   unsigned char *text, const uintptr_t *cstring) {
+    unsigned char stack[0x1000] = {0};
+    uintptr_t font_pointer = (uintptr_t)font;
+    memcpy(stack + sizeof(stack) - 0x228, &font_pointer, sizeof(font_pointer));
+    memcpy(stack + sizeof(stack) - 0x240, cstring, 24);
+    uint16_t glyph_id;
+    assert(encoded_id(text, 3, 0, &glyph_id));
+    const CK2GameGlyph *expected = full_glyph((int)f, glyph_id);
+    assert(expected != &empty_glyph && expected->xadvance > 0);
+    for (size_t site = 8; site < 10; site++) {
+        for (size_t index = 0; index < 3; index++) {
+            CK2RegisterFrame r; memset(&r, 0x53, sizeof(r));
+            r.return_address = (uintptr_t)image + sites[site].offset + 5;
+            r.rbp = (uintptr_t)(stack + sizeof(stack));
+            r.r12 = index; r.rax = text[index];
+            uintptr_t *destination;
+            if (site == 8) { r.r14 = (uintptr_t)cstring; destination = &r.r13; }
+            else destination = &r.r14;
+            ck2_extended_resolve(&r);
+            const CK2GameGlyph *actual = (void *)*destination;
+            assert(actual == (index ? &empty_glyph : expected));
+        }
+    }
+    if (!strcmp(WIDE_FONTS[f].name, "zh-hans-map")) {
+        for (size_t index = 0; index < 3; index++) {
+            CK2RegisterFrame r; memset(&r, 0x53, sizeof(r));
+            r.return_address = (uintptr_t)image + sites[10].offset + 5;
+            r.rbp = (uintptr_t)(stack + sizeof(stack));
+            r.r15 = (uintptr_t)cstring; r.rax = text[index];
+            uint32_t text_index = (uint32_t)index;
+            memcpy(stack + sizeof(stack) - 0x70, &text_index, sizeof(text_index));
+            ck2_extended_resolve(&r);
+            const CK2GameGlyph *actual = (void *)r.r12;
+            const CK2GameGlyph *map_expected = full_glyph((int)f, glyph_id);
+            assert(actual == (index ? &empty_glyph : map_expected));
+        }
+    }
+}
+
 static void check_six_sites(unsigned char *font, size_t f, unsigned char *image) {
     unsigned char stack[0x1000] = {0};
     for (size_t g = 0; g < sizeof(RUNTIME_CORPUS_IDS) / sizeof(RUNTIME_CORPUS_IDS[0]); g++) {
@@ -84,6 +124,10 @@ static void check_six_sites(unsigned char *font, size_t f, unsigned char *image)
                 assert(memcmp(&before, &r, sizeof(r)) == 0);
             }
         }
+        check_fill_vertex_sites(font, f, image, text, cstring);
+        unsigned char raw_text[4]; raw_token(raw_text, RUNTIME_CORPUS_IDS[g], 0); raw_text[3] = 0;
+        uintptr_t raw_cstring[] = {5, 3, (uintptr_t)raw_text};
+        check_fill_vertex_sites(font, f, image, raw_text, raw_cstring);
     }
 }
 
