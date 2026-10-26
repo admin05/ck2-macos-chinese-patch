@@ -31,6 +31,8 @@ PROBE_GROUP_Y = (208, 700)
 PROBE_PANEL_WIDTH = 300
 PROBE_PANEL_HEIGHT = 480
 PROBE_LINE_HEIGHT = 15
+NON_ENGLISH_OR_REFERENCE_FILES = {'FR.csv', 'DE.csv', 'SPA.csv', 'WikipediaLinks.csv',
+                                  'commented_out_strings.csv'}
 # These bytes are interpreted by CSV/localisation before our renderer sees a
 # glyph token. In particular, $...$ and [...] can consume many other tokens.
 # ParseFromString also treats 0x80 and 0xbd as format delimiters, even
@@ -78,6 +80,59 @@ def reencode_localisation(data: bytes) -> bytes:
             row[1] = result.decode('latin-1')
         writer.writerow(row)
     return stream.getvalue().encode('latin-1')
+
+
+def effective_localisation_coverage(game_dir: Path, overlay_data: bytes,
+                                    font_ids: dict[str, set[int]]) -> dict:
+    """Measure CJK glyphs in active game CSVs after community + project overrides."""
+    source_by_key = {}
+    for source in sorted((game_dir / 'localisation').glob('*.csv')):
+        if source.name in NON_ENGLISH_OR_REFERENCE_FILES:
+            continue
+        with source.open(encoding='cp1252', errors='replace', newline='') as handle:
+            for row in csv.reader(handle, delimiter=';'):
+                if len(row) >= 2 and row[0] and not row[0].startswith('#'):
+                    source_by_key.setdefault(row[0], source.name)
+
+    overlays = {row[0]: row[1].encode('latin-1')
+                for row in csv.reader(io.StringIO(overlay_data.decode('latin-1'), newline=''),
+                                      delimiter=';')
+                if len(row) >= 2 and row[0] and not row[0].startswith('#')}
+    community: dict[str, dict[str, str]] = {}
+    active_keys = set(source_by_key)
+    cjk = set()
+    translated = set()
+    with zipfile.ZipFile(ARCHIVE) as archive:
+        for source_name in set(source_by_key.values()):
+            member = f'localisation/{source_name}'
+            if member in archive.namelist():
+                community[source_name] = read_encoded_entries(archive, source_name)
+        for key, source_name in source_by_key.items():
+            if key in overlays:
+                value = overlays[key]
+                translated.add(key)
+            else:
+                value = community.get(source_name, {}).get(key, '').encode('latin-1')
+                if any(0x10 <= byte <= 0x13 for byte in value):
+                    translated.add(key)
+            for _, glyph in iter_glyph_tokens(value):
+                if 0x4e00 <= glyph <= 0x9fff:
+                    cjk.add(glyph)
+    supported_fonts = ('zh-hans-14', 'zh-hans-16', 'zh-hans-18', 'zh-hans-24', 'zh-hans-map')
+    missing_by_supported_font = {
+        name: sorted(cjk - font_ids[name]) for name in supported_fonts if name in font_ids
+    }
+    missing_decorative = sorted(cjk - font_ids.get('zh-hans-decorative', set()))
+    return {'active_localisation_keys': len(active_keys),
+            'translated_active_keys': len(translated),
+            'unique_cjk_glyphs': len(cjk),
+            'supported_ui_and_map_fonts': list(supported_fonts),
+            'missing_by_supported_font': missing_by_supported_font,
+            'raw_decorative_font_missing_glyphs': missing_decorative,
+            'decorative_aliases': {'decorative': 'zh-hans-24',
+                                   'decorative_color': 'zh-hans-24'},
+            'status': ('passed' if all(not missing for missing in missing_by_supported_font.values())
+                       else 'supported UI/map fonts still miss glyphs')}
 
 
 def probe_background() -> bytes:
@@ -215,7 +270,6 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
             name: sorted(all_cjk - {g['id'] for g in glyphs}) for name, glyphs in fonts},
         'missing_from_all_fonts': sorted(all_cjk - set(all_ids)),
     }
-    (output / 'coverage.json').write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + '\n')
     if len(corpus_ids) < PROBE_COUNT:
         raise ValueError('insufficient actual corpus probe glyphs')
     page_count = (len(corpus_ids) + PROBE_COUNT - 1) // PROBE_COUNT
@@ -269,6 +323,8 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
         data, gameplay_report, gameplay_samples = build_gameplay_localisation(
             game_dir, encode_legacy, {name: {g['id'] for g in glyphs} for name, glyphs in fonts})
         files['localisation/gameplay_ui.csv'] = data
+        coverage['effective_localisation'] = effective_localisation_coverage(
+            game_dir, data, {name: {g['id'] for g in glyphs} for name, glyphs in fonts})
         # The normal-play profile uses vanilla menu geometry. Keep the font
         # registrations and external metrics from the verified wide runtime.
         for name in ('localisation/core_ui_test.csv', 'localisation/wide_ui_test.csv',
@@ -276,6 +332,8 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
                      'interface/mainmenu_rtt.gui', 'interface/ck2_wide_probe.gfx',
                      'gfx/interface/ck2_wide_probe_background.tga'):
             del files[name]
+
+    (output / 'coverage.json').write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + '\n')
 
     lines = ['#pragma once', 'static const uint16_t WIDE_IDS[] = {' + ','.join(map(str, all_ids)) + '};']
     for i, (_, glyphs) in enumerate(fonts):

@@ -82,9 +82,10 @@ class GameplayProfileTests(unittest.TestCase):
             self.assertNotIn('localisation/ck2_wide_probe.csv', archive.namelist())
             self.assertNotIn('gfx/interface/ck2_wide_probe_background.tga', archive.namelist())
             fonts = archive.read('interface/fonts.gfx').decode('utf-8')
-            for resource in ('Arial12_bold', 'arial15bold', 'headline', 'vic_36', 'decorative'):
+            for resource in ('Arial12_bold', 'arial15bold', 'headline', 'vic_36',
+                             'decorative', 'decorative_color'):
                 self.assertNotRegex(fonts, rf'\bfontname(?:_gui_scaled)?\s*=\s*"{resource}"')
-            self.assertRegex(fonts, r'\bfontname\s*=\s*"zh-hans-decorative"')
+            self.assertRegex(fonts, r'\bfontname\s*=\s*"zh-hans-24"')
             self.assertNotRegex(fonts, r'\bfontname\s*=\s*"Mapfont"')
             self.assertRegex(fonts, r'\bfontname\s*=\s*"zh-hans-map"')
             rows = list(csv.reader(io.StringIO(archive.read('localisation/gameplay_ui.csv').decode('latin-1')),
@@ -108,6 +109,11 @@ class GameplayProfileTests(unittest.TestCase):
         self.assertGreater(report['unique_cjk'], 123)
         self.assertGreater(len(report['dynamic_entries']), 50)
         self.assertGreater(len(report['long_entries']), 5)
+        effective_fonts = self.manifest['coverage']['effective_localisation']
+        self.assertEqual(effective_fonts['status'], 'passed')
+        self.assertTrue(all(not glyphs for glyphs in effective_fonts['missing_by_supported_font'].values()))
+        self.assertEqual(effective_fonts['decorative_aliases'], {
+            'decorative': 'zh-hans-24', 'decorative_color': 'zh-hans-24'})
         self.assertEqual(self.manifest['probe_layout'], 'none')
         self.assertEqual(self.manifest['probe_expectations'], [])
         self.assertTrue(check('CK2 experimental wide hooks armed', self.manifest))
