@@ -26,7 +26,7 @@
    "/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" %command%
    ```
 
-5. 从 Steam 启动 CK2，在启动器中只启用 **CK2 Chinese Gameplay UI Test (862)**。基础汉化、补充汉化和界面修复包由依赖项自动加载。
+5. 从 Steam 启动 CK2，在启动器中只启用 **CK2 Chinese UI**。基础汉化、补充汉化和界面修复包由依赖项自动加载。
 
 这套预编译包针对上述 CK2 二进制和调用签名。构建时要求游戏 SHA-256 完全匹配；运行时还会核对主程序 UUID 和目标指令签名。不同版本可以安装 mod 文件，但 hook 会拒绝修改未支持的游戏进程并在 `/private/tmp/ck2-wide-hook.log` 记录禁用原因。需要支持新版本时，再在源码机更新偏移并重新构建、验证。当前 862 条自建覆盖词条仍待游戏内复测通过后再作为正式汉化发布。第三方资源许可说明见 `third_party/ck2-chinese/README.md`。
 

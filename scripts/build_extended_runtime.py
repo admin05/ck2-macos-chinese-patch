@@ -377,7 +377,7 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
             item = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             item.compress_type = zipfile.ZIP_DEFLATED
             target.writestr(item, files[name])
-    mod_name = (f"CK2 Chinese Gameplay UI Test ({gameplay_report['entries']})" if mode == 'gameplay'
+    mod_name = ("CK2 Chinese UI" if mode == 'gameplay'
                 else 'CK2 Chinese Wide Glyph Experiment (4084 All Groups)')
     dependencies = ('dependencies={\n'
                     '  "Chinese Language Mod for 3.x"\n'

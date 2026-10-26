@@ -123,7 +123,9 @@ class GameplayProfileTests(unittest.TestCase):
         self.assertEqual(self.manifest['probe_layout'], 'none')
         self.assertEqual(self.manifest['probe_expectations'], [])
         self.assertTrue(check('CK2 experimental wide hooks armed', self.manifest))
-        self.assertIn('Gameplay UI Test', (self.output / 'ck2_chinese_wide_experiment.mod').read_text())
+        descriptor = (self.output / 'ck2_chinese_wide_experiment.mod').read_text()
+        self.assertEqual(descriptor.splitlines()[0], 'name="CK2 Chinese UI"')
+        self.assertLessEqual(len('CK2 Chinese UI'), 16)
 
     def test_real_game_layout_with_resolved_ui_samples(self):
         binary = self.output / 'test-gameplay-layout'

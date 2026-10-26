@@ -32,7 +32,7 @@
    "/Users/cen/Documents/编程/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" %command%
    ```
 
-2. 启动器只启用 **CK2 Chinese Gameplay UI Test (862)**。它使用原实验 mod 的同一个描述文件，更新后名称会改变。
+2. 启动器只启用 **CK2 Chinese UI**。它使用原实验 mod 的同一个描述文件，更新后名称会改变。
 3. 主菜单应回到正常游戏布局。进入单人游戏，选角色开局或读取存档。
 4. 打开人物查找，检查筛选名称和按钮；打开自己或另一角色的资料，检查年龄、关系、能力、领主和状态等文字。实际人名、头衔名和许多内容仍使用原版语言。
 5. 右键点击角色头像，查看“安排婚姻”“指定监护人”“赠送礼物”“宣战”“逮捕”等外交选项。悬停查看较长说明，确认对象姓名、数值、颜色和换行正常，没有原样显示 `$NAME$` 或 `[Recipient.GetBestName]` 等模板。
@@ -59,7 +59,7 @@ Steam 启动项：
 "/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" %command%
 ```
 
-替换成仓库的真实路径。启动器只选择 **CK2 Chinese Gameplay UI Test (862)**。必须安装与包内 SHA-256 `d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f` 完全相同的 CK2 3.3.5.1 可执行文件。dylib 为 x86_64，Apple 芯片电脑需使用 Rosetta 2。
+替换成仓库的真实路径。启动器只选择 **CK2 Chinese UI**。必须安装与包内 SHA-256 `d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f` 完全相同的 CK2 3.3.5.1 可执行文件。dylib 为 x86_64，Apple 芯片电脑需使用 Rosetta 2。
 
 wrapper 和安装器会先使用本机 `native/build/extended-runtime`，当它不存在时自动使用跟踪的预编译目录。源码构建要求 CK2 SHA-256 匹配；游戏运行时 hook 还会核对 UUID 和目标指令签名。其他版本可能仍打开游戏，但 hook 会拒绝修改未支持的进程，并在 `/private/tmp/ck2-wide-hook.log` 记录原因。
 

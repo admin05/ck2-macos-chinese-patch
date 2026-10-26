@@ -1,4 +1,4 @@
-name="CK2 Chinese Gameplay UI Test (862)"
+name="CK2 Chinese UI"
 archive="mod/ck2_chinese_wide_experiment.zip"
 dependencies={
   "Chinese Language Mod for 3.x"
