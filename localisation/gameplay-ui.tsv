@@ -395,9 +395,10 @@ text1.csv	COURT_TAB	Court	宫廷
 text1.csv	OL_COURT	Court	宫廷
 text1.csv	HINTS_DISABLE_ALL_HINTS	Disable All Hints	禁用所有提示
 text1.csv	HINTS_DISABLE_HINT	Disable Hint	禁用提示
-text1.csv	HINT_DIPLO_VIEW_TEXT_1	This view lists all the actions you can take towards another character. Note that, unless a character is a ruler, it is usually their liege who actually responds to your proposals.	这个界面列出了所有你可以向其他角色采取的行动。注意，除非一个角色本身是一位统治者，否则通常是他的领主来回应你的提议。
-text1.csv	HINT_DIPLO_VIEW_TEXT_2	When you have sent a proposal to a character, it will take them some time to respond. However, you can see their likely answer, and their reasoning, even before you send your proposal.	当你向一个角色提出一项建议，通常需要一些时间才能得到回应。然而，你可以在提出建议前看到他们可能的反应及其原因。
-text1.csv	HINT_DIPLO_VIEW_TEXT_3	In the tooltip for the target's acceptance, if the number of green plus signs (§G+§!) exceeds the number of red minus signs (§R-§!), the proposal will be accepted.	在目标接受程度的提示框中，如果绿色加号（§G+§!）的数量超过红色减号（§R-§!），这项提议就会被接受。
+text1.csv	HINTS_CLOSE	Close	关闭
+text1.csv	HINT_DIPLO_VIEW_TEXT_1	This view lists all the actions you can take towards another character. Note that, unless a character is a ruler, it is usually their liege who actually responds to your proposals.	这里列出你对其他角色可采取的行动。\n除非目标是统治者，通常由其领主回应你的提议。
+text1.csv	HINT_DIPLO_VIEW_TEXT_2	When you have sent a proposal to a character, it will take them some time to respond. However, you can see their likely answer, and their reasoning, even before you send your proposal.	提出建议后，对方需要一段时间回应。\n你可以在发送前查看可能的答复及理由。
+text1.csv	HINT_DIPLO_VIEW_TEXT_3	In the tooltip for the target's acceptance, if the number of green plus signs (§G+§!) exceeds the number of red minus signs (§R-§!), the proposal will be accepted.	在目标接受度提示中，绿色加号（§G+§!）多于红色减号（§R-§!）时，\n提议会被接受。
 text3.csv	FAM_IN_LAWS	Marriage Ties	姻亲关系
 v2_10b.csv	CHARVIEW_RELATIONS	Relations	人际关系
 v2_40.csv	HINT_DIPLO_VIEW_TITLE	The Diplomacy Menu	外交界面

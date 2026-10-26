@@ -17,14 +17,14 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 510,
+    "entries": 511,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
-      "gameplay-ui.tsv": 405
+      "gameplay-ui.tsv": 406
     },
-    "unique_glyphs": 629,
-    "unique_cjk": 619,
+    "unique_glyphs": 626,
+    "unique_cjk": 616,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -150,7 +150,10 @@
       "COUNCIL_REASON_FOR_DISCONTENT",
       "COUNCIL_DISCONTENT_EFFECT",
       "MASS_RANSOM_DESC",
-      "MASS_RANSOM_DESC_SINGULAR"
+      "MASS_RANSOM_DESC_SINGULAR",
+      "HINT_DIPLO_VIEW_TEXT_1",
+      "HINT_DIPLO_VIEW_TEXT_2",
+      "HINT_DIPLO_VIEW_TEXT_3"
     ],
     "long_entries": [
       "COUNCIL_POSITION_SCORES",
@@ -163,9 +166,7 @@
       "COUNCIL_DISCONTENT_EFFECT",
       "DIPLOMATIC_RELATIONS_TOOLTIP_DELAYED",
       "BLOODLINES_BUTTON_TOOLTIP_DELAYED",
-      "HINT_DIPLO_VIEW_TEXT_1",
-      "HINT_DIPLO_VIEW_TEXT_2",
-      "HINT_DIPLO_VIEW_TEXT_3"
+      "HINT_DIPLO_VIEW_TEXT_1"
     ],
     "max_encoded_bytes": 298,
     "validated_fonts": [
@@ -4477,7 +4478,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "510 gameplay UI translations; in-game validation pending",
+  "scope": "511 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "3D/map renderer",
     "FillVertexBuffer",

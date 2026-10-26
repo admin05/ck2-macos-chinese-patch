@@ -4,7 +4,7 @@ This bundle is the already compiled and installed `gameplay` profile from the cu
 
 - Game executable SHA-256: `d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f`
 - Hook architecture: `x86_64`
-- Profile: 510 gameplay UI translations, 619 CJK glyphs, normal game interface
+- Profile: 511 gameplay UI translations, 616 CJK glyphs, normal game interface
 - The hook's constructor also checks the supported game image UUID and instruction signatures.
 
 Verify files with `shasum -a 256 -c native/prebuilt/gameplay-ui-test/SHA256SUMS` from the repository root. The game archive contains Chinese font assets from the private third-party development assets in this repository. Keep the repository private.
