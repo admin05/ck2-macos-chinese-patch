@@ -4647,7 +4647,7 @@
   "status": "experimental; in-game visual verification required",
   "scope": "851 gameplay UI translations; in-game validation pending",
   "unhandled": [
-    "other 3D text rendering",
+    "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"
   ]
 }

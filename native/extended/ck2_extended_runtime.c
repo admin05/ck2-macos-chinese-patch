@@ -37,7 +37,7 @@ static CK2GameGlyph *font_records[FONT_COUNT];
 /* CK2 treats height==0 as a word/line separator. A negative height skips
    drawing (height<=0), while remaining a non-separator in all width loops. */
 static const CK2GameGlyph empty_glyph = {.height = -1};
-static unsigned int resolved_counts[9];
+static unsigned int resolved_counts[11];
 static int (*original_width)(void *, const char *, int);
 typedef intptr_t (*RequiredFn)(void *, const void *, int, int, void *, void *);
 static RequiredFn original_required;
@@ -221,6 +221,12 @@ void ck2_extended_resolve(CK2RegisterFrame *r) {
             text = string_data((const void *)r->r15, &length);
             memcpy(&index, (const void *)(r->rbp - 0x70), sizeof(uint32_t));
             output = &r->r12; number = 8; break;
+        case 0xe432a9:
+            font = (void *)r->r15; text = string_data((const void *)r->r14, &length);
+            index = (uint32_t)r->r13; output = &r->r12; number = 9; break;
+        case 0xe435cc:
+            font = (void *)r->r15; text = string_data((const void *)r->r13, &length);
+            index = (uint32_t)r->r14; output = &r->r13; number = 10; break;
         default: abort(); /* A bridge may only be called by verified sites. */
     }
     *output = (uintptr_t)resolve_glyph(font, text, length, index, byte, number);
@@ -277,6 +283,8 @@ static const PatchSite sites[] = {
     {0xe43cfd, {0x4c,0x8b,0xac,0xc1,0xb8,0,0,0}, 8},
     {0xe43fc1, {0x4c,0x8b,0xb4,0xc1,0xb8,0,0,0}, 8},
     {0x33785e, {0x4d,0x8b,0x64,0xc5,0x00}, 5},
+    {0xe432a9, {0x4d,0x8b,0xa4,0xc7,0xb8,0,0,0}, 8},
+    {0xe435cc, {0x4d,0x8b,0xac,0xc7,0xb8,0,0,0}, 8},
 };
 #define SITE_COUNT (sizeof(sites) / sizeof(sites[0]))
 

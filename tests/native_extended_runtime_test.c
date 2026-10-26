@@ -85,6 +85,27 @@ static void check_fill_vertex_sites(unsigned char *font, size_t f, unsigned char
     }
 }
 
+static void check_render3d_sites(unsigned char *font, size_t f, unsigned char *image,
+                                 unsigned char *text, const uintptr_t *cstring) {
+    uint16_t glyph_id;
+    assert(encoded_id(text, 3, 0, &glyph_id));
+    const CK2GameGlyph *expected = full_glyph((int)f, glyph_id);
+    assert(expected != &empty_glyph && expected->xadvance > 0);
+    for (size_t site = 11; site < 13; site++) {
+        for (size_t index = 0; index < 3; index++) {
+            CK2RegisterFrame r; memset(&r, 0x53, sizeof(r));
+            r.return_address = (uintptr_t)image + sites[site].offset + 5;
+            r.r15 = (uintptr_t)font; r.rax = text[index];
+            uintptr_t *destination;
+            if (site == 11) { r.r14 = (uintptr_t)cstring; r.r13 = index; destination = &r.r12; }
+            else { r.r13 = (uintptr_t)cstring; r.r14 = index; destination = &r.r13; }
+            ck2_extended_resolve(&r);
+            const CK2GameGlyph *actual = (void *)*destination;
+            assert(actual == (index ? &empty_glyph : expected));
+        }
+    }
+}
+
 static void check_six_sites(unsigned char *font, size_t f, unsigned char *image) {
     unsigned char stack[0x1000] = {0};
     for (size_t g = 0; g < sizeof(RUNTIME_CORPUS_IDS) / sizeof(RUNTIME_CORPUS_IDS[0]); g++) {
@@ -125,9 +146,11 @@ static void check_six_sites(unsigned char *font, size_t f, unsigned char *image)
             }
         }
         check_fill_vertex_sites(font, f, image, text, cstring);
+        check_render3d_sites(font, f, image, text, cstring);
         unsigned char raw_text[4]; raw_token(raw_text, RUNTIME_CORPUS_IDS[g], 0); raw_text[3] = 0;
         uintptr_t raw_cstring[] = {5, 3, (uintptr_t)raw_text};
         check_fill_vertex_sites(font, f, image, raw_text, raw_cstring);
+        check_render3d_sites(font, f, image, raw_text, raw_cstring);
     }
 }
 
