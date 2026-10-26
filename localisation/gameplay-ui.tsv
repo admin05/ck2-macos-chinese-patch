@@ -386,3 +386,17 @@ ReapersDue.csv	RULE_INTERFAITH_MARRIAGES	Interfaith Marriages	跨信仰婚姻
 ReapersDue.csv	RULE_MATRILINEAL_MARRIAGES	Matrilineal Marriages	入赘婚姻
 ReapersDue.csv	RULE_VASSAL_REPUBLICS	Vassal Republics	共和制封臣
 ReapersDue.csv	RULE_VASSAL_THEOCRACIES	Vassal Theocracies	神权制封臣
+text1.csv	CHARVIEW_ABROAD	Abroad	境外
+text1.csv	CHARVIEW_FAMILY	Family	家庭
+text1.csv	FAMILY	Family	家族
+text1.csv	FAM_FRIENDS	Friends	朋友
+text1.csv	VASSALS	Vassals	封臣
+text1.csv	COURT_TAB	Court	宫廷
+text1.csv	OL_COURT	Court	宫廷
+text1.csv	HINTS_DISABLE_ALL_HINTS	Disable All Hints	禁用所有提示
+text1.csv	HINTS_DISABLE_HINT	Disable Hint	禁用提示
+text3.csv	FAM_IN_LAWS	Marriage Ties	姻亲关系
+v2_10b.csv	CHARVIEW_RELATIONS	Relations	人际关系
+v2_40.csv	HINT_DIPLO_VIEW_TITLE	The Diplomacy Menu	外交界面
+v2_40d.csv	plot_kill_character_short	Plot to Kill	密谋暗杀
+v2_40d.csv	plot_kill_spouse_short	Plot to Kill	密谋暗杀

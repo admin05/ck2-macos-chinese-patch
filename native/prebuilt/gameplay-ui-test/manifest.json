@@ -17,14 +17,14 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 492,
+    "entries": 506,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
-      "gameplay-ui.tsv": 387
+      "gameplay-ui.tsv": 401
     },
-    "unique_glyphs": 617,
-    "unique_cjk": 607,
+    "unique_glyphs": 618,
+    "unique_cjk": 608,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -4474,7 +4474,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "492 gameplay UI translations; in-game validation pending",
+  "scope": "506 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "3D/map renderer",
     "FillVertexBuffer",
