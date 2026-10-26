@@ -218,6 +218,7 @@ void ck2_extended_resolve(CK2RegisterFrame *r) {
             text = string_data((const void *)(r->rbp - 0x240), &length);
             output = &r->r14; index = (uint32_t)r->r12; number = 7; break;
         case 0x33785e:
+            font = (void *)r->r13;
             text = string_data((const void *)r->r15, &length);
             memcpy(&index, (const void *)(r->rbp - 0x70), sizeof(uint32_t));
             output = &r->r12; number = 8; break;
