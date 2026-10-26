@@ -24,6 +24,16 @@
 
 测试 mod 依赖社区基础汉化、补充汉化和界面修复包。安装脚本会将三者一并放入 CK2 用户 mod 目录，启动器只需启用本测试 mod，依赖项会自动加载。对本机 CK2 3.3.5.1 的英语本地化表按 key 审计，社区基础包覆盖了 83,036 / 83,691 个有效 key；本项目再补足 110 个原包缺失 key。覆盖合计 83,146 / 83,691 个 key（99.3%）。剩余 545 个 key 的静态值均为脚本函数、变量、图标、空白或格式片段；审计没有发现固定英文片段。有效翻译文本使用的 4,127 个 CJK 字形在四套 UI 字库和地图字库中均有字形；装饰字库缺少的 52 字已将装饰别名映射到完整的 24 号字库。另检查了 734 个英语 scripted-localisation 函数、3,795 次本地化 key 引用和 3,303 个最终输出 key，未发现缺少中文的英文文本叶节点。可用 `python3 scripts/audit_localisation_coverage.py --game-dir "/path/to/Crusader Kings II"` 复核。普通地图名称使用的 `Mapfont` 已指向扩展字库，运行时覆盖 `CBitmapFont::FillVertexBuffer`、弯曲省名的 `CurveText/CBitmapCharacterSet` 和 `CBitmapFont::Render3d` 字形查询；fixture 已验证 raw/dense token 查找、续字节空处理及地图路径的 ASCII 字形回退。实机地图与 3D 画面尚待验证，其它非 `CBitmapFont` 绘字路径仍未接入。
 
+## 当前启动问题（2026-10-26）
+
+用户在启动器选择 `CK2 Chinese UI` 并点击启动后，游戏进程会在主菜单出现前退出。21:44:22 的 Steam 进程记录确认启动命令经过 `steam_ck2_wide_wrapper.sh`；CK2 子进程于 21:44:36 退出，Steam 记录子进程退出码 `-1`、wrapper 退出码 `0`。hook 日志显示 v6 已装载，`setup.log` 到 `Scripted Effects Loaded` 为止；`error.log` 仅记录分辨率被下调至 1024×720，没有当天的 macOS `.ips` 崩溃报告。
+
+此前 `settings.txt` 的 `last_mods` 同时残留已移除的 `ck2_macos_chinese_native_hook_test.mod` 和当前测试 mod。已从本机配置中移除旧条目，并确认只剩 `CK2 Chinese UI`。21:44 的启动于 21:44:22 开始，配置在 21:44:29 才被清理，因此这次仍可能加载了旧的双 mod 配置；尚无清理后的复测结果。
+
+提交 `b90df4d` 修复了地图字形查询在 ASCII 回退时未保留原字形表指针的问题，新增的离线回归覆盖该路径，24 项测试通过。21:44 实机运行仍在主菜单前退出，但当次启动早于 mod 配置清理，不能确认该修复在干净 mod 列表下的表现。启动退出根因尚未确认，地图/3D hook 仍需要实机定位。
+
+下一步先建立原版基线：在 Steam 属性中暂时清空启动选项，并在启动器禁用所有 mod，再启动 CK2。若原版能进入主菜单，再分开测试 wrapper 和 `CK2 Chinese UI`，以区分原版环境、hook 和 mod 加载问题。不要直接运行游戏可执行文件来代替 Steam 启动。
+
 ## Steam 测试
 
 1. 退出 CK2。Steam 启动选项沿用：
