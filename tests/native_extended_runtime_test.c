@@ -170,6 +170,14 @@ int main(void) {
                 const unsigned char *sample = GAMEPLAY_SAMPLES[s].text;
                 size_t length = GAMEPLAY_SAMPLES[s].length;
                 int natural = width(font, (const char *)sample, (int)length);
+                if (natural == 0) {
+                    unsigned char *empty_encoded = malloc(length + 1); assert(empty_encoded);
+                    memcpy(empty_encoded, sample, length + 1);
+                    ck2_extended_encode(empty_encoded, length);
+                    assert(width(font, (const char *)empty_encoded, (int)length) == 0);
+                    free(empty_encoded);
+                    continue; /* Some valid Chinese grammar suffixes render nothing. */
+                }
                 assert(natural > 0);
                 unsigned char *converted = malloc(length + 1); assert(converted);
                 memcpy(converted, sample, length + 1); ck2_extended_encode(converted, length);

@@ -274,7 +274,12 @@ class ExtendedRuntimeTests(unittest.TestCase):
                                     env={**os.environ, 'CK2_WIDE_BUILD_DIR': str(self.output)})
             self.assertEqual(result.returncode, 0, result.stderr)
             files = sorted(path.name for path in (Path(directory) / 'mod').iterdir())
-            self.assertEqual(files, ['ck2_chinese_wide_experiment.mod', 'ck2_chinese_wide_experiment.zip'])
+            self.assertEqual(set(files), {
+                'ck2_chinese_wide_experiment.mod', 'ck2_chinese_wide_experiment.zip',
+                'ck2_chinese.zip', 'ck2_chinese.mod.mod',
+                'ck2_chinese_sup.zip', 'ck2_chinese_sup.mod.mod',
+                'chinese_gui_fix_3.zip', 'chinese_gui_fix_3.mod.mod',
+            })
 
 
 if __name__ == '__main__':
