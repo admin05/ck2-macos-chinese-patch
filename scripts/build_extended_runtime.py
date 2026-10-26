@@ -366,8 +366,7 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
                 'status': 'experimental; in-game visual verification required',
                 'scope': (f"{gameplay_report['entries']} gameplay UI translations; in-game validation pending" if mode == 'gameplay' else
                           'all shared corpus CJK in seven main menu groups plus 85 existing and 20 new translations; no full translation'),
-                'unhandled': ['curved province text via CBitmapCharacterSet',
-                               'other 3D text rendering',
+                'unhandled': ['other 3D text rendering',
                                'English kerning in external records']}
     (output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     return manifest
