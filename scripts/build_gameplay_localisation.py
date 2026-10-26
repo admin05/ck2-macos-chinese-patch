@@ -10,7 +10,7 @@ from validate_localisation import PLACEHOLDER_RE, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (ROOT / 'localisation/core-ui.tsv', ROOT / 'localisation/wide-ui.tsv',
-           ROOT / 'localisation/gameplay-ui.tsv')
+           ROOT / 'localisation/gameplay-ui.tsv', ROOT / 'localisation/realm-ui.tsv')
 LITERAL_CONTROLS = {0xa0, 0xa1, 0xa3, 0xa4, 0xa7}
 MAX_ENCODED_BYTES = 1536  # Leave room for resolved names in the 2048-byte renderer.
 FONT_RESOURCES = {'Arial12_bold': 'zh-hans-14', 'arial15bold': 'zh-hans-14',

@@ -1,0 +1,206 @@
+source_file	key	english	zh_hans
+v2_40.csv	COMBATVIEW_TOTALTROOPS	Total Remaining Troops\n§GClick to show composition of Flanks§!	剩余总兵力\n§G点击显示三军的构成§!
+v2_40.csv	COMBATVALUES	$NAME$\nDamage (£1£): §Y$DAMAGE$§!\nMorale Damage (£2£): §Y$MORALEDMG$§!\nDefence (£3£): §Y$DEFENCE$§!	$NAME$\n伤害(£1£)：§Y$DAMAGE$§!\n士气伤害(£2£)：§Y$MORALEDMG$§!\n防御(£3£)：§Y$DEFENCE$§!
+v2_40.csv	COMBATVALUES_SUBUNIT	Damage per Soldier: §Y$DAMAGE$§!\nDefence per Soldier: §Y$DEFENCE$§!\n\nTotal Damage: §Y$TOTAL_DAMAGE$§!\nTotal Defence: §Y$TOTAL_DEFENCE$§!	单兵伤害：§Y$DAMAGE$§!\n单兵防御：§Y$DEFENCE$§!\n\n总伤害：§Y$TOTAL_DAMAGE$§!\n总防御：§Y$TOTAL_DEFENCE$§!
+v2_40.csv	COMBATVIEW_FLANK_MORALE	Average morale in this flank: $MORALE$ (§Y+$DELTA$§W / week)\nTotal Morale: §Y$TOTAL_MORALE$§!	此路军队平均士气：$MORALE$（§Y+$DELTA$§W/周）\n总士气：§Y$TOTAL_MORALE$§!
+v2_40.csv	COMBATVIEW_MORALE	Average morale: §Y$MORALE$§W (§Y+$DELTA$§W / week)\nTotal Morale: §Y$TOTAL_MORALE$§!	平均士气：§Y$MORALE$§!（§Y+$DELTA$§W/周）\n总士气：§Y$TOTAL_MORALE$§!
+v2_40.csv	MAPMODE_REALM	§YRealms§!	§Y独立领地地图§!
+v2_40.csv	MAPMODE_REALM_DESC	This map mode shows all independent Realms and it's substructure.	该地图显示所有独立领地及其下属结构。
+v2_40.csv	MAPMODE_REALM_ONMAP_TOOLTIP_DESC1	Press §GControl + Left Click§! to show Sub-Realms of §Y$REALM$§!	按§GCtrl + 左键§!显示§Y$REALM$§!的下级领地
+v2_40.csv	MAPMODE_REALM_ONMAP_TOOLTIP_DESC2	Press §GControl + Right Click§! to hide Sub-Realms of §Y$REALM$§!	按§GCtrl + 右键§!隐藏§Y$REALM$§!的下级领地
+v2_40.csv	MAPMODE_GOVERNMENTS	§YGovernments§!	§Y政体地图§!
+v2_40.csv	MAPMODE_GOVERNMENTS_DESC	This map mode shows the different governments.	该地图模式显示不同的政体。
+v2_40.csv	INTERACTION_REQUIRES_RECIPIENT_NOT_SAME_COURT_AS_SPOUSE	§Y[Recipient.GetTitledFirstName]§! is not in a lesser union and in the same court as [Recipient.GetHerHis] spouse	§Y[Recipient.GetTitledFirstName]§!在婚姻中不是从属地位，或不与[Recipient.GetHerHis]配偶在同一个宫廷里
+v2_40.csv	INTERACTION_REQUIRES_COMMANDER	§Y[Actor.GetTitledFirstName]§! must have an available commander slot that §Y[Recipient.GetTitledFirstName]§! can hold	§Y[Actor.GetTitledFirstName]§!必须还有能授予给§Y[Recipient.GetTitledFirstName]§!的空缺指挥官席位。
+v2_40.csv	WAR_NAME_TRIBUTARY	$ORDER$$FIRST_ADJ$ War to Make $DEFENDER$ Pay Tribute	$ORDER$ $FIRST_ADJ$强迫$DEFENDER$朝贡的战争
+v2_40.csv	WAR_NAME_FREE_TRIBUTARY	$ORDER$$FIRST_ADJ$ War to Free $ATTACKER$ from Suzerain	$ORDER$ $FIRST_ADJ$从宗主国下解放$ATTACKER$的战争
+v2_40.csv	WAR_NAME_CLAN_REVOLT	$ORDER$$ATTACKER$ Clan Revolt for $OTHER_TITLE$	$ORDER$ $ATTACKER$夺取$OTHER_TITLE$的部族叛乱
+v2_40.csv	WAR_NAME_RIVALRY	$ORDER$$FIRST_ADJ$-$SECOND_ADJ$ Rivalry War	$ORDER$ $FIRST_ADJ$—$SECOND_ADJ$仇敌战争
+v1_11.csv	SIEGE	Siege	围攻
+text4.csv	WAR_START_YEAR	Start year: $YEAR$	开战年份：$YEAR$
+text4.csv	WAR_START_YEAR_DESC	This war has lasted $YEARS$ years(s) and $MONTHS$ month(s)	这场战争已经持续了$YEARS$年零$MONTHS$个月
+text4.csv	WAR_NAME_DEPOSE_LIEGE	$ORDER$$FIRST_ADJ$ War to depose $DEFENDER$	$ORDER$ $FIRST_ADJ$废黜$DEFENDER$战争
+text4.csv	TOTAL_LEVY	Total Levy: §Y$VALUE$§!	总征召兵力：§Y$VALUE$§!
+text4.csv	REALM_TREE	Realm Tree	国家封建体系
+text4.csv	MAPMODE_RELIGION_DESC	This map mode shows the spread of all religions.	该地图模式展示了所有宗教的分布。
+v1_10.csv	INTERACTION_REQUIRES_NO_LOOTING_HOSTILITY	We cannot declare war on §Y[Recipient.GetTitledFirstName]§! while we are raiding them	当我们在劫掠他们的时候，不能对§Y[Recipient.GetTitledFirstName]§!宣战
+v1_10.csv	HINT_TECH_VIEW_TEXT_2	All Rulers above the rank of Count accumulate Technology Points in each of the three groups based on their Attributes.\nThese points can then be spent to increase the technological level in their capital.\nTechnology can also spread to neighbouring provinces, between demesne provinces or in Trade Zones.	所有伯爵等级以上的统治者基于他们的属性在三个组别中分别积累科技点。\n这些科研点可以用来在首府升级科技。\n科技可以通过接壤省份或贸易区传播到邻近省份。
+v1_10.csv	INTERACTION_REQUIRES_RECIPIENT_CAN_MARRY	§Y[Recipient.GetTitledFirstName]§! must be able to marry and produce heirs	§Y[Recipient.GetTitledFirstName]§!必须能够结婚且有能力生育
+v1_10.csv	INTERACTION_REQUIRES_RECIPIENT_NOT_DE_JURE_VASSAL	§Y[Recipient.GetTitledFirstName]§! is not a [Actor.Religion.GetName] de jure vassal	§Y[Recipient.GetTitledFirstName]§!不能是一个在你法理领土内的[Actor.Religion.GetName]封臣
+v1_10.csv	WAR_NAME_VIKING_INVASION	$ORDER$$FIRST_ADJ$ Prepared Invasion of $OTHER_TITLE$	$ORDER$ $FIRST_ADJ$有准备的入侵$OTHER_TITLE$
+v1_10.csv	WAR_NAME_PEASANT_CONQUEST	Peasant Revolt for $OTHER_TITLE$	$OTHER_TITLE$农民叛乱
+v1_10.csv	WAR_NAME_HERETIC_UPRISING	$ORDER$$SECOND_ADJ$ [Actor.Religion.GetName] Revolt	$ORDER$ $SECOND_ADJ$[Actor.Religion.GetName]叛乱
+v1_10.csv	WAR_NAME_SHIA_CALIPHATE_RISING	$ORDER$Shi'a Caliphate Rising in [Title.GetBaseName]	$ORDER$ 什叶派哈里发在[Title.GetBaseName]起事
+v1_10.csv	WAR_DUCHY_ADVENTURE	[Actor.GetTitledFirstName]'s Conquest of $OTHER_TITLE$	[Actor.GetTitledFirstName]的 $OTHER_TITLE$远征
+v1_10.csv	WAR_NAME_LIBERATION_REVOLT	$ORDER$Liberation of [Title.GetBaseName]	$ORDER$ 解放[Title.GetBaseName]战争
+v1_10.csv	TECH_CONSTRUCTION_DESC	Better building techniques make construction cheaper and faster.	更先进的建筑学使建造变得更高效。
+v1_10.csv	HINT_MIL_VIEW_TEXT_4	The 'Holy Orders' tab lists the great religious knighthoods. They can be employed like mercenaries, but instead of gold, it will cost you [Player.Religion.GetPietyName] to raise them. However, you will still have to pay for their maintenance. The Holy Orders appear on their historical foundation dates, and will only fight against heretics and infidels.	「骑士团」标签页列出了伟大的宗教战士。他们能够像雇佣军那样雇佣，不过征召他们需要花费[Player.Religion.GetPietyName]而不是金钱。尽管如此你依然要支付他们的维护费。骑士团的出现以他们历史上的时间为基准。
+v2_82.csv	INTERACTION_REQUIRES_COUNCIL_APPROVAL	Needs to be approved by your Regent	需要你的摄政批准
+v2_82.csv	HINT_THIS	Disable the hint.	禁用此提示。
+v2_82.csv	HINT_REL_VIEW_TEXT_4_INDIAN	Despite their similarities, the Indian religions also have their distinct differences. Jain rulers build the most stable realms, but are the least aggressive and have no Holy Wars. Hinduism is the most warlike of them, but have a caste system which restricts their status and relationships. Finally, the Buddhist faith gives a large bonus to technological advancement.	尽管有相似之处，印度诸教也有各自的明确差异。耆那教统治者能建设最稳定的领地，但最没有侵略性，也没有圣战。印度教最好战，但也有种性制度束缚其地位和关系。最后，佛教信仰对于科技进步有大幅增益。
+v2_82.csv	WAR_NAME_INVASION_OF_CHINA	$ORDER$$FIRST_ADJ$ Invasion of the [offmap_china.GetFullName]	$ORDER$ $FIRST_ADJ$入侵[offmap_china.GetFullName]
+v2_82.csv	INTERACTION_REQUIRES_CHILD_NOT_IN_PRISON	$CHILD|Y$ cannot be in prison	$CHILD|Y$无法被投入监狱
+v1_06.csv	INTERACTION_REQUIRES_FEWER_WIVES	§Y$CHAR$§W has fewer than §Y$NUM$§W wives	§Y$CHAR$§W的妻子数量少于 §Y$NUM$§W
+v1_06.csv	INTERACTION_REQUIRES_NO_OTHER_MARRIAGE	§Y$CHAR$§W is unmarried	§Y$CHAR$§W未婚
+v1_06.csv	INTERACTION_REQUIRES_NO_TRUCE_OR_REV_REASON	Must have a special revoke reason if we have a Truce	因为有和约在身，所以必须有一个特殊的剥夺理由
+v1_06.csv	WAR_NAME_COUNTY_CONQUEST	$ORDER$$FIRST_ADJ$ Conquest of $OTHER_TITLE$	$ORDER$ $FIRST_ADJ$征服$OTHER_TITLE$
+v1_06.csv	COMBAT_MODIFIER_DESC	§YCombat Modifier§!\nThis modifies any flank led by this character\n\n	§Y战斗修正§!\n修正这个角色率领的任何一路军队\n\n
+v2_42.csv	HINT_SPLASH_2_INTRO	You are playing a [Culture.GetName] [Religion.GetName] [PrimaryTitle.GetRulerTitle]!	你正在扮演[Culture.GetName][Religion.GetName][PrimaryTitle.GetRulerTitle]！
+v2_42.csv	SIEGES_INTERFACE_LABEL	§YSieges§!	§Y围攻§!
+v2_42.csv	COMBATS_INTERFACE_LABEL	§YLand Combat§!	§Y陆战§!
+v2_42.csv	LEDGER_MENU_INTERFACE_LABEL	§YLedger§!	§Y分类表格§!
+v2_42.csv	REALM_TREE_INTERFACE_LABEL	§YRealm Tree§!	§Y分封树§!
+v2_52.csv	MAPMODE_COALITIONS	§YDefensive Pacts§!	§Y共同防御协定地图§!
+v2_52.csv	MAPMODE_COALITIONS_DESC	This map mode shows any Defensive Pacts formed opposing the selected Realm.	该地图模式可以显示出针对所选国家的所有共同防御协定。
+v2_52.csv	WAR_NAME_POWERFUL_VASSAL_TAKEOVER	$ORDER$War to Oust $DEFENDER$ from Power	$ORDER$ 剥夺$DEFENDER$权力之战
+v2_52.csv	INTERACTION_REQUIRES_NOT_IS_IN_PRISON	§Y[Recipient.GetTitledFirstName]§! is not Imprisoned	§Y[Recipient.GetTitledFirstName]§!未被囚禁
+v2_52.csv	INTERACTION_REQUIRES_RECIPIENT_NOT_INCAPABLE	§Y[Recipient.GetTitledFirstName]§! Is not incapable	§Y[Recipient.GetTitledFirstName]§!不是无能
+text3.csv	WAR_NAME_OTHER_CLAIM	$ORDER$$FIRST_ADJ$ War for $CLAIMANT$'s claim on $OTHER_TITLE$	$ORDER$ $FIRST_ADJ$为$CLAIMANT$宣称$OTHER_TITLE$战争
+text3.csv	WAR_NAME_OTHER_DEJURECLAIM	$ORDER$$FIRST_ADJ$ Ducal War for $CLAIMANT$'s claim on $OTHER_TITLE$	$ORDER$ $FIRST_ADJ$为$CLAIMANT$宣称公国$OTHER_TITLE$战争
+text3.csv	WAR_NAME_OTHER_DEJUREBARONYCLAIM	$ORDER$$FIRST_ADJ$ County War for $CLAIMANT$'s claim on $OTHER_TITLE$	$ORDER$ $FIRST_ADJ$为$CLAIMANT$宣称伯爵领$OTHER_TITLE$战争
+text3.csv	WAR_NAME_OTHER_SUCCESSION	$ORDER$$FIRST_ADJ$ War to install $CLAIMANT$ in $SECOND$	$ORDER$ $FIRST_ADJ$在$SECOND$扶植$CLAIMANT$战争
+text3.csv	LEDGER_OUR_CLAIMANTS	Our Claimants	我们的宣称者
+text3.csv	LEDGER_CLAIMS	Claims	宣称权
+text3.csv	LEDGER_PRISONER	Prisoner	囚犯
+text3.csv	LEDGER_TOTAL	Total	总数
+text3.csv	LEDGER_SETTLEMENT_BUILDING	Currently Building	正在建造
+text3.csv	COMBATEND_PIETY_LOST	§Y[Player.Religion.GetPietyName] Lost in Battle§!	战斗中损失的§Y[Player.Religion.GetPietyName]§!
+text3.csv	COMBATEND_WEALTH_STOLEN_LOST	§YGold Lost in Siege§!	§Y围攻中损失的§Y金币§!
+text3.csv	COMBATEND_PRESTIGE_LOST	§YPrestige Lost in Battle§!	§Y战斗中损失的§Y威望§!
+text3.csv	COMBATEND_PIETY_SIEGE_LOST	§Y[Player.Religion.GetPietyName] Lost in Siege§!	§Y围攻中损失的[Player.Religion.GetPietyName]§!
+text3.csv	COMBATEND_PIETY_SIEGE	§Y[Player.Religion.GetPietyName] Gained in Siege§!	§Y围攻中获得的[Player.Religion.GetPietyName]§!
+text3.csv	SIEGE_LEAD_BY	If the siege is won, the controller of §Y$SETTLEMENT$§! will be the §Y$TITLE$§!	如果围攻成功，§Y$SETTLEMENT$§!的控制者将会是§Y$TITLE$§!
+text3.csv	HINT_SPLASH_MAP	Crusader Kings II takes place on a fully 3D map. You can zoom in and out using your mouse scroll wheel. Holding down the scroll wheel and moving the mouse lets you pan. You can always reset the map by pressing Backspace.	《王国风云II》拥有全 3D 的大地图。你可以用鼠标滚轮拉近或拉远镜头，按住鼠标滚轮移动鼠标调整视角。按退格键 Backspace 可以恢复默认视角。
+text3.csv	INTERACTION_REQUIRES_HAS_BETROTHAL	Must be betrothed	须已订婚
+text3.csv	INTERACTION_REQUIRES_NOT_BASTARDS	Neither character is a bastard	双方均不能是私生子
+text3.csv	INTERACTION_REQUIRES_NOT_LOWBORN	Neither character is lowborn	双方均不能出身卑微
+text3.csv	INTERACTION_REQUIRES_CHILD_OF_EDU_AGE	§Y$CHILD$§! needs to be at least §Y$AGE$§! years old	§Y$CHILD$§!需要至少 §Y$AGE$§! 岁
+text3.csv	INTERACTION_REQUIRES_TP_IS_INDEPENDENT	§Y[ThirdPartyCharacter.GetTitledFirstName]§! is Independent	§Y[ThirdPartyCharacter.GetTitledFirstName]§!是独立的
+text3.csv	INTERACTION_REQUIRES_NOT_AT_WAR_OR_VASSAL	Cannot grant titles to non-vassals when at war	战争中不能将头衔授予非封臣
+text3.csv	INTERACTION_REQUIRES_NO_WARS_ACTOR	§Y[Actor.GetTitledFirstName]§! must be at peace	§Y[Actor.GetTitledFirstName]§!必须处于和平
+text3.csv	INTERACTION_REQUIRES_NOT_CLOSE_RELATIVES	Cannot marry close relatives	不能近亲结婚
+text3.csv	HINT_LAW_VIEW_TEXT_3	Kingdoms and Empires have access to a special set of laws called Crown Laws. These affect all de jure vassals, not just those who are de facto part of the realm. However, infidels and heretics outside the de facto realm remain unaffected.	王国和帝国拥有王权法。这不仅会影响该国事实上的封臣，还会影响法理上的封臣。但事实国土外的异端和异教徒不受影响。
+text3.csv	LEDGER_TOME	Paid To Me	向我纳税
+text3.csv	INTERACTION_REQUIRES_ACTOR_RANSOM	§Y[Actor.GetTitledFirstName]§! can afford the ransom of §Y$GOLD$§W gold	§Y[Actor.GetTitledFirstName]§!可以支付 §Y$GOLD$§W 赎金
+text3.csv	INTERACTION_REQUIRES_RECIPIENT_INCAPABLE	§Y[Recipient.GetTitledFirstName]§! is incapable	§Y[Recipient.GetTitledFirstName]§!是无能
+text3.csv	SUCCESSION_LAWS	Succession Laws	继承法
+text3.csv	GENDER_LAWS	Gender Laws	性别法
+text3.csv	CANNOT_AFFORD_TITLE_COST	You cannot afford the Cost of §R$GOLD$§!¤.	你负担不起 §R$GOLD$§!¤。
+text3.csv	MAPMODE_EMPIRES	§YDe Jure Empires§!	§Y法理帝国地图§!
+text3.csv	MAPMODE_EMPIRES_DESC	This map mode shows all geographical and traditional ('de jure') empires.	该地图模式显示所有地理和传统（「法理」）上的帝国。
+text3.csv	MAPMODE_ECONOMY	§YEconomy§!	§Y经济地图§!
+text3.csv	MAPMODE_ECONOMY_DESC	This map mode shows the income levels of the counties.	该地图模式显示各省份的收入水平。
+text3.csv	MAPMODE_REVOLT_RISK	§YRevolt Risk§!	§Y叛乱地图§!
+text3.csv	MAPMODE_REVOLT_RISK_DESC	This map mode shows the risk of a peasant uprising.	该地图模式显示农民叛乱的风险。
+text3.csv	MAPMODE_DYNASTY	§YDynasties§!	§Y家族地图§!
+text3.csv	MAPMODE_DYNASTY_DESC	This map mode shows ruling dynasties.	该地图模式显示欧洲各大统治家族。
+text3.csv	MAPMODE_OPINIONS	§YOpinions§!	§Y好感地图§!
+text3.csv	MAPMODE_OPINIONS_DESC	This map mode shows the opinions of other rulers toward the selected character.	该地图模式显示其他统治者对被选中者的好感。
+text3.csv	INTERACTION_REQUIRES_CHILD_WITH_NO_GUARDIAN	Either party must have a child of suitable age at court	双方都必须在宫廷中有适龄儿童
+text3.csv	TECH_CONSTRUCTION	Construction	建筑
+text2.csv	LEDGER_SORT_DELAYED	§GClick to sort using this column§W	§G点击后按此栏排序§!
+text2.csv	ANY_WARD_STARTS	Any ward	任何被监护人
+text2.csv	TITLE_CANNOT_USURP_BEFORE	Cannot usurp this title before §Y$DATE$§!	在§Y$DATE$§!之前不能篡夺头衔
+text2.csv	INTERACTION_REQUIRES_ACTOR_NOT_EXCOMMUNICATED	§Y[Actor.GetTitledFirstName]§! is not excommunicated	§Y[Actor.GetTitledFirstName]§!没有受到绝罚
+text2.csv	WAR_INVALID_SETUP	War becomes invalid	战争无效化
+text2.csv	LOAD_OLD_SAVE_TITLE	Old Save Warning	旧存档警告
+text2.csv	LOAD_OLD_SAVE_DESC	The selected savegame is from version: $VERSION$, the current version is: $CURRVERSION$. \nLoading this file could result in odd behavior and even crashes. Load anyway?	你选择的存档是基于 $VERSION$ 版本，当前版本是 $CURRVERSION$。\n读取此存档可能导致奇怪的行为甚至崩溃。一定要读取吗？
+text2.csv	OUTLINER_BUILDING_DESC	Building a $BUILDING$ in $SETTLEMENT$\n$DAYS$ days remaining	正在$SETTLEMENT$建造$BUILDING$\n还需要 $DAYS$ 天
+text2.csv	TECH_AVG_YEARS_TO_PROGRESS	Average number of years until increase: §G$YEARS$§!	提高所需的平均年数：§G$YEARS$§!
+text2.csv	TITLE_MADE_PRIMARY_SETUP	Title made the Primary Title	头衔被设置为主头衔
+text2.csv	TITLE_MADE_PRIMARY_LOG	§Y$CHAR$§! has made the §Y$TITLE$§! $PRONOUN$ primary title.	§Y$CHAR$§!把§Y$TITLE$§!设为$PRONOUN$主头衔。
+text2.csv	WAR_NAME_OVERTHROWRULER_NC	$ORDER$Revolt against the rule of $DEFENDER$	$ORDER$ 反抗$DEFENDER$叛乱
+text2.csv	AT_WAR_WITH	At war with: 	和以下对手处于战争状态：
+text2.csv	INTERACTION_REQUIRES_TPC_IS_ADULT	§Y[ThirdPartyCharacter.GetTitledFirstName]§! must be an adult	§Y[ThirdPartyCharacter.GetTitledFirstName]§!必须是成年人
+text2.csv	OUTLINER_BUTTON_CONFIG	Open outliner category configuration	打开数据栏显示设置
+text2.csv	OUTLINER_BUTTON_LOCK	Lock/Unlock outliner openness	锁定/解锁数据栏
+text2.csv	OUTLINER_BUTTON_TOGGLE	Toggle the outliner open/close	切换数据栏打开/关闭
+text2.csv	SIEGEUS_LOG	Our holding in $PROVINCE$ is under siege.	我们在$PROVINCE$的领地正遭到围攻。
+text2.csv	SIEGETHEM_LOG	We have laid siege to the holding in $PROVINCE$.	我们在$PROVINCE$发动围攻。
+text2.csv	COMBATEND_ATTACKERS	Attackers	攻击方
+text2.csv	COMBATEND_DEFENDERS	Defenders	防御方
+text2.csv	COMBATEND_LEFT_AS_GARRISON	Left as garrison	留作守备部队
+text2.csv	FE_VASSALS	Vassals:	封臣：
+text2.csv	LEDGER_FORTLEVEL	Fortlevel	要塞等级
+text2.csv	LEDGER_PROVINCE_MAXSETTLEMENTS	Max	最大值
+text2.csv	LEDGER_OPINION	Opinion	好感
+text2.csv	LEDGER_TOTALTAX	Total Tax	税收总额
+text2.csv	LEDGER_CHARACTER_DEMSIZE	Demesne Size	直辖领大小
+text2.csv	LEDGER_POSSIBLE_INHERITANCES	Possible Inheritances	可能继承
+text2.csv	LEDGER_OUR_TITLES	Our Titles	我们的头衔
+text2.csv	LEDGER_CURRENT_HOLDER	Current Holder	当前持有者
+text2.csv	LEDGER_OUR_POSITION	Our Position	我的顺位
+text2.csv	LEDGER_CURRENT_HEIR	Heir	继承人
+text2.csv	LEDGER_CLAIMANTS	Claimants	宣称者
+text1.csv	WAR_NAME_CLAIM	$ORDER$$FIRST_ADJ$ Claim on $OTHER_TITLE$ War	$ORDER$ $FIRST_ADJ$宣称$OTHER_TITLE$战争
+text1.csv	WAR_NAME_SENIORITY_SUCCESSION_LAW	$ORDER$$SECOND_ADJ$ Civil War for Seniority	$ORDER$ $SECOND_ADJ$年长者继承法内战
+text1.csv	WAR_NAME_PRIOGENITURE_SUCCESSION_LAW	$ORDER$$SECOND_ADJ$ Civil War for Primogeniture	$ORDER$ $SECOND_ADJ$长子继承法内战
+text1.csv	WAR_NAME_FEUDAL_ELECTIVE_SUCCESSION_LAW	$ORDER$$SECOND_ADJ$ Civil War for Elective Monarchy	$ORDER$ $SECOND_ADJ$选举君主制内战
+text1.csv	WAR_NAME_RELIGIOUS	$ORDER$$FIRST_ADJ$ Holy War for $OTHER_TITLE$	$ORDER$ $FIRST_ADJ$对$OTHER_TITLE$圣战
+text1.csv	WAR_NAME_EXCOMMUNICATED_RULER	$ORDER$$FIRST_ADJ$-$SECOND_ADJ$ Excommunication War	$ORDER$ $FIRST_ADJ$-$SECOND_ADJ$绝罚战争
+text1.csv	WAR_NAME_INDEPENDENCE	$ORDER$War of $FIRST_ADJ$ Independence	$ORDER$ $FIRST_ADJ$独立战争
+text1.csv	WAR_NAME_OVERTHROWRULER	$ORDER$War against the Tyranny of $DEFENDER$	$ORDER$ 推翻暴君$DEFENDER$之战
+text1.csv	WAR_NAME_SUCCESSION	$ORDER$$SECOND_ADJ$ Succession Crisis	$ORDER$ $SECOND_ADJ$继承危机
+text1.csv	WAR_NAME_CLAIM_LIEGE	$ATTACKER$'s $ORDER$War for $OTHER_TITLE$	$ORDER$ $ATTACKER$夺取$OTHER_TITLE$战争
+text1.csv	WAR_NAME_GAVELKIND_SUCCESSION_LAW	$ORDER$$SECOND_ADJ$ Civil War for Gavelkind	$ORDER$ $SECOND_ADJ$均分继承法内战
+text1.csv	WAR_NAME_LOWER_CROWN_AUTHORITY_LAW	$ORDER$$SECOND_ADJ$ Civil War to lower Crown Authority	$ORDER$ $SECOND_ADJ$削弱王权内战
+text1.csv	DYNA_PRESTIGE	Prestige:	威望：
+text1.csv	DYNA_CHILDREN	Children	孩子
+text1.csv	DYNA_FAMILYTREE	Family Tree	家庭谱系
+text1.csv	DYNA_PARENTS	Parents	父母
+text1.csv	DYNA_GRANDPARENTS	Grandparents	祖父母
+text1.csv	DYNA_GREATGRANDPARENTS	Great Grandparents	曾祖父母
+text1.csv	COMBATEND_SURVIVORS	Survivors	幸存者
+text1.csv	COMBATEND_CASUALTIES	Casualties	人员伤亡
+text1.csv	COMBATEND_INITIAL	Initial	初始
+text1.csv	COMBATEND_CHAR_DEAD	$CHAR$ died during the battle	$CHAR$在战斗中阵亡
+text1.csv	COMBATEND_CHAR_IMPR	$CHAR$ was captured during the battle	$CHAR$在战斗中被俘
+text1.csv	COMBATEND_PRESTIGE	§YPrestige Gained in Battle§!	§Y战斗中获得的威望§!
+text1.csv	COMBATEND_TOTAL	Total:	总计：
+text1.csv	FE_HOST	Host	主机
+text1.csv	FE_JOIN_LAN_GAME	Join Lan Game	加入局域网游戏
+text1.csv	FE_JOIN_INTERNET_GAME	Join Internet Game	加入互联网游戏
+text1.csv	FE_SCAN	scan	扫描
+text1.csv	FE_METASERVER	Metaserver	游戏大厅
+text1.csv	FE_PLAYER	Player	玩家
+text1.csv	FE_PLAYER_NAME	Player name:	玩家名：
+text1.csv	FE_NATION_TO_PLAY	Click the nation you wish to play...	点击你想扮演的国家……
+text1.csv	FE_HISTORICAL_START	Historical Start	历史开局
+text1.csv	FE_SELECT_NATION	Click on the map to select a character...	点击地图选择一个角色……
+text1.csv	FE_NO_COUNTRY_SELECTED	No country selected	尚未选择
+text1.csv	FE_MILITARY	Military	军事
+text1.csv	FE_ECONOMY	Economy	经济
+text1.csv	FE_DIFFICULTY	Difficulty:	难度：
+text1.csv	FE_AT_WAR	At war:	交战中：
+text1.csv	FE_ALLIES	Allies:	盟友：
+text1.csv	FE_BOOKEDMARKED	Bookmarked dates:	历史剧本：
+text1.csv	FE_STARTING_DATE	Starting Date	开始日期
+text1.csv	FE_BOOKMARK_DATE	Bookmark date	剧本日期
+text1.csv	FE_LOCAL_GAMES	local games	本地游戏
+text1.csv	FE_MY_GAME	My Game	我的游戏
+text1.csv	FE_TUTORIAL	Tutorial	教程
+text1.csv	MENU_MESSAGES_TAB_DIPLOMACY	Diplomacy	外交
+text1.csv	MENU_MESSAGES_TAB_DYNASTY	Dynasty	家族
+text1.csv	MENU_MESSAGES_TAB_INTRIGUE	Intrigue	密谋
+text1.csv	MENU_MESSAGES_TAB_EVENTS	Events	事件
+text1.csv	MENU_MESSAGES_TAB_MILITARY	Military	军事
+text1.csv	MENU_MESSAGES_TAB_GOVERNMENT	Government	政府
+text1.csv	MENU_MESSAGES_TAB_RELIGION	Religion	宗教
+text1.csv	MENU_MESSAGES_TAB_OTHER	Other	其他
+ReapersDue.csv	MAPMODE_EPIDEMICS	§YEpidemics§!	§Y瘟疫地图§!
+ReapersDue.csv	MAPMODE_EPIDEMICS_DESC	This map mode shows all counties ravaged by epidemics.	该地图模式展示所有受瘟疫肆虐的省份。
+ReapersDue.csv	HOSPITAL_PROV	Hospital of $PROV$	$PROV$的医院
+ReapersDue.csv	HOSPITAL_TAX_MODIFIER	Hospital Tax	医院税
+ReapersDue.csv	PROVINCE_HOSPITAL_LEVEL	This county has a §YHospital Level§! of $VALUE|G$	此省份的§Y医院等级§!是$VALUE|G$
+ReapersDue.csv	PROVINCE_NO_HOSPITAL_LEVEL	§RNo Hospital§! in this county!	这个省份§R没有医院§!！
+ReapersDue.csv	PROVINCE_HOSPITAL_ICON_LEVEL	§YLevel $LEVEL$ Hospital§!	§Y$LEVEL$ 级医院§!
+ReapersDue.csv	PROVINCE_HOSPITAL_ICON_LEVEL_DESC	The local §YHospital§! provides $DISEASE_RESISTANCE$ resistance to disease, and $DEPOPULATION_PROTECTION$.	本地§Y医院§!提供了 $DISEASE_RESISTANCE$ 的防疫能力，及 $DEPOPULATION_PROTECTION$。
+ReapersDue.csv	PROVINCE_HOSPITAL_VIEW_DISEASE_DESC	Disease Resistance: $VALUE$	防疫能力：$VALUE$
+ReapersDue.csv	PROVINCE_HOSPITAL_VIEW_DEPOP_DESC	Depopulation Protection: $VALUE|Y$	人口减少防护等级：$VALUE|Y$
+ReapersDue.csv	PROVINCE_CROWN_FOCUS_TOOLTIP	§YCrown Focus§!	§Y统治重心§!
+ReapersDue.csv	PROVINCE_CROWN_FOCUS_PLAYER_DESC	$PROVINCE|Y$ is your current §YCrown Focus§! and, as such, is more likely to prosper and develop	$PROVINCE|Y$是你目前的§Y统治重心§!，并因此更有可能繁荣和发展
+ReapersDue.csv	PROVINCE_CROWN_FOCUS_DESC	$PROVINCE|Y$ is the current §YCrown Focus§! of $OWNER|Y$ and, as such, is more likely to prosper and develop	$PROVINCE|Y$是$OWNER|Y$目前的§Y统治重心§!，并因此更有可能繁荣和发展
+ReapersDue.csv	PROVINCE_MAKE_CROWN_FOCUS_TOOLTIP	§YMake Crown Focus§!	§Y设置统治重心§!
+ReapersDue.csv	PROVINCE_MAKE_CROWN_FOCUS_DESC	You can make $PROVINCE|Y$ your §YCrown Focus§! to make it more likely to prosper and develop:	你可以使$PROVINCE|Y$成为你的§Y统治重心§!，以使其更有可能繁荣和发展：
+ReapersDue.csv	PROVINCE_EXTEND_DESC	§YOpen the Extended Province View§!	§Y打开拓展省份界面§!
+ReapersDue.csv	PROVINCE_EXTEND_DESC_LONG	Extend the interface to show additional Holdings and the local terrain.	拓展界面以显示额外的地产与本地地形。
