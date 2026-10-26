@@ -307,9 +307,16 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
             target.writestr(item, files[name])
     mod_name = (f"CK2 Chinese Gameplay UI Test ({gameplay_report['entries']})" if mode == 'gameplay'
                 else 'CK2 Chinese Wide Glyph Experiment (4084 All Groups)')
+    dependencies = ('dependencies={\n'
+                    '  "Chinese Language Mod for 3.x"\n'
+                    '  "Chinese Language Supplementary Mod for 3.x"\n'
+                    '  "Chinese Interface Fix for 3.3.X"\n'
+                    '}\n') if mode == 'gameplay' else ''
     (output / 'ck2_chinese_wide_experiment.mod').write_text(
         f'name="{mod_name}"\n'
-        'archive="mod/ck2_chinese_wide_experiment.zip"\ntags={ Translation }\n')
+        'archive="mod/ck2_chinese_wide_experiment.zip"\n'
+        f'{dependencies}'
+        'tags={ Translation }\n')
     # Local-only original width code for executing the real game loop in tests.
     (output / 'ck2_width_fixture.h').write_text(
         '#pragma once\nstatic const unsigned char CK2_ORIGINAL_WIDTH[] = {' +

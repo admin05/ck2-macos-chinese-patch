@@ -136,6 +136,13 @@ class GameplayProfileTests(unittest.TestCase):
             target = Path(directory) / 'mod'
             for name in ['ck2_chinese_wide_experiment.zip', 'ck2_chinese_wide_experiment.mod']:
                 self.assertEqual((target / name).read_bytes(), (bundle / name).read_bytes())
+            descriptor = (target / 'ck2_chinese_wide_experiment.mod').read_text()
+            for dependency in ['Chinese Language Mod for 3.x',
+                               'Chinese Language Supplementary Mod for 3.x',
+                               'Chinese Interface Fix for 3.3.X']:
+                self.assertIn(dependency, descriptor)
+            for name in ['ck2_chinese.zip', 'ck2_chinese_sup.zip', 'chinese_gui_fix_3.zip']:
+                self.assertTrue((target / name).is_file())
             self.assertTrue((bundle / 'libck2_extended_hook.dylib').is_file())
 
     def test_clean_checkout_defaults_to_tracked_prebuilt_bundle(self):
@@ -144,8 +151,21 @@ class GameplayProfileTests(unittest.TestCase):
             checkout = Path(directory) / 'checkout'
             (checkout / 'scripts').mkdir(parents=True)
             (checkout / 'native/prebuilt').mkdir(parents=True)
+            (checkout / 'third_party/ck2-chinese').mkdir(parents=True)
             shutil.copy2(ROOT / 'scripts/install_test_mod.sh', checkout / 'scripts/install_test_mod.sh')
             shutil.copytree(bundle, checkout / 'native/prebuilt/gameplay-ui-test')
+            for source, target in [
+                ('base/ck2_chinese.zip', 'base/ck2_chinese.zip'),
+                ('base/ck2_chinese.mod.mod', 'base/ck2_chinese.mod.mod'),
+                ('supplement/ck2_chinese_sup.zip', 'supplement/ck2_chinese_sup.zip'),
+                ('supplement/ck2_chinese_sup.mod.mod', 'supplement/ck2_chinese_sup.mod.mod'),
+                ('gui-fix/chinese_gui_fix_3.zip', 'gui-fix/chinese_gui_fix_3.zip'),
+                ('gui-fix/chinese_gui_fix_3.mod.mod', 'gui-fix/chinese_gui_fix_3.mod.mod'),
+            ]:
+                source_path = ROOT / 'third_party/ck2-chinese' / source
+                target_path = checkout / 'third_party/ck2-chinese' / target
+                target_path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source_path, target_path)
             user_data = Path(directory) / 'user-data'
             result = subprocess.run(
                 ['bash', str(checkout / 'scripts/install_test_mod.sh'), '--wide-experiment', '--update', str(user_data)],
@@ -154,6 +174,9 @@ class GameplayProfileTests(unittest.TestCase):
             for name in ['ck2_chinese_wide_experiment.zip', 'ck2_chinese_wide_experiment.mod']:
                 self.assertEqual((user_data / 'mod' / name).read_bytes(),
                                  (bundle / name).read_bytes())
+            self.assertTrue((user_data / 'mod' / 'ck2_chinese.zip').is_file())
+            self.assertTrue((user_data / 'mod' / 'ck2_chinese_sup.zip').is_file())
+            self.assertTrue((user_data / 'mod' / 'chinese_gui_fix_3.zip').is_file())
 
 
 if __name__ == '__main__':

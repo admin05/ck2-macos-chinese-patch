@@ -1,0 +1,49 @@
+source_file	key	english	zh_hans
+sub.csv	SUB_MESSAGES_HEADER	Offers And Gifts	优惠与礼物
+sub.csv	SUB_MESSAGES_CLOSE	Close	关闭
+sub.csv	SUB_MESSAGES_OPEN	Open	打开
+sub.csv	SUB_MESSAGES_TOOLTIP	§YOffers And Gifts§!	§Y优惠与礼物§!
+sub.csv	SUB_MESSAGES_TOOLTIP_DELAYED	Past offers and gifts you have received for being a subscriber.	你作为订阅用户收到过的优惠与礼物。
+sub.csv	DISCOUNT_MESSAGE_TITLE	Subscriber Exclusive Discount	订阅用户专享折扣
+sub.csv	DISCOUNT_HEADER	But wait, there's more...	等等，还有更多优惠……
+sub.csv	DISCOUNT_TEXT	Did you know that Crusader Kings II subscribers get a discount on other games from the Paradox portfolio?\n\nFor example: You get an exclusive 24% discount on Age of Wonders III!	你知道吗？《王国风云II》订阅用户购买 Paradox 旗下的其他游戏也能享受折扣。\n\n例如：购买《奇迹时代III》可享受专属 24% 折扣！
+sub.csv	DISCOUNT_DISMISS	Close	关闭
+sub.csv	GIFT1_MESSAGE_TITLE	One Month of Subscription	订阅满一个月
+sub.csv	GIFT_SCREEN1_HEADER	Thank you!	谢谢！
+sub.csv	GIFT_SCREEN1_TEXT	You have been with us for over a month!\n\nAs a thank you, we have compiled a commemorial gift. A library of never before released wallpapers. Feel free to share these with your friends!	感谢你陪伴我们一个多月！\n\n为表谢意，我们准备了一份纪念礼物：一套从未发布过的壁纸。欢迎分享给朋友！
+sub.csv	GIFT_SCREEN1_OPEN	Get Access	领取
+sub.csv	GIFT_SCREEN1_DISMISS	Close	关闭
+sub.csv	GIFT2_MESSAGE_TITLE	Two Months of Subscription	订阅满两个月
+sub.csv	GIFT_SCREEN2_HEADER	Thank you!	谢谢！
+sub.csv	GIFT_SCREEN2_TEXT	You have been with us for over two months!\n\nAs a thank you, we have compiled a commemorial gift. Here's a Spotify playlist of the best Crusader Kings II soundtracks. Feel free to share it with your friends!	感谢你陪伴我们两个多月！\n\n为表谢意，我们准备了一份纪念礼物：精选《王国风云II》原声的 Spotify 播放列表。欢迎分享给朋友！
+sub.csv	GIFT_SCREEN2_OPEN	Get Access	领取
+sub.csv	GIFT_SCREEN2_DISMISS	Close	关闭
+sub.csv	DLC_ATTENTION_SCREEN_HEADER	Have you played...	你玩过……吗？
+sub.csv	DLC_ATTENTION_SCREEN_TEXT	As you may know, Crusader Kings II features a wide variety of DLC. Have you already tried them all?\n\nThis is a fan favourite:\n\n$LEADER_TEXT$	你可能知道，《王国风云II》有许多 DLC。你都体验过了吗？\n\n这款广受玩家喜爱：\n\n$LEADER_TEXT$
+sub.csv	DLC_ATTENTION_SCREEN_DISMISS	Close	关闭
+sub.csv	SUGGESTED_CHARACTER_194004	Sigurd Ring of Svíþjóð, 769 - Form the Kingdom of Sweden and offer vassalage to all the independent Norse counts and dukes! A fantastic start for a Viking empire.	西格尔德林格（瑞典，769年）——建立瑞典王国，让所有独立的诺斯伯爵和公爵向你臣服！这是创建维京帝国的绝佳开局。
+sub.csv	SUGGESTED_CHARACTER_70012	Aurelio of Asturias, 769 - Play as the Spanish Visigoths and take back Spain in an Early Middle-Age scene!	奥雷利奥（阿斯图里亚斯，769年）——扮演西班牙的西哥特人，在中世纪早期收复西班牙！
+sub.csv	SUGGESTED_CHARACTER_194074	Bezprzym Wilks of Pruthenia, 769 (Holy Fury) - Start as a Baltic barbarian power and raid your way through higher titles. Subjugate Lithuania, swear fealty to Charlemagne and convert to Catholic-Feudal. Prussia is yours to take!	贝兹普雷姆维尔克斯（普鲁士，769年，《神圣之怒》）——从波罗的海的强权起步，通过劫掠谋求更高头衔。征服立陶宛，向查理曼宣誓效忠，再皈依天主教并转为封建制。普鲁士等你来取！
+sub.csv	SUGGESTED_CHARACTER_6392	Charlemagne, 769 - Enjoy an iconic character, descendant of Charles Martel. Conquer Saxony, Lombardy and other Germanic lands to eventually become the Holy Roman Emperor!	查理曼（769年）——扮演查理马特的后裔这位传奇人物，征服萨克森、伦巴第及其他日耳曼领土，最终成为神圣罗马皇帝！
+sub.csv	SUGGESTED_CHARACTER_159123	Krum of Bulgaria, 769 - Don't back down, and bring the reigns of many Byzantine Emperors to an end!	克鲁姆（保加利亚，769年）——勇往直前，终结多位拜占庭皇帝的统治！
+sub.csv	SUGGESTED_CHARACTER_73679	Abd-al-Rahman I, 769 - After he fled Syria because of the Abbasis, Abd-al-Rahman returned east and took his revenge. Set your mark on the history of Spain and establish the rule of his dynasty for centuries to come.	阿卜杜勒拉赫曼一世（769年）——为躲避阿拔斯王朝而逃离叙利亚后，他重返西方复仇。谱写西班牙的历史，让他的王朝在此延续数百年。
+sub.csv	SUGGESTED_CHARACTER_6878	Haesteinn, 867 - Play as a true Viking adventurer and establish yourself as a great ruler in foreign lands!	海斯泰因（867年）——扮演真正的维京冒险者，在异乡开创霸业！
+sub.csv	SUGGESTED_CHARACTER_159529	The Emirate of Crete, Hafsid 867 or 936 - An excellent backstory and a great stronghold for future conquests!	克里特酋长国（哈夫斯王朝，867年或936年）——背景故事精彩，也是日后征服扩张的绝佳据点！
+sub.csv	SUGGESTED_CHARACTER_112600	Otto von Nordheim of Bavaria, 1066 - Lead many battles for your people! May your Legacy live long.	奥托冯诺德海姆（巴伐利亚，1066年）——为你的人民率军征战！愿你的遗产长存。
+sub.csv	SUGGESTED_CHARACTER_205730	Eleanor of Aquitaine, 1066 (1138 custom) - Play as the Countess of Bordeaux and become one of the most powerful women of the Middle-Age!	阿基坦的埃莉诺（1066年；自定义剧本为1138年）——扮演波尔多女伯爵，成为中世纪最有权势的女性之一！
+sub.csv	SUGGESTED_CHARACTER_7757	Matilda of Tuscany, 1066 - Can you make Matilda the mother of an independent Italy, or will the Italian culture be obliterated by the Germans once and for all?	托斯卡纳的玛蒂尔达（1066年）——你能让她成为独立意大利的缔造者，还是眼看意大利文化被日耳曼人彻底抹去？
+MonksAndMystics.csv	LAUNCHER_MODS	Mods	模组
+MonksAndMystics.csv	NUDGE_PORT_NOT_IN_WATER	Warning: Port is not in water!	警告：港口不在水域中！
+MonksAndMystics.csv	NUDGE_NEXT	Next	下一个
+MonksAndMystics.csv	NUDGE_PREV	Prev	上一个
+MonksAndMystics.csv	NUDGE_ROTATION_TITLE	Rotation:	旋转：
+MonksAndMystics.csv	NUDGE_HEIGHT_TITLE	Height:	高度：
+MonksAndMystics.csv	NUDGE_CHECK	Check	检查
+MonksAndMystics.csv	NUDGE_MAPMODE	Mapmode	地图模式
+MonksAndMystics.csv	NUDGE_X_TITLE	x:	x：
+MonksAndMystics.csv	NUDGE_Z_TITLE	z:	z：
+text1.csv	NUDGE_0	City	城市
+text1.csv	NUDGE_1	Unit	单位
+text1.csv	NUDGE_2	Councillor	内阁成员
+text1.csv	NUDGE_3	Text	文本
+LT.csv	BUY_CK3_NOW	Buy CK3 Now	立即购买《王国风云III》
