@@ -17,14 +17,14 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 415,
+    "entries": 492,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
-      "gameplay-ui.tsv": 310
+      "gameplay-ui.tsv": 387
     },
-    "unique_glyphs": 576,
-    "unique_cjk": 566,
+    "unique_glyphs": 617,
+    "unique_cjk": 607,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -115,7 +115,21 @@
       "COUNCIL_POSITION_FIRED",
       "HOLDING_GARRISON_PERCENT_TRIGGER",
       "HOLDING_RAISABLE_LEVY_PERCENT_TRIGGER",
-      "HOLDING_TOTAL_LEVY_PERCENT_TRIGGER"
+      "HOLDING_TOTAL_LEVY_PERCENT_TRIGGER",
+      "RENAME_ARTIFACT_BUTTON",
+      "DEMAND_RELIGIOUS_CONVERSION_INTERACTION_SHORT_DESC",
+      "EXECUTE_IMPRISONED_INTERACTION_SHORT_DESC",
+      "EXILE_IMPRISONED_INTERACTION_SHORT_DESC",
+      "GRANT_LANDED_TITLE_INTERACTION_SHORT_DESC",
+      "IMPRISON_INTERACTION_SHORT_DESC",
+      "INVITE_TO_COURT_INTERACTION_SHORT_DESC",
+      "JOIN_AMBITION_INTERACTION_SHORT_DESC",
+      "MASS_RANSOM_DESC",
+      "MASS_RANSOM_DESC_SINGULAR",
+      "RELEASE_FROM_PRISON_INTERACTION_SHORT_DESC",
+      "TRANSFER_VASSAL_INTERACTION_SHORT_DESC",
+      "SOCIETY_CHAR_INFO",
+      "SOCIETY_PLAYER_SUCCESSION_DESC"
     ],
     "multiline_entries": [
       "ASK_FOR_CLAIM_DISABLED",
@@ -134,7 +148,9 @@
       "COUNCIL_LAW_VOTING_DISABLED_FOR_GROUP",
       "COUNCIL_LAW_VOTING_ENABLED_FOR_GROUP",
       "COUNCIL_REASON_FOR_DISCONTENT",
-      "COUNCIL_DISCONTENT_EFFECT"
+      "COUNCIL_DISCONTENT_EFFECT",
+      "MASS_RANSOM_DESC",
+      "MASS_RANSOM_DESC_SINGULAR"
     ],
     "long_entries": [
       "COUNCIL_POSITION_SCORES",
@@ -144,7 +160,9 @@
       "IMPRISON_INTERACTION_1B",
       "COUNCIL_CHANGE_POSITION_CONFIRM",
       "COUNCIL_JOBS_DELAYED",
-      "COUNCIL_DISCONTENT_EFFECT"
+      "COUNCIL_DISCONTENT_EFFECT",
+      "DIPLOMATIC_RELATIONS_TOOLTIP_DELAYED",
+      "BLOODLINES_BUTTON_TOOLTIP_DELAYED"
     ],
     "max_encoded_bytes": 298,
     "validated_fonts": [
@@ -4456,7 +4474,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "415 gameplay UI translations; in-game validation pending",
+  "scope": "492 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "3D/map renderer",
     "FillVertexBuffer",

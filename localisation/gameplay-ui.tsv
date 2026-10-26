@@ -309,3 +309,80 @@ v2_70.csv	GIVE_ARTIFACT_INTERACTION_TITLE	Give Artifact	赠予宝物
 v2_82.csv	HOLDING_GARRISON_PERCENT_TRIGGER	Holding Garrison is $COMPARISON|Y$ $PERC|Y%0$	地产守备部队$COMPARISON|Y$$PERC|Y%0$
 v2_82.csv	HOLDING_RAISABLE_LEVY_PERCENT_TRIGGER	Holding Raisable Levy is $COMPARISON|Y$ $PERC|Y%0$	地产可召集征召兵$COMPARISON|Y$$PERC|Y%0$
 v2_82.csv	HOLDING_TOTAL_LEVY_PERCENT_TRIGGER	Holding Total Levy is $COMPARISON|Y$ $PERC|Y%0$	地产总征召兵$COMPARISON|Y$$PERC|Y%0$
+HolyFury.csv	CHARVIEW_BUTTON_RENAME	§YRename Character§!	§Y重命名角色§!
+HolyFury.csv	CHARVIEW_COMBAT_RATING	§YPersonal Combat Skill§!	§Y个人实战能力§!
+HolyFury.csv	CHARVIEW_MODIFIERS	§YModifiers§!	§Y修正§!
+HolyFury.csv	CHARVIEW_SUZERAIN	Suzerain	宗主
+HolyFury.csv	CHARVIEW_TRAITS	§YTraits§!	§Y特质§!
+HolyFury.csv	DIPLOMATIC_RELATIONS_TOOLTIP_DELAYED	These are the diplomatic relations this character currently has. Diplomatic relations include a variety of things, such as Truces or ongoing Wars.	这些是该角色当前拥有的外交关系。外交关系包括许多方面，比如停战期或者正进行的战争。
+HolyFury.csv	KILL_LIST_BUTTON_TOOLTIP_DELAYED	Show a list of characters that this character has killed. If looking at a character other than your own, only known kills will be shown.	检视被此角色杀死的角色列表。如果查看除自己以外的角色，则只会显示已知的受害者。
+HolyFury.csv	TRAITS_TOOLTIP_DELAYED	These are the traits of this character. Traits are a defining feature of every character, representing their abilities, condition and personality.	这些是该角色的特质。特质是每个角色的典型特征，代表了他们的能力、状态和性格。
+HolyFury.csv	TREASURY_BUTTON_TOOLTIP	§YTreasury§!	§Y宝库§!
+HolyFury.csv	GARRISON_SIZE_MODIFIERS_HEADER	§YGarrison Size Modifiers:§!	§Y守备部队规模修正：§!
+HolyFury.csv	CRUSADE_WARO_BATTLES	§LBattles:§!	§L战斗：§!
+HolyFury.csv	CRUSADE_WARO_OCCUPATION	§LOccupation:§!	§L占领：§!
+HolyFury.csv	BLOODLINES_BUTTON_TOOLTIP_DELAYED	Show a list of any Bloodlines this character is perceived to be a part of. Bloodlines are founded by characters of fame or legend and are passed on through their descendants.	检视所有该角色传承着的血脉。血脉由名声显赫者或传奇人物建立，并通过他们的后代传承。
+HolyFury.csv	LEDGER_HEADER_BLOODLINES	Bloodlines	血脉
+HolyFury.csv	LEDGER_NUM_BLOODLINE_LIVING_MEMBERS	Living Descendants	在世的后裔
+HolyFury.csv	LEDGER_NUM_KILLED_CHARACTER	Number of kills	杀人数量
+HolyFury.csv	RENAME_ARTIFACT_BUTTON	§YRename [From.GetName]§!	§Y重命名[From.GetName]§!
+MonksAndMystics.csv	ATTACH_TO_UNIT_ALLY_ORDER_BUTTON	Order allied army to attach to this army	命令友军跟随这支军队
+MonksAndMystics.csv	CANNOT_JOIN_FACTION_TRUCE	§RYou are not allowed to join factions while you have a truce with your liege.§!	§R在你和领主有停战协议时，你不被允许加入派系。§!
+MonksAndMystics.csv	CONSIDERATION_BUTTON_TOOLTIP	Send the law for review by the council	让内阁评审法律
+MonksAndMystics.csv	COUNCIL_START_VOTE_DELAYED_LIEGE	Use a favor to have the council vote on what they're currently considering.	用一个人情来要求内阁成员对他们目前正在审议的问题进行投票。
+MonksAndMystics.csv	COUNCIL_START_VOTE_DELAYED_PLAYER	Have the council vote on the law they're currently considering.	要求内阁就目前正在审议的法律进行投票。
+MonksAndMystics.csv	DEMAND_RELIGIOUS_CONVERSION_INTERACTION_SHORT_DESC	Demand that §Y[Recipient.GetBestName]§! embrace the §Y[Actor.Religion.GetName]§! faith.	要求§Y[Recipient.GetBestName]§!接受§Y[Actor.Religion.GetName]§!信仰。
+MonksAndMystics.csv	EXECUTE_IMPRISONED_INTERACTION_SHORT_DESC	Execute §Y[Recipient.GetBestName]§!.	处决§Y[Recipient.GetBestName]§!。
+MonksAndMystics.csv	EXILE_IMPRISONED_INTERACTION_SHORT_DESC	Banish §Y[Recipient.GetBestName]§!.	驱逐§Y[Recipient.GetBestName]§!。
+MonksAndMystics.csv	FILTER_PIETY	Only piety	只需虔诚
+MonksAndMystics.csv	GLOBAL_GARRISON_SIZE	National Garrison Size	国家守备部队规模
+MonksAndMystics.csv	GLOBAL_LEVY_SIZE	National Levy Size	国家征召兵规模
+MonksAndMystics.csv	GRANT_LANDED_TITLE_INTERACTION_SHORT_DESC	Grant §Y[ThirdPartyTitle.GetFullName]§! to §Y[Recipient.GetTitledFirstName]§!.	将§Y[ThirdPartyTitle.GetFullName]§!授予§Y[Recipient.GetTitledFirstName]§!。
+MonksAndMystics.csv	IMPRISON_INTERACTION_SHORT_DESC	Imprison §Y[Recipient.GetBestName]§!.	监禁§Y[Recipient.GetBestName]§!。
+MonksAndMystics.csv	INVITE_TO_COURT_INTERACTION_SHORT_DESC	Invite §Y[Recipient.GetBestName]§! to court.	邀请§Y[Recipient.GetBestName]§!到宫廷。
+MonksAndMystics.csv	JOIN_AMBITION_INTERACTION_SHORT_DESC	Invite §Y[Recipient.GetBestName]§! to join the plot §Y[Actor.GetPlot]§W.	邀请§Y[Recipient.GetBestName]§!参与阴谋§Y[Actor.GetPlot]§W。
+MonksAndMystics.csv	MASS_RANSOM	Ransom Prisoners	赎回囚犯
+MonksAndMystics.csv	MASS_RANSOM_DESC	Attempt to ransom $COUNT|Y$ characters in your dungeons.\n This will give up to $GOLD|Y$ gold in ransom.	尝试为你地牢中的 $COUNT|Y$ 名囚犯索要赎金。\n赎金共计 $GOLD|Y$ 金币。
+MonksAndMystics.csv	MASS_RANSOM_DESC_SINGULAR	Attempt to ransom $COUNT|Y$ character in your dungeons.\n This will give up to $GOLD|Y$ gold in ransom.	尝试为你地牢中的 $COUNT|Y$ 名囚犯索要赎金。\n赎金共计 $GOLD|Y$ 金币。
+MonksAndMystics.csv	PLOT_BACKED	Backed Plots	支持的阴谋
+MonksAndMystics.csv	PLOT_NOT_ALREADY_BACKING	Not already backing the plot	尚未支持密谋
+MonksAndMystics.csv	PLOT_NOT_ALREADY_IN_MOTION	Plot not already in motion	阴谋尚未发动
+MonksAndMystics.csv	PLOT_NOT_IMPRISONED	Not imprisoned	未被囚禁
+MonksAndMystics.csv	PLOT_NOT_INCAPABLE	Not incapable	不是无能
+MonksAndMystics.csv	PLOT_NOT_LANDLESS	Not landless	不是无地的
+MonksAndMystics.csv	PLOT_NOT_OWN_PLOT	Not your own plot	不是你的阴谋
+MonksAndMystics.csv	PLOT_NOT_REBEL	Not a rebel character	不是一个反叛角色
+MonksAndMystics.csv	PLOT_NOT_TARGETTING_YOU	Not the target of the plot	不是阴谋的目标
+MonksAndMystics.csv	PLOT_PLAYABLE	Is playable	是可扮演的
+MonksAndMystics.csv	PLOT_RULER_REQ	Is ruler	是统治者
+MonksAndMystics.csv	PLOT_SAME_RELIGION_GROUP	Same religion group	相同的宗教组
+MonksAndMystics.csv	PLOT_SAME_SUB_REALM	In same sub-realm	在同一个次级领地
+MonksAndMystics.csv	PLOT_VASSAL_OF_TARGET	Is vassal of target	是目标的封臣
+MonksAndMystics.csv	PLOT_VASSAL_OR_LIEGE_OF_TARGET	Is vassal or liege of target	是目标的封臣或领主
+MonksAndMystics.csv	PRISONERS_RANSOM_ONLY	Only those who can be ransomed	仅可索要赎金者
+MonksAndMystics.csv	RELEASE_FROM_PRISON_INTERACTION_SHORT_DESC	Release §Y[Recipient.GetBestName]§!.	释放§Y[Recipient.GetBestName]§!。
+MonksAndMystics.csv	RESET_FILTERS	Reset Prisoner Filters	重设囚犯过滤器
+MonksAndMystics.csv	TAKE_PROVINCE_ALLY_ORDER_BUTTON	Order allied army to siege this county	命令友军围攻这个省份
+MonksAndMystics.csv	TRANSFER_VASSAL_INTERACTION_SHORT_DESC	Make §Y[ThirdPartyCharacter.GetBestName]§! subject to §Y[Recipient.GetBestName]§W.	使§Y[ThirdPartyCharacter.GetBestName]§!成为§Y[Recipient.GetBestName]§W的封臣。
+MonksAndMystics.csv	SOCIETIES_MENU	§YSocieties§!	§Y社团§!
+MonksAndMystics.csv	SOCIETIES_VIEW_MEMBER_SCORE_TITLE	Member Score	成员分数
+MonksAndMystics.csv	SOCIETY_CHAR_INFO	Is a Member of $SOCIETY|Y$	是$SOCIETY|Y$的一员
+MonksAndMystics.csv	SOCIETY_HEIR	Society Heir	社团继承人
+MonksAndMystics.csv	SOCIETY_LEADER_TITLE_EMPTY	Unknown Title	未知头衔
+MonksAndMystics.csv	SOCIETY_PLAYER_PORTRAIT_EMPTY	You are not a member of this Society.	你不是这个社团的成员。
+MonksAndMystics.csv	SOCIETY_PLAYER_SUCCESSION_DESC	You are $POSITION|Y$ steps from being $SOCIETY_LEADER|Y$.	你离$SOCIETY_LEADER|Y$还差 $POSITION|Y$ 个步骤。
+MonksAndMystics.csv	SOCIETY_PLAYER_TITLE_EMPTY	You have no rank in this Society.	你在这个社团里没有位阶。
+MonksAndMystics.csv	TREASURY_WINDOW_TITLE	Treasury	宝库
+ReapersDue.csv	ALL_COURTIERS_AND_VASSALS	All Courtiers and Vassals	所有廷臣和封臣
+ReapersDue.csv	EPIDEMICS_TOOLTIP_TITLE	§YEpidemics§!	§Y瘟疫§!
+ReapersDue.csv	GAME_RULES_WINDOW_TITLE	Game Rules	游戏规则
+ReapersDue.csv	HOSPITAL_LEVY_SIZE	Hospital Levy Size	医院征召兵规模
+ReapersDue.csv	HAS_A_MINOR_TITLE	Holds a minor title	拥有荣誉头衔
+ReapersDue.csv	HAS_NO_MINOR_TITLE	Does not hold a minor title	没有荣誉头衔
+ReapersDue.csv	RULE_DIPLO_RANGE	Diplomatic Range	外交范围
+ReapersDue.csv	RULE_DIPLO_RANGE_OFF_DESC	Diplomatic Range will not be enforced, allowing characters to interact fully regardless of their distance to each other.	不执行外交范围限制，角色可以完全无视距离地与他人互动。
+ReapersDue.csv	RULE_DIPLO_RANGE_ON_DESC	Diplomatic Range will be enforced, limiting the distance in which characters might interact.	执行外交范围限制，限制角色可以互动的距离。
+ReapersDue.csv	RULE_INTERFAITH_MARRIAGES	Interfaith Marriages	跨信仰婚姻
+ReapersDue.csv	RULE_MATRILINEAL_MARRIAGES	Matrilineal Marriages	入赘婚姻
+ReapersDue.csv	RULE_VASSAL_REPUBLICS	Vassal Republics	共和制封臣
+ReapersDue.csv	RULE_VASSAL_THEOCRACIES	Vassal Theocracies	神权制封臣
