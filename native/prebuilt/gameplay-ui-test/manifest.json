@@ -17,14 +17,14 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 506,
+    "entries": 510,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
-      "gameplay-ui.tsv": 401
+      "gameplay-ui.tsv": 405
     },
-    "unique_glyphs": 618,
-    "unique_cjk": 608,
+    "unique_glyphs": 629,
+    "unique_cjk": 619,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -162,7 +162,10 @@
       "COUNCIL_JOBS_DELAYED",
       "COUNCIL_DISCONTENT_EFFECT",
       "DIPLOMATIC_RELATIONS_TOOLTIP_DELAYED",
-      "BLOODLINES_BUTTON_TOOLTIP_DELAYED"
+      "BLOODLINES_BUTTON_TOOLTIP_DELAYED",
+      "HINT_DIPLO_VIEW_TEXT_1",
+      "HINT_DIPLO_VIEW_TEXT_2",
+      "HINT_DIPLO_VIEW_TEXT_3"
     ],
     "max_encoded_bytes": 298,
     "validated_fonts": [
@@ -4474,7 +4477,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "506 gameplay UI translations; in-game validation pending",
+  "scope": "510 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "3D/map renderer",
     "FillVertexBuffer",
