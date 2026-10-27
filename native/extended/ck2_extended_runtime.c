@@ -1,6 +1,7 @@
 #include "ck2_extended_runtime.h"
 #include <mach/mach.h>
 #include <mach/mach_vm.h>
+#include <errno.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -301,9 +302,35 @@ static int protect_site(uintptr_t address, vm_prot_t protection) {
 }
 
 int ck2_extended_install(uintptr_t base) {
-    /* Validate ALL sites before allocating or modifying code. This is called
-       only in the constructor, after the caller's Mach-O UUID check. */
-    for (size_t i = 0; i < SITE_COUNT; i++) {
+    /* Validate every selected site before allocating or modifying code. This
+       is called only in the constructor, after the caller's Mach-O UUID check. */
+    const unsigned int all_sites = (1u << SITE_COUNT) - 1u;
+    unsigned int site_mask = all_sites;
+    const char *mask_value = getenv("CK2_WIDE_SITE_MASK");
+    if (mask_value && *mask_value) {
+        char *end = NULL;
+        errno = 0;
+        unsigned long parsed = strtoul(mask_value, &end, 0);
+        if (errno || end == mask_value || *end || parsed > all_sites) {
+            wide_log("invalid CK2_WIDE_SITE_MASK; no code changed");
+            return 0;
+        }
+        site_mask = (unsigned int)parsed;
+    }
+    size_t active[SITE_COUNT];
+    size_t active_count = 0;
+    for (size_t i = 0; i < SITE_COUNT; i++)
+        if (site_mask & (1u << i)) active[active_count++] = i;
+    if (active_count == 0) {
+        wide_log("wide renderer patching disabled by site mask");
+        return 1;
+    }
+    char mask_message[96];
+    snprintf(mask_message, sizeof(mask_message), "wide renderer site mask=0x%04x (%zu/%zu sites)",
+             site_mask, active_count, (size_t)SITE_COUNT);
+    wide_log(mask_message);
+    for (size_t n = 0; n < active_count; n++) {
+        size_t i = active[n];
         if (memcmp((void *)(base + sites[i].offset), sites[i].original, sites[i].length)) {
             wide_log("wide signature mismatch; no code changed"); return 0;
         }
@@ -344,15 +371,17 @@ int ck2_extended_install(uintptr_t base) {
     /* Make every target page writable before the first write. Pages can be
        shared by several sites. COPY requests a private copy of signed TEXT. */
     size_t prepared = 0;
-    for (; prepared < SITE_COUNT; prepared++) {
-        if (!protect_site(base + sites[prepared].offset, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY)) break;
+    for (; prepared < active_count; prepared++) {
+        size_t i = active[prepared];
+        if (!protect_site(base + sites[i].offset, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY)) break;
     }
-    if (prepared != SITE_COUNT) {
-        for (size_t i = 0; i < prepared; i++)
-            if (!protect_site(base + sites[i].offset, VM_PROT_READ | VM_PROT_EXECUTE)) abort();
+    if (prepared != active_count) {
+        for (size_t n = 0; n < prepared; n++)
+            if (!protect_site(base + sites[active[n]].offset, VM_PROT_READ | VM_PROT_EXECUTE)) abort();
         wide_log("wide TEXT write protection denied; no code changed"); goto fail_relay;
     }
-    for (size_t i = 0; i < SITE_COUNT; i++) {
+    for (size_t n = 0; n < active_count; n++) {
+        size_t i = active[n];
         unsigned char patch[8]; memset(patch, 0x90, sizeof(patch));
         patch[0] = (i < 6 || i >= 8) ? 0xe8 : 0xe9;
         intptr_t relative = (intptr_t)(relay + i * 32) - (intptr_t)(base + sites[i].offset + 5);
@@ -362,22 +391,30 @@ int ck2_extended_install(uintptr_t base) {
         memcpy((void *)(base + sites[i].offset), patch, sites[i].length);
         sys_icache_invalidate((void *)(base + sites[i].offset), sites[i].length);
     }
-    for (size_t i = 0; i < SITE_COUNT; i++) {
+    for (size_t n = 0; n < active_count; n++) {
+        size_t i = active[n];
         if (!protect_site(base + sites[i].offset, VM_PROT_READ | VM_PROT_EXECUTE)) {
             /* Never run a partially installed renderer. Reopen all pages,
                restore original bytes, then restore RX. */
-            for (size_t j = 0; j < SITE_COUNT; j++)
-                if (!protect_site(base + sites[j].offset, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY)) abort();
-            for (size_t j = 0; j < SITE_COUNT; j++)
+            for (size_t m = 0; m < active_count; m++)
+                if (!protect_site(base + sites[active[m]].offset, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY)) abort();
+            for (size_t m = 0; m < active_count; m++) {
+                size_t j = active[m];
                 memcpy((void *)(base + sites[j].offset), sites[j].original, sites[j].length);
-            for (size_t j = 0; j < SITE_COUNT; j++)
+            }
+            for (size_t m = 0; m < active_count; m++) {
+                size_t j = active[m];
                 sys_icache_invalidate((void *)(base + sites[j].offset), sites[j].length);
-            for (size_t j = 0; j < SITE_COUNT; j++)
-                if (!protect_site(base + sites[j].offset, VM_PROT_READ | VM_PROT_EXECUTE)) abort();
+            }
+            for (size_t m = 0; m < active_count; m++)
+                if (!protect_site(base + sites[active[m]].offset, VM_PROT_READ | VM_PROT_EXECUTE)) abort();
             wide_log("wide RX restoration failed; rolled back"); goto fail_relay;
         }
     }
-    wide_log("wide nine glyph sites and two measurement entries installed");
+    if (site_mask == all_sites)
+        wide_log("wide nine glyph sites and two measurement entries installed");
+    else
+        wide_log("wide selected renderer sites installed");
     return 1;
 fail_relay:
     mach_vm_deallocate(mach_task_self(), relay, vm_page_size);

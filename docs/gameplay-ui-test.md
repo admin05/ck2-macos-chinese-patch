@@ -48,6 +48,39 @@
 5. 右键点击角色头像，查看“安排婚姻”“指定监护人”“赠送礼物”“宣战”“逮捕”等外交选项。悬停查看较长说明，确认对象姓名、数值、颜色和换行正常，没有原样显示 `$NAME$` 或 `[Recipient.GetBestName]` 等模板。
 6. 打开一处省份/地产面板，检查类型、驻军、征召兵和补给等文字；打开内阁，悬停能力/工作或立场说明，检查多行提示。最后按 Esc 检查原有中文菜单。
 
+### Hook 分组诊断
+
+先构建一份独立诊断 hook（不覆盖仓库已有的 `native/build/` 文件）：
+
+```sh
+PYTHONPYCACHEPREFIX=/private/tmp/ck2-pycache python3 scripts/build_extended_runtime.py \
+  --game-dir "/Volumes/Data/SteamLibrary/steamapps/common/Crusader Kings II" \
+  --mode gameplay \
+  --output /private/tmp/ck2-hook-diagnostic-build
+```
+
+如果 wrapper 启动失败，先关闭所有 mod，再把 Steam 启动选项改为：
+
+```text
+"/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" --hook "/private/tmp/ck2-hook-diagnostic-build/libck2_extended_hook.dylib" --site-mask 0 %command%
+```
+
+`--site-mask` 仅用于定位 hook 崩溃。站点掩码按 `ck2_extended_runtime.c` 中 `sites[]` 的索引选择补丁点；未提供时仍启用完整 hook。
+
+| 掩码 | 启用内容 |
+| --- | --- |
+| `0` | 不改绘字指令，只保留文本复制拦截，验证 dylib 注入和复制拦截是否能启动 |
+| `0x003f` | 前六个主界面字形查询点 |
+| `0x00c0` | 字宽与所需尺寸计算点 |
+| `0x1f00` | 其余五个绘字查询点，包括地图与 3D 路径 |
+| `0x3fff` | 全部 13 个补丁点；与默认行为相同 |
+
+先在掩码 `0` 下确认原版可启动，再一次启用一组并记录首次闪退的掩码。诊断期间保持所有 mod 关闭；找到稳定组合后再测 `CK2 Chinese UI`。例如：
+
+```text
+"/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" --hook "/private/tmp/ck2-hook-diagnostic-build/libck2_extended_hook.dylib" --site-mask 0x003f %command%
+```
+
 请优先保留三类截图：**人物查找/资料、外交列表与长提示、地产/内阁面板**。人物状态、可用外交动作及内阁立场会随角色和 DLC 变化。
 
 本模式没有七区字形探针；`check_wide_probe.py` 会明确提示使用本页的游戏界面检查流程。运行日志仍为 `/private/tmp/ck2-wide-hook.log`，构建 manifest 的 `mode` 为 `gameplay`，`translation_report` 记录条数、字形、动态词条和最长记录等信息。

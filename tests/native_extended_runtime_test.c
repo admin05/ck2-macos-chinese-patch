@@ -165,6 +165,7 @@ static void check_six_sites(unsigned char *font, size_t f, unsigned char *image)
 }
 
 int main(void) {
+    assert(unsetenv("CK2_WIDE_SITE_MASK") == 0);
     size_t image_size = 0x12b4000;
     unsigned char *image = mmap(NULL, image_size, PROT_READ | PROT_WRITE,
                                 MAP_PRIVATE | MAP_ANON, -1, 0);
@@ -180,6 +181,32 @@ int main(void) {
     assert(!ck2_extended_install((uintptr_t)image));
     assert(memcmp(image + sites[0].offset, sites[0].original, 8) == 0);
     image[sites[1].offset] ^= 1;
+
+    /* Mask zero leaves renderer sites untouched while keeping the copy hook
+       available for a no-mod launch diagnostic. */
+    assert(setenv("CK2_WIDE_SITE_MASK", "0", 1) == 0);
+    assert(ck2_extended_install((uintptr_t)image));
+    for (size_t i = 0; i < SITE_COUNT; i++)
+        assert(memcmp(image + sites[i].offset, sites[i].original, sites[i].length) == 0);
+
+    /* A sparse mask patches only the requested original width entry. */
+    unsigned char *sparse = mmap(NULL, image_size, PROT_READ | PROT_WRITE,
+                                 MAP_PRIVATE | MAP_ANON, -1, 0);
+    assert(sparse != MAP_FAILED);
+    for (size_t i = 0; i < SITE_COUNT; i++)
+        memcpy(sparse + sites[i].offset, sites[i].original, sites[i].length);
+    memcpy(sparse + 0xe42c74, CK2_ORIGINAL_WIDTH, sizeof(CK2_ORIGINAL_WIDTH));
+    memcpy(sparse + 0xe444b4, CK2_ORIGINAL_REQUIRED, sizeof(CK2_ORIGINAL_REQUIRED));
+    assert(mprotect(sparse, 0x1000000, PROT_READ | PROT_EXEC) == 0);
+    assert(setenv("CK2_WIDE_SITE_MASK", "0x40", 1) == 0);
+    assert(ck2_extended_install((uintptr_t)sparse));
+    for (size_t i = 0; i < SITE_COUNT; i++) {
+        if (i == 6) assert(sparse[sites[i].offset] == 0xe9);
+        else assert(memcmp(sparse + sites[i].offset, sites[i].original, sites[i].length) == 0);
+    }
+    assert(munmap(sparse, image_size) == 0);
+    assert(unsetenv("CK2_WIDE_SITE_MASK") == 0);
+
     assert(mprotect(image, 0x1000000, PROT_READ | PROT_EXEC) == 0);
     assert(ck2_extended_install((uintptr_t)image));
     int (*width)(void *, const char *, int) = (void *)(image + 0xe42c74);
