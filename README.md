@@ -23,7 +23,7 @@
 4. 在 Steam 的 CK2 → 属性 → 通用 → 启动选项中，填入下面一行；把仓库路径换成新电脑上的实际克隆路径：
 
    ```text
-   "/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" %command%
+   "/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" --hook "/绝对路径/ck2-macos-chinese-patch/native/prebuilt/gameplay-ui-test/libck2_extended_hook.dylib" --site-mask 0x1fff %command%
    ```
 
 5. 从 Steam 启动 CK2，在启动器中只启用 **CK2 Chinese UI**。基础汉化、补充汉化和界面修复包由依赖项自动加载。

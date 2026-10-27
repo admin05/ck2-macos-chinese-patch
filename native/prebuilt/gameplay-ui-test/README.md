@@ -9,4 +9,4 @@ This bundle is the already compiled and installed `gameplay` profile from the cu
 
 Verify files with `shasum -a 256 -c native/prebuilt/gameplay-ui-test/SHA256SUMS` from the repository root. The game archive contains Chinese font assets from the private third-party development assets in this repository. Keep the repository private.
 
-The gameplay profile has not yet passed the user's in-game review. This bundle preserves the current candidate for review on another computer without compiling it there.
+On 2026-10-27, the user confirmed that the fixed x86_64 hook and only the `CK2 Chinese UI` mod reach the main menu with all 13 hook sites enabled. The 862 gameplay overrides still need review in an actual save; this bundle preserves the same tested hook for a clean install without compiling it there.
