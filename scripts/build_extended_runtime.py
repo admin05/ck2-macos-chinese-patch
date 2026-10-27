@@ -138,7 +138,7 @@ def effective_localisation_coverage(game_dir: Path, overlay_data: bytes,
 def replace_gui_localisation_literal(game_dir: Path, path: str, old: str, new: str,
                                      expected_count: int) -> bytes:
     text = (game_dir / path).read_bytes().decode('latin-1')
-    pattern = re.compile(r'(\btext\s*=\s*)"' + re.escape(old) + r'"')
+    pattern = re.compile(r'(\b(?:text|buttonText)\s*=\s*)"' + re.escape(old) + r'"')
     text, count = pattern.subn(lambda match: match.group(1) + f'"{new}"', text)
     if count != expected_count:
         raise ValueError(f'{path}: expected {expected_count} hard-coded {old!r} labels, found {count}')
@@ -333,6 +333,8 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
         data, gameplay_report, gameplay_samples = build_gameplay_localisation(
             game_dir, encode_legacy, {name: {g['id'] for g in glyphs} for name, glyphs in fonts})
         files['localisation/gameplay_ui.csv'] = data
+        files['interface/mainmenuview.gui'] = replace_gui_localisation_literal(
+            game_dir, 'interface/mainmenuview.gui', 'Content Settings', 'FE_CONTENT', 1)
         files['interface/frontend_subscription.gui'] = replace_gui_localisation_literal(
             game_dir, 'interface/frontend_subscription.gui', 'Test', 'SUB_MESSAGES_HEADER', 1)
         files['interface/highlighted_ruler.gui'] = replace_gui_localisation_literal(
