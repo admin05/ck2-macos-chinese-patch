@@ -75,13 +75,15 @@ PYTHONPYCACHEPREFIX=/private/tmp/ck2-pycache python3 scripts/build_extended_runt
 | `0x1f00` | 其余五个绘字查询点，包括地图与 3D 路径 |
 | `0x1fff` | 全部 13 个补丁点；与默认行为相同 |
 
-先在掩码 `0` 下确认原版可启动，再依次测试 `0x003f`、`0x00ff` 和 `0x1fff`，诊断期间保持所有 mod 关闭。如果 `0x1fff` 闪退，再单独测试 `0x1f00`，以确认剩余五个绘字点是否会单独触发问题。找到稳定组合后再测 `CK2 Chinese UI`。例如：
+先在掩码 `0` 下确认原版可启动，再依次测试 `0x003f`、`0x00ff`、`0x03ff`、`0x07ff`、`0x0fff` 和 `0x1fff`，诊断期间保持所有 mod 关闭。每一步都在前一步基础上增加绘字站点；一旦失败，可用 `0x0400` 单独确认地图站点。找到稳定组合后再测 `CK2 Chinese UI`。例如：
 
 ```text
 "/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" --hook "/private/tmp/ck2-hook-diagnostic-build/libck2_extended_hook.dylib" --site-mask 0x003f %command%
 ```
 
 请优先保留三类截图：**人物查找/资料、外交列表与长提示、地产/内阁面板**。人物状态、可用外交动作及内阁立场会随角色和 DLC 变化。
+
+2026-10-27 实测中，`0x003f`、`0x00ff`、`0x03ff` 可进入主菜单，加入站点 10 的 `0x07ff` 无法进入。站点 10 位于 `CBitmapCharacterSet::FillVertexBuffer` 路径，原指令从 `r13` 指向的 256 项字形指针表直接取字形；hook 曾把它当作 `CBitmapFont` 对象并错误增加 `0xb8` 偏移。fallback 已改为直接访问字符集表，离线回归通过；修复后的 dylib 仍需按上述掩码顺序实机复测。
 
 本模式没有七区字形探针；`check_wide_probe.py` 会明确提示使用本页的游戏界面检查流程。运行日志仍为 `/private/tmp/ck2-wide-hook.log`，构建 manifest 的 `mode` 为 `gameplay`，`translation_report` 记录条数、字形、动态词条和最长记录等信息。
 

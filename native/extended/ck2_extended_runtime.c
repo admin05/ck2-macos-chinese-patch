@@ -179,7 +179,10 @@ static const CK2GameGlyph *resolve_glyph(void *font, const unsigned char *text,
         }
     }
     const CK2GameGlyph *result;
-    memcpy(&result, (const unsigned char *)font + 0xb8 + (byte & 255) * 8, 8);
+    /* The FillVertexBuffer map site receives CBitmapCharacterSet's glyph
+       pointer table directly; ordinary renderer sites receive CBitmapFont. */
+    size_t table_offset = site == 8 ? 0 : 0xb8;
+    memcpy(&result, (const unsigned char *)font + table_offset + (byte & 255) * 8, 8);
     return result;
 }
 

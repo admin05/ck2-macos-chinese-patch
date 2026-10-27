@@ -70,11 +70,14 @@ static void check_fill_vertex_sites(unsigned char *font, size_t f, unsigned char
         }
     }
     if (!strcmp(WIDE_FONTS[f].name, "zh-hans-map")) {
+        uintptr_t character_set[256] = {0};
+        for (size_t byte = 0; byte < 256; byte++)
+            memcpy(&character_set[byte], font + 0xb8 + byte * 8, sizeof(uintptr_t));
         for (size_t index = 0; index < 3; index++) {
             CK2RegisterFrame r; memset(&r, 0x53, sizeof(r));
             r.return_address = (uintptr_t)image + sites[10].offset + 5;
             r.rbp = (uintptr_t)(stack + sizeof(stack));
-            r.r13 = (uintptr_t)font; r.r15 = (uintptr_t)cstring; r.rax = text[index];
+            r.r13 = (uintptr_t)character_set; r.r15 = (uintptr_t)cstring; r.rax = text[index];
             uint32_t text_index = (uint32_t)index;
             memcpy(stack + sizeof(stack) - 0x70, &text_index, sizeof(text_index));
             ck2_extended_resolve(&r);
@@ -87,11 +90,11 @@ static void check_fill_vertex_sites(unsigned char *font, size_t f, unsigned char
         CK2RegisterFrame r; memset(&r, 0, sizeof(r));
         r.return_address = (uintptr_t)image + sites[10].offset + 5;
         r.rbp = (uintptr_t)(stack + sizeof(stack));
-        r.r13 = (uintptr_t)font; r.r15 = (uintptr_t)ascii_cstring; r.rax = 'A';
+        r.r13 = (uintptr_t)character_set; r.r15 = (uintptr_t)ascii_cstring; r.rax = 'A';
         uint32_t ascii_index = 0;
         memcpy(stack + sizeof(stack) - 0x70, &ascii_index, sizeof(ascii_index));
         ck2_extended_resolve(&r);
-        assert((const CK2GameGlyph *)r.r12 == full_glyph((int)f, 'A'));
+        assert((const CK2GameGlyph *)r.r12 == (const CK2GameGlyph *)character_set['A']);
     }
 }
 
