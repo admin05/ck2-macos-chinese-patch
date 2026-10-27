@@ -89,7 +89,7 @@ PYTHONPYCACHEPREFIX=/private/tmp/ck2-pycache python3 scripts/build_extended_runt
 
 2026-10-27 实测矩阵：`0`、`0x003f`、`0x00ff`、`0x03ff` 启动通过；旧版在 `0x07ff` 失败，地图表回退修复后 `0x07ff`、`0x0fff`、`0x1fff` 均通过。只启用 `CK2 Chinese UI` 时 `0x1fff` 也通过游戏界面汉化测试。
 
-继续审计发现主菜单 `mainmenuview.gui` 的 `Content Settings` 是硬编码按钮字串。构建器现将其改为已有本地化 key `FE_CONTENT`（社区包译为“内容管理”），避免它绕过汉化表。更新测试包后需从 Steam 重启，确认主菜单该按钮显示中文。
+继续审计发现主菜单 `mainmenuview.gui` 的 `Content Settings` 是硬编码按钮字串。构建器现将其改为已有本地化 key `FE_CONTENT`（社区包译为“内容管理”），并覆盖前端重复的 `FE_CONTENT_SETTINGS`、十字军准备界面、浏览器提示及两个调试按钮。更新测试包后需从 Steam 重启，确认这些界面显示中文。
 
 更新已安装的预编译测试包：
 
@@ -140,11 +140,11 @@ PYTHONPYCACHEPREFIX=/private/tmp/ck2-pycache python3 -m unittest discover -s tes
 | `localisation/wide-ui.tsv` | 20 | 此前扩容短标签 |
 | `localisation/gameplay-ui.tsv` | 431 | 人物、外交、囚犯、阴谋、军队、社团、规则和教程界面 |
 | `localisation/realm-ui.tsv` | 205 | 战争、战斗、地图模式、账本、继承法和医院界面 |
-| `localisation/missing-ui.tsv` | 48 | 订阅窗口、推荐剧本、地图编辑器和启动器文字 |
+| `localisation/missing-ui.tsv` | 49 | 订阅窗口、推荐剧本、地图编辑器、启动器文字和防御协定 |
 | `localisation/grammar-ui.tsv` | 62 | 战争名、动态头衔、名称连接词和内容浏览标签 |
 | `localisation/font-gap-ui.tsv` | 11 | 替换原字库缺失的生僻汉字 |
 
-正常界面模式输出一份 `localisation/gameplay_ui.csv`，完整保留实际模板语法。构建检查原版英文、重复 key、所有变量及其格式修饰符（如 `$VALUE|Y%0$`）、四套常用 UI 字库的覆盖、编码往返、颜色及图标控制字节。构建会为全部 862 条文本生成已替代变量样本；隔离 x86_64 fixture 对受支持的 CK2 安装执行原游戏字宽和所需尺寸指令，检查四个字号下的测量及自动换行，并启用 ASan/UBSan。样本中的变量替代用于测量检查，真实变量求值和界面尺寸需以上述实机步骤验收。
+正常界面模式输出一份 `localisation/gameplay_ui.csv`，完整保留实际模板语法。构建检查原版英文、重复 key、所有变量及其格式修饰符（如 `$VALUE|Y%0$`）、四套常用 UI 字库的覆盖、编码往返、颜色及图标控制字节。构建会为全部 868 条文本生成已替代变量样本，并额外写入 5 个原版 GUI 未声明的浏览器/调试 key；隔离 x86_64 fixture 对受支持的 CK2 安装执行原游戏字宽和所需尺寸指令，检查四个字号下的测量及自动换行，并启用 ASan/UBSan。样本中的变量替代用于测量检查，真实变量求值和界面尺寸需以上述实机步骤验收。
 
 设置 `CK2_GAME_DIR` 指向本机 CK2 3.3.5.1 安装后，24 项回归全部通过。检查包含原游戏字宽与文本格式代码隔离运行、所有扩容字形查询、游戏界面样本文本的布局测量、安装依赖及原生 hook 启动/重叠复制。
 

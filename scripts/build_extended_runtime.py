@@ -18,7 +18,8 @@ from build_mac_font_patch import normalize_font
 from build_native_multibyte_test import GAME_BINARY, GAME_SHA256, patch_native_fonts
 from build_test_mod import read_encoded_entries
 from build_font_common_test_mod import find_block_end
-from build_gameplay_localisation import build as build_gameplay_localisation, FONT_RESOURCES
+from build_gameplay_localisation import (build as build_gameplay_localisation,
+                                         FONT_RESOURCES)
 from ck2_localisation_encoding import iter_glyph_tokens
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,14 +136,20 @@ def effective_localisation_coverage(game_dir: Path, overlay_data: bytes,
                        else 'supported UI/map fonts still miss glyphs')}
 
 
-def replace_gui_localisation_literal(game_dir: Path, path: str, old: str, new: str,
-                                     expected_count: int) -> bytes:
-    text = (game_dir / path).read_bytes().decode('latin-1')
-    pattern = re.compile(r'(\b(?:text|buttonText)\s*=\s*)"' + re.escape(old) + r'"')
+def replace_gui_localisation_bytes(data: bytes, path: str, old: str, new: str,
+                                   expected_count: int) -> bytes:
+    text = data.decode('latin-1')
+    pattern = re.compile(r'(\b(?:text|buttonText|tooltipText)\s*=\s*)"' + re.escape(old) + r'"')
     text, count = pattern.subn(lambda match: match.group(1) + f'"{new}"', text)
     if count != expected_count:
         raise ValueError(f'{path}: expected {expected_count} hard-coded {old!r} labels, found {count}')
     return text.encode('latin-1')
+
+
+def replace_gui_localisation_literal(game_dir: Path, path: str, old: str, new: str,
+                                     expected_count: int) -> bytes:
+    return replace_gui_localisation_bytes((game_dir / path).read_bytes(), path, old, new,
+                                          expected_count)
 
 
 def probe_background() -> bytes:
@@ -335,6 +342,21 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
         files['localisation/gameplay_ui.csv'] = data
         files['interface/mainmenuview.gui'] = replace_gui_localisation_literal(
             game_dir, 'interface/mainmenuview.gui', 'Content Settings', 'FE_CONTENT', 1)
+        frontend_gui = replace_gui_localisation_literal(
+            game_dir, 'interface/frontend.gui', 'FE_CONTENT_SETTINGS', 'FE_CONTENT', 2)
+        files['interface/frontend.gui'] = replace_gui_localisation_bytes(
+            frontend_gui, 'interface/frontend.gui', 'Print randomlog', 'PRINT_RANDOM_LOG', 1)
+        crusades_gui = replace_gui_localisation_literal(
+            game_dir, 'interface/crusades.gui', 'CRUSADE_HEADER', 'CRUSADE_HEADER_TEXT', 2)
+        crusades_gui = replace_gui_localisation_bytes(
+            crusades_gui, 'interface/crusades.gui', 'CRUSADE_START_DATE',
+            'CRUSADE_LAUNCH_DATE_TEXT', 2)
+        crusades_gui = replace_gui_localisation_bytes(
+            crusades_gui, 'interface/crusades.gui', 'CRUSADE_REMAINING_DAYS',
+            'CRUSADE_LAUNCH_IN_DAYS_TEXT', 2)
+        files['interface/crusades.gui'] = crusades_gui
+        files['interface/dlcrecommendations_debugview.gui'] = replace_gui_localisation_literal(
+            game_dir, 'interface/dlcrecommendations_debugview.gui', 'Reload Script', 'RELOAD_SCRIPT', 1)
         files['interface/frontend_subscription.gui'] = replace_gui_localisation_literal(
             game_dir, 'interface/frontend_subscription.gui', 'Test', 'SUB_MESSAGES_HEADER', 1)
         files['interface/highlighted_ruler.gui'] = replace_gui_localisation_literal(
@@ -344,7 +366,7 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
         # The normal-play profile uses vanilla menu geometry. Keep the font
         # registrations and external metrics from the verified wide runtime.
         for name in ('localisation/core_ui_test.csv', 'localisation/wide_ui_test.csv',
-                     'localisation/ck2_wide_probe.csv', 'interface/frontend.gui',
+                     'localisation/ck2_wide_probe.csv',
                      'interface/mainmenu_rtt.gui', 'interface/ck2_wide_probe.gfx',
                      'gfx/interface/ck2_wide_probe_background.tga'):
             del files[name]

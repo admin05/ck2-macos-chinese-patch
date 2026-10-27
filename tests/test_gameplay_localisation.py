@@ -13,7 +13,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build_extended_runtime import build, encode_legacy, GAME_BINARY, LOCALISATION_META_BYTES
-from build_gameplay_localisation import SOURCES, encode_text, MAX_ENCODED_BYTES
+from build_gameplay_localisation import (GENERATED_UI_ENTRIES, SOURCES,
+                                         encode_text, MAX_ENCODED_BYTES)
 from ck2_localisation_encoding import decode_glyph_tokens, iter_glyph_tokens
 from validate_localisation import validate
 from check_wide_probe import check
@@ -76,14 +77,30 @@ class GameplayProfileTests(unittest.TestCase):
                 for entry in csv.DictReader(handle, delimiter='\t'):
                     self.assertNotIn(entry['key'], expected)
                     expected[entry['key']] = entry['zh_hans']
+        expected.update(GENERATED_UI_ENTRIES)
         with zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as archive:
-            self.assertNotIn('interface/frontend.gui', archive.namelist())
+            self.assertIn('interface/frontend.gui', archive.namelist())
             self.assertNotIn('interface/mainmenu_rtt.gui', archive.namelist())
             self.assertNotIn('localisation/ck2_wide_probe.csv', archive.namelist())
             self.assertNotIn('gfx/interface/ck2_wide_probe_background.tga', archive.namelist())
             mainmenu_gui = archive.read('interface/mainmenuview.gui').decode('latin-1')
             self.assertNotIn('buttonText = "Content Settings"', mainmenu_gui)
             self.assertIn('buttonText = "FE_CONTENT"', mainmenu_gui)
+            frontend_gui = archive.read('interface/frontend.gui').decode('latin-1')
+            self.assertNotIn('buttonText = "FE_CONTENT_SETTINGS"', frontend_gui)
+            self.assertEqual(frontend_gui.count('buttonText = "FE_CONTENT"'), 2)
+            self.assertNotIn('buttonText = "Print randomlog"', frontend_gui)
+            self.assertIn('buttonText = "PRINT_RANDOM_LOG"', frontend_gui)
+            crusades_gui = archive.read('interface/crusades.gui').decode('latin-1')
+            self.assertNotIn('text = "CRUSADE_HEADER"', crusades_gui)
+            self.assertNotIn('text = "CRUSADE_START_DATE"', crusades_gui)
+            self.assertNotIn('text = "CRUSADE_REMAINING_DAYS"', crusades_gui)
+            self.assertEqual(crusades_gui.count('text = "CRUSADE_HEADER_TEXT"'), 2)
+            self.assertEqual(crusades_gui.count('text = "CRUSADE_LAUNCH_DATE_TEXT"'), 2)
+            self.assertEqual(crusades_gui.count('text = "CRUSADE_LAUNCH_IN_DAYS_TEXT"'), 2)
+            debug_gui = archive.read('interface/dlcrecommendations_debugview.gui').decode('latin-1')
+            self.assertNotIn('buttonText = "Reload Script"', debug_gui)
+            self.assertIn('buttonText = "RELOAD_SCRIPT"', debug_gui)
             subscription_gui = archive.read('interface/frontend_subscription.gui').decode('latin-1')
             self.assertNotIn('text = "Test"', subscription_gui)
             self.assertIn('text = "SUB_MESSAGES_HEADER"', subscription_gui)

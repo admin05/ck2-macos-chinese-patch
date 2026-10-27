@@ -20,6 +20,17 @@ FONT_RESOURCES = {'Arial12_bold': 'zh-hans-14', 'arial15bold': 'zh-hans-14',
                   'decorative': 'zh-hans-24', 'decorative_color': 'zh-hans-24',
                   'Mapfont': 'zh-hans-map'}
 
+# A few vanilla interface files refer to labels that are not present in the
+# game's localisation tables. Keep these additions in the generated overlay so
+# the source TSVs remain tied to verifiable vanilla entries.
+GENERATED_UI_ENTRIES = {
+    'BROWSER_BACK': '后退',
+    'BROWSER_FORWARD': '前进',
+    'BROWSER_RELOAD': '重新加载',
+    'RELOAD_SCRIPT': '重新加载脚本',
+    'PRINT_RANDOM_LOG': '输出随机日志',
+}
+
 
 def encode_text(text: str, encode_token, available: set[int]) -> bytes:
     output = bytearray()
@@ -64,6 +75,17 @@ def build(game_dir: Path, encode_token, font_ids: dict[str, set[int]],
             except ValueError as error:
                 raise ValueError(f'{key}: {error}') from error
             entries.append(entry)
+
+    source_counts['generated-ui'] = len(GENERATED_UI_ENTRIES)
+    for key, translation in GENERATED_UI_ENTRIES.items():
+        if key in seen:
+            raise ValueError(f'duplicate gameplay key: {key}')
+        try:
+            encoded = encode_text(translation, encode_token, available)
+        except ValueError as error:
+            raise ValueError(f'{key}: {error}') from error
+        entries.append({'key': key, 'zh_hans': translation, 'encoded': encoded})
+        seen.add(key)
 
     with (game_dir / 'localisation/text1.csv').open(encoding='cp1252', newline='') as handle:
         header = next(csv.reader(handle, delimiter=';'))
