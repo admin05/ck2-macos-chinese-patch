@@ -73,9 +73,9 @@ PYTHONPYCACHEPREFIX=/private/tmp/ck2-pycache python3 scripts/build_extended_runt
 | `0x003f` | 前六个主界面字形查询点 |
 | `0x00c0` | 字宽与所需尺寸计算点 |
 | `0x1f00` | 其余五个绘字查询点，包括地图与 3D 路径 |
-| `0x3fff` | 全部 13 个补丁点；与默认行为相同 |
+| `0x1fff` | 全部 13 个补丁点；与默认行为相同 |
 
-先在掩码 `0` 下确认原版可启动，再一次启用一组并记录首次闪退的掩码。诊断期间保持所有 mod 关闭；找到稳定组合后再测 `CK2 Chinese UI`。例如：
+先在掩码 `0` 下确认原版可启动，再依次测试 `0x003f`、`0x00ff` 和 `0x1fff`，诊断期间保持所有 mod 关闭。如果 `0x1fff` 闪退，再单独测试 `0x1f00`，以确认剩余五个绘字点是否会单独触发问题。找到稳定组合后再测 `CK2 Chinese UI`。例如：
 
 ```text
 "/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" --hook "/private/tmp/ck2-hook-diagnostic-build/libck2_extended_hook.dylib" --site-mask 0x003f %command%
