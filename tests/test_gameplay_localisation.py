@@ -127,7 +127,8 @@ class GameplayProfileTests(unittest.TestCase):
             self.assertEqual(actual, expected)
         for key in ['IMPRISON_INTERACTION_TITLE', 'OFFER_MARRIGE_INTERACTION_TITLE',
                     'DECLARE_WAR_INTERACTION_TITLE', 'COUNCIL_JOBS_DELAYED', 'PV_HOSPITAL',
-                    'CHAR_RELATION_HEIR', 'CHAR_STATUS_IMPRISONED']:
+                    'CHAR_RELATION_HEIR', 'CHAR_STATUS_IMPRISONED',
+                    'HINT_CHAR_VIEW_TEXT_1', 'HINT_CHAR_VIEW_TEXT_2']:
             self.assertIn(key, expected)
         report = self.manifest['translation_report']
         self.assertEqual(report['entries'], len(expected))

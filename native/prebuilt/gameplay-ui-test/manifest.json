@@ -17,19 +17,19 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 868,
+    "entries": 870,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
-      "gameplay-ui.tsv": 431,
+      "gameplay-ui.tsv": 433,
       "realm-ui.tsv": 205,
       "missing-ui.tsv": 49,
       "grammar-ui.tsv": 62,
       "font-gap-ui.tsv": 11,
       "generated-ui": 5
     },
-    "unique_glyphs": 950,
-    "unique_cjk": 933,
+    "unique_glyphs": 955,
+    "unique_cjk": 938,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -309,6 +309,8 @@
       "DIPLOMATIC_RELATIONS_TOOLTIP_DELAYED",
       "BLOODLINES_BUTTON_TOOLTIP_DELAYED",
       "HINT_DIPLO_VIEW_TEXT_1",
+      "HINT_CHAR_VIEW_TEXT_1",
+      "HINT_CHAR_VIEW_TEXT_2",
       "HINT_CHAR_VIEW_TEXT_3",
       "HINT_CHAR_VIEW_TEXT_4",
       "HINT_CHAR_VIEW_TEXT_5",
@@ -336,7 +338,7 @@
       "SUGGESTED_CHARACTER_205730",
       "SUGGESTED_CHARACTER_7757"
     ],
-    "max_encoded_bytes": 298,
+    "max_encoded_bytes": 306,
     "validated_fonts": [
       "zh-hans-14",
       "zh-hans-16",
@@ -4726,7 +4728,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "868 gameplay UI translations; in-game validation pending",
+  "scope": "870 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"
