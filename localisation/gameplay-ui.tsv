@@ -432,6 +432,29 @@ text1.csv	HINT_CHAR_VIEW_TITLE	The Character View	角色界面
 text1.csv	HINT_COUNCIL_VIEW_TEXT_2	Councilors can be sent to a county on the map to perform various jobs. For example, the Court Chaplain can be dispatched to convert counties and the characters in them to your religion.	内阁成员可以派往地图上的省份执行各种任务。\n例如，宫廷司祭可以把省份及其中的角色转为你\n的宗教。
 text1.csv	HINT_COUNCIL_VIEW_TEXT_3	Characters will like you better for being entrusted with a position on the Council, but they will also resent being dismissed from it.	被任命为内阁成员的角色会更喜欢你，\n但被解职时也会感到不满。
 v2_50b.csv	HINT_COUNCIL_VIEW_TEXT_4	Some characters dream of attaining a Council position. Granting them their wish will make them grateful towards you.	有些角色梦想获得内阁职位。满足他们的愿望会\n让他们感激你。
+JadeDragon.csv	alert_non_playable_heir_instant	§YHeir Religion Change on Succession§!	§Y继承时继承人的宗教将改变§!
+JadeDragon.csv	alert_non_playable_heir_delayed	Your heir, $HEIR$, currently follows a religion you are not allowed to play. Upon succession they will convert to the religion of your previous character.	你的继承人$HEIR$目前信奉一种你无法扮演的宗教。继承后，他们将改信你前一位角色的宗教。
+text1.csv	ALERT_RIGHTCLICK	§GRight-click to show dismiss buttons§!	§G右键点击以显示关闭按钮§!
+text1.csv	arctic	Arctic	极地
+text1.csv	desert	Desert	沙漠
+text1.csv	farmlands	Farmlands	农田
+text1.csv	hills	Hills	丘陵
+text1.csv	mild_winter	Mild Winter	温和冬季
+text1.csv	mountain	Mountains	山地
+text1.csv	normal_winter	Normal Winter	普通冬季
+text1.csv	plains	Plains	平原
+text1.csv	severe_winter	Severe Winter	严酷冬季
+text3.csv	TERRAIN_DESC	Terrain: §Y$TERRAIN$§!	地形：§Y$TERRAIN$§!
+text3.csv	forest	Forest	森林
+v1_10b.csv	steppe	Steppe	草原
+v2_10.csv	jungle	Jungle	丛林
+v2_20.csv	CLIMATE_DESC	Climate: §Y$CLIMATE$§!	气候：§Y$CLIMATE$§!
+v2_20.csv	tribal_duke_norse	Jarl	雅尔
+v2_50b.csv	PROVINCE_TOOLTIP_MILITARY_HEADER	Military Information	军事信息
+v2_50_notranslate.csv	SUPPLY_LIMIT_TOOLTIP	Supply Limit: $VALUE|Y$	补给上限：$VALUE|Y$
+v2_70.csv	PROVINCE_HOTKEY_INFO	Press §GRight Click§! to go to the province owner\nPress §GShift + Right Click§! to go to the top liege of the province owner\nPress §GAlt + Right Click§! to interact with the province owner\nPress §GAlt + Shift + Right Click§! to interact with the top liege of the province owner	按§G鼠标右键§!前往省份拥有者\n按§GShift + 鼠标右键§!前往省份拥有者的最高领主\n按§GAlt + 鼠标右键§!与省份拥有者互动\n按§GAlt + Shift + 鼠标右键§!与省份拥有者的最高领主互动
+HolyFury.csv	marsh	Marsh	沼泽
+HolyFury.csv	d_ostlandet	Viken	维肯
 text1.csv	HINT_COUNCIL_VIEW_TITLE	The Council View	内阁界面
 text1.csv	HINT_HOLDING_VIEW_TEXT_1	This view shows details about a Holding and allows its owner to build various improvements.	这里显示地产详情，并允许拥有者建造各种设施\n。
 text1.csv	HINT_HOLDING_VIEW_TEXT_2	The collection of Holdings held by a single character is called a Demesne. You can cycle through the holdings in your demesne with the arrows.	单个角色拥有的地产集合称为直辖领。\n你可以用箭头切换直辖领中的地产。
