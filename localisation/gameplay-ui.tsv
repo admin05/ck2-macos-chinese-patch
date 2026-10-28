@@ -314,6 +314,25 @@ HolyFury.csv	CHARVIEW_COMBAT_RATING	§YPersonal Combat Skill§!	§Y个人实战�
 HolyFury.csv	CHARVIEW_MODIFIERS	§YModifiers§!	§Y修正§!
 HolyFury.csv	CHARVIEW_SUZERAIN	Suzerain	宗主
 HolyFury.csv	CHARVIEW_TRAITS	§YTraits§!	§Y特质§!
+text1.csv	CHARVIEW_LIEGE	Liege	领主
+text1.csv	CHARVIEW_HEIR	Heir	继承人
+text1.csv	CHARVIEW_REGENT	Regent	摄政
+text1.csv	FAM_CHILDREN	Children	子女
+text1.csv	FAM_SIBLINGS	Siblings	兄弟姐妹
+text1.csv	FAM_SPOUSE	Spouse	配偶
+text1.csv	FAM_MOTHER	Mother	母亲
+text1.csv	FAM_FATHER	Father	父亲
+text1.csv	FAM_PARENTS	Parents	父母
+text1.csv	FAM_GRANDPARENTS	Grandparents	祖父母
+text1.csv	FAM_GUARDIAN	Guardian	监护人
+text1.csv	FAM_WARDS	Wards	被监护人
+text1.csv	FAM_HUSBAND	Husband	丈夫
+text1.csv	FAM_WIFE	Wife	妻子
+v1_10.csv	FAM_CONSORTS	Concubines	妾室
+v1_10.csv	FAM_CONSORT_HUSBAND	Man	男性
+v1_06.csv	FAM_FORMER_HUSBANDS	Former Husbands	前夫
+v1_06.csv	FAM_SECONDARY_WIVES	Secondary Wives	侧室
+v1_06.csv	FAM_FORMER_WIVES	Former Wives	前妻
 HolyFury.csv	DIPLOMATIC_RELATIONS_TOOLTIP_DELAYED	These are the diplomatic relations this character currently has. Diplomatic relations include a variety of things, such as Truces or ongoing Wars.	这些是该角色当前拥有的外交关系。外交关系包括许多方面，比如停战期或者正进行的战争。
 HolyFury.csv	KILL_LIST_BUTTON_TOOLTIP_DELAYED	Show a list of characters that this character has killed. If looking at a character other than your own, only known kills will be shown.	检视被此角色杀死的角色列表。如果查看除自己以外的角色，则只会显示已知的受害者。
 HolyFury.csv	TRAITS_TOOLTIP_DELAYED	These are the traits of this character. Traits are a defining feature of every character, representing their abilities, condition and personality.	这些是该角色的特质。特质是每个角色的典型特征，代表了他们的能力、状态和性格。

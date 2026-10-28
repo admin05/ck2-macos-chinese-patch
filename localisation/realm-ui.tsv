@@ -150,6 +150,10 @@ text1.csv	DYNA_FAMILYTREE	Family Tree	家庭谱系
 text1.csv	DYNA_PARENTS	Parents	父母
 text1.csv	DYNA_GRANDPARENTS	Grandparents	祖父母
 text1.csv	DYNA_GREATGRANDPARENTS	Great Grandparents	曾祖父母
+v2_40.csv	c_trondelag	Nidaros	尼达罗斯
+text1.csv	b_lade	Lade	拉德
+text1.csv	PROV1001	Kattegat	卡特加特
+text1.csv	duke_norse	Jarl	雅尔
 text1.csv	COMBATEND_SURVIVORS	Survivors	幸存者
 text1.csv	COMBATEND_CASUALTIES	Casualties	人员伤亡
 text1.csv	COMBATEND_INITIAL	Initial	初始
