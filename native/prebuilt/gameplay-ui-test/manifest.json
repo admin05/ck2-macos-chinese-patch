@@ -17,11 +17,11 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1011,
+    "entries": 1012,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
-      "gameplay-ui.tsv": 484,
+      "gameplay-ui.tsv": 485,
       "realm-ui.tsv": 293,
       "missing-ui.tsv": 49,
       "grammar-ui.tsv": 62,
@@ -505,8 +505,7 @@
       "headline": "zh-hans-24",
       "vic_36": "zh-hans-24",
       "decorative": "zh-hans-24",
-      "decorative_color": "zh-hans-24",
-      "Mapfont": "zh-hans-map"
+      "decorative_color": "zh-hans-24"
     },
     "status": "source and encoding validated; in-game UI verification required"
   },
@@ -4882,7 +4881,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1011 gameplay UI translations; in-game validation pending",
+  "scope": "1012 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"

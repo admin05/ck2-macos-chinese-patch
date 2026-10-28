@@ -17,8 +17,7 @@ LITERAL_CONTROLS = {0xa0, 0xa1, 0xa3, 0xa4, 0xa7}
 MAX_ENCODED_BYTES = 1536  # Leave room for resolved names in the 2048-byte renderer.
 FONT_RESOURCES = {'Arial12_bold': 'zh-hans-14', 'arial15bold': 'zh-hans-14',
                   'headline': 'zh-hans-24', 'vic_36': 'zh-hans-24',
-                  'decorative': 'zh-hans-24', 'decorative_color': 'zh-hans-24',
-                  'Mapfont': 'zh-hans-map'}
+                  'decorative': 'zh-hans-24', 'decorative_color': 'zh-hans-24'}
 
 # A few vanilla interface files refer to labels that are not present in the
 # game's localisation tables. Keep these additions in the generated overlay so

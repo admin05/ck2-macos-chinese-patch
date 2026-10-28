@@ -445,6 +445,7 @@ text1.csv	normal_winter	Normal Winter	普通冬季
 text1.csv	plains	Plains	平原
 text1.csv	severe_winter	Severe Winter	严酷冬季
 text3.csv	TERRAIN_DESC	Terrain: §Y$TERRAIN$§!	地形：§Y$TERRAIN$§!
+text3.csv	TERRAIN_BONUS	If a combat takes place here, the defender will get a defensive bonus	如果在此处发生战斗，防守方将获得防御加成
 text3.csv	forest	Forest	森林
 v1_10b.csv	steppe	Steppe	草原
 v2_10.csv	jungle	Jungle	丛林
