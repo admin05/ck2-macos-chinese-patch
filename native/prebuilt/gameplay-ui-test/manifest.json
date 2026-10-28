@@ -17,19 +17,19 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1000,
+    "entries": 1009,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
-      "gameplay-ui.tsv": 475,
+      "gameplay-ui.tsv": 484,
       "realm-ui.tsv": 293,
       "missing-ui.tsv": 49,
       "grammar-ui.tsv": 62,
       "font-gap-ui.tsv": 11,
       "generated-ui": 5
     },
-    "unique_glyphs": 1106,
-    "unique_cjk": 1089,
+    "unique_glyphs": 1107,
+    "unique_cjk": 1090,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -139,6 +139,8 @@
       "TERRAIN_DESC",
       "CLIMATE_DESC",
       "SUPPLY_LIMIT_TOOLTIP",
+      "alert_you_can_create_titles_instant",
+      "alert_you_can_create_titles_delayed",
       "COMBATVALUES",
       "COMBATVALUES_SUBUNIT",
       "COMBATVIEW_FLANK_MORALE",
@@ -300,6 +302,7 @@
       "HINT_COUNCIL_VIEW_TEXT_3",
       "HINT_COUNCIL_VIEW_TEXT_4",
       "PROVINCE_HOTKEY_INFO",
+      "alert_you_can_create_titles_delayed",
       "HINT_HOLDING_VIEW_TEXT_1",
       "HINT_HOLDING_VIEW_TEXT_2",
       "HINT_HOLDING_VIEW_TEXT_3",
@@ -4879,7 +4882,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1000 gameplay UI translations; in-game validation pending",
+  "scope": "1009 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"

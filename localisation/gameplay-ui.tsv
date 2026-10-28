@@ -455,6 +455,15 @@ v2_50_notranslate.csv	SUPPLY_LIMIT_TOOLTIP	Supply Limit: $VALUE|Y$	补给上限�
 v2_70.csv	PROVINCE_HOTKEY_INFO	Press §GRight Click§! to go to the province owner\nPress §GShift + Right Click§! to go to the top liege of the province owner\nPress §GAlt + Right Click§! to interact with the province owner\nPress §GAlt + Shift + Right Click§! to interact with the top liege of the province owner	按§G鼠标右键§!前往省份拥有者\n按§GShift + 鼠标右键§!前往省份拥有者的最高领主\n按§GAlt + 鼠标右键§!与省份拥有者互动\n按§GAlt + Shift + 鼠标右键§!与省份拥有者的最高领主互动
 HolyFury.csv	marsh	Marsh	沼泽
 HolyFury.csv	d_ostlandet	Viken	维肯
+HolyFury.csv	d_agder	Agder	阿格德尔
+HolyFury.csv	d_oppland	Oppland	奥普兰
+text1.csv	PROV268	Agder	阿格德尔
+text1.csv	d_vestlandet	Vestlandet	西兰
+text1.csv	duchy_of	Duchy of	公国：
+v1_06.csv	duchy	Duchy	公国
+text1.csv	alert_you_can_create_titles_instant	§Y$NUM$ Title(s) can be Created§!	§Y可以创建$NUM$个头衔§!
+text1.csv	alert_you_can_create_titles_delayed	The following titles can be created:\n$LIST$	可以创建以下头衔：\n$LIST$
+text1.csv	CLICK_TO_ROTATE	§GClick to cycle through the list§!	§G点击以切换列表§!
 text1.csv	HINT_COUNCIL_VIEW_TITLE	The Council View	内阁界面
 text1.csv	HINT_HOLDING_VIEW_TEXT_1	This view shows details about a Holding and allows its owner to build various improvements.	这里显示地产详情，并允许拥有者建造各种设施\n。
 text1.csv	HINT_HOLDING_VIEW_TEXT_2	The collection of Holdings held by a single character is called a Demesne. You can cycle through the holdings in your demesne with the arrows.	单个角色拥有的地产集合称为直辖领。\n你可以用箭头切换直辖领中的地产。
