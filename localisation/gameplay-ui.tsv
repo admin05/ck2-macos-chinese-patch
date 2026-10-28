@@ -484,3 +484,67 @@ v2_40.csv	HINT_DIPLO_VIEW_TITLE	The Diplomacy Menu	外交界面
 v2_40d.csv	plot_kill_character_short	Plot to Kill	密谋暗杀
 v2_40d.csv	plot_kill_spouse_short	Plot to Kill	密谋暗杀
 ReapersDue.csv	HINT_CLOSE	Close Window	关闭窗口
+v2_20b.csv	title_appointed_regent	Designated Regent	指定摄政
+LegacyOfRome.csv	title_court_eunuch	Court Eunuch	宫廷宦官
+v1_06.csv	title_court_dwarf	Court Dwarf	宫廷矮人
+text1.csv	title_court_jester	Court Jester	宫廷小丑
+text1.csv	title_keeper_of_swans	Keeper of the Swans	天鹅饲养官
+text1.csv	title_master_of_the_horse	Master of the Horse	马政官
+text1.csv	title_master_of_the_hunt	Master of the Hunt	猎务官
+text1.csv	title_high_almoner	High Almoner	高级施赈官
+ReapersDue.csv	NO_CANDIDATES	§RNo Valid Candidates§!	§R没有合适的候选人§!
+text1.csv	NO_CHAR	No Character	没有角色
+text1.csv	no_char_avail	No Character Available	没有可用角色
+text8.csv	NO_VALID_PLOTS	No Valid Plots	没有有效阴谋
+v1_09.csv	SHORTCUT_DESC	Shortcut: §G$SHORTCUT$§!	快捷键：§G$SHORTCUT$§!
+v2_42.csv	LAW	Laws	法律
+v2_50b.csv	LAWS_TAB_INHERITANCE	Inheritance	继承
+v2_50b.csv	LAWS_TAB_REALM	Realm	领地
+v2_50b.csv	LAWS_TAB_OBLIGATIONS	Obligations	义务
+v2_50b.csv	LAWS_TAB_COUNCIL	Council	内阁
+HolyFury.csv	ELECTORS	Electors	选举人
+v2_50b.csv	LAWS_CIVIC_RELIGIOUS	Civic and Religious Law	公民与宗教法
+v2_50b.csv	LAWS_VASSAL_OBLIGATIONS	Vassal Obligations	封臣义务
+v2_50b.csv	LAWS_COUNCIL_POWER	Council Law	内阁法
+HolyFury.csv	ELECTORS_LABEL	Electors	选举人
+HolyFury.csv	ELECTIVE_CANDIDATE_SCORE	Candidate Score:	候选人得分：
+HolyFury.csv	YOUR_CANDIDATE	Your Candidate:	你的候选人：
+HolyFury.csv	ELECTIVE_SUPPORTING_VOTES	Supporting Votes:	支持票数：
+HolyFury.csv	ELECTIVE_OPPOSING_VOTES	Opposing Votes:	反对票数：
+v2_42.csv	TECHNOLOGY	Technology	科技
+v1_10.csv	TECH_DESC_CAPITAL	Advancements in your Capital county of $PROV$	首府省份$PROV$的科技进展
+LT.csv	TECH_INFANTRY	Infantry	步兵
+LT.csv	TECH_CITY_CONSTRUCTION	Cities and Temples	城市与神殿
+LT.csv	TECH_MELEE	Melee Techniques	近战技巧
+v1_10.csv	TECH_TRADE_PRACTICES	Trade Practices	贸易实践
+v1_10.csv	TECH_NAVAL	Shipbuilding	造船术
+v1_10.csv	TECH_CULTURE_FLEX	Tolerance	宽容
+v1_07.csv	TECH_RECRUITMENT	Military Organization	军事组织
+text1.csv	TECH_LEGALISM	Legalism	法理学
+text1.csv	TECH_CASTLE_CONSTRUCTION	Castle Infrastructure	城堡基础设施
+text1.csv	TECH_FORTIFICATIONS_CONSTRUCTION	Improved Keeps	强化城堡
+text1.csv	TECH_NOBLE_CUSTOMS	Noble Customs	贵族习俗
+text1.csv	TECH_POPULAR_CUSTOMS	Popular Customs	民众习俗
+text1.csv	TECH_RELIGIOUS_CUSTOMS	Religious Customs	宗教习俗
+text1.csv	TECH_SIEGE_EQUIPMENT	Siege Equipment	攻城器械
+text1.csv	TECH_MAJESTY	Majesty	威仪
+text1.csv	agnatic_succession	Agnatic	男性继承
+text1.csv	true_cognatic_succession	Absolute Cognatic	绝对男女平等继承
+v2_20.csv	succ_elective_gavelkind	Elective Gavelkind	选举均分继承
+text1.csv	succ_gavelkind	Gavelkind	均分继承
+text1.csv	succ_primogeniture	Primogeniture	长子继承
+text1.csv	succ_seniority	Seniority	年长者继承
+text1.csv	succ_feudal_elective	Elective Monarchy	选举君主制
+text1.csv	succ_open_elective	Elective Republic	选举共和制
+v1_09b.csv	succ_ultimogeniture	Ultimogeniture	幼子继承
+v2_42.csv	MILITARY	Military	军事
+v1_07.csv	MIL_RETINUES	Retinues	常备军
+v1_07.csv	ARMY_LEVIES	Army Levies	陆军征召兵
+v1_07.csv	FLEET_LEVIES	Fleet Levies	舰队征召兵
+MonksAndMystics.csv	MIL_WAR_ALLIES	Allies in Wars	战争盟友
+MonksAndMystics.csv	ALLY_ORDER_HEADER	Orders	命令
+v2_42.csv	INTRIGUE	Intrigue	密谋
+v1_07.csv	CLICK_TO_SELECT_PLOT	Click to choose a Plot	点击选择阴谋
+MonksAndMystics.csv	MY_PLOTS_LABEL	My Plots	我的阴谋
+v2_10c.csv	THREAT	Threat	威胁
+v1_11.csv	AUTO_STOP_PLOTS	Auto Stop Plots	自动停止阴谋
