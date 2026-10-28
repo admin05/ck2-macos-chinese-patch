@@ -29,6 +29,8 @@ GENERATED_UI_ENTRIES = {
     'BROWSER_RELOAD': '重新加载',
     'RELOAD_SCRIPT': '重新加载脚本',
     'PRINT_RANDOM_LOG': '输出随机日志',
+    'REQUIRED_DLC': '需要的 DLC',
+    'CHAT_TEXT_PLACEHOLDER': '聊天内容显示于此',
 }
 
 

@@ -17,7 +17,7 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1009,
+    "entries": 1011,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
@@ -26,7 +26,7 @@
       "missing-ui.tsv": 49,
       "grammar-ui.tsv": 62,
       "font-gap-ui.tsv": 11,
-      "generated-ui": 5
+      "generated-ui": 7
     },
     "unique_glyphs": 1107,
     "unique_cjk": 1090,
@@ -4882,7 +4882,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1009 gameplay UI translations; in-game validation pending",
+  "scope": "1011 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"

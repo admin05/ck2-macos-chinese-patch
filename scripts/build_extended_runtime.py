@@ -357,6 +357,13 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
         files['interface/crusades.gui'] = crusades_gui
         files['interface/dlcrecommendations_debugview.gui'] = replace_gui_localisation_literal(
             game_dir, 'interface/dlcrecommendations_debugview.gui', 'Reload Script', 'RELOAD_SCRIPT', 1)
+        landing_gui = replace_gui_localisation_literal(
+            game_dir, 'interface/landing_pages.gui', 'Required_DLC', 'REQUIRED_DLC', 2)
+        files['interface/landing_pages.gui'] = landing_gui
+        metaserver_gui = replace_gui_localisation_literal(
+            game_dir, 'interface/metaserver.gui', 'Chattext goes here',
+            'CHAT_TEXT_PLACEHOLDER', 1)
+        files['interface/metaserver.gui'] = metaserver_gui
         files['interface/frontend_subscription.gui'] = replace_gui_localisation_literal(
             game_dir, 'interface/frontend_subscription.gui', 'Test', 'SUB_MESSAGES_HEADER', 1)
         files['interface/highlighted_ruler.gui'] = replace_gui_localisation_literal(
