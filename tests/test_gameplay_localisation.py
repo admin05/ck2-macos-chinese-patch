@@ -128,7 +128,10 @@ class GameplayProfileTests(unittest.TestCase):
         for key in ['IMPRISON_INTERACTION_TITLE', 'OFFER_MARRIGE_INTERACTION_TITLE',
                     'DECLARE_WAR_INTERACTION_TITLE', 'COUNCIL_JOBS_DELAYED', 'PV_HOSPITAL',
                     'CHAR_RELATION_HEIR', 'CHAR_STATUS_IMPRISONED',
-                    'HINT_CHAR_VIEW_TEXT_1', 'HINT_CHAR_VIEW_TEXT_2']:
+                    'HINT_CHAR_VIEW_TEXT_1', 'HINT_CHAR_VIEW_TEXT_2',
+                    'CAMPAIGN_FUND_CARDINALS_TOOLTIP', 'IRONMAN_MODE',
+                    'MAPMODE_TRADE_REPUBLICS', 'MAPMODE_TRADE_REPUBLICS_DESC',
+                    'REFORMATION_FEATURE_CLOSE']:
             self.assertIn(key, expected)
         report = self.manifest['translation_report']
         self.assertEqual(report['entries'], len(expected))

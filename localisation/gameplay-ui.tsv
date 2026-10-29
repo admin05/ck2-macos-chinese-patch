@@ -548,3 +548,79 @@ v1_07.csv	CLICK_TO_SELECT_PLOT	Click to choose a Plot	点击选择阴谋
 MonksAndMystics.csv	MY_PLOTS_LABEL	My Plots	我的阴谋
 v2_10c.csv	THREAT	Threat	威胁
 v1_11.csv	AUTO_STOP_PLOTS	Auto Stop Plots	自动停止阴谋
+text1.csv	MORAL_AUTHORITY	Moral Authority:	宗教权威：
+v1_07.csv	REL_PENTARCHS	Pentarchs	五大牧首
+text1.csv	NO_HEAD	No Head	无领袖
+v1_10.csv	REL_HOLY_SITES	Holy Sites	圣地
+v1_10.csv	UNDER_PLAYER	This Holy Site is under your control	此圣地由你控制
+v2_00.csv	SHOW_COLLEGE_OF_CARDINALS	The College of Cardinals	枢机团
+text1.csv	REALM_BISHOPS	Realm Bishops	领地主教
+v1_06a.csv	DECADENT_RELATIVES	Decadent Relatives	腐化的亲属
+v1_06a.csv	HEAD_OF_DYNASTY	Head of Dynasty	家族领袖
+text1.csv	TIER	Rank	等级
+text1.csv	REL_APPOINT_SUCCESSOR	Appoint Successor	指定继承人
+v1_06a.csv	DECADENCE_CHANGE	Decadence Change per Month	每月腐化度变化
+HolyFury.csv	DECADENCE_DESC	All adult [muslim.GetGroupName] men below the rank of Count risk acquiring the §YDecadent§! trait, especially those of low character. The amount of Decadence these men incur on their dynasty depends on their own social status as well as the total amount of Holdings controlled by the Dynasty. Decadence affects the tax income from your demesne and the morale damage that demesne levies take in battle. Ways to halt or decrease Decadence include:\n§G*§! Granting landed titles to dynasty members\n§G*§! Successfully convincing decadent Dynasty members to abandon their sinful ways\n§G*§! Imprisoning, banishing or killing decadent Dynasty members\n§G(The Religion View contains a list of decadent dynasty members.)§!	所有低于伯爵等级的成年[muslim.GetGroupName]男性都有可能获得§Y腐化§!特质，品行不端者尤其如此。他们为家族带来的腐化度取决于自身地位和家族控制的地产总数。腐化度影响直辖领税收和直辖征召兵在战斗中承受的士气伤害。遏制或降低腐化度的方法包括：\n§G*§! 向家族成员授予实地头衔\n§G*§! 劝说腐化的家族成员改过自新\n§G*§! 逮捕、驱逐或杀死腐化的家族成员\n§G（宗教界面会列出腐化的家族成员。）§!
+v2_10.csv	STRAIGHTEN_UP	Straighten Up	劝其改过
+v2_00.csv	BACK_TO_RELIGION_VIEW	Back to the Religion View	返回宗教界面
+HolyFury.csv	BLOODLINES_INTERFACE_LABEL	§YBloodlines§!	§Y血脉§!
+v2_00.csv	COLLEGE_OF_CARDINALS	The College of Cardinals	枢机团
+text1.csv	POPE	Pope	教宗
+v2_00.csv	PREFERATI	Preferatus	教宗首选继任者
+v2_00.csv	PREFERATI_TOOLTIP	The Preferatus is the Cardinal expected to succeed the current Pope.	教宗首选继任者是最有望接替现任教宗的枢机。
+v2_00.csv	CARDINAL_VOTE	Vote:	投票：
+v2_00.csv	expected_next_title_cardinal	Expected Next Cardinal	下任枢机候选人
+v2_00.csv	expected_next_title_cardinal_tooltip	This bishop is probably next in line for a Cardinalship when one becomes available.	枢机职位出现空缺时，这位主教最有可能获任。
+v2_00.csv	best_candidate_title_cardinal	My Best Cardinal Candidate	最佳枢机候选人
+v2_00.csv	best_candidate_title_cardinal_tooltip	Of all the bishops in my realm, this one is the likeliest to get appointed Cardinal by the Pope.	在我领地内的所有主教中，这位最有可能被教宗任命为枢机。
+v1_09.csv	CAMPAIGN_FUND	Campaign Fund	竞选经费
+v2_02.csv	expected_next_title_fraticelli_cardinal	Expected Next Cardinal	下任枢机候选人
+v2_02.csv	expected_next_title_fraticelli_cardinal_tooltip	This bishop is probably next in line for a Cardinalship when one becomes available.	枢机职位出现空缺时，这位主教最有可能获任。
+v2_02.csv	best_candidate_title_fraticelli_cardinal	My Best Cardinal Candidate	最佳枢机候选人
+v2_02.csv	best_candidate_title_fraticelli_cardinal_tooltip	Of all the bishops in my realm, this one is the likeliest to get appointed Cardinal by the Pope.	在我领地内的所有主教中，这位最有可能被教宗任命为枢机。
+v1_07.csv	FACTIONS	Factions	派系
+v1_07.csv	START_A_FACTION	Start a Faction	创建派系
+text1.csv	LEADER	Leader	领袖
+text1.csv	CLAIMANT	Claimant	宣称者
+text1.csv	LEDGER_MEMBERS	Members	成员
+HolyFury.csv	OPEN_ARTIFACT_HISTORY	§YOpen Artifact History§!	§Y查看宝物历史§!
+HolyFury.csv	OPEN_ARTIFACT_HISTORY_DELAYED	Shows who has owned this artifact since the start of the campaign.	查看自本局游戏开始以来曾拥有这件宝物的角色。
+MonksAndMystics.csv	SOCIETIES	Societies	社团
+MonksAndMystics.csv	NO_VALID_SOCIETY	There are no known §YSocieties§! which you can join.	没有你可以加入的已知§Y社团§!。
+HolyFury.csv	SOCIETY_BLOODLINES_HEADER	Legendary Heroes	传奇英雄
+HolyFury.csv	LEGEND	Legend	传奇
+MonksAndMystics.csv	INFLUENCE	Influence	影响力
+MonksAndMystics.csv	MEMBERS	Members	成员
+v1_09.csv	THE_REPUBLIC	The Republic	共和国
+v1_09.csv	EXPECTED_SUCCESSOR	Expected Successor	预期继承人
+v1_09.csv	RESPECT	Respect	德望
+HolyFury.csv	REFORMATION_REFORMATION	§LReformation§!	§L宗教改革§!
+HolyFury.csv	REFORMATION_NATURE	Nature	本质
+HolyFury.csv	REFORMATION_SELECT_FEATURE	§GLeft-click to select a religion feature§!	§G左键点击以选择宗教特性§!
+HolyFury.csv	feature_uncertain	Uncertain	未定
+HolyFury.csv	REFORMATION_DOCTRINE	Doctrine	教义
+HolyFury.csv	feature_shamanic	Shamanic	萨满信仰
+HolyFury.csv	feature_primitive	Primitive	原始信仰
+HolyFury.csv	REFORMATION_LEADERSHIP	Leadership	领导形式
+HolyFury.csv	feature_disorganized	Disorganized	无组织
+HolyFury.csv	REFORMATION_DESCRIPTION	We are presented with the unique opportunity to reshape our faith forever. We must be careful on the path we set out on, as once the new dogma of our religion has been established it will be impossible to change. Many learned priests and scholars have traveled to my court in order to discuss all sorts of theological matters in an attempt to codify a complete and solid reinterpretation of our old oral traditions. \nYet, being the one who made this reformation possible in the first place, it would only be fair if I gave my own opinion on the Nature, Doctrine, and Leadership of our new religion.	我们获得了永久重塑信仰的难得机会。必须慎重选择前进的道路，因为新教条一旦确立就无法改变。许多博学的祭司和学者来到我的宫廷，讨论各类神学问题，试图将古老的口述传统重新整理为完整而严谨的教义。\n既然是我促成了这场改革，理应由我对新宗教的本质、教义和领导形式提出意见。
+HolyFury.csv	REFORMATION_CLOSE	§GLeft-click to cancel Reformation§!	§G左键点击以取消宗教改革§!
+HolyFury.csv	REFORMATION_RESET_BUTTON	Clear	清空
+HolyFury.csv	REFORMATION_RESET	§GLeft-click to clear the selected features§!	§G左键点击以清空已选特性§!
+HolyFury.csv	REFORMATION_EXECUTE_BUTTON	Reform	改革
+HolyFury.csv	REFORMATION_EXECUTE	§GLeft-click to reform your religion§!	§G左键点击以改革你的宗教§!
+HolyFury.csv	REFORMATION_RANDOMIZE	§GLeft-click to randomize the selected features§!	§G左键点击以随机选择特性§!
+HolyFury.csv	REFORMATION_PICK_FEATURE	§LPick Feature§!	§L选择特性§!
+HolyFury.csv	REFORMATION_FEATURE_SELECT	§GLeft-click to select this religion feature§!	§G左键点击以选择此宗教特性§!
+JadeDragon.csv	OFFMAP_GRACE	Grace	恩典
+JadeDragon.csv	OFFMAP_GIFTS	§YPay Tribute§!	§Y进贡§!
+JadeDragon.csv	OFFMAP_GIFTS_DESC	If the §Y[offmap_china.GetName]§! is amenable to foreign relations you can send an envoy to provide the Emperor with a token of your subservience. Paying Tribute will increase your §YGrace§!.	如果§Y[offmap_china.GetName]§!愿意与外界交往，你可以派遣使者，向皇帝献上表示臣服的贡品。进贡会增加你的§Y恩典§!。
+JadeDragon.csv	OFFMAP_BOONS	§YAsk for Boon§!	§Y请求恩赏§!
+JadeDragon.csv	OFFMAP_HOSTILE	§YTake Hostile Action§!	§Y采取敌对行动§!
+JadeDragon.csv	OFFMAP_HOSTILE_DESC	You can take certain hostile actions against the [offmap_china.GetFullName] but be wary as the [offmap_china.Ruler.GetEmperorEmpress] is unlikely to tolerate such behavior. Taking Hostile Actions will likely §RAnger China§!.	你可以对[offmap_china.GetFullName]采取某些敌对行动，但[offmap_china.Ruler.GetEmperorEmpress]不太可能容忍这种行为。敌对行动很可能§R激怒中国§!。
+JadeDragon.csv	EMPEROR_LIKES_LABEL	The Emperor Likes	皇帝喜好
+text1.csv	NOTHING	nothing	无
+JadeDragon.csv	EMPEROR_DISLIKES_LABEL	The Emperor Dislikes	皇帝厌恶
+JadeDragon.csv	OFFMAP_NEWS	Receive News	接收消息
+JadeDragon.csv	OFFMAP_TRIBUTARIES	Tributaries	朝贡国
+JadeDragon.csv	OFFMAP_NAPS	Peace Deals	和平协议

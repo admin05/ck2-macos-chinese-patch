@@ -26,8 +26,13 @@ GENERATED_UI_ENTRIES = {
     'BROWSER_BACK': '后退',
     'BROWSER_FORWARD': '前进',
     'BROWSER_RELOAD': '重新加载',
+    'CAMPAIGN_FUND_CARDINALS_TOOLTIP': '资助枢机主教',
+    'IRONMAN_MODE': '铁人模式',
+    'MAPMODE_TRADE_REPUBLICS': '贸易共和国',
+    'MAPMODE_TRADE_REPUBLICS_DESC': '显示商业共和国的贸易区。',
     'RELOAD_SCRIPT': '重新加载脚本',
     'PRINT_RANDOM_LOG': '输出随机日志',
+    'REFORMATION_FEATURE_CLOSE': '关闭',
     'REQUIRED_DLC': '需要的 DLC',
     'CHAT_TEXT_PLACEHOLDER': '聊天内容显示于此',
     # Domestic view labels that are referenced by vanilla GUI files but do

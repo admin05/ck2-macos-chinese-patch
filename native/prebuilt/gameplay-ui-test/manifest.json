@@ -17,19 +17,19 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1012,
+    "entries": 1193,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
-      "gameplay-ui.tsv": 485,
+      "gameplay-ui.tsv": 625,
       "realm-ui.tsv": 293,
       "missing-ui.tsv": 49,
       "grammar-ui.tsv": 62,
       "font-gap-ui.tsv": 11,
-      "generated-ui": 7
+      "generated-ui": 48
     },
-    "unique_glyphs": 1107,
-    "unique_cjk": 1090,
+    "unique_glyphs": 1145,
+    "unique_cjk": 1128,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -141,6 +141,11 @@
       "SUPPLY_LIMIT_TOOLTIP",
       "alert_you_can_create_titles_instant",
       "alert_you_can_create_titles_delayed",
+      "SHORTCUT_DESC",
+      "TECH_DESC_CAPITAL",
+      "DECADENCE_DESC",
+      "OFFMAP_GIFTS_DESC",
+      "OFFMAP_HOSTILE_DESC",
       "COMBATVALUES",
       "COMBATVALUES_SUBUNIT",
       "COMBATVIEW_FLANK_MORALE",
@@ -312,6 +317,8 @@
       "HINT_PROV_VIEW_TEXT_3",
       "HINT_PROV_VIEW_TEXT_4",
       "HINT_PROV_VIEW_TEXT_5",
+      "DECADENCE_DESC",
+      "REFORMATION_DESCRIPTION",
       "COMBATVIEW_TOTALTROOPS",
       "COMBATVALUES",
       "COMBATVALUES_SUBUNIT",
@@ -415,6 +422,10 @@
       "PROVINCE_HOTKEY_INFO",
       "HINT_PROV_VIEW_TEXT_1",
       "HINT_PROV_VIEW_TEXT_3",
+      "DECADENCE_DESC",
+      "REFORMATION_DESCRIPTION",
+      "OFFMAP_GIFTS_DESC",
+      "OFFMAP_HOSTILE_DESC",
       "COMBATVALUES",
       "COMBATVALUES_SUBUNIT",
       "HINT_TECH_VIEW_TEXT_2",
@@ -492,7 +503,7 @@
       "SUGGESTED_CHARACTER_205730",
       "SUGGESTED_CHARACTER_7757"
     ],
-    "max_encoded_bytes": 429,
+    "max_encoded_bytes": 538,
     "validated_fonts": [
       "zh-hans-14",
       "zh-hans-16",
@@ -4881,7 +4892,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1012 gameplay UI translations; in-game validation pending",
+  "scope": "1193 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"
