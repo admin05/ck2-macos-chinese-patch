@@ -624,3 +624,178 @@ JadeDragon.csv	EMPEROR_DISLIKES_LABEL	The Emperor Dislikes	皇帝厌恶
 JadeDragon.csv	OFFMAP_NEWS	Receive News	接收消息
 JadeDragon.csv	OFFMAP_TRIBUTARIES	Tributaries	朝贡国
 JadeDragon.csv	OFFMAP_NAPS	Peace Deals	和平协议
+text1.csv	LOAD_CAPACITY	Load Capacity	运载量
+text1.csv	AUTO_BALANCE	Auto-balance unit	自动平衡部队
+v2_40c.csv	SELECT_SUBUNIT_LEADER	Choose a Commander to lead this Subunit	选择指挥此分队的指挥官
+text1.csv	COMBAT_ATTACKERS	Attackers	进攻方
+text1.csv	COMBAT_DEFENDERS	Defenders	防守方
+v1_06.csv	DEATH_YESTERDAY_FLANK	Yesterday's losses on this Flank	此侧翼昨日的损失
+text1.csv	WARO_BATTLES	Battles:	战斗：
+text1.csv	WARO_OCCUPATION	Occupation:	占领：
+text1.csv	WARO_WARSCORE	Warscore:	战争分数：
+text1.csv	WARO_BATTLES_LABEL	Battles	战斗
+text1.csv	CREATE_BARON	§YCreate New Vassal§!	§Y创建新封臣§!
+text2.csv	PREV_PROVINCE	Switch to the previous holding in this demesne	切换到此直辖领的上一处地产
+text2.csv	NEXT_PROVINCE	Switch to the next holding in this demesne	切换到此直辖领的下一处地产
+text1.csv	FOUND_SETTLEMENT	Create Holding	建立地产
+text1.csv	SM_BUILD	Build	建造
+text1.csv	LEDGER_PREV	Previous	上一页
+text1.csv	LEDGER_NEXT	Next	下一页
+CombatUpdate.csv	RETREAT	Retreat	撤退
+HolyFury.csv	UNIT_MOVEMENT_LOCKED	§YThis army has its movement locked and therefore cannot cancel its current move§!	§Y这支军队的行军已锁定，无法取消当前移动§!
+HolyFury.csv	UNIT_MOVEMENT_LOCKING_IN	This army will have its movement locked on $DATE|Y$ (in $DAYS|Y$ days), becoming unable to cancel its current move	这支军队的行军将在$DATE|Y$（$DAYS|Y$天后）锁定，届时将无法取消当前移动
+HolyFury.csv	UNIT_MOVEMENT_WOULD_LOCK_IN	Ordering the army to move to this County would cause it to have its movement locked on $DATE|Y$ (in $DAYS|Y$ days), becoming unable to cancel its current move	命令军队前往此省份后，其行军将在$DATE|Y$（$DAYS|Y$天后）锁定，届时将无法取消当前移动
+HolyFury.csv	UNIT_LED_BY_RULER	§YRuler Personally Leading Troops§!	§Y统治者亲自领兵§!
+HolyFury.csv	UNIT_LED_BY_RULER_DELAYED	$RULER|Y$ is personally leading this unit, providing the following effects:	$RULER|Y$亲自指挥这支部队，提供以下效果：
+JadeDragon.csv	UNIT_LEADER_REINFORCE_RATE	Reinforcement rate changed by $REINFORCE$ by $LEADER|Y$	$LEADER|Y$使补员速度改变$REINFORCE$
+JadeDragon.csv	ASSAULT_FORT_LEVEL_TOO_HIGH	Not possible to Assault Holdings with a Fort Level of $LEVEL|Y$ or above	无法强攻要塞等级为$LEVEL|Y$或以上的地产
+JadeDragon.csv	SIEGE_TECH_DIFF	Siege Tech Diff	攻城科技差距
+JadeDragon.csv	UNIT_NO_VALID_PATH	§RNo valid path to this province§!	§R没有通往此省份的有效路线§!
+MonksAndMystics.csv	EMBARK_UNITS	Embark the selected units	让选中的部队登船
+MonksAndMystics.csv	EMBARK_UNITS_DRO	Choosing the embark option will load as many of the selected units onto ships as possible.	选择登船后，将尽可能多地把选中的部队装载到舰船上。
+MonksAndMystics.csv	SIEGE_FOCUS_ALLY_ORDER_ENTRY	Order $NAME|Y$ to focus on sieging enemy counties	命令$NAME|Y$集中围攻敌方省份
+text1.csv	SIEGE_SPEED	Siege Speed	攻城速度
+text1.csv	UNIT_MORALE	Morale	士气
+text1.csv	UNIT_STATUS_STANDING	Standing	驻扎中
+text1.csv	UNIT_STATUS_MOVING	Moving	行军中
+text1.csv	UNIT_STATUS_COMBAT	In Combat	战斗中
+text1.csv	UNIT_STATUS_SIEGE	In Siege	围攻中
+text1.csv	UNIT_STATUS_RETREATING	Retreating	撤退中
+text1.csv	UNIT_QUEUED	(queued)	（已排队）
+text1.csv	ASSAULT_STRENGTH	Assault Strength	强攻兵力
+text1.csv	RETREAT_DELAY	Retreat Delay	撤退延迟
+text1.csv	SIEGE_OF	Siege of $PROVINCE$	围攻$PROVINCE$
+text1.csv	SIEGE_PROGRESS	$COUNTRY$ is besieging the $SETTLEMENT$	$COUNTRY$正在围攻$SETTLEMENT$
+text1.csv	SPLIT_UNIT	Split Unit in Half	平分部队
+text1.csv	SPLIT_UNIT_DRO	Split the unit roughly in half.	将这支部队大致平分为两支。
+text1.csv	MERGE_UNITS	Merge the selected units	合并选中的部队
+text1.csv	MERGE_UNITS_DRO	Choosing the merge option will take the current selected units and convert them into a single unit.	选择合并后，会将当前选中的部队合为一支。
+text1.csv	REORGANISE_UNITS	Reorganize these two units	重组这两支部队
+text1.csv	REORGANISE_UNITS_DRO	Reorganizing these two units will allow you move regiments between the two units	重组时，可以在这两支部队之间调动兵团。
+text1.csv	SIEGE_TO_FEW_MEN	This siege has been abandoned and will not resume until the attacking force is larger than the defending one	围攻已经中止；只有进攻方兵力超过防守方，围攻才会恢复
+text2.csv	FLANK_SIDE_ATTACKER	Attacking	进攻中
+text2.csv	FLANK_SIDE_DEFENDER	Defending	防守中
+text3.csv	ASSAULT_DESC	§YAttempt an Assault§!	§Y尝试强攻§!
+text3.csv	ASSAULT_ALREADY_ASSAULTING	Already assaulting holding	已在强攻此地产
+text3.csv	ASSAULT_NOT_LEADING_SIEGE	We cannot order an assault since we are not the leader of the siege	我方并非围攻的主导者，无法下令强攻
+text3.csv	ASSAULT_ENOUGH_DAYS	We can order an assault on the holding, but we might take serious losses if we attempt to do so	可以下令强攻此地产，但可能遭受严重损失
+text3.csv	ASSAULT_DAYSREQ	Time required before attempting assault: §Y$DAYS$§! day(s)	尝试强攻前需要等待：§Y$DAYS$§!天
+text3.csv	ASSAULT_FORTLEVEL_DAYS	Base days depending on fort level: §Y$DAYS$§!	由要塞等级决定的基础等待时间：§Y$DAYS$§!天
+text3.csv	ASSAULT_RELATIVE_SIZE	Time reduction based on relative army strength: $PERC$	双方兵力对比带来的等待时间缩减：$PERC$
+text3.csv	ASSAULT_NOT_ENOUGH_DAYS	We need another §Y$DAYS_LEFT$§! days(s) to complete the construction of our siege weapons	还需要§Y$DAYS_LEFT$§!天才能完成攻城器械的建造
+text3.csv	REORG_DESC	Reorganize unit	重组部队
+text3.csv	REORG_CANCEL_DESC	Close reorganization window	关闭重组窗口
+text3.csv	UNIT_UNLOAD_DESC	Click to select troops onboard ships	点击选择船上的部队
+v1_07.csv	RETREAT_COMBAT_MODIFIER	Retreat Combat Modifier: $PERC$	撤退战斗修正：$PERC$
+v1_10.csv	LOOT_THE_PROVINCE	Loot all Occupied Holdings	劫掠所有已占领地产
+v1_10.csv	LOOT_EFFECTS	Loot: §Y$GOLD$§!¤\nPrestige: §Y$PRESTIGE$§!	战利品：§Y$GOLD$§!¤\n威望：§Y$PRESTIGE$§!
+v1_10.csv	LOOT_DESC_DESTROY	Looting will destroy Trade Posts, raze buildings and sometimes even entire small Holdings.	劫掠会摧毁贸易站、拆毁建筑，有时甚至会毁掉整处小型地产。
+v1_10.csv	LOOT_HOLDING	Loot this Holding	劫掠此地产
+v1_10.csv	LOOT_DESC	This fleet is carrying §Y$LOOT$§!/§Y$MAX$§!¤ in loot. Move it to a friendly port to add the gold to your treasury	这支舰队携带了§Y$LOOT$§!/§Y$MAX$§!¤战利品。将其驶入友方港口，即可把金币收入国库
+v2_00.csv	SPLIT_IN_HALF_UNIT	Split in Half	平分部队
+v2_00.csv	SPLIT_IN_HALF_UNIT_DRO	Split this unit into two units of approximately equal strength. Units with very large regiments may not be possible to split evenly.	将这支部队拆为兵力大致相等的两支。如果其中有规模很大的兵团，可能无法均分。
+v2_00.csv	SPLIT_QUICK_MENU	Split off Special Troops	分离特殊部队
+v2_00.csv	SPLIT_MERCENARIES_OPTION	Split off Mercenaries	分离雇佣兵
+v2_00.csv	SPLIT_HOLY_ORDERS_OPTION	Split off Holy Orders	分离骑士团
+v2_00.csv	SPLIT_RETINUES_OPTION	Split off Retinues	分离常备军
+v2_00.csv	SPLIT_EVENT_SPAWNED_OPTION	Split off Event Spawned	分离事件部队
+v2_40.csv	FLANK_DESIGNER_SHOW_VALUES	Show Values	显示数值
+v2_40.csv	FLANK_DESIGNER_SHOW_TROOPS	Show Troops	显示兵力
+v2_50.csv	REORG_RETREATING	§RCannot reorganize retreating units§!	§R无法重组正在撤退的部队§!
+v2_50.csv	SPLIT_RETREATING	§RCannot split retreating units§!	§R无法拆分正在撤退的部队§!
+v2_50.csv	SPLIT_SAME	§RThere are no units to split off§!	§R没有可分离的部队§!
+v2_50.csv	SPLIT_LOADED_NAVY	§RCannot split fleets with embarked armies§!	§R无法拆分载有陆军的舰队§!
+v2_50.csv	SPLIT_LOADED_ARMY	§RCannot split embarked armies§!	§R无法拆分已登船的陆军§!
+v2_50.csv	SPLIT_IN_COMBAT	§RCannot split units in combat§!	§R无法拆分正在战斗的部队§!
+v2_50.csv	SPLIT_SEVERAL_SELECTED	§RMust have only one unit selected§!	§R必须只选中一支部队§!
+v2_50.csv	SPLIT_SINGLE_SUBUNIT	§RCannot split units with only one subunit§!	§R只有一个分队的部队无法拆分§!
+v2_50.csv	UNIT_MAX	Max: $MAX|Y$	上限：$MAX|Y$
+v2_50.csv	UNIT_CURRENT	Current: $CURRENT|Y$	当前：$CURRENT|Y$
+v2_50.csv	UNIT_WILL_REINFORCE	This army is in friendly territory and will be reinforced with $REINFORCE|+0$ troops every month from its home settlement.	这支军队位于友方领土，每月会从其所属地产获得$REINFORCE|+0$名补员。
+v2_50.csv	UNIT_NOT_REINFORCE	If in friendly territory, this army would be reinforced with $REINFORCE|+0$ troops every month. Closest friendly territory is $FRIENDLY|Y$ from its home settlement.	如果位于友方领土，这支军队每月可获得$REINFORCE|+0$名补员。距其所属地产最近的友方领土是$FRIENDLY|Y$。
+LT.csv	OPEN_WONDER_HISTORY	§YOpen Great Work History§!	§Y查看奇观历史§!
+LT.csv	OPEN_WONDER_HISTORY_DELAYED	Shows what has happened to this Great Work since the start of the campaign.	查看自本局游戏开始以来，这座奇观发生过的变化。
+LT.csv	MODIFIERS_PLAIN	Modifiers	修正
+LT.csv	COMPLETED_CAP	Completed	已完成
+LT.csv	AVAILABLE_CAP	Available	可用
+LT.csv	WONDER_UPGRADES_TITLE_LABEL	Great Work Features	奇观附属建筑
+LT.csv	WONDER_CONSTRUCTION_VIEW_TITLE	Construct Great Work	建造奇观
+LT.csv	WONDER_CONSTRUCTION_VIEW_FLAVOR_TEXT	These constructions are not for the faint of heart. Decades will pass, and heaps of gold will be spent, but at the end of it all you might be left with one of the greatest buildings in the world...	建造这样的工程需要非凡的决心。\n数十年时光和成堆的金币将投入其中，\n但竣工之时，你或许将拥有\n世上最宏伟的建筑之一……
+text1.csv	TIME_PAUSE	Pause	暂停
+LT.csv	RESUME	Resume	继续
+LT.csv	VALUE_PER_MONTH	$VALUE$ / month	$VALUE$/月
+LT.csv	WONDER_STAGE_RESUME_TT	Resume stage construction	继续阶段施工
+LT.csv	WONDER_STAGE_RESUME_TT_DELAYED_DISABLED	§RYou can not resume construction if you are bankrupt§!	§R破产时无法恢复施工§!
+LT.csv	WONDER_STAGE_PAUSE_TT	Pause stage construction	暂停阶段施工
+LT.csv	WONDER_STAGE_PAUSE_TT_DELAYED	If you pause stage construction you pay no stage construction upkeep	暂停阶段施工期间，无需支付该阶段的施工维持费
+LT.csv	WONDER_STAGE_ABORT_TT	Abort stage construction	终止阶段施工
+LT.csv	WONDER_STAGE_NEXT_TT	Next stage ($NUM|Y$)	下一阶段（$NUM|Y$）
+LT.csv	WONDER_STAGE_NEXT_BUILD_TT	Build next stage ($NUM|Y$)	建造下一阶段（$NUM|Y$）
+LT.csv	WONDER_STAGE_CURRENT_TT	Current stage ($NUM|Y$)	当前阶段（$NUM|Y$）
+LT.csv	WONDER_STAGE_NUMBERED_TT	Stage $NUM|Y$	第$NUM|Y$阶段
+LT.csv	WONDER_STAGE_PROGRESS_TT	Stage §Y[FromFrom.GetNextStageNumber]§! is §Y$NUM$%§! done	第§Y[FromFrom.GetNextStageNumber]§!阶段已完成§Y$NUM$%§!
+LT.csv	WONDER_UPGRADE_RESUME_DISABLED_TT_DELAYED	§RYou can not resume construction if you are bankrupt§!	§R破产时无法恢复施工§!
+LT.csv	WONDER_UPGRADE_TICKING_COST_TT_DELAYED	Construction cost will be $TICKING_COST|R$¤per month for $TIME_TO_BUILD|Y$ reaching an estimated total cost of $ESTIMATED_TOTAL|R$¤.	施工期间每月费用为$TICKING_COST|R$¤，工期为$TIME_TO_BUILD|Y$，预计总费用为$ESTIMATED_TOTAL|R$¤。
+LT.csv	WONDER_UPGRADE_TIME_COST_OWNED_TT	Time left until completion	距离完工的剩余时间
+LT.csv	WONDER_UPGRADE_TIME_COST_OWNED_TT_DELAYED	Estimated to be completed on §Y[From.GetEstimatedFinishDate]§!	预计于§Y[From.GetEstimatedFinishDate]§!完工
+LT.csv	WONDER_UPGRADE_FLAT_COST_TT	Up front cost	开工费用
+LT.csv	WONDER_UPGRADE_IN_PROGRESS_TT	§Y[From.GetPercentComplete]§!% complete	已完成§Y[From.GetPercentComplete]§!%
+LT.csv	WONDER_UPGRADE_IN_PROGRESS_TT_DELAYED	Estimated to be completed on §Y[From.GetEstimatedFinishDate]§!	预计于§Y[From.GetEstimatedFinishDate]§!完工
+LT.csv	WONDER_UPGRADE_COMPLETED_TT	Completed on §Y[From.GetCompletionDate]§!	完工于§Y[From.GetCompletionDate]§!
+LT.csv	WONDER_UPGRADE_COMPLETED_TT_DELAYED	Completed by §Y[From.Completer.GetBestName]§!	由§Y[From.Completer.GetBestName]§!建成
+LT.csv	WONDER_CONFIRM_START_CONSTRUCTION_DESCRIPTION	Do you want to build a new $WONDER_TYPE_NAME$?	你要新建一座$WONDER_TYPE_NAME$吗？
+LT.csv	WONDER_HISTORY_STAGE_CONSTRUCTION_STARTED	Construction of stage $STAGE_NUMBER$ started	第$STAGE_NUMBER$阶段开工
+LT.csv	WONDER_HISTORY_STAGE_CONSTRUCTION_FINISHED	Construction of stage $STAGE_NUMBER$ was completed	第$STAGE_NUMBER$阶段完工
+LT.csv	WONDER_STAGE_PROGRESS_NO_CONSTRUCTION_TT	No ongoing construction	当前没有施工
+LT.csv	WONDER_STAGE_TIME_COST_TT	Construction time	施工时间
+LT.csv	WONDER_UPGRADE_TIME_COST_AVAILABLE_TT	Construction time	施工时间
+LT.csv	WONDER_UPGRADE_TIME_COST_AVAILABLE_TT_DELAYED	It would take $TIME|Y$ to build this feature. If construction starts now, estimated completion date is $ESTIMATED_FINISH_DATE|Y$.	建造此附属建筑需要$TIME|Y$。如果现在开工，预计于$ESTIMATED_FINISH_DATE|Y$完工。
+LT.csv	WONDER_STAGE_TIME_COST_TT_DELAYED	It would take $TIME|Y$ to build the first stage of this great work. If construction starts now, estimated completion date is $ESTIMATED_FINISH_DATE|Y$.	建造这座奇观的第一阶段需要$TIME|Y$。如果现在开工，预计于$ESTIMATED_FINISH_DATE|Y$完工。
+LT.csv	WONDER_UPGRADE_TICKING_COST_TT	Monthly cost	每月费用
+LT.csv	WONDER_STAGE_TICKING_COST_TT	Monthly cost	每月费用
+LT.csv	WONDER_STAGE_TICKING_COST_TT_DELAYED	Construction cost will be $TICKING_COST|R$¤per month for $TIME_TO_BUILD|Y$ reaching an estimated total cost of $ESTIMATED_TOTAL|R$¤.	施工期间每月费用为$TICKING_COST|R$¤，工期为$TIME_TO_BUILD|Y$，预计总费用为$ESTIMATED_TOTAL|R$¤。
+LT.csv	WONDER_STAGE_FLAT_COST_TT	Upfront cost	开工费用
+LT.csv	WONDER_STAGE_FLAT_COST_TT_DELAYED	$FLAT_COST|R$¤will be deducted from $OWNER|Y$ upon construction start.	开工时将从$OWNER|Y$的国库扣除$FLAT_COST|R$¤。
+LT.csv	WONDER_STAGE_CONSTRUCT_TT	Build great work	建造奇观
+LT.csv	WONDER_STAGE_CONSTRUCT_TT_DELAYED	Great Work will cost $FLAT_COST|R$¤to build and $TICKING_COST|R$¤per month during construction. It will take $TIME_TO_BUILD|Y$ to build.\n$ALLOW_TRIGGER$	建造奇观需要支付$FLAT_COST|R$¤，施工期间每月费用为$TICKING_COST|R$¤，工期为$TIME_TO_BUILD|Y$。\n$ALLOW_TRIGGER$
+LT.csv	WONDER_CONSTRUCTION_IMAGE_TTDELAYED	Stage $STAGE_NUMBER$\nFeature slots: §Y$STAGE_UPGRADE_COUNT$§! / §Y$UPGRADE_COUNT_MAX$§!\n\nModifiers:\n$MODIFIERS$	第$STAGE_NUMBER$阶段\n附属建筑槽位：§Y$STAGE_UPGRADE_COUNT$§! / §Y$UPGRADE_COUNT_MAX$§!\n\n修正：\n$MODIFIERS$
+LT.csv	WONDER_STAGE_RESUME_DISABLED_TT_DELAYED	§RYou can not resume construction if you are bankrupt§!	§R破产时无法恢复施工§!
+LT.csv	WONDER_ALREADY_LOOTING	The §Y[FromFrom.GetWonderTypeShort]§! is already being looted	§Y[FromFrom.GetWonderTypeShort]§!已在被劫掠
+LT.csv	WONDER_ALREADY_RESTORING	The §Y[FromFrom.GetWonderTypeShort]§! is already being restored	§Y[FromFrom.GetWonderTypeShort]§!已在修复
+LT.csv	WONDER_LOOT_DELAYED_TT	Start looting the §Y[FromFrom.GetWonderTypeShort]§!.\nThis can yield treasures but will also cause damage and render the §Y[FromFrom.GetWonderTypeShort]§! unusable until it has been restored.	开始劫掠§Y[FromFrom.GetWonderTypeShort]§!。\n这可能获得珍宝，但也会造成破坏，使§Y[FromFrom.GetWonderTypeShort]§!在修复前无法使用。
+LT.csv	WONDER_STOP_LOOT_DELAYED_TT	Abandon all looting progress and cause no further damage to the §Y[FromFrom.GetWonderTypeShort]§!.	放弃所有劫掠进度，不再破坏§Y[FromFrom.GetWonderTypeShort]§!。
+LT.csv	WONDER_RESTORE_DELAYED_TT	Start restoring the §Y[FromFrom.GetWonderTypeShort]§! to its former glory!\nRestoration will cost §R$FLAT_COST$§!¤to initiate and $TICKING_COST|R$¤per month until it is completed.\nIt will take $TIME_TO_BUILD|Y$ to finish restoration and once completed, the §Y[FromFrom.GetWonderTypeShort]§! will be at stage §Y[FromFrom.GetCurrentStageNumber]§!.	开始修复§Y[FromFrom.GetWonderTypeShort]§!，使其重现昔日荣光！\n开工需要支付§R$FLAT_COST$§!¤，此后每月费用为$TICKING_COST|R$¤，直至完工。\n修复需要$TIME_TO_BUILD|Y$；完成后，§Y[FromFrom.GetWonderTypeShort]§!将达到第§Y[FromFrom.GetCurrentStageNumber]§!阶段。
+LT.csv	WONDER_STOP_RESTORE_DELAYED_TT	Abandon all restoration progress for the §Y[FromFrom.GetWonderTypeShort]§!.	放弃§Y[FromFrom.GetWonderTypeShort]§!的所有修复进度。
+LT.csv	WONDER_HISTORY_STAGE_LOOTED	Stage $STAGE_NUMBER$ was looted	第$STAGE_NUMBER$阶段遭到劫掠
+LT.csv	WONDER_HISTORY_RESTORED	Restored to its former glory!	已重现昔日荣光！
+LT.csv	WONDER_HISTORY_UPGRADE_DESTROYED	The $UPGRADE_NAME$ was destroyed.	$UPGRADE_NAME$被摧毁。
+LT.csv	WONDER_STAGE_LOOT_PROGRESS_TT	Stage §Y[FromFrom.GetCurrentStageNumber]§! is §Y$NUM$%§! looted.	第§Y[FromFrom.GetCurrentStageNumber]§!阶段已劫掠§Y$NUM$%§!。
+LT.csv	WONDER_RESTORE_PROGRESS_TT	The damages are $NUM$% repaired.	损坏已修复$NUM$%。
+LT.csv	WONDER_RESTORE_PAUSE_TT	Pause restoration	暂停修复
+LT.csv	WONDER_RESTORE_PAUSE_TT_DELAYED	While restoration is paused there is no restoration upkeep.	暂停修复期间，无需支付修复维持费。
+LT.csv	WONDER_RESTORE_RESUME_TT	Resume restoration	继续修复
+LT.csv	WONDER_RESTORE_RESUME_TT_DELAYED_DISABLED	§RYou can not resume restoration if you are bankrupt§!	§R破产时无法恢复修复§!
+LT.csv	WONDER_STAGE_ABORT_TT_DELAYED	Aborting stage construction will §Rremove§! the Great Work from the province!	终止此阶段的施工将使省份中的奇观被§R移除§!！
+LT.csv	WONDER_UPGRADE_ABORT_TT_DELAYED	Aborting feature construction will §Rremove§! the feature from the Great Work!	终止此附属建筑的施工将使其从奇观中被§R移除§!！
+LT.csv	WONDER_EXTEND_DESC	§YOpen the Great Work View§!	§Y打开奇观界面§!
+LT.csv	WONDER_EXTEND_DESC_LONG	Extend the interface to show the state of the great work in this province	展开界面，查看此省份的奇观状态
+LT.csv	CONSTRUCT_WONDER	Construct a great work in this province	在此省份建造奇观
+LT.csv	WONDER_VIEW_BUTTON_DESC	Show great work	查看奇观
+LT.csv	WONDER_VIEW_BUTTON_DESC_LONG	Open the great work view to see a detailed breakdown of the §Y[FromFrom.GetName]§!	打开奇观界面，查看§Y[FromFrom.GetName]§!的详细信息
+LT.csv	WONDER_UPGRADE_COUNTER_TT	$NUM_USED|Y$ feature slots used of $NUM_TOTAL|Y$ total	已使用$NUM_USED|Y$个附属建筑槽位，共$NUM_TOTAL|Y$个
+LT.csv	WONDER_UPGRADE_COUNTER_USED_SINGULAR_TT	$NUM_USED|Y$ feature slot used of $NUM_TOTAL|Y$ total	已使用$NUM_USED|Y$个附属建筑槽位，共$NUM_TOTAL|Y$个
+LT.csv	WONDER_UPGRADE_PAUSE_TT	Pause feature construction	暂停附属建筑施工
+LT.csv	WONDER_UPGRADE_PAUSE_TT_DELAYED	If you pause construction of a feature you pay no feature construction upkeep	暂停附属建筑施工期间，无需支付该建筑的施工维持费
+LT.csv	WONDER_UPGRADE_RESUME_TT	Resume feature construction	继续附属建筑施工
+LT.csv	WONDER_UPGRADE_RESUME_TT_DELAYED	Resuming feature construction will cost §R[From.GetTickingCost]§!¤per month	恢复附属建筑施工后，每月费用为§R[From.GetTickingCost]§!¤
+LT.csv	WONDER_UPGRADE_ABORT_TT	Abort feature construction	终止附属建筑施工
+LT.csv	WONDER_UPGRADE_CONSTRUCT_TT	Build feature	建造附属建筑
+LT.csv	WONDER_UPGRADE_CONSTRUCT_TT_DELAYED	Feature will cost $FLAT_COST|R$¤to build and $TICKING_COST|R$¤per month during construction. It will take $TIME_TO_BUILD|Y$ to build.\n$ALLOW_TRIGGER$	建造附属建筑需要支付$FLAT_COST|R$¤，施工期间每月费用为$TICKING_COST|R$¤，工期为$TIME_TO_BUILD|Y$。\n$ALLOW_TRIGGER$
+LT.csv	WONDER_UPGRADE_AVAILABLE_NAME_TT_DELAYED	$DESCRIPTION$\nFeature will cost $FLAT_COST|R$¤to build and $TICKING_COST|R$¤per month during construction.\n$ALLOW_TRIGGER$	$DESCRIPTION$\n建造附属建筑需要支付$FLAT_COST|R$¤，施工期间每月费用为$TICKING_COST|R$¤。\n$ALLOW_TRIGGER$
+LT.csv	WONDER_UPGRADE_FLAT_COST_TT_DELAYED	$FLAT_COST|R$¤will be deducted from $OWNER|Y$ upon feature construction start.	附属建筑开工时将从$OWNER|Y$的国库扣除$FLAT_COST|R$¤。
+LT.csv	WONDER_HISTORY_UPGRADE_CONSTRUCTION_STARTED	Construction of the §G$UPGRADE_NAME$§! feature started	附属建筑§G$UPGRADE_NAME$§!开工
+LT.csv	WONDER_HISTORY_UPGRADE_CONSTRUCTION_FINISHED	Construction of the §G$UPGRADE_NAME$§! feature was completed	附属建筑§G$UPGRADE_NAME$§!完工
+LT.csv	WONDER_LOOT_INDEPENDENT_REALM_RULER_REQUIREMENT	Only the independent ruler of the realm is allowed to loot Great Works	只有领地的独立统治者可以劫掠奇观
+LT.csv	WONDER_MIN_LOOTABLE_STAGE_REQUIREMENT	Only Great Works that has completed stage $STAGE_NUMBER|Y$ can be looted	只有完成第$STAGE_NUMBER|Y$阶段的奇观才可劫掠
+LT.csv	WONDER_RESTORE_INDEPENDENT_REALM_RULER_REQUIREMENT	Only the independent ruler of the realm is allowed to restore Great Works	只有领地的独立统治者可以修复奇观
+LT.csv	WONDER_RESTORE_GOLD_COST_REQUIREMENT	The up front cost of $COST$¤cannot be paid	无法支付$COST$¤的开工费用
