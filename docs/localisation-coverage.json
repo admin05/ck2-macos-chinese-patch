@@ -1,6 +1,6 @@
 {
   "audit_date": "2026-10-29",
-  "source_commit": "b744a9247eb872daaac13ee167e43f1574ce0e4c",
+  "source_commit": "5611f9d",
   "game_sha256": "d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f",
   "scope": "Active unique keys from the local vanilla English localisation CSVs, with bundled community base plus project TSV overrides; generated GUI-only keys are counted separately.",
   "excluded_files": [
@@ -24,9 +24,9 @@
     "unique_resolved_output_keys": 3303,
     "untranslated_scripted_output_literals": []
   },
-  "project_generated_gui_entries": 48,
-  "project_total_override_entries": 1368,
-  "project_unique_cjk": 1150,
+  "project_generated_gui_entries": 54,
+  "project_total_override_entries": 1374,
+  "project_unique_cjk": 1152,
   "current_prebuilt_matches_sources": true,
   "current_prebuilt_checksums_verified": true,
   "current_installed_archive_matches_prebuilt": true,

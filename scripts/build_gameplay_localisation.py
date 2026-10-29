@@ -35,6 +35,14 @@ GENERATED_UI_ENTRIES = {
     'REFORMATION_FEATURE_CLOSE': '关闭',
     'REQUIRED_DLC': '需要的 DLC',
     'CHAT_TEXT_PLACEHOLDER': '聊天内容显示于此',
+    # A few additional GUI labels are embedded directly in interface files
+    # and have no corresponding vanilla localisation key.
+    'CRUSADE_BENEFICIARY_NAME': '十字军受益人',
+    'OFFMAP_RULER_NAME': '统治者',
+    'SLIDER_EXAMPLE': '滑块示例',
+    'DOUBLESLIDER_EXAMPLE': '双滑块示例',
+    'CHECKBOX_EXAMPLE': '复选框示例',
+    'OPTION_EXAMPLE': '选项示例',
     # Domestic view labels that are referenced by vanilla GUI files but do
     # not have standalone entries in the shipped localisation tables.
     'LAWS': '法律',

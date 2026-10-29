@@ -17,7 +17,7 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1368,
+    "entries": 1374,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
@@ -26,10 +26,10 @@
       "missing-ui.tsv": 49,
       "grammar-ui.tsv": 62,
       "font-gap-ui.tsv": 11,
-      "generated-ui": 48
+      "generated-ui": 54
     },
-    "unique_glyphs": 1167,
-    "unique_cjk": 1150,
+    "unique_glyphs": 1169,
+    "unique_cjk": 1152,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -4970,7 +4970,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1368 gameplay UI translations; in-game validation pending",
+  "scope": "1374 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"
