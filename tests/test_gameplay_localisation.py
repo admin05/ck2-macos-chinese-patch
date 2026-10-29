@@ -3,6 +3,7 @@ import csv
 import io
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -18,6 +19,8 @@ from build_gameplay_localisation import (GENERATED_UI_ENTRIES, SOURCES,
 from ck2_localisation_encoding import decode_glyph_tokens, iter_glyph_tokens
 from validate_localisation import validate
 from check_wide_probe import check
+from build_extended_glyph_prototype import parse_font
+from build_font_common_test_mod import find_block_end
 
 GAME = Path(os.environ.get('CK2_GAME_DIR', str(Path.home() /
     'Library/Application Support/Steam/steamapps/common/Crusader Kings II')))
@@ -164,6 +167,48 @@ class GameplayProfileTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.count('gameplay layout:'), 4)
         self.assertIn(f"{self.manifest['translation_report']['entries']} samples", result.stdout)
+
+    def test_music_descriptions_fit_before_recommendations(self):
+        with zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as archive:
+            gui = archive.read('interface/landing_pages.gui').decode('latin-1')
+            height, _ = parse_font(archive.read('gfx/fonts/zh-hans-18.fnt'))
+        pages = []
+        for match in re.finditer(r'\bwindowType\s*=\s*\{', gui):
+            start = gui.index('{', match.start(), match.end())
+            block = gui[start:find_block_end(gui, start)]
+            if '"LANDING_DLC003_TEXT"' in block:
+                pages.append(block)
+        gui = min(pages, key=len)
+        blocks = []
+        for match in re.finditer(r'instantTextBoxType\s*=\s*\{', gui):
+            start = gui.index('{', match.start(), match.end())
+            blocks.append(gui[start:find_block_end(gui, start)])
+        music = next(block for block in blocks if '"LANDING_DLC003_TEXT"' in block)
+        get = lambda field: int(re.search(r'\b' + field + r'\s*=\s*(\d+)', music)[1])
+        width_limit, height_limit = get('maxWidth'), get('maxHeight')
+        bottom = int(re.search(r'\by\s*=\s*(\d+)', music)[1]) + height_limit
+        next_box = next(block for block in blocks if '"LANDING_RECOMMENDED_EXPANSION"' in block)
+        self.assertLess(bottom, int(re.search(r'\by\s*=\s*(\d+)', next_box)[1]))
+        # CJK metrics live in the compiled hook's external font table; the
+        # shipped FNT intentionally contains only byte glyphs and metadata.
+        header = (self.output / 'ck2_extended_fonts.h').read_text()
+        table = re.search(r'\{"zh-hans-18", (WIDE_METRICS_\d+),', header)[1]
+        body = re.search(r'static const WideMetric ' + table + r'\[\] = \{(.*?)\n\};',
+                         header, re.S)[1]
+        advances = {chr(int(glyph)): int(values.split(',')[-1])
+                    for glyph, values in re.findall(r'\{(\d+), \{([^}]+)\}\}', body)}
+        descriptions = []
+        for source in SOURCES:
+            with source.open(encoding='utf-8-sig', newline='') as handle:
+                descriptions.extend(row for row in csv.DictReader(handle, delimiter='\t')
+                                    if re.fullmatch(r'LANDING_DLC\d+_TEXT', row['key'])
+                                    and source.name == 'content-review.tsv')
+        self.assertTrue(descriptions)
+        for row in descriptions:
+            lines = row['zh_hans'].split(r'\n')
+            self.assertLessEqual(len(lines) * height, height_limit, row['key'])
+            self.assertLessEqual(max(sum(advances[c] for c in line) for line in lines),
+                                 width_limit, row['key'])
 
     def test_prebuilt_bundle_installs_without_compilation(self):
         bundle = ROOT / 'native/prebuilt/gameplay-ui-test'

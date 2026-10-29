@@ -1,5 +1,5 @@
 {
-  "literal_latin_candidates": 186,
+  "literal_latin_candidates": 172,
   "literal_latin_examples": [
     {
       "source_file": "RedKing.csv",
@@ -93,7 +93,7 @@
       ]
     }
   ],
-  "placeholder_mismatch_candidates": 358,
+  "placeholder_mismatch_candidates": 306,
   "placeholder_mismatch_examples": [
     {
       "source_file": "text1.csv",
@@ -122,18 +122,6 @@
       ]
     },
     {
-      "source_file": "text1.csv",
-      "key": "EVENTHAPPENUS_HEADER",
-      "english": "Our [GetMyChancellorName] reports",
-      "translation": "我们的[GetChancellorName]报告",
-      "missing": [
-        "[GetMyChancellorName]"
-      ],
-      "extra": [
-        "[GetChancellorName]"
-      ]
-    },
-    {
       "source_file": "SwordOfIslam.csv",
       "key": "EVTDESC105202",
       "english": "I saw before me how the buildings would stand tall and beautiful, without the flaws I had found in the building plans. Before me stood the [From.GetManWoman] who held this in [From.GetHerHis] hand and I waited for [From.GetTitledFirstName] decision, eager to get out there and make the buildings flawless.",
@@ -142,42 +130,6 @@
         "[From.GetHerHis]"
       ],
       "extra": []
-    },
-    {
-      "source_file": "text1.csv",
-      "key": "EVTDESC20143",
-      "english": "The assassins I sent failed miserably and the troublesome [FromFrom.GetMyChancellorName], [FromFrom.GetTitledName], continues his work to fabricate a claim on my title.",
-      "translation": "我派出的刺客不幸失败了，那个讨厌的[FromFrom.GetChancellorName][FromFrom.GetTitledName]仍然在继续伪造对我头衔的宣称。",
-      "missing": [
-        "[FromFrom.GetMyChancellorName]"
-      ],
-      "extra": [
-        "[FromFrom.GetChancellorName]"
-      ]
-    },
-    {
-      "source_file": "SwordOfIslam.csv",
-      "key": "EVTDESC20172",
-      "english": "My lord, your [Root.GetMyChancellorName] [FromFrom.GetTitledName] tried to encourage me to turn against my liege [From.Liege.GetTitledName]! This shameless act can not go unpunished and to stop further interference I have thus decided to imprison your [Root.GetMyChancellorName] for an indefinite period of time.\\n\\nSigned,\\n[From.GetTitledName]",
-      "translation": "阁下，你的[Root.GetChancellorName][FromFrom.GetTitledName]试图怂恿我背叛我的领主[From.Liege.GetTitledName]！这种不光彩的行为必须得到惩罚，为了避免更大的影响，我已经决定无限期地关押[Root.GetMyChancellorName]\\n\\n此致，\\n[From.GetTitledName]",
-      "missing": [
-        "[Root.GetMyChancellorName]"
-      ],
-      "extra": [
-        "[Root.GetChancellorName]"
-      ]
-    },
-    {
-      "source_file": "text1.csv",
-      "key": "EVTDESC20176",
-      "english": "I have received word that your [Root.GetMyChancellorName] was trying to agitate the nobles of my realm by spreading lies about me in [FromFrom.Location.GetName]! Rest assure that this outrageous behavior will not stand!\\n\\nSigned,\\n[From.GetTitledName]",
-      "translation": "我听到消息称你的[Root.GetChancellorName]企图在[FromFrom.Location.GetName]散布有关我的谎言、煽动贵族叛乱！我向你保证我是不能容忍这种暴行的！\\n\\n此致，\\n[From.GetTitledName]",
-      "missing": [
-        "[Root.GetMyChancellorName]"
-      ],
-      "extra": [
-        "[Root.GetChancellorName]"
-      ]
     },
     {
       "source_file": "MonksAndMystics.csv",
@@ -210,17 +162,57 @@
         "[From.GetSheHe]"
       ],
       "extra": []
+    },
+    {
+      "source_file": "text3.csv",
+      "key": "EVTDESC30031",
+      "english": "My prisoner [prisoner_spouse.GetTitledFirstName]'s spouse  [outside_spouse.GetTitledFirstName] sent me a letter insisting I would meet [outside_spouse.GetHerHim] in [outside_spouse.GetHerHis] keep. [outside_spouse.GetSheHeCap] asked me to show mercy and release [outside_spouse.GetHerHis] spouse for a hefty sum of money [outside_spouse.GetSheHe] obviously does not have.",
+      "translation": "我的囚犯[prisoner_spouse.GetTitledFirstName]的配偶[outside_spouse.GetTitledFirstName]给我写了一份信，坚持要我与[outside_spouse.GetHerHim]见上一面。[outside_spouse.GetSheHeCap]请求我发发慈悲看在钱的份上放了[outside_spouse.GetHerHis]配偶，但[outside_spouse.GetSheHe]显然没有那么多钱。",
+      "missing": [
+        "[outside_spouse.GetHerHis]"
+      ],
+      "extra": []
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "EVTDESC3616",
+      "english": "My [GetFromRelation] [From.GetFirstName] asked me if I wanted to watch a prisoner being tortured. [From.GetSheHeCap] wants me to become a master torturer, a Impaler, just as [From.GetSheHe] [From.GetHerselfHimself].",
+      "translation": "我的[GetFromRelation][From.GetFirstName]询问我想不想看犯人行刑，[From.GetSheHeCap]想让我成为一个心狠手辣的人，就如同[From.GetHerselfHimself]一样。",
+      "missing": [
+        "[From.GetSheHe]"
+      ],
+      "extra": []
+    },
+    {
+      "source_file": "text2.csv",
+      "key": "EVTDESC3686",
+      "english": "A muse is something more than just inspiration, you must learn to love and cherish your muse or else [Root.GetSheHeOpp] will leave you and take the inspiration with [Root.GetHerHimOpp]. I found my muse when I set my eyes upon...",
+      "translation": "缪斯并不仅仅意味着灵感，你必须学好去珍爱你的缪斯，否则[Root.GetSheHeOpp]将会离开你并且带走你的灵感。我找到了我的缪斯……",
+      "missing": [
+        "[Root.GetHerHimOpp]"
+      ],
+      "extra": []
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "EVTDESC38214",
+      "english": "[From.GetFirstName] asks 'If we're [catholic.GetName] and our enemies are [catholic.GetName], why are we fighting?'",
+      "translation": "[From.GetFirstName]问：「我和我们的敌人既然都是[catholic.GetName]的教友，为什么我们还要相互争斗？」",
+      "missing": [
+        "[catholic.GetName]"
+      ],
+      "extra": []
     }
   ],
   "invalid_token_entries": 0,
   "invalid_token_examples": [],
   "note": "Review candidates include brands, hotkeys and intentional translation changes; counts are not a completion percentage.",
   "audit_date": "2026-10-29",
-  "source_baseline": "946d113",
+  "source_baseline": "0a81530",
   "scope": "Current TSV overlays and matching source files in the bundled community base; token-decoded CSV streams.",
   "before_this_batch": {
-    "literal_latin_candidates": 218,
-    "placeholder_mismatch_candidates": 371
+    "literal_latin_candidates": 186,
+    "placeholder_mismatch_candidates": 358
   },
   "literal_latin_keys": [
     "BRONZEMAN_MODE_DESC",
@@ -288,26 +280,12 @@
     "IRONMAN_MODE_CHECKSUM_DESC",
     "IRONMAN_MODE_DESC",
     "LANDING_DLC002_TEXT",
-    "LANDING_DLC003_TEXT",
-    "LANDING_DLC004_TEXT",
-    "LANDING_DLC006_TEXT",
-    "LANDING_DLC009_TEXT",
-    "LANDING_DLC017_TEXT",
-    "LANDING_DLC019_TEXT",
-    "LANDING_DLC023_TEXT",
-    "LANDING_DLC025_TEXT",
     "LANDING_DLC029_TEXT",
     "LANDING_DLC030_TEXT",
     "LANDING_DLC035_TEXT",
     "LANDING_DLC036_TEXT",
-    "LANDING_DLC042_TEXT",
-    "LANDING_DLC061_TEXT",
     "LANDING_DLC063_TEXT",
-    "LANDING_DLC064_TEXT",
-    "LANDING_DLC068_TEXT",
-    "LANDING_DLC071_TEXT",
     "LANDING_DLC072_TEXT",
-    "LANDING_DLC076_TEXT",
     "LANDING_DLC078_TEXT",
     "LANDING_EXPANSION_FLAVOR_TEXT_DLC018",
     "LANDING_EXPANSION_FLAVOR_TEXT_DLC045",
@@ -413,11 +391,7 @@
   "placeholder_mismatch_keys": [
     "ATTRITION_LEADER_REDUCTION",
     "BUILDING_DONE_LOG",
-    "EVENTHAPPENUS_HEADER",
     "EVTDESC105202",
-    "EVTDESC20143",
-    "EVTDESC20172",
-    "EVTDESC20176",
     "EVTDESC20213",
     "EVTDESC2040",
     "EVTDESC2170",
@@ -430,16 +404,6 @@
     "EVTDESC61215",
     "EVTDESC61246",
     "EVTDESC670_HF_B",
-    "EVTDESC69050",
-    "EVTDESC7010",
-    "EVTDESC7110",
-    "EVTDESC7115",
-    "EVTDESC7135",
-    "EVTDESC75000",
-    "EVTDESC75011",
-    "EVTDESC75021",
-    "EVTDESC75035",
-    "EVTDESC75036",
     "EVTDESC7791",
     "EVTDESC86020",
     "EVTDESC91363",
@@ -517,7 +481,6 @@
     "EVTDESC_77763",
     "EVTDESC_77764",
     "EVTDESC_77765",
-    "EVTDESC_CM_1404",
     "EVTDESC_GBC_73",
     "EVTDESC_HFP_11011_C",
     "EVTDESC_HFP_11018_A_armor",
@@ -534,7 +497,6 @@
     "EVTDESC_JD_10015",
     "EVTDESC_JD_10018",
     "EVTDESC_JD_10032_A",
-    "EVTDESC_JD_10083",
     "EVTDESC_JD_10108_DISPLACED_PRINCE",
     "EVTDESC_JD_15011_B",
     "EVTDESC_JD_20012",
@@ -544,7 +506,6 @@
     "EVTDESC_JD_60208_B",
     "EVTDESC_JD_60304",
     "EVTDESC_JD_60400_B",
-    "EVTDESC_JD_7000",
     "EVTDESC_JD_7010",
     "EVTDESC_MNM_1253_diplomat",
     "EVTDESC_MNM_1253_steward",
@@ -556,14 +517,12 @@
     "EVTDESC_MNM_20032_COURT",
     "EVTDESC_MNM_20045",
     "EVTDESC_MNM_3406",
-    "EVTDESC_MNM_3436",
     "EVTDESC_MNM_3507_E",
     "EVTDESC_MNM_40000",
     "EVTDESC_MNM_40000_B",
     "EVTDESC_MNM_4214",
     "EVTDESC_MNM_4215",
     "EVTDESC_MNM_5210",
-    "EVTDESC_MNM_6038_D",
     "EVTDESC_MNM_6109_B",
     "EVTDESC_MNM_6109_C",
     "EVTDESC_MNM_6109_E",
@@ -579,8 +538,6 @@
     "EVTDESC_MNM_7004_A",
     "EVTDESC_MNM_7006",
     "EVTDESC_MNM_7010_ALT",
-    "EVTDESC_MNM_7015",
-    "EVTDESC_MNM_7015_ALT",
     "EVTDESC_MNM_7830_deceitful",
     "EVTDESC_MNM_7830_envious",
     "EVTDESC_MNM_7832_deceitful",
@@ -588,7 +545,6 @@
     "EVTDESC_MNM_7832_lustful",
     "EVTDESC_MNM_7837_chaste",
     "EVTDESC_MNM_7837_honest",
-    "EVTDESC_MNM_9023",
     "EVTDESC_MNM_9032",
     "EVTDESC_MNM_9115",
     "EVTDESC_MNM_9118",
@@ -604,7 +560,6 @@
     "EVTDESC_MNM_9604",
     "EVTDESC_MNM_9605",
     "EVTDESC_MNM_9808",
-    "EVTDESC_MNM_9811",
     "EVTDESC_MNM_9814",
     "EVTDESC_MNM_9826",
     "EVTDESC_MNM_9843",
@@ -620,19 +575,9 @@
     "EVTDESC_RIP_4045_BOOKS",
     "EVTDESC_RoI_3109",
     "EVTDESC_RoI_3114",
-    "EVTDESC_SoA_561",
-    "EVTDESC_SoA_565",
     "EVTDESC_TOG_116",
     "EVTDESC_TOG_3117",
-    "EVTDESC_TOG_521",
-    "EVTDESC_TOG_531",
-    "EVTDESC_TOG_532",
-    "EVTDESC_TOG_534",
-    "EVTDESC_TOG_536",
-    "EVTDESC_TOG_537",
-    "EVTDESC_TOG_538",
     "EVTDESC_TOG_550",
-    "EVTDESC_TOG_552",
     "EVTDESC_TOG_560",
     "EVTDESC_TOG_567",
     "EVTDESC_TOG_571",
@@ -645,17 +590,13 @@
     "EVTDESC_WoL_4162_money_i_suggest",
     "EVTDESC_WoL_4162_not_money_i_suggest",
     "EVTDESC_ZE_2021",
-    "EVTDESC_ZE_2120",
     "EVTDESC_ZE_22420",
     "EVTDESC_ZE_22902",
     "EVTDSC_RIP_15100",
     "EVTDSC_RIP_21011",
     "EVTDSC_RIP_29010",
     "EVTDSC_RIP_5060_PLAGUE",
-    "EVTNAME917",
     "EVTOPTA64035",
-    "EVTOPTA65001",
-    "EVTOPTA75021",
     "EVTOPTA_HFP_10116_default",
     "EVTOPTA_HFP_11020",
     "EVTOPTA_HFP_11036",
@@ -669,7 +610,6 @@
     "EVTOPTA_SoA_5026",
     "EVTOPTA_TOG_7001",
     "EVTOPTB100230",
-    "EVTOPTB75011",
     "EVTOPTBHF25418",
     "EVTOPTB_HF_10017_TT",
     "EVTOPTB_JD_10011_TT",
@@ -688,8 +628,6 @@
     "EVTOPTD_JD_10019_TT",
     "EVTOPTD_LT_20410_TT",
     "EVTTITLEHF24026",
-    "EVTTOOLTIP75013",
-    "EVTTOOLTIP75014",
     "EVT_DESC_JD_60002_A",
     "EVT_DESC_JD_60003_C",
     "EVT_DESC_MNM_4305",
@@ -700,35 +638,26 @@
     "EVT_DESC_MNM_9138",
     "EVT_OPTA_MNM_9318",
     "GetCouncillorLetterGreeting_string",
-    "GetRulerLetterGreeting_string",
     "HF_216_DESC",
-    "IN_DYNASTY",
     "IS_SOCIETY_DISCOVERED_REAL_TRIGGER",
     "IS_SOCIETY_DISCOVERED_REAL_TRIGGER_NOT",
     "MNM.70110.d.suspected_society_member",
-    "NOT_IN_DYNASTY",
     "String_acts_as_entertainment",
     "String_bring_luxury_during_colder_seasons",
     "String_contribute_to_heightened_security",
-    "String_eunuch_is_uncharming",
     "String_inspires_awe",
     "String_most_recently_added",
     "String_offers_relaxation",
     "String_remains_a_rumor",
     "String_shoot_them_short",
     "String_signals_expected_obedience",
-    "String_still_dont_understand",
     "String_teaching_moment_great",
     "String_teaching_moment_ok",
-    "action_sow_dissent_desc",
     "bloodline_desc_bloodthirsty_gods_bloodline",
     "bloodline_legendary_captor_D",
     "bloodthirsty_gods_3_desc",
-    "castle_appreciate_desc",
     "caught_red_handed_desc",
     "chest_pain_death",
-    "cookbook_3_roman_desc_rename",
-    "court_etiquette_2_desc_rename",
     "crusade_lord_desc",
     "death_text_architect_wonder",
     "death_text_convert_king",
@@ -754,21 +683,18 @@
     "string_antagonized_desc_ugly",
     "string_appease_visit_outside_gardener",
     "string_duel_in_on_the_terrain",
-    "the_hunchback_of_capital_desc_rename",
     "the_legend_of_roots_ancestors_1_desc",
     "the_legend_of_roots_ancestors_2_desc",
     "the_legend_of_roots_ancestors_3_desc",
     "the_republic_desc",
     "tooltip_22021_B",
     "tooltip_22022_C",
-    "town_appreciate_desc",
     "tribal_festival_bought_cheap_trinkets_desc",
     "tribal_festival_bought_good_trinkets_desc",
     "tribal_festival_bought_very_good_trinkets_desc",
     "uncivilized_dueler_desc",
     "will_return_to_china_tt",
-    "wolf_blood_desc",
-    "yes_I_ate_that_desc_rename"
+    "wolf_blood_desc"
   ],
   "invalid_token_keys": [],
   "reproduce": "PYTHONDONTWRITEBYTECODE=1 /usr/local/bin/python3 scripts/audit_localisation_coverage.py --sample-limit 1000"

@@ -152,6 +152,18 @@ def replace_gui_localisation_literal(game_dir: Path, path: str, old: str, new: s
                                           expected_count)
 
 
+def expand_music_description(data: bytes) -> bytes:
+    # Reviewed music descriptions use <=14 explicit lines in zh-hans-18.
+    # Bottom: 269 + 252 = 521, before recommendations at y=537. Keep the
+    # other landing-page descriptions and their illustration layouts intact.
+    pattern = re.compile(rb'(text\s*=\s*"LANDING_DLC003_TEXT"\s+'
+                         rb'maxWidth\s*=\s*450\s+maxHeight\s*=\s*)210\b')
+    result, count = pattern.subn(lambda match: match[1] + b'252', data)
+    if count != 1:
+        raise ValueError('expected one vanilla music description box (450x210)')
+    return result
+
+
 def probe_background() -> bytes:
     """A flat, translucent TGA shared by the seven diagnostic text blocks."""
     header = struct.pack('<BBBHHBHHHHBB', 0, 0, 2, 0, 0, 0, 0, 0,
@@ -359,7 +371,7 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
             game_dir, 'interface/dlcrecommendations_debugview.gui', 'Reload Script', 'RELOAD_SCRIPT', 1)
         landing_gui = replace_gui_localisation_literal(
             game_dir, 'interface/landing_pages.gui', 'Required_DLC', 'REQUIRED_DLC', 2)
-        files['interface/landing_pages.gui'] = landing_gui
+        files['interface/landing_pages.gui'] = expand_music_description(landing_gui)
         metaserver_gui = replace_gui_localisation_literal(
             game_dir, 'interface/metaserver.gui', 'Chattext goes here',
             'CHAT_TEXT_PLACEHOLDER', 1)

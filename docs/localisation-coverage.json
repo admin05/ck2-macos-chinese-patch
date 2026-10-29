@@ -11,7 +11,7 @@
   ],
   "active_unique_keys": 83691,
   "community_covered_active_keys": 83036,
-  "project_active_override_keys": 1364,
+  "project_active_override_keys": 1433,
   "project_additional_active_keys": 116,
   "covered_active_keys": 83152,
   "key_coverage_percent": 99.356,
@@ -24,16 +24,16 @@
     "untranslated_scripted_output_literals": []
   },
   "project_generated_gui_entries": 54,
-  "project_total_override_entries": 1418,
-  "project_unique_cjk": 1300,
+  "project_total_override_entries": 1487,
+  "project_unique_cjk": 1488,
   "current_prebuilt_matches_sources": true,
   "current_prebuilt_checksums_verified": true,
   "current_installed_archive_matches_prebuilt": false,
   "latest_full_regression": {
-    "source_baseline": "946d113",
-    "passed": 26,
-    "total": 26,
-    "note": "Full native regression plus two token-stream quality-audit tests passed for this content-review batch."
+    "source_baseline": "0a81530",
+    "passed": 27,
+    "total": 27,
+    "note": "Full regression passed for 69 reviewed translations, music-description dimensions, native hook fixtures and isolated prebuilt installation."
   },
   "limitations": [
     "Coverage detection recognizes Chinese glyph tokens or explicit project overrides; it does not prove every sentence is fully translated or accurate.",
@@ -42,10 +42,10 @@
     "All events, cultures, religions, government types, resolutions and GUI scales have not received complete in-game acceptance testing.",
     "No measured percentage is available for end-to-end in-game completion."
   ],
-  "source_baseline": "946d113",
+  "source_baseline": "0a81530",
   "translation_quality": {
-    "literal_latin_candidates": 186,
-    "placeholder_mismatch_candidates": 358,
+    "literal_latin_candidates": 172,
+    "placeholder_mismatch_candidates": 306,
     "note": "Review candidates, not confirmed errors. Full index: docs/localisation-quality.json."
   },
   "current_isolated_install_archive_matches_prebuilt": true
