@@ -17,7 +17,7 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1374,
+    "entries": 1418,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
@@ -26,10 +26,11 @@
       "missing-ui.tsv": 49,
       "grammar-ui.tsv": 62,
       "font-gap-ui.tsv": 11,
+      "content-review.tsv": 44,
       "generated-ui": 54
     },
-    "unique_glyphs": 1169,
-    "unique_cjk": 1152,
+    "unique_glyphs": 1317,
+    "unique_cjk": 1300,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -333,7 +334,27 @@
       "TITLE_SHORT_NAME_FORM_CAPPED",
       "HF_307_DESC",
       "STACKING_MODIFIER_COUNT",
-      "LAW_VOTER_X"
+      "LAW_VOTER_X",
+      "EVTDESCAHF21146",
+      "CAN_LOOT_OWNER",
+      "EVTDESC8096",
+      "EVTDESC_HL_5016",
+      "EVTDESC_TOG_562B",
+      "EVTDESC_MNM_1906",
+      "humble_desc",
+      "monastic_order_benedictine_desc_random",
+      "ASK_FOR_DIVORCE_INTERACTION_LONG_DESC",
+      "EVTDESC73210",
+      "EVTDESC73211",
+      "EVTDESC73220",
+      "EVTDESC73221",
+      "EVTDESC73240",
+      "EVTDESC73241",
+      "EVTDESC_108000",
+      "EVTDESC_108002",
+      "EVTDESC_MNM_1254_fighter",
+      "EVTOPTA1991",
+      "EVTOPTB73241"
     ],
     "multiline_entries": [
       "ASK_FOR_CLAIM_DISABLED",
@@ -467,7 +488,11 @@
       "MAIN_MENU_BANNER_SUBSCRIPTION",
       "MAIN_MENU_BANNER_SUBSCRIPTION_ACTIVE",
       "debug_vis",
-      "LAW_VOTER_X"
+      "LAW_VOTER_X",
+      "SAVE_LOAD_RESTART_NEEDED",
+      "CAN_LOOT_OWNER",
+      "EVTDESC8096",
+      "EVTDESC_TOG_562B"
     ],
     "long_entries": [
       "COUNCIL_POSITION_SCORES",
@@ -579,7 +604,30 @@
       "SUGGESTED_CHARACTER_73679",
       "SUGGESTED_CHARACTER_159529",
       "SUGGESTED_CHARACTER_205730",
-      "SUGGESTED_CHARACTER_7757"
+      "SUGGESTED_CHARACTER_7757",
+      "SAVE_LOAD_RESTART_NEEDED",
+      "EVTDESC8096",
+      "EVTDESC_HL_5016",
+      "EVTDESC_TOG_562B",
+      "EVTDESC_MNM_1906",
+      "lustful_desc",
+      "proud_desc",
+      "humble_desc",
+      "greedy_desc",
+      "kind_desc",
+      "norse_pagan_reformed_DESC",
+      "warrior_lodge_norse_desc_real",
+      "monastic_order_benedictine_desc_real",
+      "monastic_order_benedictine_desc_random",
+      "secret_religious_society_yazidi_desc_REAL",
+      "fraticelli_DESC",
+      "yazidi_DESC",
+      "EVTDESC73211",
+      "EVTDESC73221",
+      "EVTDESC73241",
+      "EVTDESC_108000",
+      "EVTDESC_108002",
+      "EVTDESC_MNM_1254_fighter"
     ],
     "max_encoded_bytes": 538,
     "validated_fonts": [
@@ -4970,7 +5018,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1374 gameplay UI translations; in-game validation pending",
+  "scope": "1418 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"

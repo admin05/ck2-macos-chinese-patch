@@ -1,13 +1,15 @@
 # CK2 Gameplay UI Test Prebuilt
 
-This bundle is the already compiled and installed `gameplay` profile from the current source tree.
+This bundle is the compiled `gameplay` profile from the current source tree. Installation and in-game visual verification are separate steps.
 
 - Game executable SHA-256: `d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f`
 - Hook architecture: `x86_64`
-- Profile: 1,368 gameplay UI overrides, 1,150 CJK glyphs; dependencies load the 83,036-entry community base localization, normal game interface
+- Profile: 1,418 overrides, 1,300 CJK glyphs; dependencies load the community base localization, normal game interface
 - The hook's constructor also checks the supported game image UUID and instruction signatures.
 
-Verify files with `shasum -a 256 -c native/prebuilt/gameplay-ui-test/SHA256SUMS` from the repository root. The game archive contains Chinese font assets from the private third-party development assets in this repository. Keep the repository private.
+Verify files with `(cd native/prebuilt/gameplay-ui-test && shasum -a 256 -c SHA256SUMS)` from the repository root. The game archive contains Chinese font assets from the private third-party development assets in this repository. Keep the repository private.
+
+The latest batch adds 44 reviewed event, trait, religion and dynamic-character corrections. It preserves the vanilla map font while map rendering remains under investigation. See `docs/localisation-quality.json` for the remaining mixed-language and placeholder review candidates.
 
 On 2026-10-27, the user confirmed that the 870-entry profile, fixed x86_64 hook, and only the `CK2 Chinese UI` mod pass the gameplay UI test with all 13 hook sites enabled. The profile also maps the hard-coded main-menu `Content Settings` button to the existing `FE_CONTENT` localization key. The 2026-10-28 build adds 84 tutorial hints plus the character-family, title, and map labels exercised by the 1600x900 screenshot. The new package remains a candidate for in-game visual review.
 

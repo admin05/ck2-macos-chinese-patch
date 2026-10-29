@@ -11,7 +11,8 @@ import re
 import zipfile
 
 from build_gameplay_localisation import SOURCES
-from validate_localisation import DEFAULT_GAME_DIR
+from ck2_localisation_encoding import decode_glyph_tokens
+from validate_localisation import DEFAULT_GAME_DIR, PLACEHOLDER_RE
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_ARCHIVE = ROOT / 'third_party/ck2-chinese/base/ck2_chinese.zip'
@@ -21,6 +22,61 @@ NON_ENGLISH_OR_REFERENCE_FILES = {'FR.csv', 'DE.csv', 'SPA.csv', 'WikipediaLinks
 
 def has_chinese_tokens(value: str) -> bool:
     return any(0x10 <= byte <= 0x13 for byte in value.encode('latin-1'))
+
+
+def audit_translation_quality(originals: dict[str, tuple[str, str]],
+                              project_text: dict[str, str], archive_path: Path,
+                              sample_limit: int) -> dict:
+    """Find review candidates inside translations, including already-covered keys.
+
+    Decode tokens before searching for words. Byte payloads can include Python
+    splitlines delimiters (e.g. 0x0b/0x0c/0x85), so CSV must read a newline-aware
+    stream; splitting the archive text into lines first corrupts valid tokens.
+    Brand names, hotkeys and quoted foreign terms are candidates, not failures.
+    """
+    community = {}
+    relevant = {source for source, _ in originals.values()}
+    with zipfile.ZipFile(archive_path) as archive:
+        for source in sorted(relevant):
+            member = f'localisation/{source}'
+            if member not in archive.namelist():
+                continue
+            with archive.open(member) as stream:
+                handle = io.TextIOWrapper(stream, encoding='latin-1', newline='')
+                for row in csv.reader(handle, delimiter=';'):
+                    if len(row) >= 2 and row[0] in originals and originals[row[0]][0] == source:
+                        community.setdefault(row[0], row[1])
+    residual, mismatches, invalid = [], [], []
+    for key, (source, english) in sorted(originals.items()):
+        if key in project_text:
+            translation = project_text[key]
+        elif key in community:
+            try:
+                translation = ''.join(map(chr, decode_glyph_tokens(community[key].encode('latin-1'))))
+            except ValueError as error:
+                invalid.append({'source_file': source, 'key': key, 'error': str(error)})
+                continue
+        else:
+            continue
+        literal = PLACEHOLDER_RE.sub(' ', translation)
+        literal = re.sub(r'§.|\\n', ' ', literal)
+        words = re.findall(r'[A-Za-z][A-Za-z\x27-]{2,}', literal)
+        entry = {'source_file': source, 'key': key, 'english': english,
+                 'translation': translation}
+        if words:
+            residual.append({**entry, 'literal_words': words})
+        expected = Counter(PLACEHOLDER_RE.findall(english))
+        actual = Counter(PLACEHOLDER_RE.findall(translation))
+        if expected != actual:
+            mismatches.append({**entry, 'missing': list((expected - actual).elements()),
+                               'extra': list((actual - expected).elements())})
+    return {'literal_latin_candidates': len(residual),
+            'literal_latin_examples': residual[:sample_limit],
+            'placeholder_mismatch_candidates': len(mismatches),
+            'placeholder_mismatch_examples': mismatches[:sample_limit],
+            'invalid_token_entries': len(invalid),
+            'invalid_token_examples': invalid[:sample_limit],
+            'note': 'Review candidates include brands, hotkeys and intentional translation changes; counts are not a completion percentage.'}
 
 
 def audit_scripted_localisation(game_dir: Path, originals: dict[str, tuple[str, str]],
@@ -94,10 +150,12 @@ def audit(game_dir: Path, sample_limit: int = 20) -> dict:
                         community_keys.add(row[0])
 
     project_entries: dict[str, str] = {}
+    project_text: dict[str, str] = {}
     for source in SOURCES:
         with source.open(encoding='utf-8-sig', newline='') as handle:
             for row in csv.DictReader(handle, delimiter='\t'):
                 project_entries[row['key']] = source.name
+                project_text[row['key']] = row['zh_hans']
 
     scripted = audit_scripted_localisation(game_dir, originals, community_keys,
                                             set(project_entries))
@@ -134,6 +192,8 @@ def audit(game_dir: Path, sample_limit: int = 20) -> dict:
         'remaining_keys_with_literal_english': len(literal_residual),
         'literal_english_examples': literal_residual[:sample_limit],
         'scripted_localisation': scripted,
+        'translation_quality': audit_translation_quality(originals, project_text,
+                                                         BASE_ARCHIVE, sample_limit),
         'remaining_examples_per_file': sample_limit,
         'remaining_examples': examples,
         'note': 'Key coverage is not visual QA; map/3D rendering and actual game layout still need review.'

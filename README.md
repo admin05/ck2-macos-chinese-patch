@@ -8,7 +8,7 @@
 
 当前稳定版为 85 条译文、123 字形，用户已确认显示正常。2026-10-25 的 IMG_4418 实测已通过主菜单七区同屏扩容验证：205 行、4,084 个不同汉字的输入与解码全部匹配，照片中七区完整可见，第 3 区宣传卡遮挡已消失。验证范围为 1920×1200、GUI 缩放 1 倍的主菜单测试；61 字字体缺口、长文本、动态内容与地图仍待处理。测试与恢复步骤见 [主菜单全量汉字测试](docs/wide-experiment.md)。实验版不是完整汉化包。
 
-正常游戏界面测试模式当前构建包含 1374 条汉化记录，涵盖人物、外交、领地、战争、社团、游戏规则、教程以及内阁、法律、科技、军事、密谋、宗教、派系、宝库、共和国、中华帝国交互、部队操作和奇观建造页面。完整回归测试 24 项全部通过；新加入的页面标签和提示仍需逐页实机复核。测试记录见 [游戏界面汉化测试](docs/gameplay-ui-test.md)，当前阶段和计划见 [当前进度与下一步计划](docs/progress.md)。
+正常游戏界面测试模式当前构建包含 1418 条汉化记录，使用 1300 个汉字。最新一批修复 44 条事件、特质、宗教和人物作用域文本。覆盖率之外的混合英文和变量差异已建立[可复核清单](docs/localisation-quality.json)；实际游戏显示仍需逐页确认。测试记录见 [游戏界面汉化测试](docs/gameplay-ui-test.md)，当前阶段和计划见 [当前进度与下一步计划](docs/progress.md)。
 
 游戏界面测试包、对应 x86_64 dylib、manifest 和字体覆盖报告已保存在 Git 跟踪的 `native/prebuilt/gameplay-ui-test/`，新电脑可以直接运行，不必在新电脑从源码编译。`scripts/install_test_mod.sh --wide-experiment --update` 和 Steam wrapper 会在没有本机 build 目录时回退到这个预编译包。
 
@@ -16,7 +16,7 @@
 
 1. 在 macOS 克隆此私有仓库。仓库包含当前开发使用的第三方中文字体资源；不要把仓库改为公开。
 2. 安装 Steam 版 CK2 3.3.5.1。游戏可执行文件必须与已验证版本一致，SHA-256 为 `d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f`。本包的 dylib 为 Intel `x86_64`；Apple 芯片 Mac 需通过 Rosetta 2 运行 Intel 版 CK2。
-3. 在仓库根目录确认预编译文件：`shasum -a 256 -c native/prebuilt/gameplay-ui-test/SHA256SUMS`，然后安装 mod：
+3. 在仓库根目录确认预编译文件：`(cd native/prebuilt/gameplay-ui-test && shasum -a 256 -c SHA256SUMS)`，然后安装 mod：
 
    ```sh
    ./scripts/install_test_mod.sh --wide-experiment --update
