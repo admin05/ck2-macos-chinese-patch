@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- 当前分支：`main`。最新汉化提交：`5611f9d Translate additional hardcoded gameplay UI labels`，已推送到 `origin/main`。
+- 当前分支：`main`。最新汉化提交为“Translate additional hardcoded gameplay UI labels”，已推送到 `origin/main`。
 - 前一轮已完成并推送：宗教、派系、宝库、社团、共和国和中华帝国交互页面，以及 5 条缺失的 GUI 提示。
 - 本轮新增 **181 条覆盖**，其中 175 条为可追溯原版英文的 TSV 译文，另补充 6 个原版 GUI 中直接写入的备用开始、十字军和中华帝国标签；重点覆盖部队操作限制、强攻条件，以及奇观的建造、附属建筑、工期费用、修复和历史记录。
 - 当前 gameplay 构建包含 **1374 条汉化记录**，使用 **1152 个 CJK 字形**。
