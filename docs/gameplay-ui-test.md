@@ -40,7 +40,13 @@
 
 ## 完整汉化依赖
 
-测试 mod 依赖社区基础汉化、补充汉化和界面修复包。安装脚本会将三者一并放入 CK2 用户 mod 目录，启动器只需启用本测试 mod，依赖项会自动加载。对本机 CK2 3.3.5.1 的英语本地化表按 key 审计，社区基础包覆盖了 83,036 / 83,691 个有效 key；本项目再补足 110 个原包缺失 key。覆盖合计 83,146 / 83,691 个 key（99.3%）。剩余 545 个 key 的静态值均为脚本函数、变量、图标、空白或格式片段；审计没有发现固定英文片段。有效翻译文本使用的 4,127 个 CJK 字形在四套 UI 字库和地图字库中均有字形；装饰字库缺少的 52 字已将装饰别名映射到完整的 24 号字库。另检查了 734 个英语 scripted-localisation 函数、3,795 次本地化 key 引用和 3,303 个最终输出 key，未发现缺少中文的英文文本叶节点。可用 `python3 scripts/audit_localisation_coverage.py --game-dir "/path/to/Crusader Kings II"` 复核。普通地图名称使用的 `Mapfont` 已指向扩展字库，运行时覆盖 `CBitmapFont::FillVertexBuffer`、弯曲省名的 `CurveText/CBitmapCharacterSet` 和 `CBitmapFont::Render3d` 字形查询；fixture 已验证 raw/dense token 查找、续字节空处理及地图路径的 ASCII 字形回退。实机地图与 3D 画面尚待验证，其它非 `CBitmapFont` 绘字路径仍未接入。
+测试 mod 依赖社区基础汉化、补充汉化和界面修复包。安装脚本会将三者一并放入 CK2 用户 mod 目录，启动器只需启用本测试 mod，依赖项会自动加载。
+
+2026-10-29 对本机原始英语表重新审计：社区基础包覆盖 83,036 / 83,691 个有效 key，本项目额外补足 116 个，合计 83,152 / 83,691，约 **99.356%**。本项目覆盖层共 1,368 条，其中 1,320 条覆盖原版 key，48 条为生成 GUI 标签。剩余 539 个原版 key 的静态值为变量、脚本函数、数字、图标、空白或格式片段；未发现固定英文句段。另检查了 734 个英语 scripted-localisation 函数、3,795 次本地化 key 引用和 3,303 个最终输出 key，未发现未覆盖的固定英文文本叶节点。
+
+这项统计识别中文字形 token 或本项目显式覆盖，不证明整句已完整翻译，也不衡量硬编码、动态输出、地图名称和布局。实际游戏内完成度尚未量化。完整口径、已知限制和下一步计划见 [当前进度](progress.md)，可复核数据见 [审计快照](localisation-coverage.json)。可用 `python3 scripts/audit_localisation_coverage.py --game-dir "/path/to/Crusader Kings II"` 重新审计。
+
+有效汉化文本的字体覆盖检查通过；装饰字体别名映射到完整的 24 号中文字库。本版普通地图名称继续使用原版 `Mapfont` 并保留英文。原生地图/3D 字形路径仍有 fixture 覆盖，但不表示中文地图已经通过实机验收；其它非 `CBitmapFont` 绘字路径也仍有待验证。
 
 ## Hook 启动故障修复（2026-10-27）
 

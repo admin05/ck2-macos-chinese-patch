@@ -1,0 +1,46 @@
+{
+  "audit_date": "2026-10-29",
+  "source_commit": "b744a9247eb872daaac13ee167e43f1574ce0e4c",
+  "game_sha256": "d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f",
+  "scope": "Active unique keys from the local vanilla English localisation CSVs, with bundled community base plus project TSV overrides; generated GUI-only keys are counted separately.",
+  "excluded_files": [
+    "DE.csv",
+    "FR.csv",
+    "SPA.csv",
+    "WikipediaLinks.csv",
+    "commented_out_strings.csv"
+  ],
+  "active_unique_keys": 83691,
+  "community_covered_active_keys": 83036,
+  "project_active_override_keys": 1320,
+  "project_additional_active_keys": 116,
+  "covered_active_keys": 83152,
+  "key_coverage_percent": 99.356,
+  "remaining_active_keys": 539,
+  "remaining_keys_with_literal_english": 0,
+  "scripted_localisation": {
+    "localisation_key_references": 3795,
+    "defined_text_functions": 734,
+    "unique_resolved_output_keys": 3303,
+    "untranslated_scripted_output_literals": []
+  },
+  "project_generated_gui_entries": 48,
+  "project_total_override_entries": 1368,
+  "project_unique_cjk": 1150,
+  "current_prebuilt_matches_sources": true,
+  "current_prebuilt_checksums_verified": true,
+  "current_installed_archive_matches_prebuilt": true,
+  "latest_full_regression": {
+    "source_commit": "b744a9247eb872daaac13ee167e43f1574ce0e4c",
+    "passed": 24,
+    "total": 24,
+    "note": "Result recorded from the preceding implementation run; this documentation-only update did not rerun the full native regression suite."
+  },
+  "limitations": [
+    "Coverage detection recognizes Chinese glyph tokens or explicit project overrides; it does not prove every sentence is fully translated or accurate.",
+    "Generated GUI keys, hard-coded engine output, runtime substitution and layout are not measured by the key coverage percentage.",
+    "Map and place names are intentionally retained in English in the current build.",
+    "All events, cultures, religions, government types, resolutions and GUI scales have not received complete in-game acceptance testing.",
+    "No measured percentage is available for end-to-end in-game completion."
+  ]
+}
