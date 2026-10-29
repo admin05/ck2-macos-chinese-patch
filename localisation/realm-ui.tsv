@@ -70,7 +70,7 @@ text3.csv	COMBATEND_PRESTIGE_LOST	§YPrestige Lost in Battle§!	§Y战斗中损�
 text3.csv	COMBATEND_PIETY_SIEGE_LOST	§Y[Player.Religion.GetPietyName] Lost in Siege§!	§Y围攻中损失的[Player.Religion.GetPietyName]§!
 text3.csv	COMBATEND_PIETY_SIEGE	§Y[Player.Religion.GetPietyName] Gained in Siege§!	§Y围攻中获得的[Player.Religion.GetPietyName]§!
 text3.csv	SIEGE_LEAD_BY	If the siege is won, the controller of §Y$SETTLEMENT$§! will be the §Y$TITLE$§!	如果围攻成功，§Y$SETTLEMENT$§!的控制者将会是§Y$TITLE$§!
-text3.csv	HINT_SPLASH_MAP	Crusader Kings II takes place on a fully 3D map. You can zoom in and out using your mouse scroll wheel. Holding down the scroll wheel and moving the mouse lets you pan. You can always reset the map by pressing Backspace.	《王国风云II》拥有全 3D 的大地图。你可以用鼠标滚轮拉近或拉远镜头，按住鼠标滚轮移动鼠标调整视角。按退格键 Backspace 可以恢复默认视角。
+text3.csv	HINT_SPLASH_MAP	Crusader Kings II takes place on a fully 3D map. You can zoom in and out using your mouse scroll wheel. Holding down the scroll wheel and moving the mouse lets you pan. You can always reset the map by pressing Backspace.	《王国风云II》拥有全 3D 的大地图。你可以用鼠标滚轮拉近或拉远镜头，按住鼠标滚轮移动鼠标调整视角。按退格键可以恢复默认视角。
 text3.csv	INTERACTION_REQUIRES_HAS_BETROTHAL	Must be betrothed	须已订婚
 text3.csv	INTERACTION_REQUIRES_NOT_BASTARDS	Neither character is a bastard	双方均不能是私生子
 text3.csv	INTERACTION_REQUIRES_NOT_LOWBORN	Neither character is lowborn	双方均不能出身卑微
