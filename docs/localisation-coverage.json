@@ -48,5 +48,11 @@
     "placeholder_mismatch_candidates": 306,
     "note": "Review candidates, not confirmed errors. Full index: docs/localisation-quality.json."
   },
-  "current_isolated_install_archive_matches_prebuilt": true
+  "current_isolated_install_archive_matches_prebuilt": true,
+  "latest_user_visual_test": {
+    "date": "2026-10-29",
+    "status": "passed",
+    "scope": "Current prebuilt gameplay package installed and tested by the user on the supported macOS CK2 setup; no issues reported.",
+    "limitations": "This does not verify every event, DLC branch, map text path, resolution or GUI scale."
+  }
 }
