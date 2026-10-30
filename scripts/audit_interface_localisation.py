@@ -31,8 +31,18 @@ COMMON_DIRECTORIES = (
     'traits', 'artifacts', 'buildings', 'laws', 'religions', 'religion_features',
     'job_titles', 'minor_titles', 'job_actions', 'event_modifiers',
     'opinion_modifiers', 'objectives', 'wonders', 'wonder_upgrades', 'governments',
+    'scripted_effects', 'scripted_triggers', 'cb_types', 'scripted_score_values',
+    'cultures', 'dynasties', 'landed_titles', 'offmap_powers',
 )
-TOKEN_RE = re.compile(r'#[^\r\n]*|"(?:\\.|[^"\\])*"|[^\s{}="#]+|[{}=]')
+GLYPH_TOKEN = r'[\x10-\x13][\s\S]{2}'
+TOKEN_RE = re.compile(r'#[^\r\n]*|"(?:' + GLYPH_TOKEN +
+                      r'|\\.|[^"\\\x10-\x13])*"|(?:' + GLYPH_TOKEN +
+                      r'|[^\s{}="#\x10-\x13])+|[{}=]')
+
+
+def script_text(data: bytes, layer: str) -> str:
+    """Preserve legacy glyph byte payloads in community scripts losslessly."""
+    return data.decode('cp1252', errors='replace') if layer == 'vanilla' else data.decode('latin-1')
 
 
 def tokens(text: str) -> list[tuple[str, int]]:
@@ -119,6 +129,7 @@ def event_localisation_references(text: str) -> list[dict]:
                     (len(stack) == 3 and stack[-2:] == ['option', 'name'] and word == 'text') or
                     (stack[-1] == 'custom_tooltip' and word == 'text') or
                     (word == 'custom_tooltip') or
+                    (word in {'set_description', 'origin_description', 'localisation_key'}) or
                     (word == 'tooltip' and stack[-1].endswith('_event')))
                 if is_reference:
                     event_entries.append({'property': word, 'value': value,
@@ -169,7 +180,8 @@ def decision_localisation_references(text: str) -> list[dict]:
                     hidden = value == 'yes'
                 elif ((len(stack) == 2 and word in {'confirm', 'tooltip'}) or
                       (stack[-1] == 'custom_tooltip' and word == 'text') or
-                      word in {'custom_tooltip', 'localisation_key', 'origin_description'} or
+                      word in {'custom_tooltip', 'localisation_key', 'origin_description',
+                               'set_description'} or
                       (stack[-1].endswith('_event') and word == 'tooltip')):
                     pending.append({'property': word, 'value': value,
                                     'line': text.count('\n', 0, offset) + 1,
@@ -290,14 +302,14 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
         if path.startswith('interface/') and path.endswith('.gui'):
             gui[path] = data.decode('latin-1')
         elif path.startswith('events/') and path.endswith('.txt'):
-            events[path] = data.decode('cp1252', errors='replace')
+            events[path] = script_text(data, layer)
         elif path.startswith('decisions/') and path.endswith('.txt'):
-            decisions[path] = data.decode('cp1252', errors='replace')
+            decisions[path] = script_text(data, layer)
         elif path.startswith('common/') and path.endswith('.txt'):
-            common[path] = data.decode('cp1252', errors='replace')
+            common[path] = script_text(data, layer)
         elif path.startswith('localisation/customizable_localisation/'):
             if not re.search(r'_(DE|FR|ES)(?:_|$)', Path(path).stem):
-                scripts[path] = data.decode('cp1252', errors='replace')
+                scripts[path] = script_text(data, layer)
         elif path.endswith('.csv'):
             if Path(path).name in NON_ENGLISH_OR_REFERENCE_FILES - {'DE.csv', 'FR.csv', 'SPA.csv'}:
                 continue

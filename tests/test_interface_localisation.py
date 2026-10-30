@@ -12,11 +12,42 @@ from audit_interface_localisation import (fields, defined_texts, GUI_FIELDS,
                                           template_syntax_issues, audit,
                                           event_localisation_references,
                                           decision_localisation_references,
-                                          common_localisation_references)
+                                          common_localisation_references, script_text)
+from audit_script_literals import audit_literals, UI_FONTS
 from build_extended_runtime import split_wonder_adjectives
 
 
 class InterfaceReferenceTests(unittest.TestCase):
+    def test_legacy_script_reader_does_not_replace_cp1252_holes(self):
+        raw = b'character_event = { id = TEST.1 set_name = "\x10\x81\x4e" }'
+        text = script_text(raw, 'supplement.zip')
+        self.assertEqual(text.encode('latin-1'), raw)
+        self.assertEqual(fields(text, {'set_name'})[0]['value'], '\x10\x81\x4e')
+
+    def test_inline_glyph_font_audit_excludes_comments_and_flags_real_gaps(self):
+        raw = b'name = "\x10\x81\x4e" # \x10\x82\x4e\n'
+        files = {'common/cultures/test.txt': (raw, 'supplement.zip')}
+        report = audit_literals(files, {name: set() for name in UI_FONTS})
+        self.assertEqual(report['unique_inline_glyphs'], 1)
+        self.assertEqual(report['missing_by_ui_font']['zh-hans-14'], [0x4e81])
+        self.assertEqual(report['status'], 'requires glyph or encoding fixes')
+        self.assertEqual(report['missing_glyph_examples'][0]['decoded_token'], '"亁"')
+        report = audit_literals(files, {name: {0x4e81} for name in UI_FONTS})
+        self.assertEqual(report['status'], 'passed')
+
+    def test_legacy_tokens_are_atomic_but_unsafe_script_payloads_fail_audit(self):
+        raw = b'name = "\x10\x22\x4e\x10\x5c\x4e"\ncustom_tooltip = { text = TIP }'
+        text = script_text(raw, 'supplement.zip')
+        self.assertEqual(len(fields(text, {'name'})), 1)
+        self.assertEqual(fields(text, {'text'})[0]['value'], 'TIP')
+        report = audit_literals({'events/test.txt': (raw, 'supplement.zip')},
+                                {name: {0x4e22, 0x4e5c} for name in UI_FONTS})
+        self.assertEqual(len(report['unsafe_parser_payloads']), 2)
+        self.assertEqual(report['status'], 'requires glyph or encoding fixes')
+        report = audit_literals({'events/test.txt': (b'set_name = "\x10', 'supplement.zip')},
+                                {name: set() for name in UI_FONTS})
+        self.assertTrue(report['malformed_tokens'])
+
     def test_common_same_path_dependency_override_is_the_audited_definition(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -93,6 +124,7 @@ targetted_decisions = {
    opinion = { modifier = SOME_OPINION origin_description = ORIGIN }
   }
   ai_acceptance = { additive_modifier = { value = 10 localisation_key = ACCEPTANCE } }
+  effect = { new_artifact = { set_description = BOOK_DESC } }
   hide_in_decisions_list = yes
  }
 }
@@ -100,10 +132,10 @@ decisions = { ordinary = { effect = {} } }
 '''
         refs = decision_localisation_references(source)
         self.assertEqual([r['value'] for r in refs],
-                         ['TIP', 'NEXT_EVENT', 'ORIGIN', 'ACCEPTANCE',
+                         ['TIP', 'NEXT_EVENT', 'ORIGIN', 'ACCEPTANCE', 'BOOK_DESC',
                           'CUSTOM_NAME', 'CUSTOM_DESC', 'ordinary', 'ordinary_desc'])
-        self.assertTrue(all(r['hidden_in_list'] and r['decision_id'] == 'choice' for r in refs[:6]))
-        self.assertTrue(all(not r['hidden_in_list'] for r in refs[6:]))
+        self.assertTrue(all(r['hidden_in_list'] and r['decision_id'] == 'choice' for r in refs[:-2]))
+        self.assertTrue(all(not r['hidden_in_list'] for r in refs[-2:]))
 
     def test_event_text_scan_includes_conditional_options_but_not_effect_names(self):
         source = '''# character_event = { desc = COMMENT }
@@ -118,6 +150,9 @@ character_event = {
   custom_tooltip = { text = TOOLTIP }
   custom_tooltip = INLINE_TOOLTIP
   character_event = { id = TEST.2 tooltip = NEXT_EVENT }
+  new_artifact = { set_description = ARTIFACT_DESC }
+  opinion = { origin_description = ORIGIN }
+  ai_reason = { localisation_key = ACCEPTANCE }
  }
  hide_window = yes
 }
@@ -126,9 +161,10 @@ character_event = { id = TEST.2 desc = NEXT_DESC option = { name = OK } }
         entries = event_localisation_references(source)
         self.assertEqual([e['value'] for e in entries],
                          ['TITLE', 'DESC', 'CONDITIONAL_OPTION', 'TOOLTIP',
-                          'INLINE_TOOLTIP', 'NEXT_EVENT', 'NEXT_DESC', 'OK'])
-        self.assertTrue(all(e['hidden'] and e['event_id'] == 'TEST.1' for e in entries[:6]))
-        self.assertTrue(all(not e['hidden'] and e['event_id'] == 'TEST.2' for e in entries[6:]))
+                          'INLINE_TOOLTIP', 'NEXT_EVENT', 'ARTIFACT_DESC', 'ORIGIN',
+                          'ACCEPTANCE', 'NEXT_DESC', 'OK'])
+        self.assertTrue(all(e['hidden'] and e['event_id'] == 'TEST.1' for e in entries[:-2]))
+        self.assertTrue(all(not e['hidden'] and e['event_id'] == 'TEST.2' for e in entries[-2:]))
 
     def test_delimiters_after_valid_placeholders_and_nested_templates(self):
         for text in ('[Root.GetName]]', '[[Root.GetName]]', '[Root.GetName',

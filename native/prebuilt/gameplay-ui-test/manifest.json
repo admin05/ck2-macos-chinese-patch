@@ -17,7 +17,7 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1781,
+    "entries": 1794,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
@@ -29,10 +29,10 @@
       "content-review.tsv": 113,
       "quality-review.tsv": 239,
       "context-ui.tsv": 17,
-      "generated-ui": 92
+      "generated-ui": 105
     },
-    "unique_glyphs": 1902,
-    "unique_cjk": 1885,
+    "unique_glyphs": 1903,
+    "unique_cjk": 1886,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -624,7 +624,8 @@
       "EVTDSC_RIP_21099_YOU_MURDERED",
       "EVTOPTB_LT_10103",
       "EVTDESCBHF25288",
-      "EVTDESC_LT_60302"
+      "EVTDESC_LT_60302",
+      "POPE_AIREASON_MODIFIER_LOAN_CHURCH_IS_BANKRUPT"
     ],
     "multiline_entries": [
       "ASK_FOR_CLAIM_DISABLED",
@@ -5586,7 +5587,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1781 gameplay UI translations; in-game validation pending",
+  "scope": "1794 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"

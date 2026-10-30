@@ -133,6 +133,23 @@ GENERATED_UI_ENTRIES = {
     # Both tribal levels explicitly reference this absent description. The
     # existing castle equivalent is present in v3_01.csv; keep its meaning.
     'tb_culture_arberian_1_desc': '这些马厩使统治者能够维持一支由阿尔巴尼亚精锐轻骑兵组成的部队。',
+    # Retained scripted-effect helpers lack vanilla text entries. They advance
+    # progress counters; do not claim that the final title has been attained.
+    'tooltip_becoming_grand_mistress': '朝成为女大宗师更进一步。',
+    'tooltip_becoming_iron_matron': '朝成为铁腕主母更进一步。',
+    'tooltip_becoming_virago': '朝成为女中豪杰更进一步。',
+    'tooltip_becoming_atoner': '朝成为赎罪者更进一步。',
+    'tooltip_becoming_manservant': '朝成为男仆更进一步。',
+    'tooltip_becoming_stud': '朝成为种马更进一步。',
+    'tooltip_becoming_grand_paramour': '朝成为情场宗师更进一步。',
+    'tooltip_becoming_judicator': '朝成为裁决者更进一步。',
+    'tooltip_becoming_subjugator': '朝成为征服者更进一步。',
+    'tooltip_becoming_prim': '朝成为端庄者更进一步。',
+    'tooltip_becoming_doll': '朝成为玩偶更进一步。',
+    'tooltip_becoming_breeder': '朝成为生育者更进一步。',
+    # Vanilla uses both CHURH and CHURCH spellings. Preserve the existing
+    # translated reason and dynamic recipient for the correctly spelled key.
+    'POPE_AIREASON_MODIFIER_LOAN_CHURCH_IS_BANKRUPT': '教会没有资金援助[Root.GetTitledFirstName]',
 }
 
 
