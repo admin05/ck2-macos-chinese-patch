@@ -10,11 +10,38 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from audit_interface_localisation import (fields, defined_texts, GUI_FIELDS,
                                           template_syntax_issues, audit,
-                                          event_localisation_references)
+                                          event_localisation_references,
+                                          decision_localisation_references)
 from build_extended_runtime import split_wonder_adjectives
 
 
 class InterfaceReferenceTests(unittest.TestCase):
+    def test_decision_implicit_and_overridden_labels_exclude_effect_names(self):
+        source = '''# decisions = { comment_decision = {} }
+targetted_decisions = {
+ choice = {
+  name = CUSTOM_NAME
+  desc = CUSTOM_DESC
+  potential = { has_landed_title = { title = PREV } }
+  effect = {
+   add_character_modifier = { name = INTERNAL_MODIFIER }
+   custom_tooltip = { text = TIP }
+   character_event = { id = TEST.1 tooltip = NEXT_EVENT }
+   opinion = { modifier = SOME_OPINION origin_description = ORIGIN }
+  }
+  ai_acceptance = { additive_modifier = { value = 10 localisation_key = ACCEPTANCE } }
+  hide_in_decisions_list = yes
+ }
+}
+decisions = { ordinary = { effect = {} } }
+'''
+        refs = decision_localisation_references(source)
+        self.assertEqual([r['value'] for r in refs],
+                         ['TIP', 'NEXT_EVENT', 'ORIGIN', 'ACCEPTANCE',
+                          'CUSTOM_NAME', 'CUSTOM_DESC', 'ordinary', 'ordinary_desc'])
+        self.assertTrue(all(r['hidden_in_list'] and r['decision_id'] == 'choice' for r in refs[:6]))
+        self.assertTrue(all(not r['hidden_in_list'] for r in refs[6:]))
+
     def test_event_text_scan_includes_conditional_options_but_not_effect_names(self):
         source = '''# character_event = { desc = COMMENT }
 namespace = TEST

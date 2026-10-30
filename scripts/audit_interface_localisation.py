@@ -126,12 +126,63 @@ def event_localisation_references(text: str) -> list[dict]:
     return result
 
 
+def decision_localisation_references(text: str) -> list[dict]:
+    """Inventory implicit decision titles/descriptions and explicit UI outputs.
+
+    Keep hidden and AI decisions in the inventory; no script conditions are
+    rewritten. Effect modifier names and landed-title identifiers are code,
+    while event-call tooltips and AI-acceptance labels are text references.
+    """
+    stream = tokens(text)
+    stack, result, pending, overrides = [], [], [], {}
+    decision_id, hidden, i = '', False, 0
+    while i < len(stream):
+        word, offset = stream[i]
+        if word == '}':
+            if len(stack) == 2 and decision_id:
+                for prop, suffix in (('name', ''), ('desc', '_desc')):
+                    pending.append({'property': f'implicit_{prop}',
+                                    'value': overrides.get(prop, decision_id + suffix),
+                                    'line': decision_line, 'context': '.'.join(stack)})
+                result.extend({**entry, 'decision_id': decision_id,
+                               'hidden_in_list': hidden} for entry in pending)
+                pending, overrides, decision_id, hidden = [], {}, '', False
+            if stack:
+                stack.pop()
+        elif i + 2 < len(stream) and stream[i + 1][0] == '=':
+            value = stream[i + 2][0]
+            if value == '{':
+                if len(stack) == 1 and stack[0].endswith('decisions'):
+                    decision_id = word
+                    decision_line = text.count('\n', 0, offset) + 1
+                stack.append(word)
+            elif decision_id:
+                value = value[1:-1] if value.startswith('"') else value
+                if len(stack) == 2 and word in {'name', 'desc'}:
+                    overrides[word] = value
+                elif len(stack) == 2 and word == 'hide_in_decisions_list':
+                    hidden = value == 'yes'
+                elif ((len(stack) == 2 and word in {'confirm', 'tooltip'}) or
+                      (stack[-1] == 'custom_tooltip' and word == 'text') or
+                      word in {'custom_tooltip', 'localisation_key', 'origin_description'} or
+                      (stack[-1].endswith('_event') and word == 'tooltip')):
+                    pending.append({'property': word, 'value': value,
+                                    'line': text.count('\n', 0, offset) + 1,
+                                    'context': '.'.join(stack)})
+            i += 2
+        elif word == '{':
+            stack.append('?')
+        i += 1
+    return result
+
+
 def resources(game_dir: Path, package: Path, dependencies: tuple[Path, ...]) -> dict:
     if not (game_dir / 'localisation/text1.csv').is_file():
         raise ValueError(f'CK2 localisation not found: {game_dir}')
     files = {}
     for directory, pattern in (('interface', '*.gui'), ('localisation', '*.csv'),
                                ('events', '*.txt'),
+                               ('decisions', '*.txt'),
                                ('localisation/customizable_localisation', '*.txt')):
         for path in sorted((game_dir / directory).glob(pattern)):
             files[path.relative_to(game_dir).as_posix()] = (path.read_bytes(), 'vanilla')
@@ -140,6 +191,7 @@ def resources(game_dir: Path, package: Path, dependencies: tuple[Path, ...]) -> 
             for name in sorted(archive.namelist()):
                 if ((name.startswith('interface/') and name.endswith('.gui')) or
                     (name.startswith('events/') and name.endswith('.txt')) or
+                    (name.startswith('decisions/') and name.endswith('.txt')) or
                     (name.startswith('localisation/') and name.endswith(('.csv', '.txt')))):
                     files[name] = (archive.read(name), archive_path.name)
     return files
@@ -168,12 +220,14 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
     files = resources(game_dir, package, dependencies)
     variants, project = defaultdict(list), {}
     language_helpers = set()
-    gui, scripts, events = {}, {}, {}
+    gui, scripts, events, decisions = {}, {}, {}, {}
     for path, (data, layer) in sorted(files.items()):
         if path.startswith('interface/') and path.endswith('.gui'):
             gui[path] = data.decode('latin-1')
         elif path.startswith('events/') and path.endswith('.txt'):
             events[path] = data.decode('cp1252', errors='replace')
+        elif path.startswith('decisions/') and path.endswith('.txt'):
+            decisions[path] = data.decode('cp1252', errors='replace')
         elif path.startswith('localisation/customizable_localisation/'):
             if not re.search(r'_(DE|FR|ES)(?:_|$)', Path(path).stem):
                 scripts[path] = data.decode('cp1252', errors='replace')
@@ -221,6 +275,12 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
                                 for entry in event_localisation_references(text))
     missing_events = [entry for entry in event_references if entry['value'] and
                       entry['value'] not in known and not PLACEHOLDER_RE.fullmatch(entry['value'])]
+    decision_references = []
+    for path, text in decisions.items():
+        decision_references.extend({'source_file': path, **entry}
+                                   for entry in decision_localisation_references(text))
+    missing_decisions = [entry for entry in decision_references if entry['value'] and
+                        entry['value'] not in known and not PLACEHOLDER_RE.fullmatch(entry['value'])]
     conflicts, malformed = [], []
     for key, entries in sorted(variants.items()):
         if key not in project and len({e['translation'] for e in entries}) > 1:
@@ -252,6 +312,10 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
         'event_text_references': len(event_references),
         'hidden_event_text_references': sum(e['hidden'] for e in event_references),
         'missing_event_references': missing_events,
+        'decision_files': len(decisions),
+        'decision_text_references': len(decision_references),
+        'hidden_decision_text_references': sum(e['hidden_in_list'] for e in decision_references),
+        'missing_decision_references': missing_decisions,
         'missing_gui_references': missing_gui,
         'missing_scripted_references': missing_scripted,
         'duplicate_translation_conflicts': conflicts,
@@ -259,7 +323,8 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
         'map_name_translation_conflicts': map_conflicts,
         'malformed_translation_templates': malformed,
         'scope': ('GUI text/button/tooltip fields, English scripted-localisation outputs and '
-                  'event titles/descriptions, option names and custom tooltips; '
+                  'event titles/descriptions, option names and custom tooltips, plus decision '
+                  'titles/descriptions, custom tooltips, event-call tips and acceptance labels; '
                   'comments ignored, same-path files layered, explicit project translations take '
                   'priority. Duplicate CSV variants are inventoried without assuming their load '
                   'order. Every potentially effective translated variant is checked for unmatched '
@@ -279,6 +344,7 @@ def main() -> int:
     return int(args.check and bool(report['missing_gui_references'] or
                                    report['missing_scripted_references'] or
                                    report['missing_event_references'] or
+                                   report['missing_decision_references'] or
                                    report['content_translation_conflicts'] or
                                    report['malformed_translation_templates']))
 

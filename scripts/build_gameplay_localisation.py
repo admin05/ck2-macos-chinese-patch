@@ -108,6 +108,28 @@ GENERATED_UI_ENTRIES = {
     'EVTTOOLTIP89022': '统治者将得知针对继承人的下毒阴谋。',
     'EVTTOOLTIP89024': '统治者将得知继承人离奇身亡的消息。',
     'EVTTOOLTIP89025': '统治者将得知继承人遭妻子毒杀的消息。',
+    # Decision IDs acquire implicit title and _desc lookups, including AI and
+    # hidden decisions. Supply missing text without changing their scripts.
+    'ai_claim_county_if_baron': '取得伯爵领地',
+    'ai_claim_county_if_baron_desc': '取得一块伯爵领地，作为统治的基础。',
+    'recruit_troops_norse': '招募诺斯战士',
+    'recruit_troops_norse_desc': '为劫掠冒险者的部队招募援军。',
+    'recruit_troops_nomad': '招募游牧战士',
+    'recruit_troops_nomad_desc': '为游牧劫掠冒险者的部队招募援军。',
+    'increase_mercenary_size': '扩大佣兵团',
+    'increase_mercenary_size_desc': '招募更多士兵，扩大麾下佣兵团的规模。',
+    'carousing_with_the_men': '与部下宴饮',
+    'carousing_with_the_men_desc': '花些钱与部下聚会消遣，增进同袍情谊。',
+    'raiding_adventurer_buy_title': '购买领地',
+    'raiding_adventurer_buy_title_desc': '向领地主人提出购买伯爵领地的请求。',
+    'china_sends_reinforcements': '中华帝国派遣援军',
+    'china_sends_reinforcements_desc': '在战争陷入不利局面时，从中原调集援军。',
+    'destroy_artifact': '销毁宝物',
+    'rename_wonder': '重命名奇观',
+    'build_hospital': '修建医院',
+    'build_hospital_desc': '在选定的省份修建医院。',
+    'convert_tribal_to_temple': '将部落改建为神殿',
+    'convert_tribal_to_temple_desc': '将选定的部落地产改建为神殿。',
 }
 
 

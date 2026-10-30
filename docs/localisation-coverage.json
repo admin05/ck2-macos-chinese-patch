@@ -998,5 +998,5 @@
   ],
   "note": "Key coverage is not visual QA; map/3D rendering and actual game layout still need review.",
   "audit_date": "2026-10-30",
-  "source_baseline": "5f9172d + 11 context corrections + 8 event helper labels"
+  "source_baseline": "9d1532d + 20 generated decision labels"
 }

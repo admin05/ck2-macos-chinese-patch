@@ -424,7 +424,7 @@
   ],
   "stale_review_decisions": [],
   "audit_date": "2026-10-30",
-  "source_baseline": "5f9172d + 11 context corrections + 8 event helper labels",
+  "source_baseline": "9d1532d + 20 generated decision labels",
   "review_decisions": "localisation/quality-decisions.json",
   "reproduce": "PYTHONDONTWRITEBYTECODE=1 /usr/local/bin/python3 scripts/audit_localisation_coverage.py --sample-limit 1000 --check",
   "scope": "Original-key content quality audit; effective duplicate variants, event references and malformed template delimiters are additionally checked in interface-localisation-audit.json.",
