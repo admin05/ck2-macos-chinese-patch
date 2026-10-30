@@ -10,7 +10,7 @@
   "active_unique_keys": 83691,
   "community_translation_keys": 83496,
   "community_covered_active_keys": 83036,
-  "project_override_keys": 1678,
+  "project_override_keys": 1689,
   "project_additional_keys": 116,
   "covered_active_keys": 83152,
   "remaining_active_keys": 539,
@@ -26,18 +26,18 @@
     "v2_82.csv": 6,
     "ReapersDue.csv": 4,
     "v2_62.csv": 3,
-    "v3_01.csv": 2,
-    "RedKing.csv": 2,
     "text8.csv": 2,
-    "text9.csv": 1,
+    "RedKing.csv": 2,
+    "v3_01.csv": 2,
     "v1_09.csv": 1,
-    "v2_50.csv": 1,
-    "v2_70.csv": 1,
-    "LegacyOfRome.csv": 1,
-    "z_notranslate.csv": 1,
-    "v2_50_notranslate.csv": 1,
+    "text9.csv": 1,
     "v2_42.csv": 1,
-    "v2_20.csv": 1
+    "v2_70.csv": 1,
+    "v2_20.csv": 1,
+    "LegacyOfRome.csv": 1,
+    "v2_50.csv": 1,
+    "v2_50_notranslate.csv": 1,
+    "z_notranslate.csv": 1
   },
   "remaining_keys_with_literal_english": 0,
   "literal_english_examples": [],
@@ -921,14 +921,14 @@
       "english": "[Root.chess_score.GetValue]"
     },
     {
-      "source_file": "v3_01.csv",
-      "key": "String_get_root_relation",
-      "english": "[This.GetRootRelation]"
+      "source_file": "text8.csv",
+      "key": "EVTTOOLTIP100481",
+      "english": " "
     },
     {
-      "source_file": "v3_01.csv",
-      "key": "String_title_rank",
-      "english": "[This.GetTitle]"
+      "source_file": "text8.csv",
+      "key": "plot_gain_vassal_title_decision",
+      "english": "[Root.GetPlot]"
     },
     {
       "source_file": "RedKing.csv",
@@ -941,13 +941,18 @@
       "english": "$FEAT_PROGRESS|Y$ / $FEAT_LEVEL_VALUE$"
     },
     {
-      "source_file": "text8.csv",
-      "key": "EVTTOOLTIP100481",
-      "english": " "
+      "source_file": "v3_01.csv",
+      "key": "String_get_root_relation",
+      "english": "[This.GetRootRelation]"
     },
     {
-      "source_file": "text8.csv",
-      "key": "plot_gain_vassal_title_decision",
+      "source_file": "v3_01.csv",
+      "key": "String_title_rank",
+      "english": "[This.GetTitle]"
+    },
+    {
+      "source_file": "v1_09.csv",
+      "key": "plot_seize_trade_post_decision",
       "english": "[Root.GetPlot]"
     },
     {
@@ -956,14 +961,9 @@
       "english": "[Root.GetPlot]"
     },
     {
-      "source_file": "v1_09.csv",
-      "key": "plot_seize_trade_post_decision",
-      "english": "[Root.GetPlot]"
-    },
-    {
-      "source_file": "v2_50.csv",
-      "key": "COUNCIL_VOTER_TITLE",
-      "english": "$TITLE|Y$"
+      "source_file": "v2_42.csv",
+      "key": "CAPTAIN_female",
+      "english": " "
     },
     {
       "source_file": "v2_70.csv",
@@ -971,14 +971,19 @@
       "english": "[GetDemonHuntersEventTitle]"
     },
     {
+      "source_file": "v2_20.csv",
+      "key": "ACQUISITION_UNKNOWN",
+      "english": " "
+    },
+    {
       "source_file": "LegacyOfRome.csv",
       "key": "born_in_the_purple_desc",
       "english": "[Root.GetBornInPurpleDesc]"
     },
     {
-      "source_file": "z_notranslate.csv",
-      "key": "String_empty_space",
-      "english": " "
+      "source_file": "v2_50.csv",
+      "key": "COUNCIL_VOTER_TITLE",
+      "english": "$TITLE|Y$"
     },
     {
       "source_file": "v2_50_notranslate.csv",
@@ -986,17 +991,12 @@
       "english": "$TEXT|g$"
     },
     {
-      "source_file": "v2_42.csv",
-      "key": "CAPTAIN_female",
-      "english": " "
-    },
-    {
-      "source_file": "v2_20.csv",
-      "key": "ACQUISITION_UNKNOWN",
+      "source_file": "z_notranslate.csv",
+      "key": "String_empty_space",
       "english": " "
     }
   ],
   "note": "Key coverage is not visual QA; map/3D rendering and actual game layout still need review.",
   "audit_date": "2026-10-30",
-  "source_baseline": "d89eb70 + context-ui.tsv + scripted GUI audit"
+  "source_baseline": "5f9172d + 11 context corrections + 8 event helper labels"
 }

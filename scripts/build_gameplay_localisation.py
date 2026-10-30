@@ -96,6 +96,18 @@ GENERATED_UI_ENTRIES = {
     # and a building. Wonder scripts use these context-specific outputs.
     'CK2MC_WONDER_OLD': '古老的',
     'CK2MC_WONDER_MAGNIFICENT': '壮丽的',
+    # Vanilla event options with no entry in any shipped localisation table.
+    # LT.21100 is hidden; 50022/30046/LT.20433 can display these labels.
+    'EVTOPTA_LT_21100': '王位继承悬而未决。',
+    'EVTOPTA50022': '愿逝者安息。',
+    'EVTOPTA30046': '这只是个意外，我深感遗憾。',
+    'EVTOPTA_LT_20432': '能与你相聚真好。',
+    'EVTTOOLTIPHF20329': '幼年统治者将得到治国之道的指导。',
+    # These three notification calls are inside vanilla hidden_tooltip blocks;
+    # supply labels for completeness without changing their visibility.
+    'EVTTOOLTIP89022': '统治者将得知针对继承人的下毒阴谋。',
+    'EVTTOOLTIP89024': '统治者将得知继承人离奇身亡的消息。',
+    'EVTTOOLTIP89025': '统治者将得知继承人遭妻子毒杀的消息。',
 }
 
 

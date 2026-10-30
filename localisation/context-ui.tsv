@@ -5,3 +5,14 @@ LT.csv	naive_host	Trusting Host	信任宾客的主人
 LT.csv	naive_host_desc	This character is known for being the most welcoming host in the realm.	这名角色以领地内最热情好客的主人而闻名。
 LT.csv	upgrade_throne_fancy_desc	A magnificent throne, much grander than any simple metal chair.	一座华美的王座，远比普通的金属椅子庄严。
 RedKing.csv	secret_religions_personally_adopt_secret_religion_desc	Give up the charade of your false religion you've acted upon and openly declare your true faith.\n§RYou cannot convert to a religion locked by unowned or disabled DLC!§!	放下虚假信仰的伪装，公开宣布你的真实信仰。\n§R你无法改信受未拥有或未启用的扩展包限制的宗教！§!
+LT.csv	EVTDSC_RIP_21099_OTHER_DEATH	As if fate is playing a cruel joke on me my guide to eternal life, [eternal_life_mystic.GetBestName], has passed on. Alone I try to walk the path she set me on, but without her helping hand I fumble in the dark... Is the path to immortality forever hidden from me now?	命运仿佛在残忍地捉弄我：我的永生向导[eternal_life_mystic.GetBestName]已经去世。我独自尝试沿着她指引的道路前行，可失去她的帮助，我只能在黑暗中摸索……永生之路难道就此永远向我关闭了？
+LT.csv	EVTDSC_RIP_21099_YOU_MURDERED	I try to walk the path to eternal life that [eternal_life_mystic.GetBestName] set me on without her help, but I am blind without her guidance. I cannot do anything but chuckle, my path to immortality has been severed by death caused by my own two hands – the irony!	我试图不靠[eternal_life_mystic.GetBestName]的帮助，独自沿着她指引的道路追寻永生，却因失去她的指引而寸步难行。我只能苦笑：由我亲手造成的死亡，竟断送了自己的永生之路。多么讽刺！
+LT.csv	EVTOPTB_LT_10103	Aaah, but there is strength in numbers, my [upbeat_courtier.GetRootRelation].	啊，可是人多力量大，我的[upbeat_courtier.GetRootRelation]。
+LT.csv	String_Iron	Iron	铁
+JadeDragon.csv	String_exalted	exalted	尊贵的
+HolyFury.csv	UNDO_BEAR_TRANSFORMATION	Waking up, everything is back to normal. Maybe all of this was just a dream...	醒来时，一切都恢复了正常。也许这一切只是一场梦……
+LT.csv	calculating_host	Calculating Host	精明的主人
+LT.csv	generous_host	Generous Host	慷慨的主人
+LT.csv	ruthless_host	Ruthless Host	无情的主人
+HolyFury.csv	EVTDESCBHF25288	One by one, the other contenders either tap out or fall unconscious. I cannot see straight anymore and everything is blurry, but I am still standing. Unfortunately, so is [warrior_lodge_drinking_finalist_1.GetFirstName], and [warrior_lodge_drinking_finalist_1.GetSheHe] looks far more resilient than me right now.	其他参赛者一个接一个认输，或醉倒失去知觉。我已看不清东西，眼前一片模糊，却仍然站着。不幸的是，[warrior_lodge_drinking_finalist_1.GetFirstName]也还站着，而且[warrior_lodge_drinking_finalist_1.GetSheHe]现在看来比我能撑得多……
+LT.csv	EVTDESC_LT_60302	After my initial visit to the tavern close to the [target_wonder.GetName] I have not been able to keep away. More often than not I find myself seeking the comfort of a big cup of [Root.GetAlcohol] after a long day.	自从第一次去了[target_wonder.GetName]附近的酒馆，我便再也无法远离那里。漫长的一天结束后，我常常发现自己又在借一大杯[Root.GetAlcohol]寻求慰藉。

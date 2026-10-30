@@ -77,11 +77,61 @@ def defined_texts(text: str) -> dict[str, list[str]]:
     return functions
 
 
+def event_localisation_references(text: str) -> list[dict]:
+    """Extract visible text fields without treating effect titles/names as text.
+
+    Event-level title/desc, conditional title/desc, option labels (including
+    conditional names) and custom tooltips can reference localisation. A
+    trigger such as has_landed_title={title=PREV} is not a text reference.
+    """
+    stream = tokens(text)
+    stack, result, event_entries = [], [], []
+    event_id, hidden, i = '', False, 0
+    while i < len(stream):
+        word, offset = stream[i]
+        if word == '}':
+            if stack:
+                stack.pop()
+            if not stack:
+                result.extend({**entry, 'event_id': event_id, 'hidden': hidden}
+                              for entry in event_entries)
+                event_entries, event_id, hidden = [], '', False
+        elif i + 2 < len(stream) and stream[i + 1][0] == '=':
+            value = stream[i + 2][0]
+            if value == '{':
+                stack.append(word)
+            elif stack and stack[0].endswith('_event'):
+                value = value[1:-1] if value.startswith('"') else value
+                if len(stack) == 1:
+                    if word == 'id':
+                        event_id = value
+                    if word == 'hide_window':
+                        hidden = value == 'yes'
+                is_reference = (
+                    (len(stack) == 1 and word in {'title', 'desc'}) or
+                    (len(stack) == 2 and stack[-1] in {'title', 'desc'} and word == 'text') or
+                    (len(stack) == 2 and stack[-1] == 'option' and word == 'name') or
+                    (len(stack) == 3 and stack[-2:] == ['option', 'name'] and word == 'text') or
+                    (stack[-1] == 'custom_tooltip' and word == 'text') or
+                    (word == 'custom_tooltip') or
+                    (word == 'tooltip' and stack[-1].endswith('_event')))
+                if is_reference:
+                    event_entries.append({'property': word, 'value': value,
+                                          'line': text.count('\n', 0, offset) + 1,
+                                          'context': '.'.join(stack)})
+            i += 2
+        elif word == '{':
+            stack.append('?')
+        i += 1
+    return result
+
+
 def resources(game_dir: Path, package: Path, dependencies: tuple[Path, ...]) -> dict:
     if not (game_dir / 'localisation/text1.csv').is_file():
         raise ValueError(f'CK2 localisation not found: {game_dir}')
     files = {}
     for directory, pattern in (('interface', '*.gui'), ('localisation', '*.csv'),
+                               ('events', '*.txt'),
                                ('localisation/customizable_localisation', '*.txt')):
         for path in sorted((game_dir / directory).glob(pattern)):
             files[path.relative_to(game_dir).as_posix()] = (path.read_bytes(), 'vanilla')
@@ -89,9 +139,28 @@ def resources(game_dir: Path, package: Path, dependencies: tuple[Path, ...]) -> 
         with zipfile.ZipFile(archive_path) as archive:
             for name in sorted(archive.namelist()):
                 if ((name.startswith('interface/') and name.endswith('.gui')) or
+                    (name.startswith('events/') and name.endswith('.txt')) or
                     (name.startswith('localisation/') and name.endswith(('.csv', '.txt')))):
                     files[name] = (archive.read(name), archive_path.name)
     return files
+
+
+def template_syntax_issues(text: str) -> list[str]:
+    """Detect dangling template delimiters that placeholder counting misses.
+
+    A matched variable followed by an extra ']' has the correct variable
+    multiset, yet still prints punctuation into the game. Nested brackets and
+    unfinished dollar parameters are also invalid. This checks syntax only,
+    not whether the engine can evaluate a particular scope or function.
+    """
+    remaining = re.sub(r'\$[^$\r\n]*\$', '', text)
+    remaining = re.sub(r'\[[^\[\]\r\n]+\]', '', remaining)
+    issues = []
+    if '[' in remaining or ']' in remaining:
+        issues.append('unmatched or nested square bracket')
+    if '$' in remaining:
+        issues.append('unmatched dollar delimiter')
+    return issues
 
 
 def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
@@ -99,10 +168,12 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
     files = resources(game_dir, package, dependencies)
     variants, project = defaultdict(list), {}
     language_helpers = set()
-    gui, scripts = {}, {}
+    gui, scripts, events = {}, {}, {}
     for path, (data, layer) in sorted(files.items()):
         if path.startswith('interface/') and path.endswith('.gui'):
             gui[path] = data.decode('latin-1')
+        elif path.startswith('events/') and path.endswith('.txt'):
+            events[path] = data.decode('cp1252', errors='replace')
         elif path.startswith('localisation/customizable_localisation/'):
             if not re.search(r'_(DE|FR|ES)(?:_|$)', Path(path).stem):
                 scripts[path] = data.decode('cp1252', errors='replace')
@@ -144,10 +215,31 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
                           for entry in fields(text, {'localisation_key'}))
     missing_scripted = [entry for entry in references if entry['value'] and
                         entry['value'] not in known and entry['value'] not in functions]
-    conflicts = []
+    event_references = []
+    for path, text in events.items():
+        event_references.extend({'source_file': path, **entry}
+                                for entry in event_localisation_references(text))
+    missing_events = [entry for entry in event_references if entry['value'] and
+                      entry['value'] not in known and not PLACEHOLDER_RE.fullmatch(entry['value'])]
+    conflicts, malformed = [], []
     for key, entries in sorted(variants.items()):
         if key not in project and len({e['translation'] for e in entries}) > 1:
             conflicts.append({'key': key, 'variants': entries})
+        # Inspect every potentially effective translation when community files
+        # disagree; do not guess which duplicate the engine will choose.
+        selected = [project[key]] if key in project else entries
+        checked = set()
+        for entry in selected:
+            if entry['layer'] == 'vanilla' or entry['translation'] in checked:
+                continue
+            checked.add(entry['translation'])
+            if problems := template_syntax_issues(entry['translation']):
+                malformed.append({'key': key, **entry, 'issues': problems})
+    # Map names remain outside the current translation work by user agreement.
+    # Keep their raw conflicts visible, separately from ordinary content.
+    is_map_name = lambda key: bool(re.fullmatch(r'PROV\d+|[bcdek]_[A-Za-z0-9_]+', key))
+    map_conflicts = [entry for entry in conflicts if is_map_name(entry['key'])]
+    content_conflicts = [entry for entry in conflicts if not is_map_name(entry['key'])]
     return {
         'game_dir': str(game_dir), 'package': str(package),
         'gui_files': len(gui), 'gui_text_fields': len(gui_references),
@@ -156,13 +248,23 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
         'scripted_key_references': len(references),
         'empty_scripted_outputs': sum(not e['value'] for e in references),
         'language_helper_references': sum(e['value'] in language_helpers for e in references),
+        'event_files': len(events),
+        'event_text_references': len(event_references),
+        'hidden_event_text_references': sum(e['hidden'] for e in event_references),
+        'missing_event_references': missing_events,
         'missing_gui_references': missing_gui,
         'missing_scripted_references': missing_scripted,
         'duplicate_translation_conflicts': conflicts,
-        'scope': ('GUI text/button/tooltip fields and English scripted-localisation output keys; '
+        'content_translation_conflicts': content_conflicts,
+        'map_name_translation_conflicts': map_conflicts,
+        'malformed_translation_templates': malformed,
+        'scope': ('GUI text/button/tooltip fields, English scripted-localisation outputs and '
+                  'event titles/descriptions, option names and custom tooltips; '
                   'comments ignored, same-path files layered, explicit project translations take '
                   'priority. Duplicate CSV variants are inventoried without assuming their load '
-                  'order. No claim about runtime branches, translation semantics or visual layout.'),
+                  'order. Every potentially effective translated variant is checked for unmatched '
+                  'template delimiters. Map-name conflicts are reported separately and do not '
+                  'fail --check. No claim about runtime branches, semantics or visual layout.'),
     }
 
 
@@ -175,7 +277,10 @@ def main() -> int:
     report = audit(args.game_dir, args.package)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return int(args.check and bool(report['missing_gui_references'] or
-                                   report['missing_scripted_references']))
+                                   report['missing_scripted_references'] or
+                                   report['missing_event_references'] or
+                                   report['content_translation_conflicts'] or
+                                   report['malformed_translation_templates']))
 
 
 if __name__ == '__main__':

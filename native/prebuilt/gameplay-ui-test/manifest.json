@@ -17,7 +17,7 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1741,
+    "entries": 1760,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
@@ -28,11 +28,11 @@
       "font-gap-ui.tsv": 11,
       "content-review.tsv": 113,
       "quality-review.tsv": 239,
-      "context-ui.tsv": 6,
-      "generated-ui": 63
+      "context-ui.tsv": 17,
+      "generated-ui": 71
     },
-    "unique_glyphs": 1892,
-    "unique_cjk": 1875,
+    "unique_glyphs": 1899,
+    "unique_cjk": 1882,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -619,7 +619,12 @@
       "tribal_festival_bought_good_trinkets_desc",
       "tribal_festival_bought_very_good_trinkets_desc",
       "uncivilized_dueler_desc",
-      "will_return_to_china_tt"
+      "will_return_to_china_tt",
+      "EVTDSC_RIP_21099_OTHER_DEATH",
+      "EVTDSC_RIP_21099_YOU_MURDERED",
+      "EVTOPTB_LT_10103",
+      "EVTDESCBHF25288",
+      "EVTDESC_LT_60302"
     ],
     "multiline_entries": [
       "ASK_FOR_CLAIM_DISABLED",
@@ -1186,7 +1191,11 @@
       "tribal_festival_bought_good_trinkets_desc",
       "tribal_festival_bought_very_good_trinkets_desc",
       "uncivilized_dueler_desc",
-      "secret_religions_personally_adopt_secret_religion_desc"
+      "secret_religions_personally_adopt_secret_religion_desc",
+      "EVTDSC_RIP_21099_OTHER_DEATH",
+      "EVTDSC_RIP_21099_YOU_MURDERED",
+      "EVTDESCBHF25288",
+      "EVTDESC_LT_60302"
     ],
     "max_encoded_bytes": 790,
     "validated_fonts": [
@@ -5577,7 +5586,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1741 gameplay UI translations; in-game validation pending",
+  "scope": "1760 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"

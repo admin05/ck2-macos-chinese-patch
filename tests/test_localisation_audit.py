@@ -150,7 +150,11 @@ class TranslationQualityTests(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertEqual(report['missing_gui_references'], [])
         self.assertEqual(report['missing_scripted_references'], [])
+        self.assertEqual(report['missing_event_references'], [])
+        self.assertEqual(report['content_translation_conflicts'], [])
+        self.assertEqual(report['malformed_translation_templates'], [])
         self.assertGreaterEqual(report['gui_text_fields'], 2900)
+        self.assertGreaterEqual(report['event_text_references'], 35000)
 
 
 if __name__ == '__main__':

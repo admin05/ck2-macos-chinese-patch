@@ -424,9 +424,10 @@
   ],
   "stale_review_decisions": [],
   "audit_date": "2026-10-30",
-  "source_baseline": "d89eb70 + context-ui.tsv + scripted GUI audit",
+  "source_baseline": "5f9172d + 11 context corrections + 8 event helper labels",
   "review_decisions": "localisation/quality-decisions.json",
   "reproduce": "PYTHONDONTWRITEBYTECODE=1 /usr/local/bin/python3 scripts/audit_localisation_coverage.py --sample-limit 1000 --check",
+  "scope": "Original-key content quality audit; effective duplicate variants, event references and malformed template delimiters are additionally checked in interface-localisation-audit.json.",
   "literal_latin_keys": [
     "BRONZEMAN_MODE_DESC",
     "BUY_CK3_NOW",
@@ -671,6 +672,5 @@
     "tooltip_22022_C",
     "wolf_blood_desc"
   ],
-  "invalid_token_keys": [],
-  "scope": "Current TSV overlays and matching source files in the bundled community base; token-decoded CSV streams. Raw candidates remain visible, with text-specific review decisions. GUI and scripted output references are audited separately in interface-localisation-audit.json."
+  "invalid_token_keys": []
 }

@@ -1,14 +1,92 @@
 """Context fixes must preserve scripts and audits must scan real references."""
 from pathlib import Path
+import csv
+import io
 import sys
+import tempfile
 import unittest
+import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from audit_interface_localisation import fields, defined_texts, GUI_FIELDS
+from audit_interface_localisation import (fields, defined_texts, GUI_FIELDS,
+                                          template_syntax_issues, audit,
+                                          event_localisation_references)
 from build_extended_runtime import split_wonder_adjectives
 
 
 class InterfaceReferenceTests(unittest.TestCase):
+    def test_event_text_scan_includes_conditional_options_but_not_effect_names(self):
+        source = '''# character_event = { desc = COMMENT }
+namespace = TEST
+character_event = {
+ id = TEST.1
+ title = TITLE
+ desc = { text = DESC trigger = { has_landed_title = { title = PREV } } }
+ option = {
+  name = { trigger = { age = 16 } text = CONDITIONAL_OPTION }
+  add_character_modifier = { name = MODIFIER duration = 10 }
+  custom_tooltip = { text = TOOLTIP }
+  custom_tooltip = INLINE_TOOLTIP
+  character_event = { id = TEST.2 tooltip = NEXT_EVENT }
+ }
+ hide_window = yes
+}
+character_event = { id = TEST.2 desc = NEXT_DESC option = { name = OK } }
+'''
+        entries = event_localisation_references(source)
+        self.assertEqual([e['value'] for e in entries],
+                         ['TITLE', 'DESC', 'CONDITIONAL_OPTION', 'TOOLTIP',
+                          'INLINE_TOOLTIP', 'NEXT_EVENT', 'NEXT_DESC', 'OK'])
+        self.assertTrue(all(e['hidden'] and e['event_id'] == 'TEST.1' for e in entries[:6]))
+        self.assertTrue(all(not e['hidden'] and e['event_id'] == 'TEST.2' for e in entries[6:]))
+
+    def test_delimiters_after_valid_placeholders_and_nested_templates(self):
+        for text in ('[Root.GetName]]', '[[Root.GetName]]', '[Root.GetName',
+                     'Root.GetName]', '$VALUE', '$VALUE$$', '[[Root].GetName]'):
+            with self.subTest(text=text):
+                self.assertTrue(template_syntax_issues(text))
+        for text in ('[Root.GetName]借一杯[Root.GetAlcohol]消愁。',
+                     '§Y$NAME|Y$§!：$VALUE|+=$', 'Ctrl + 点击',
+                     r'[Root.GetName]\n$VALUE$'):
+            self.assertEqual(template_syntax_issues(text), [], text)
+
+    def test_all_duplicate_variants_checked_until_explicit_overlay_resolves_them(self):
+        def table(rows):
+            stream = io.StringIO(newline='')
+            csv.writer(stream, delimiter=';', lineterminator='\n').writerows(rows)
+            return stream.getvalue().encode('latin-1')
+
+        with tempfile.TemporaryDirectory() as directory:
+            game = Path(directory) / 'game'
+            (game / 'localisation').mkdir(parents=True)
+            (game / 'localisation/text1.csv').write_bytes(table([['NAME', 'name']]))
+            base, package = Path(directory) / 'base.zip', Path(directory) / 'project.zip'
+            with zipfile.ZipFile(base, 'w') as archive:
+                archive.writestr('localisation/base.csv', table([
+                    ['NAME', '[Root.GetName]'], ['PROV525', 'Orava'],
+                    ['CONTENT', 'first'],
+                ]))
+                archive.writestr('localisation/duplicate.csv', table([
+                    ['NAME', '[Root.GetName]]'], ['PROV525', 'Zvolen'],
+                    ['CONTENT', 'second'],
+                ]))
+            with zipfile.ZipFile(package, 'w'):
+                pass
+            report = audit(game, package, (base,))
+            self.assertEqual([e['key'] for e in report['malformed_translation_templates']], ['NAME'])
+            self.assertEqual({e['key'] for e in report['content_translation_conflicts']},
+                             {'CONTENT', 'NAME'})
+            self.assertEqual([e['key'] for e in report['map_name_translation_conflicts']], ['PROV525'])
+            with zipfile.ZipFile(package, 'w') as archive:
+                archive.writestr('localisation/project.csv', table([
+                    ['NAME', '[Root.GetName]'], ['CONTENT', 'reviewed'],
+                ]))
+            report = audit(game, package, (base,))
+            self.assertEqual(report['malformed_translation_templates'], [])
+            self.assertEqual(report['content_translation_conflicts'], [])
+            # Defer map-name differences explicitly; do not hide the raw list.
+            self.assertEqual([e['key'] for e in report['duplicate_translation_conflicts']], ['PROV525'])
+
     def test_comments_quotes_and_non_ascii_keys_are_preserved(self):
         source = '''# text = "MISSING_COMMENT"
 text = "A # B" # buttonText = "ALSO_COMMENT"
