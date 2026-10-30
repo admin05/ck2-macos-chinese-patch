@@ -424,12 +424,7 @@
   ],
   "stale_review_decisions": [],
   "audit_date": "2026-10-30",
-  "source_baseline": "7b2ae07 + quality-review.tsv (239 reviewed overrides)",
-  "scope": "Current TSV overlays and matching source files in the bundled community base; token-decoded CSV streams. Raw candidates remain visible, with text-specific review decisions.",
-  "before_this_batch": {
-    "literal_latin_candidates": 172,
-    "placeholder_mismatch_candidates": 306
-  },
+  "source_baseline": "d89eb70 + context-ui.tsv + scripted GUI audit",
   "review_decisions": "localisation/quality-decisions.json",
   "reproduce": "PYTHONDONTWRITEBYTECODE=1 /usr/local/bin/python3 scripts/audit_localisation_coverage.py --sample-limit 1000 --check",
   "literal_latin_keys": [
@@ -676,5 +671,6 @@
     "tooltip_22022_C",
     "wolf_blood_desc"
   ],
-  "invalid_token_keys": []
+  "invalid_token_keys": [],
+  "scope": "Current TSV overlays and matching source files in the bundled community base; token-decoded CSV streams. Raw candidates remain visible, with text-specific review decisions. GUI and scripted output references are audited separately in interface-localisation-audit.json."
 }

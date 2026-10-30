@@ -10,7 +10,7 @@
   "active_unique_keys": 83691,
   "community_translation_keys": 83496,
   "community_covered_active_keys": 83036,
-  "project_override_keys": 1672,
+  "project_override_keys": 1678,
   "project_additional_keys": 116,
   "covered_active_keys": 83152,
   "remaining_active_keys": 539,
@@ -20,24 +20,24 @@
     "MonksAndMystics.csv": 49,
     "text1.csv": 45,
     "LT.csv": 23,
-    "v2_50b.csv": 13,
     "JadeDragon.csv": 13,
-    "v2_82.csv": 6,
+    "v2_50b.csv": 13,
     "v1_06.csv": 6,
+    "v2_82.csv": 6,
     "ReapersDue.csv": 4,
     "v2_62.csv": 3,
-    "text8.csv": 2,
-    "RedKing.csv": 2,
     "v3_01.csv": 2,
+    "RedKing.csv": 2,
+    "text8.csv": 2,
+    "text9.csv": 1,
+    "v1_09.csv": 1,
+    "v2_50.csv": 1,
+    "v2_70.csv": 1,
     "LegacyOfRome.csv": 1,
     "z_notranslate.csv": 1,
-    "v2_42.csv": 1,
-    "v2_70.csv": 1,
     "v2_50_notranslate.csv": 1,
-    "v1_09.csv": 1,
-    "text9.csv": 1,
-    "v2_20.csv": 1,
-    "v2_50.csv": 1
+    "v2_42.csv": 1,
+    "v2_20.csv": 1
   },
   "remaining_keys_with_literal_english": 0,
   "literal_english_examples": [],
@@ -726,56 +726,6 @@
       "english": "$MODIFIER_TEXT$$ACTIVE_TRIGGER_TEXT$"
     },
     {
-      "source_file": "v2_50b.csv",
-      "key": "COUNCIL_VOTER_NAME",
-      "english": "$VOTER_TITLE$\\n[GetFirstName]"
-    },
-    {
-      "source_file": "v2_50b.csv",
-      "key": "FAVOR_ALERT_ACTION",
-      "english": " §Y- $ACTION$§!\\n"
-    },
-    {
-      "source_file": "v2_50b.csv",
-      "key": "GOV_FLAVOR",
-      "english": "$TYPE$"
-    },
-    {
-      "source_file": "v2_50b.csv",
-      "key": "HOSTAGE_NAME",
-      "english": "\\n        $WHO|Y$"
-    },
-    {
-      "source_file": "v2_50b.csv",
-      "key": "LAW_VOTER",
-      "english": "$NAME$\\n"
-    },
-    {
-      "source_file": "v2_50b.csv",
-      "key": "SEPARATOR",
-      "english": "---"
-    },
-    {
-      "source_file": "v2_50b.csv",
-      "key": "gov_african_chiefdom",
-      "english": "[Religion.GetGroupName] [PrimaryTitle.GetTier]"
-    },
-    {
-      "source_file": "v2_50b.csv",
-      "key": "gov_chiefdom",
-      "english": "[Religion.GetGroupName] [PrimaryTitle.GetTier]"
-    },
-    {
-      "source_file": "v2_50b.csv",
-      "key": "gov_clan",
-      "english": "[GetOnlyDynastyName] [PrimaryTitle.GetTier]"
-    },
-    {
-      "source_file": "v2_50b.csv",
-      "key": "gov_grand_chiefdom",
-      "english": "[Religion.GetGroupName] [PrimaryTitle.GetTier]"
-    },
-    {
       "source_file": "JadeDragon.csv",
       "key": "EVTDESC_JD_10101",
       "english": "[From.GetTitledName]"
@@ -826,34 +776,54 @@
       "english": "[GetNegativeImpressionOfEunuch]"
     },
     {
-      "source_file": "v2_82.csv",
-      "key": "GENDERED_SUCCESSION_LAW",
-      "english": "$GENDER_RULE$ $SUCCESSION_LAW$"
+      "source_file": "v2_50b.csv",
+      "key": "COUNCIL_VOTER_NAME",
+      "english": "$VOTER_TITLE$\\n[GetFirstName]"
     },
     {
-      "source_file": "v2_82.csv",
-      "key": "artifact_name",
-      "english": "[GetWeaponName]"
+      "source_file": "v2_50b.csv",
+      "key": "FAVOR_ALERT_ACTION",
+      "english": " §Y- $ACTION$§!\\n"
     },
     {
-      "source_file": "v2_82.csv",
-      "key": "string_culture_weapon",
-      "english": "[GetPositiveWeaponAttribute][Root.Culture.GetName] [Root.GetWeaponType]"
+      "source_file": "v2_50b.csv",
+      "key": "GOV_FLAVOR",
+      "english": "$TYPE$"
     },
     {
-      "source_file": "v2_82.csv",
-      "key": "tp_monastery_1",
-      "english": "[Root.Holder.GetHouseOfWorshipCap]"
+      "source_file": "v2_50b.csv",
+      "key": "HOSTAGE_NAME",
+      "english": "\\n        $WHO|Y$"
     },
     {
-      "source_file": "v2_82.csv",
-      "key": "tp_monastery_2",
-      "english": "[Root.Holder.GetHouseOfWorshipCap]"
+      "source_file": "v2_50b.csv",
+      "key": "LAW_VOTER",
+      "english": "$NAME$\\n"
     },
     {
-      "source_file": "v2_82.csv",
-      "key": "tp_monastery_3",
-      "english": "[Root.Holder.GetHouseOfWorshipCap]"
+      "source_file": "v2_50b.csv",
+      "key": "SEPARATOR",
+      "english": "---"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "gov_african_chiefdom",
+      "english": "[Religion.GetGroupName] [PrimaryTitle.GetTier]"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "gov_chiefdom",
+      "english": "[Religion.GetGroupName] [PrimaryTitle.GetTier]"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "gov_clan",
+      "english": "[GetOnlyDynastyName] [PrimaryTitle.GetTier]"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "gov_grand_chiefdom",
+      "english": "[Religion.GetGroupName] [PrimaryTitle.GetTier]"
     },
     {
       "source_file": "v1_06.csv",
@@ -884,6 +854,36 @@
       "source_file": "v1_06.csv",
       "key": "plot_gain_liege_title_decision_75",
       "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "GENDERED_SUCCESSION_LAW",
+      "english": "$GENDER_RULE$ $SUCCESSION_LAW$"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "artifact_name",
+      "english": "[GetWeaponName]"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "string_culture_weapon",
+      "english": "[GetPositiveWeaponAttribute][Root.Culture.GetName] [Root.GetWeaponType]"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "tp_monastery_1",
+      "english": "[Root.Holder.GetHouseOfWorshipCap]"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "tp_monastery_2",
+      "english": "[Root.Holder.GetHouseOfWorshipCap]"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "tp_monastery_3",
+      "english": "[Root.Holder.GetHouseOfWorshipCap]"
     },
     {
       "source_file": "ReapersDue.csv",
@@ -921,14 +921,14 @@
       "english": "[Root.chess_score.GetValue]"
     },
     {
-      "source_file": "text8.csv",
-      "key": "EVTTOOLTIP100481",
-      "english": " "
+      "source_file": "v3_01.csv",
+      "key": "String_get_root_relation",
+      "english": "[This.GetRootRelation]"
     },
     {
-      "source_file": "text8.csv",
-      "key": "plot_gain_vassal_title_decision",
-      "english": "[Root.GetPlot]"
+      "source_file": "v3_01.csv",
+      "key": "String_title_rank",
+      "english": "[This.GetTitle]"
     },
     {
       "source_file": "RedKing.csv",
@@ -941,14 +941,34 @@
       "english": "$FEAT_PROGRESS|Y$ / $FEAT_LEVEL_VALUE$"
     },
     {
-      "source_file": "v3_01.csv",
-      "key": "String_get_root_relation",
-      "english": "[This.GetRootRelation]"
+      "source_file": "text8.csv",
+      "key": "EVTTOOLTIP100481",
+      "english": " "
     },
     {
-      "source_file": "v3_01.csv",
-      "key": "String_title_rank",
-      "english": "[This.GetTitle]"
+      "source_file": "text8.csv",
+      "key": "plot_gain_vassal_title_decision",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "text9.csv",
+      "key": "plot_weaken_fellow_vassal_decision",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "v1_09.csv",
+      "key": "plot_seize_trade_post_decision",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "v2_50.csv",
+      "key": "COUNCIL_VOTER_TITLE",
+      "english": "$TITLE|Y$"
+    },
+    {
+      "source_file": "v2_70.csv",
+      "key": "EVTTITLE_MNM_7855",
+      "english": "[GetDemonHuntersEventTitle]"
     },
     {
       "source_file": "LegacyOfRome.csv",
@@ -961,42 +981,22 @@
       "english": " "
     },
     {
-      "source_file": "v2_42.csv",
-      "key": "CAPTAIN_female",
-      "english": " "
-    },
-    {
-      "source_file": "v2_70.csv",
-      "key": "EVTTITLE_MNM_7855",
-      "english": "[GetDemonHuntersEventTitle]"
-    },
-    {
       "source_file": "v2_50_notranslate.csv",
       "key": "MAKE_GREY",
       "english": "$TEXT|g$"
     },
     {
-      "source_file": "v1_09.csv",
-      "key": "plot_seize_trade_post_decision",
-      "english": "[Root.GetPlot]"
-    },
-    {
-      "source_file": "text9.csv",
-      "key": "plot_weaken_fellow_vassal_decision",
-      "english": "[Root.GetPlot]"
+      "source_file": "v2_42.csv",
+      "key": "CAPTAIN_female",
+      "english": " "
     },
     {
       "source_file": "v2_20.csv",
       "key": "ACQUISITION_UNKNOWN",
       "english": " "
-    },
-    {
-      "source_file": "v2_50.csv",
-      "key": "COUNCIL_VOTER_TITLE",
-      "english": "$TITLE|Y$"
     }
   ],
   "note": "Key coverage is not visual QA; map/3D rendering and actual game layout still need review.",
   "audit_date": "2026-10-30",
-  "source_baseline": "7b2ae07 + quality-review.tsv (239 reviewed overrides)"
+  "source_baseline": "d89eb70 + context-ui.tsv + scripted GUI audit"
 }

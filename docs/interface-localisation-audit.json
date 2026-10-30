@@ -1,0 +1,197 @@
+{
+  "game_dir": "/Volumes/Data/SteamLibrary/steamapps/common/Crusader Kings II",
+  "package": "native/prebuilt/gameplay-ui-test/ck2_chinese_wide_experiment.zip",
+  "gui_files": 80,
+  "gui_text_fields": 2984,
+  "unique_gui_references": 649,
+  "scripted_files": 9,
+  "defined_text_functions": 723,
+  "scripted_key_references": 3741,
+  "empty_scripted_outputs": 3,
+  "language_helper_references": 0,
+  "missing_gui_references": [],
+  "missing_scripted_references": [],
+  "duplicate_translation_conflicts": [
+    {
+      "key": "EVTDSC_RIP_21099_OTHER_DEATH",
+      "variants": [
+        {
+          "source_file": "localisation/LT.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "好像命运给我开了一残忍的玩笑，我的永生向导[eternal_life_mystic.GetBestName]已经去世了。我尝试着独自走在她为我指引的路上，然而离开了她的帮助我仅能在黑暗中摸索前行………永生之道是否已经永远对我关上大门？"
+        },
+        {
+          "source_file": "localisation/z_Linnea.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "好像命运给我开了一残忍的玩笑，我的永生向导[eternal_life_mystic.GetBestName]已经去世了。我尝试着独自走在她为我指引的路上，然而离开了她的帮助我仅能在黑暗中摸索前行………永恒之道是否已经永远对我关上大门？"
+        }
+      ]
+    },
+    {
+      "key": "EVTDSC_RIP_21099_YOU_MURDERED",
+      "variants": [
+        {
+          "source_file": "localisation/LT.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "在不依赖[eternal_life_mystic.GetBestName]的帮助之下，我尝试在她为我指引的永生之路上艰难前行，但缺乏她的引导使我进退维谷。我无能为力，唯有哑然失笑，在我亲手造成的死亡之下，永生之道也已断绝——何其讽刺！"
+        },
+        {
+          "source_file": "localisation/z_Linnea.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "在不依赖[eternal_life_mystic.GetBestName]的帮助之下，我尝试在她为我指引的永生之路上艰难前行，但缺乏她的引导使我进退维谷。我无能为力，唯有哑然失笑，在我亲手造成的死亡之下，永恒之道也已断绝——何其讽刺！"
+        }
+      ]
+    },
+    {
+      "key": "EVTOPTB_LT_10103",
+      "variants": [
+        {
+          "source_file": "localisation/LT.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "啊，但是人多力量大，我的[upbeat_courtier.GetRootRelation]。"
+        },
+        {
+          "source_file": "localisation/z_Milla.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "啊，但是人多力量大啊，我的[upbeat_courtier.GetRootRelation]。"
+        }
+      ]
+    },
+    {
+      "key": "PROV525",
+      "variants": [
+        {
+          "source_file": "localisation/LT.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "奥拉瓦"
+        },
+        {
+          "source_file": "localisation/text1.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "兹沃伦"
+        }
+      ]
+    },
+    {
+      "key": "String_Iron",
+      "variants": [
+        {
+          "source_file": "localisation/LT.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "铁制"
+        },
+        {
+          "source_file": "localisation/v2_70.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "铁"
+        }
+      ]
+    },
+    {
+      "key": "String_exalted",
+      "variants": [
+        {
+          "source_file": "localisation/JadeDragon.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "尊贵的"
+        },
+        {
+          "source_file": "localisation/LT.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "尊贵"
+        }
+      ]
+    },
+    {
+      "key": "UNDO_BEAR_TRANSFORMATION",
+      "variants": [
+        {
+          "source_file": "localisation/HolyFury.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "醒来后，一切都恢复了正常。也许所有的事只不过是一场梦……"
+        },
+        {
+          "source_file": "localisation/z_magne.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "醒来后，一切都恢复了正常。也许所有这些发生过的事只不过是一场梦……"
+        }
+      ]
+    },
+    {
+      "key": "b_edfu",
+      "variants": [
+        {
+          "source_file": "localisation/India.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "伊德富"
+        },
+        {
+          "source_file": "localisation/LT.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "埃德富"
+        }
+      ]
+    },
+    {
+      "key": "c_orava_adj",
+      "variants": [
+        {
+          "source_file": "localisation/LT.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "奥拉瓦"
+        },
+        {
+          "source_file": "localisation/v1_07.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "兹沃伦"
+        }
+      ]
+    },
+    {
+      "key": "calculating_host",
+      "variants": [
+        {
+          "source_file": "localisation/LT.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "精明的东道主"
+        },
+        {
+          "source_file": "localisation/z_Milla.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "精明的主人"
+        }
+      ]
+    },
+    {
+      "key": "generous_host",
+      "variants": [
+        {
+          "source_file": "localisation/LT.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "慷慨的东道主"
+        },
+        {
+          "source_file": "localisation/z_Milla.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "慷慨的主人"
+        }
+      ]
+    },
+    {
+      "key": "ruthless_host",
+      "variants": [
+        {
+          "source_file": "localisation/LT.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "无情的东道主"
+        },
+        {
+          "source_file": "localisation/z_Milla.csv",
+          "layer": "ck2_chinese.zip",
+          "translation": "无情的主人"
+        }
+      ]
+    }
+  ],
+  "scope": "GUI text/button/tooltip fields and English scripted-localisation output keys; comments ignored, same-path files layered, explicit project translations take priority. Duplicate CSV variants are inventoried without assuming their load order. No claim about runtime branches, translation semantics or visual layout."
+}

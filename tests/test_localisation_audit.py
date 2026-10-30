@@ -137,6 +137,21 @@ class TranslationQualityTests(unittest.TestCase):
         self.assertEqual(report['unreviewed_literal_latin_candidates'], 0)
         self.assertEqual(report['unreviewed_placeholder_mismatch_candidates'], 0)
 
+    def test_interface_audit_has_no_missing_gui_or_scripted_outputs(self):
+        root = Path(__file__).resolve().parents[1]
+        game = Path(os.environ.get('CK2_GAME_DIR',
+                    '/Volumes/Data/SteamLibrary/steamapps/common/Crusader Kings II'))
+        if not (game / 'localisation/text1.csv').is_file():
+            self.skipTest('CK2 installation needed for interface audit')
+        result = subprocess.run([sys.executable, str(root / 'scripts/audit_interface_localisation.py'),
+                                 '--game-dir', str(game), '--check'],
+                                capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report['missing_gui_references'], [])
+        self.assertEqual(report['missing_scripted_references'], [])
+        self.assertGreaterEqual(report['gui_text_fields'], 2900)
+
 
 if __name__ == '__main__':
     unittest.main()

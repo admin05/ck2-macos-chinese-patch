@@ -82,6 +82,11 @@ class GameplayProfileTests(unittest.TestCase):
                     expected[entry['key']] = entry['zh_hans']
         expected.update(GENERATED_UI_ENTRIES)
         with zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as archive:
+            script = 'localisation/customizable_localisation/08_custom_loc_wonder_setup.txt'
+            original_script = (GAME / script).read_bytes()
+            patched_script = archive.read(script)
+            self.assertEqual(patched_script.replace(b'CK2MC_WONDER_OLD', b'String_old').replace(
+                             b'CK2MC_WONDER_MAGNIFICENT', b'String_magnificent'), original_script)
             self.assertIn('interface/frontend.gui', archive.namelist())
             self.assertNotIn('interface/mainmenu_rtt.gui', archive.namelist())
             self.assertNotIn('localisation/ck2_wide_probe.csv', archive.namelist())

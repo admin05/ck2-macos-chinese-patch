@@ -17,7 +17,7 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1726,
+    "entries": 1741,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
@@ -28,10 +28,11 @@
       "font-gap-ui.tsv": 11,
       "content-review.tsv": 113,
       "quality-review.tsv": 239,
-      "generated-ui": 54
+      "context-ui.tsv": 6,
+      "generated-ui": 63
     },
-    "unique_glyphs": 1888,
-    "unique_cjk": 1871,
+    "unique_glyphs": 1892,
+    "unique_cjk": 1875,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -810,7 +811,8 @@
       "EVTDESC_TOG_571",
       "EVTDSC_RIP_15100",
       "EVTDSC_RIP_21011",
-      "EVTOPTC_MNM_4420_TOOLTIP_FAILURE"
+      "EVTOPTC_MNM_4420_TOOLTIP_FAILURE",
+      "secret_religions_personally_adopt_secret_religion_desc"
     ],
     "long_entries": [
       "COUNCIL_POSITION_SCORES",
@@ -1183,7 +1185,8 @@
       "tribal_festival_bought_cheap_trinkets_desc",
       "tribal_festival_bought_good_trinkets_desc",
       "tribal_festival_bought_very_good_trinkets_desc",
-      "uncivilized_dueler_desc"
+      "uncivilized_dueler_desc",
+      "secret_religions_personally_adopt_secret_religion_desc"
     ],
     "max_encoded_bytes": 790,
     "validated_fonts": [
@@ -5574,7 +5577,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1726 gameplay UI translations; in-game validation pending",
+  "scope": "1741 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"

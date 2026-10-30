@@ -152,6 +152,22 @@ def replace_gui_localisation_literal(game_dir: Path, path: str, old: str, new: s
                                           expected_count)
 
 
+def split_wonder_adjectives(data: bytes) -> bytes:
+    """Keep human age/honorific adjectives out of generated wonder descriptions.
+
+    Only change the two output keys, preserving script conditions, ordering,
+    comments, encoding and line endings. A changed source must be reviewed.
+    """
+    for old, new in (('String_old', 'CK2MC_WONDER_OLD'),
+                     ('String_magnificent', 'CK2MC_WONDER_MAGNIFICENT')):
+        pattern = (rb'(?m)^([ \t]*localisation_key[ \t]*=[ \t]*)' + old.encode('ascii') +
+                   rb'(?=[ \t]*(?:#|\r?$))')
+        data, count = re.subn(pattern, lambda match: match[1] + new.encode('ascii'), data)
+        if count != 1:
+            raise ValueError(f'wonder adjective split: expected one {old}, found {count}')
+    return data
+
+
 def expand_music_description(data: bytes) -> bytes:
     # Reviewed music descriptions use <=14 explicit lines in zh-hans-18.
     # Bottom: 269 + 252 = 521, before recommendations at y=537. Keep the
@@ -352,6 +368,8 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
         data, gameplay_report, gameplay_samples = build_gameplay_localisation(
             game_dir, encode_legacy, {name: {g['id'] for g in glyphs} for name, glyphs in fonts})
         files['localisation/gameplay_ui.csv'] = data
+        wonder_script = 'localisation/customizable_localisation/08_custom_loc_wonder_setup.txt'
+        files[wonder_script] = split_wonder_adjectives((game_dir / wonder_script).read_bytes())
         files['interface/mainmenuview.gui'] = replace_gui_localisation_literal(
             game_dir, 'interface/mainmenuview.gui', 'Content Settings', 'FE_CONTENT', 1)
         frontend_gui = replace_gui_localisation_literal(

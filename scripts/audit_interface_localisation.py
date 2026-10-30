@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Check GUI labels and scripted text outputs across the installed mod layers.
+
+This inventories resource references, not runtime branches or rendered layout.
+Conflicting CSV keys are reported without assuming a first/last duplicate wins.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+import csv
+import io
+import json
+from pathlib import Path
+import re
+import zipfile
+
+from audit_localisation_coverage import NON_ENGLISH_OR_REFERENCE_FILES
+from ck2_localisation_encoding import decode_glyph_tokens
+from validate_localisation import DEFAULT_GAME_DIR, PLACEHOLDER_RE
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_PACKAGE = ROOT / 'native/prebuilt/gameplay-ui-test/ck2_chinese_wide_experiment.zip'
+DEPENDENCIES = (
+    ROOT / 'third_party/ck2-chinese/base/ck2_chinese.zip',
+    ROOT / 'third_party/ck2-chinese/supplement/ck2_chinese_sup.zip',
+    ROOT / 'third_party/ck2-chinese/gui-fix/chinese_gui_fix_3.zip',
+)
+GUI_FIELDS = {'text', 'buttontext', 'tooltiptext', 'tooltip'}
+TOKEN_RE = re.compile(r'#[^\r\n]*|"(?:\\.|[^"\\])*"|[^\s{}="#]+|[{}=]')
+
+
+def tokens(text: str) -> list[tuple[str, int]]:
+    return [(m[0], m.start()) for m in TOKEN_RE.finditer(text) if not m[0].startswith('#')]
+
+
+def fields(text: str, properties: set[str]) -> list[dict]:
+    result = []
+    stream = tokens(text)
+    for i in range(len(stream) - 2):
+        name, offset = stream[i]
+        value = stream[i + 2][0]
+        if name.casefold() not in properties or stream[i + 1][0] != '=' or value in '{}=':
+            continue
+        result.append({'property': name, 'value': value[1:-1] if value.startswith('"') else value,
+                       'line': text.count('\n', 0, offset) + 1})
+    return result
+
+
+def defined_texts(text: str) -> dict[str, list[str]]:
+    stream = tokens(text)
+    functions = {}
+    for i in range(len(stream) - 2):
+        if [item[0] for item in stream[i:i + 3]] != ['defined_text', '=', '{']:
+            continue
+        depth, name, outputs = 1, None, []
+        j = i + 3
+        while j < len(stream) and depth:
+            word = stream[j][0]
+            if word == '{':
+                depth += 1
+            elif word == '}':
+                depth -= 1
+            elif j + 2 < len(stream) and stream[j + 1][0] == '=':
+                value = stream[j + 2][0].strip('"')
+                if word == 'name' and depth == 1:
+                    name = value
+                if word == 'localisation_key':
+                    outputs.append(value)
+            j += 1
+        if depth:
+            raise ValueError('unclosed defined_text block')
+        if name:
+            if name in functions:
+                raise ValueError(f'duplicate defined_text name in one file: {name}')
+            functions[name] = outputs
+    return functions
+
+
+def resources(game_dir: Path, package: Path, dependencies: tuple[Path, ...]) -> dict:
+    if not (game_dir / 'localisation/text1.csv').is_file():
+        raise ValueError(f'CK2 localisation not found: {game_dir}')
+    files = {}
+    for directory, pattern in (('interface', '*.gui'), ('localisation', '*.csv'),
+                               ('localisation/customizable_localisation', '*.txt')):
+        for path in sorted((game_dir / directory).glob(pattern)):
+            files[path.relative_to(game_dir).as_posix()] = (path.read_bytes(), 'vanilla')
+    for archive_path in (*dependencies, package):
+        with zipfile.ZipFile(archive_path) as archive:
+            for name in sorted(archive.namelist()):
+                if ((name.startswith('interface/') and name.endswith('.gui')) or
+                    (name.startswith('localisation/') and name.endswith(('.csv', '.txt')))):
+                    files[name] = (archive.read(name), archive_path.name)
+    return files
+
+
+def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
+          dependencies: tuple[Path, ...] = DEPENDENCIES) -> dict:
+    files = resources(game_dir, package, dependencies)
+    variants, project = defaultdict(list), {}
+    language_helpers = set()
+    gui, scripts = {}, {}
+    for path, (data, layer) in sorted(files.items()):
+        if path.startswith('interface/') and path.endswith('.gui'):
+            gui[path] = data.decode('latin-1')
+        elif path.startswith('localisation/customizable_localisation/'):
+            if not re.search(r'_(DE|FR|ES)(?:_|$)', Path(path).stem):
+                scripts[path] = data.decode('cp1252', errors='replace')
+        elif path.endswith('.csv'):
+            if Path(path).name in NON_ENGLISH_OR_REFERENCE_FILES - {'DE.csv', 'FR.csv', 'SPA.csv'}:
+                continue
+            for row in csv.reader(io.StringIO(data.decode('cp1252' if layer == 'vanilla' else
+                                                        'latin-1', errors='replace'), newline=''),
+                                  delimiter=';'):
+                if len(row) < 2 or not row[0] or row[0].startswith('#'):
+                    continue
+                if Path(path).name in {'DE.csv', 'FR.csv', 'SPA.csv'}:
+                    language_helpers.add(row[0])
+                    continue
+                translation = row[1]
+                if layer != 'vanilla':
+                    translation = ''.join(map(chr, decode_glyph_tokens(translation.encode('latin-1'))))
+                entry = {'source_file': path, 'layer': layer, 'translation': translation}
+                variants[row[0]].append(entry)
+                if layer == package.name:
+                    project[row[0]] = entry
+    known = set(variants) | language_helpers
+    gui_references, missing_gui = [], []
+    for path, text in gui.items():
+        for entry in fields(text, GUI_FIELDS):
+            entry = {'source_file': path, **entry}
+            gui_references.append(entry)
+            value = PLACEHOLDER_RE.sub('', entry['value'])
+            if re.search(r'[A-Za-z]', value) and entry['value'] not in known:
+                missing_gui.append(entry)
+
+    functions, references = {}, []
+    for path, text in scripts.items():
+        for name, outputs in defined_texts(text).items():
+            if name in functions:
+                raise ValueError(f'ambiguous defined_text function across active files: {name}')
+            functions[name] = outputs
+        references.extend({'source_file': path, **entry}
+                          for entry in fields(text, {'localisation_key'}))
+    missing_scripted = [entry for entry in references if entry['value'] and
+                        entry['value'] not in known and entry['value'] not in functions]
+    conflicts = []
+    for key, entries in sorted(variants.items()):
+        if key not in project and len({e['translation'] for e in entries}) > 1:
+            conflicts.append({'key': key, 'variants': entries})
+    return {
+        'game_dir': str(game_dir), 'package': str(package),
+        'gui_files': len(gui), 'gui_text_fields': len(gui_references),
+        'unique_gui_references': len({e['value'] for e in gui_references if e['value']}),
+        'scripted_files': len(scripts), 'defined_text_functions': len(functions),
+        'scripted_key_references': len(references),
+        'empty_scripted_outputs': sum(not e['value'] for e in references),
+        'language_helper_references': sum(e['value'] in language_helpers for e in references),
+        'missing_gui_references': missing_gui,
+        'missing_scripted_references': missing_scripted,
+        'duplicate_translation_conflicts': conflicts,
+        'scope': ('GUI text/button/tooltip fields and English scripted-localisation output keys; '
+                  'comments ignored, same-path files layered, explicit project translations take '
+                  'priority. Duplicate CSV variants are inventoried without assuming their load '
+                  'order. No claim about runtime branches, translation semantics or visual layout.'),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--game-dir', type=Path, default=DEFAULT_GAME_DIR)
+    parser.add_argument('--package', type=Path, default=DEFAULT_PACKAGE)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    report = audit(args.game_dir, args.package)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return int(args.check and bool(report['missing_gui_references'] or
+                                   report['missing_scripted_references']))
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

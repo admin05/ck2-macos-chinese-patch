@@ -1,0 +1,7 @@
+source_file	key	english	zh_hans
+HolyFury.csv	String_old	old	年长的
+JadeDragon.csv	String_magnificent	magnificent	伟大的
+LT.csv	naive_host	Trusting Host	信任宾客的主人
+LT.csv	naive_host_desc	This character is known for being the most welcoming host in the realm.	这名角色以领地内最热情好客的主人而闻名。
+LT.csv	upgrade_throne_fancy_desc	A magnificent throne, much grander than any simple metal chair.	一座华美的王座，远比普通的金属椅子庄严。
+RedKing.csv	secret_religions_personally_adopt_secret_religion_desc	Give up the charade of your false religion you've acted upon and openly declare your true faith.\n§RYou cannot convert to a religion locked by unowned or disabled DLC!§!	放下虚假信仰的伪装，公开宣布你的真实信仰。\n§R你无法改信受未拥有或未启用的扩展包限制的宗教！§!

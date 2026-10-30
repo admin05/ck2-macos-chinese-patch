@@ -13,7 +13,7 @@ SOURCES = (ROOT / 'localisation/core-ui.tsv', ROOT / 'localisation/wide-ui.tsv',
            ROOT / 'localisation/gameplay-ui.tsv', ROOT / 'localisation/realm-ui.tsv',
            ROOT / 'localisation/missing-ui.tsv', ROOT / 'localisation/grammar-ui.tsv',
            ROOT / 'localisation/font-gap-ui.tsv', ROOT / 'localisation/content-review.tsv',
-           ROOT / 'localisation/quality-review.tsv')
+           ROOT / 'localisation/quality-review.tsv', ROOT / 'localisation/context-ui.tsv')
 LITERAL_CONTROLS = {0xa0, 0xa1, 0xa3, 0xa4, 0xa7}
 MAX_ENCODED_BYTES = 1536  # Leave room for resolved names in the 2048-byte renderer.
 FONT_RESOURCES = {'Arial12_bold': 'zh-hans-14', 'arial15bold': 'zh-hans-14',
@@ -82,6 +82,20 @@ GENERATED_UI_ENTRIES = {
     'PLOTS_PLOT': '阴谋',
     'PLOTS_TARGET': '目标',
     'PLOTS_BACKERS': '支持者',
+    # Scripted outputs absent from the vanilla tables, plus canonical actor
+    # labels and their mixed-case script aliases. Cover both spellings without
+    # relying on the engine's key case handling.
+    'ACTOR': '男演员',
+    'ACTRESS': '女演员',
+    'Actor': '男演员',
+    'Actress': '女演员',
+    'String_friendly_to_outsiders': '对外友好',
+    'String_July': '七月',
+    'String_Airag': '马奶酒',
+    # A shared English adjective can need different Chinese words for a ruler
+    # and a building. Wonder scripts use these context-specific outputs.
+    'CK2MC_WONDER_OLD': '古老的',
+    'CK2MC_WONDER_MAGNIFICENT': '壮丽的',
 }
 
 
