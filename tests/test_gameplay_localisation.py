@@ -212,6 +212,10 @@ class GameplayProfileTests(unittest.TestCase):
 
     def test_prebuilt_bundle_installs_without_compilation(self):
         bundle = ROOT / 'native/prebuilt/gameplay-ui-test'
+        with zipfile.ZipFile(bundle / 'ck2_chinese_wide_experiment.zip') as shipped, \
+                zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as built:
+            self.assertEqual(shipped.read('localisation/gameplay_ui.csv'),
+                             built.read('localisation/gameplay_ui.csv'))
         with tempfile.TemporaryDirectory() as directory:
             result = subprocess.run(
                 ['bash', str(ROOT / 'scripts/install_test_mod.sh'), '--wide-experiment', '--update', directory],

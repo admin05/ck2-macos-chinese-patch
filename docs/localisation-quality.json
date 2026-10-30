@@ -1,5 +1,5 @@
 {
-  "literal_latin_candidates": 172,
+  "literal_latin_candidates": 135,
   "literal_latin_examples": [
     {
       "source_file": "RedKing.csv",
@@ -93,66 +93,8 @@
       ]
     }
   ],
-  "placeholder_mismatch_candidates": 306,
+  "placeholder_mismatch_candidates": 105,
   "placeholder_mismatch_examples": [
-    {
-      "source_file": "text1.csv",
-      "key": "ATTRITION_LEADER_REDUCTION",
-      "english": "$NAME|Y$: $VALUE$",
-      "translation": "$NAME$：$VALUE$",
-      "missing": [
-        "$NAME|Y$"
-      ],
-      "extra": [
-        "$NAME$"
-      ]
-    },
-    {
-      "source_file": "text1.csv",
-      "key": "BUILDING_DONE_LOG",
-      "english": "$NAME|Y$ has been built in $PROV|Y$.",
-      "translation": "$NAME$在$PROV$建成。",
-      "missing": [
-        "$NAME|Y$",
-        "$PROV|Y$"
-      ],
-      "extra": [
-        "$NAME$",
-        "$PROV$"
-      ]
-    },
-    {
-      "source_file": "SwordOfIslam.csv",
-      "key": "EVTDESC105202",
-      "english": "I saw before me how the buildings would stand tall and beautiful, without the flaws I had found in the building plans. Before me stood the [From.GetManWoman] who held this in [From.GetHerHis] hand and I waited for [From.GetTitledFirstName] decision, eager to get out there and make the buildings flawless.",
-      "translation": "我仿佛看见我在建造计划上找到的纰漏被修复之后，这些建筑在我面前会有多么高大壮丽。决定建造计划的[From.GetManWoman]正站在我面前，我热切地等待着[From.GetTitledFirstName]的决定，盼望着去把这些建筑盖得完美无缺。",
-      "missing": [
-        "[From.GetHerHis]"
-      ],
-      "extra": []
-    },
-    {
-      "source_file": "MonksAndMystics.csv",
-      "key": "EVTDESC20213",
-      "english": "Your [Root.GetMyTreasurerName], [From.GetTitledName], was killed by a mob of angry peasants while trying to collect the extra taxes you had ordered.",
-      "translation": "您的[Root.GetMyTreasurerName]，[From.GetTitledFirstNameNoRegnal]，在征收您指定的额外税时被一伙愤怒的农民杀死了！",
-      "missing": [
-        "[From.GetTitledName]"
-      ],
-      "extra": [
-        "[From.GetTitledFirstNameNoRegnal]"
-      ]
-    },
-    {
-      "source_file": "text1.csv",
-      "key": "EVTDESC2040",
-      "english": "My [GetFromRelation] [From.GetFirstName] is not exerting [From.GetReflexivePronoun] in [From.GetPossPronoun] studies. I am starting to despair.",
-      "translation": "我的[GetFromRelation][From.GetFirstName]不能尽[From.GetPossPronoun]力去学习。我感到绝望。",
-      "missing": [
-        "[From.GetReflexivePronoun]"
-      ],
-      "extra": []
-    },
     {
       "source_file": "text1.csv",
       "key": "EVTDESC2170",
@@ -160,36 +102,6 @@
       "translation": "每次我的[GetFromRelation][From.GetFirstName]遇见陌生人，[From.GetSheHe]看起来就像马上要晕倒一样。",
       "missing": [
         "[From.GetSheHe]"
-      ],
-      "extra": []
-    },
-    {
-      "source_file": "text3.csv",
-      "key": "EVTDESC30031",
-      "english": "My prisoner [prisoner_spouse.GetTitledFirstName]'s spouse  [outside_spouse.GetTitledFirstName] sent me a letter insisting I would meet [outside_spouse.GetHerHim] in [outside_spouse.GetHerHis] keep. [outside_spouse.GetSheHeCap] asked me to show mercy and release [outside_spouse.GetHerHis] spouse for a hefty sum of money [outside_spouse.GetSheHe] obviously does not have.",
-      "translation": "我的囚犯[prisoner_spouse.GetTitledFirstName]的配偶[outside_spouse.GetTitledFirstName]给我写了一份信，坚持要我与[outside_spouse.GetHerHim]见上一面。[outside_spouse.GetSheHeCap]请求我发发慈悲看在钱的份上放了[outside_spouse.GetHerHis]配偶，但[outside_spouse.GetSheHe]显然没有那么多钱。",
-      "missing": [
-        "[outside_spouse.GetHerHis]"
-      ],
-      "extra": []
-    },
-    {
-      "source_file": "text1.csv",
-      "key": "EVTDESC3616",
-      "english": "My [GetFromRelation] [From.GetFirstName] asked me if I wanted to watch a prisoner being tortured. [From.GetSheHeCap] wants me to become a master torturer, a Impaler, just as [From.GetSheHe] [From.GetHerselfHimself].",
-      "translation": "我的[GetFromRelation][From.GetFirstName]询问我想不想看犯人行刑，[From.GetSheHeCap]想让我成为一个心狠手辣的人，就如同[From.GetHerselfHimself]一样。",
-      "missing": [
-        "[From.GetSheHe]"
-      ],
-      "extra": []
-    },
-    {
-      "source_file": "text2.csv",
-      "key": "EVTDESC3686",
-      "english": "A muse is something more than just inspiration, you must learn to love and cherish your muse or else [Root.GetSheHeOpp] will leave you and take the inspiration with [Root.GetHerHimOpp]. I found my muse when I set my eyes upon...",
-      "translation": "缪斯并不仅仅意味着灵感，你必须学好去珍爱你的缪斯，否则[Root.GetSheHeOpp]将会离开你并且带走你的灵感。我找到了我的缪斯……",
-      "missing": [
-        "[Root.GetHerHimOpp]"
       ],
       "extra": []
     },
@@ -202,18 +114,324 @@
         "[catholic.GetName]"
       ],
       "extra": []
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "EVTDESC50040",
+      "english": "[From.GetBestName] has managed to effect [From.GetPossPronoun] escape from my dungeon!",
+      "translation": "[From.GetBestName]设法逃出了我的牢笼！",
+      "missing": [
+        "[From.GetPossPronoun]"
+      ],
+      "extra": []
+    },
+    {
+      "source_file": "text8.csv",
+      "key": "EVTDESC61215",
+      "english": "Somehow [Root.Liege.Regent.GetTitledName] has managed to worm [Root.Liege.Regent.GetHerHis] way into being titled regent of poor [Root.Liege.GetTitledFirstName]. This grave error could cost the realm dearly - clearly there is no one better qualified than you for this position.",
+      "translation": "[Root.Liege.Regent.GetTitledName]一步步得到了可怜的[Root.Liege.GetTitledFirstName]的摄政头衔。整个王国会为这个严重的错误付出沉重的代价——显然没有人比你更适合这个位置。",
+      "missing": [
+        "[Root.Liege.Regent.GetHerHis]"
+      ],
+      "extra": []
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "EVTDESCAHF20114",
+      "english": "There are many valuable texts that [From.GetTitledFirstName] has brought with [From.GetHerHim] when moving to [Root.Capital.GetName]. Today, [From.GetSheHe] asked me if I was interested in learning more about [Root.Religion.GetName] arts and laws.",
+      "translation": "在前来[Root.Capital.GetName]的时候，[From.GetTitledFirstName]带来了许多有价值的文本。今天，[From.GetSheHe]询问我是否有兴趣更深入地了解与[Root.Religion.GetName]有关的艺术和法律。",
+      "missing": [
+        "[From.GetHerHim]"
+      ],
+      "extra": []
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "EVTDESCAHF25606",
+      "english": "Our long search for the mysterious beast has led [scoped_WL_co_hunter.GetFirstName] and I on some dangerous, unmapped paths. It takes only a second of distraction before [scoped_WL_co_hunter.GetFirstName] loses [scoped_WL_co_hunter.GetHerHis] footing near the edge of a cliff, finding [scoped_WL_co_hunter.GetHerselfHimself] grasping for something as [scoped_WL_co_hunter.GetSheHe] starts falling.",
+      "translation": "在对神秘野兽的长期搜寻中，我和[scoped_WL_co_hunter.GetFirstName]走了一些地图上没有的危险小路。一不留神[scoped_WL_co_hunter.GetFirstName]就失足落下了悬崖，当[scoped_WL_co_hunter.GetSheHe]落下的时候[scoped_WL_co_hunter.GetHerselfHimself]都来不及抓住什么东西。",
+      "missing": [
+        "[scoped_WL_co_hunter.GetHerHis]"
+      ],
+      "extra": []
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "EVTDESCBHF24160",
+      "english": "My [GetFromRelation] [From.GetFirstName] thinks that I am too loud and crass, that I spend too much time managing menial court affairs while forsaking my own grooming. [From.GetSheHeCap] insists that a young [Root.GetLordLady] of my stature should always strive to look at [Root.GetHerHis] best, projecting an aura of grace and dignity by [Root.GetHerHis] very presence.",
+      "translation": "我的[GetFromRelation]，[From.GetFirstName]认为我全然不顾自己的样貌，一门心思地把时间花在处理那些粗糙的宫廷事务，搞得自己太过喧闹和迟钝。[From.GetSheHeCap]坚持认为像我这样地位的[Root.GetLordLady]应该随时随地争取让自己看上去处于最佳状态，用个人形象给旁人投射那尊贵而典雅的氛围。",
+      "missing": [
+        "[Root.GetHerHis]",
+        "[Root.GetHerHis]"
+      ],
+      "extra": []
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "EVTDESCB_JD_32290",
+      "english": "'The [offmap_china.Ruler.GetEmperorEmpress] has kept [offmap_china.Ruler.GetHerHis] eyes on you', the Chief Minister says. 'You may enter the throne room to show your subordination, but be quick about it'.",
+      "translation": "「[offmap_china.Ruler.GetEmperorEmpress]已经注意到你了」，丞相说，「你可以入殿表示臣服，但要干净利落」。",
+      "missing": [
+        "[offmap_china.Ruler.GetHerHis]"
+      ],
+      "extra": []
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "EVTDESCHF22036",
+      "english": "[FromFrom.GetTitledFirstName] has made no secret of [FromFrom.GetHerHis] hatred towards [From.GetTitledFirstName]. [FromFrom.GetSheHeCap] might be the right person to press my rightful claim against the usurper.",
+      "translation": "[FromFrom.GetTitledFirstName]毫不掩饰对[From.GetTitledFirstName]的仇恨。或许[FromFrom.GetSheHeCap]就是向那篡位者申明我合理宣称的最合适人选。",
+      "missing": [
+        "[FromFrom.GetHerHis]"
+      ],
+      "extra": []
+    },
+    {
+      "source_file": "v3_01.csv",
+      "key": "EVTDESCHF23204",
+      "english": "Apollo takes a very prestigious spot in Hellenic mythology, being associated with reason, arts and medicine. His twin sister [GetArtemisDianaName] on the other hand tends to have humbler, more secretive followers, being associated with night and nature. Finally, [GetHermesMercuryName] is the messenger of the gods, associated with roads, trading and, sometimes, trickery and theft. [GetPrincelyElectorsList]",
+      "translation": "阿波罗在希腊神话中享有崇高的声望，被认为是代表理性、艺术与医药的神明。他的双胞胎姐妹[GetArtemisDianaName]则与之相反，行事谦逊低调，有着更隐秘的追随者，代表黑夜与自然。然后是神使[GetHermesMercuryName]，代表道路、贸易，有时也是欺骗与盗窃之神。",
+      "missing": [
+        "[GetPrincelyElectorsList]"
+      ],
+      "extra": []
     }
   ],
   "invalid_token_entries": 0,
   "invalid_token_examples": [],
   "note": "Review candidates include brands, hotkeys and intentional translation changes; counts are not a completion percentage.",
-  "audit_date": "2026-10-29",
-  "source_baseline": "0a81530",
-  "scope": "Current TSV overlays and matching source files in the bundled community base; token-decoded CSV streams.",
+  "reviewed_literal_latin_candidates": 135,
+  "unreviewed_literal_latin_candidates": 0,
+  "unreviewed_literal_latin_examples": [],
+  "reviewed_literal_latin_examples": [
+    {
+      "source_file": "RedKing.csv",
+      "key": "BRONZEMAN_MODE_DESC",
+      "english": "When playing in Bronzeman mode, you can have multiple saves for each playthrough. Unlike Ironman mode, Steam Achievements are not available when playing in Bronzeman mode.",
+      "translation": "当游玩铜人模式时，你的每个游戏可以拥有多个存档。不过在这个模式下，Steam 成就将不会像在铁人模式中一样启用。",
+      "literal_words": [
+        "Steam"
+      ],
+      "review_reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Steam。"
+    },
+    {
+      "source_file": "LT.csv",
+      "key": "BUY_CK3_NOW",
+      "english": "Buy CK3 Now",
+      "translation": "立即购买《王国风云III》",
+      "literal_words": [
+        "III"
+      ],
+      "review_reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "source_file": "v2_20c.csv",
+      "key": "CALL_ALL_ALLIES_INFO",
+      "english": "§GHold §YControl§G to Call all Allies to War§!",
+      "translation": "§G按住§YCtrl§G以召唤全部盟友加入战争§!",
+      "literal_words": [
+        "Ctrl"
+      ],
+      "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "source_file": "v2_20b.csv",
+      "key": "CANNOT_PLAY_CHARLEMANGE_BOOKMARK_WITHOUT_DLC",
+      "english": "Charlemagne DLC Required",
+      "translation": "需要「查理曼」DLC",
+      "literal_words": [
+        "DLC"
+      ],
+      "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "source_file": "v2_10c.csv",
+      "key": "CANNOT_PLAY_INDIAN_WITHOUT_DLC",
+      "english": "You cannot play an Indian religion without the Rajas of India DLC",
+      "translation": "在没有印度罗阇DLC的情况下你不能选择印度宗教游玩",
+      "literal_words": [
+        "DLC"
+      ],
+      "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "source_file": "v2_10c.csv",
+      "key": "CANNOT_PLAY_JUDAISM_WITHOUT_DLC",
+      "english": "You cannot play a Jewish character without the Sons of Abraham DLC",
+      "translation": "在没有亚伯拉罕之裔DLC的情况下你不能选择信仰犹太教的角色进行游戏",
+      "literal_words": [
+        "DLC"
+      ],
+      "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "source_file": "CombatUpdate.csv",
+      "key": "CANNOT_PLAY_MUSLIM_WITHOUT_DLC",
+      "english": "You cannot play Muslim without The Sword of Islam DLC",
+      "translation": "没有「伊斯兰之剑」DLC，你不能扮演穆斯林领主。",
+      "literal_words": [
+        "DLC"
+      ],
+      "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "source_file": "v1_10.csv",
+      "key": "CANNOT_PLAY_PAGAN_WITHOUT_DLC",
+      "english": "You cannot play a Pagan or Zoroastrian without The Old Gods DLC",
+      "translation": "你没有安装「逝往神灵」DLC，不能使用原始宗教或祆教国家",
+      "literal_words": [
+        "DLC"
+      ],
+      "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "source_file": "v2_20b.csv",
+      "key": "CANNOT_PLAY_TOG_BOOKMARK_WITHOUT_DLC",
+      "english": "The Old Gods DLC Required",
+      "translation": "需要逝往神灵DLC",
+      "literal_words": [
+        "DLC"
+      ],
+      "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "source_file": "v2_50.csv",
+      "key": "CHARACTER_DEBUG",
+      "english": "Debug:\\n§GCtrl-click to Play as this character\\nAlt-click to Kill this character§!",
+      "translation": "调试：\\n§G按住 Ctrl 点击以这个角色进行游戏\\n按住 Alt 点击杀掉这个角色§!",
+      "literal_words": [
+        "Ctrl",
+        "Alt"
+      ],
+      "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Alt, Ctrl。"
+    }
+  ],
+  "reviewed_placeholder_mismatch_candidates": 105,
+  "unreviewed_placeholder_mismatch_candidates": 0,
+  "unreviewed_placeholder_mismatch_examples": [],
+  "reviewed_placeholder_mismatch_examples": [
+    {
+      "source_file": "text1.csv",
+      "key": "EVTDESC2170",
+      "english": "Every time my [GetFromRelation] [From.GetFirstName] meets a stranger, [From.GetSheHe] looks like [From.GetSheHe] might faint.",
+      "translation": "每次我的[GetFromRelation][From.GetFirstName]遇见陌生人，[From.GetSheHe]看起来就像马上要晕倒一样。",
+      "missing": [
+        "[From.GetSheHe]"
+      ],
+      "extra": [],
+      "review_reason": "已逐句核对：中文连贯分句沿用前文同一主语，省略重复第三人称代词；原有姓名、动作对象及人物性别未改变。"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "EVTDESC38214",
+      "english": "[From.GetFirstName] asks 'If we're [catholic.GetName] and our enemies are [catholic.GetName], why are we fighting?'",
+      "translation": "[From.GetFirstName]问：「我和我们的敌人既然都是[catholic.GetName]的教友，为什么我们还要相互争斗？」",
+      "missing": [
+        "[catholic.GetName]"
+      ],
+      "extra": [],
+      "review_reason": "原文两次引用同一天主教名称；中文合并为「双方都是同一信仰的教友」，保留一次宗教名称，不丢失对象或信仰。"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "EVTDESC50040",
+      "english": "[From.GetBestName] has managed to effect [From.GetPossPronoun] escape from my dungeon!",
+      "translation": "[From.GetBestName]设法逃出了我的牢笼！",
+      "missing": [
+        "[From.GetPossPronoun]"
+      ],
+      "extra": [],
+      "review_reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "source_file": "text8.csv",
+      "key": "EVTDESC61215",
+      "english": "Somehow [Root.Liege.Regent.GetTitledName] has managed to worm [Root.Liege.Regent.GetHerHis] way into being titled regent of poor [Root.Liege.GetTitledFirstName]. This grave error could cost the realm dearly - clearly there is no one better qualified than you for this position.",
+      "translation": "[Root.Liege.Regent.GetTitledName]一步步得到了可怜的[Root.Liege.GetTitledFirstName]的摄政头衔。整个王国会为这个严重的错误付出沉重的代价——显然没有人比你更适合这个位置。",
+      "missing": [
+        "[Root.Liege.Regent.GetHerHis]"
+      ],
+      "extra": [],
+      "review_reason": "worm his/her way 译为「一步步得到」，保留摄政与领主的动态姓名，不逐字拼所有格。"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "EVTDESCAHF20114",
+      "english": "There are many valuable texts that [From.GetTitledFirstName] has brought with [From.GetHerHim] when moving to [Root.Capital.GetName]. Today, [From.GetSheHe] asked me if I was interested in learning more about [Root.Religion.GetName] arts and laws.",
+      "translation": "在前来[Root.Capital.GetName]的时候，[From.GetTitledFirstName]带来了许多有价值的文本。今天，[From.GetSheHe]询问我是否有兴趣更深入地了解与[Root.Religion.GetName]有关的艺术和法律。",
+      "missing": [
+        "[From.GetHerHim]"
+      ],
+      "extra": [],
+      "review_reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "EVTDESCAHF25606",
+      "english": "Our long search for the mysterious beast has led [scoped_WL_co_hunter.GetFirstName] and I on some dangerous, unmapped paths. It takes only a second of distraction before [scoped_WL_co_hunter.GetFirstName] loses [scoped_WL_co_hunter.GetHerHis] footing near the edge of a cliff, finding [scoped_WL_co_hunter.GetHerselfHimself] grasping for something as [scoped_WL_co_hunter.GetSheHe] starts falling.",
+      "translation": "在对神秘野兽的长期搜寻中，我和[scoped_WL_co_hunter.GetFirstName]走了一些地图上没有的危险小路。一不留神[scoped_WL_co_hunter.GetFirstName]就失足落下了悬崖，当[scoped_WL_co_hunter.GetSheHe]落下的时候[scoped_WL_co_hunter.GetHerselfHimself]都来不及抓住什么东西。",
+      "missing": [
+        "[scoped_WL_co_hunter.GetHerHis]"
+      ],
+      "extra": [],
+      "review_reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "EVTDESCBHF24160",
+      "english": "My [GetFromRelation] [From.GetFirstName] thinks that I am too loud and crass, that I spend too much time managing menial court affairs while forsaking my own grooming. [From.GetSheHeCap] insists that a young [Root.GetLordLady] of my stature should always strive to look at [Root.GetHerHis] best, projecting an aura of grace and dignity by [Root.GetHerHis] very presence.",
+      "translation": "我的[GetFromRelation]，[From.GetFirstName]认为我全然不顾自己的样貌，一门心思地把时间花在处理那些粗糙的宫廷事务，搞得自己太过喧闹和迟钝。[From.GetSheHeCap]坚持认为像我这样地位的[Root.GetLordLady]应该随时随地争取让自己看上去处于最佳状态，用个人形象给旁人投射那尊贵而典雅的氛围。",
+      "missing": [
+        "[Root.GetHerHis]",
+        "[Root.GetHerHis]"
+      ],
+      "extra": [],
+      "review_reason": "中文以第一人称叙述主角仪容，用「自己」「个人形象」承接两处主角所有格；称谓仍动态保留。"
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "EVTDESCB_JD_32290",
+      "english": "'The [offmap_china.Ruler.GetEmperorEmpress] has kept [offmap_china.Ruler.GetHerHis] eyes on you', the Chief Minister says. 'You may enter the throne room to show your subordination, but be quick about it'.",
+      "translation": "「[offmap_china.Ruler.GetEmperorEmpress]已经注意到你了」，丞相说，「你可以入殿表示臣服，但要干净利落」。",
+      "missing": [
+        "[offmap_china.Ruler.GetHerHis]"
+      ],
+      "extra": [],
+      "review_reason": "皇帝/女皇称谓动态保留；「已经注意到你」完整表达 kept eyes on you，不按英文习语另插所有格。"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "EVTDESCHF22036",
+      "english": "[FromFrom.GetTitledFirstName] has made no secret of [FromFrom.GetHerHis] hatred towards [From.GetTitledFirstName]. [FromFrom.GetSheHeCap] might be the right person to press my rightful claim against the usurper.",
+      "translation": "[FromFrom.GetTitledFirstName]毫不掩饰对[From.GetTitledFirstName]的仇恨。或许[FromFrom.GetSheHeCap]就是向那篡位者申明我合理宣称的最合适人选。",
+      "missing": [
+        "[FromFrom.GetHerHis]"
+      ],
+      "extra": [],
+      "review_reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "source_file": "v3_01.csv",
+      "key": "EVTDESCHF23204",
+      "english": "Apollo takes a very prestigious spot in Hellenic mythology, being associated with reason, arts and medicine. His twin sister [GetArtemisDianaName] on the other hand tends to have humbler, more secretive followers, being associated with night and nature. Finally, [GetHermesMercuryName] is the messenger of the gods, associated with roads, trading and, sometimes, trickery and theft. [GetPrincelyElectorsList]",
+      "translation": "阿波罗在希腊神话中享有崇高的声望，被认为是代表理性、艺术与医药的神明。他的双胞胎姐妹[GetArtemisDianaName]则与之相反，行事谦逊低调，有着更隐秘的追随者，代表黑夜与自然。然后是神使[GetHermesMercuryName]，代表道路、贸易，有时也是欺骗与盗窃之神。",
+      "missing": [
+        "[GetPrincelyElectorsList]"
+      ],
+      "extra": [],
+      "review_reason": "原版在阿波罗、阿耳忒弥斯和赫耳墨斯介绍结尾误接选帝侯列表函数。中文保留两位动态神名，省去与宗教介绍无关的选帝侯列表。"
+    }
+  ],
+  "stale_review_decisions": [],
+  "audit_date": "2026-10-30",
+  "source_baseline": "7b2ae07 + quality-review.tsv (239 reviewed overrides)",
+  "scope": "Current TSV overlays and matching source files in the bundled community base; token-decoded CSV streams. Raw candidates remain visible, with text-specific review decisions.",
   "before_this_batch": {
-    "literal_latin_candidates": 186,
-    "placeholder_mismatch_candidates": 358
+    "literal_latin_candidates": 172,
+    "placeholder_mismatch_candidates": 306
   },
+  "review_decisions": "localisation/quality-decisions.json",
+  "reproduce": "PYTHONDONTWRITEBYTECODE=1 /usr/local/bin/python3 scripts/audit_localisation_coverage.py --sample-limit 1000 --check",
   "literal_latin_keys": [
     "BRONZEMAN_MODE_DESC",
     "BUY_CK3_NOW",
@@ -250,25 +468,7 @@
     "DLC_dlc065_TOOLTIP_DELAYED",
     "DLC_dlc076_TOOLTIP_DELAYED",
     "ENDGAME_TEXT_JEWISH",
-    "ERA_CHAR_INFO_212513",
     "EVTDESC107202",
-    "EVTDESC60117",
-    "EVTDESC6356",
-    "EVTDESC7055",
-    "EVTDESC7060",
-    "EVTDESC7065",
-    "EVTDESC7070",
-    "EVTDESC7145",
-    "EVTDESC7155",
-    "EVTDESC7160",
-    "EVTDESC7165",
-    "EVTDESC7170",
-    "EVTDESC94180",
-    "EVTDESC94184",
-    "EVTDESC_SOA_3035",
-    "EVTDESC_TOG_018",
-    "EVTOPTA6110",
-    "EVTOPTB61150",
     "EXPORT_DEL",
     "FEATURED_RULER_NOT_SUPPORTED_LINUX",
     "FEATURED_RULER_REWARD_TOOLTIP",
@@ -363,103 +563,24 @@
     "SongsOfTheRusDLC",
     "TIP_BAN",
     "View_on_Steam",
-    "bektashi_DESC",
     "capital_thrall_workers_03",
     "duel_exp_3",
     "duel_exp_7",
     "duel_exp_8",
-    "forbidden_raid_target",
-    "opinion_abducting",
-    "opinion_claimant_adventure_target",
-    "opinion_declined_duel",
-    "opinion_demanded_succ_law_change",
-    "opinion_duchy_adventure_target",
-    "opinion_fellow_guardian_realm",
-    "opinion_holding_contests",
-    "opinion_interfered_in_war",
-    "opinion_leave",
-    "opinion_lost_duel",
-    "opinion_mutual_enemy",
-    "opinion_plot_weaken_fellow_vassal",
-    "opinion_shared_lifestyle",
-    "secret_religious_society_jewish_desc_REAL",
-    "secret_religious_society_karaite_desc_REAL",
-    "shiite_DESC",
-    "sword_of_mohammad_desc",
     "tut_5a_7"
   ],
   "placeholder_mismatch_keys": [
-    "ATTRITION_LEADER_REDUCTION",
-    "BUILDING_DONE_LOG",
-    "EVTDESC105202",
-    "EVTDESC20213",
-    "EVTDESC2040",
     "EVTDESC2170",
-    "EVTDESC30031",
-    "EVTDESC3616",
-    "EVTDESC3686",
     "EVTDESC38214",
     "EVTDESC50040",
-    "EVTDESC61124",
     "EVTDESC61215",
-    "EVTDESC61246",
-    "EVTDESC670_HF_B",
-    "EVTDESC7791",
-    "EVTDESC86020",
-    "EVTDESC91363",
-    "EVTDESC91372",
     "EVTDESCAHF20114",
     "EVTDESCAHF25606",
-    "EVTDESCAHFP21095",
-    "EVTDESCAHFP21125_AMBITIOUS",
-    "EVTDESCAHFP21125_ARBITRARY",
-    "EVTDESCAHFP21125_BRAVE",
-    "EVTDESCAHFP21125_CHARITABLE",
-    "EVTDESCAHFP21125_CHASTE",
-    "EVTDESCAHFP21125_CONTENT",
-    "EVTDESCAHFP21125_CRAVEN",
-    "EVTDESCAHFP21125_CYNICAL",
-    "EVTDESCAHFP21125_DECEITFUL",
-    "EVTDESCAHFP21125_DILIGENT",
-    "EVTDESCAHFP21125_ENVIOUS",
-    "EVTDESCAHFP21125_GLUTTONOUS",
-    "EVTDESCAHFP21125_GREEDY",
-    "EVTDESCAHFP21125_GREGARIOUS",
-    "EVTDESCAHFP21125_HONEST",
-    "EVTDESCAHFP21125_HUMBLE",
-    "EVTDESCAHFP21125_JUST",
-    "EVTDESCAHFP21125_KIND",
-    "EVTDESCAHFP21125_LUSTFUL",
-    "EVTDESCAHFP21125_PARANOID",
-    "EVTDESCAHFP21125_PATIENT",
-    "EVTDESCAHFP21125_PROUD",
-    "EVTDESCAHFP21125_SHY",
-    "EVTDESCAHFP21125_SLOTHFUL",
-    "EVTDESCAHFP21125_TEMPERATE",
-    "EVTDESCAHFP21125_TRUSTING",
-    "EVTDESCAHFP21125_WROTH",
-    "EVTDESCAHFP21125_ZEALOUS",
-    "EVTDESCA_ZE_12072",
     "EVTDESCBHF24160",
-    "EVTDESCBHFP21076",
     "EVTDESCB_JD_32290",
-    "EVTDESCC_JD_32113",
-    "EVTDESCDHFP20800_BROOD_UNCOUTH_ED",
-    "EVTDESCHF22024",
-    "EVTDESCHF22025",
     "EVTDESCHF22036",
-    "EVTDESCHF22065",
-    "EVTDESCHF22076",
-    "EVTDESCHF22082",
-    "EVTDESCHF22088",
-    "EVTDESCHF22094",
-    "EVTDESCHF22113",
-    "EVTDESCHF22114",
     "EVTDESCHF23204",
-    "EVTDESCHF24058",
     "EVTDESCHF24111",
-    "EVTDESCHF25271",
-    "EVTDESCHF25411",
     "EVTDESCHFA20202",
     "EVTDESCHFA20203",
     "EVTDESCHFA20204",
@@ -471,132 +592,39 @@
     "EVTDESCHFA20210",
     "EVTDESCHFA20240",
     "EVTDESCHFA20325",
-    "EVTDESCHFP21006",
     "EVTDESCHFP21008",
     "EVTDESCHFP21066",
-    "EVTDESCHFP21121",
-    "EVTDESC_108005",
-    "EVTDESC_108006",
     "EVTDESC_77762",
     "EVTDESC_77763",
     "EVTDESC_77764",
     "EVTDESC_77765",
-    "EVTDESC_GBC_73",
     "EVTDESC_HFP_11011_C",
     "EVTDESC_HFP_11018_A_armor",
-    "EVTDESC_HFP_11033_A",
-    "EVTDESC_HFP_11042_C",
-    "EVTDESC_HF_10014_A",
-    "EVTDESC_HF_10105_A",
     "EVTDESC_HF_14008_diligence",
     "EVTDESC_HF_16000_B",
     "EVTDESC_HF_42025_SOCIAL",
-    "EVTDESC_HF_42027_GAME",
     "EVTDESC_HF_42028_SOCIAL_SUCCESS",
-    "EVTDESC_JD_10014",
-    "EVTDESC_JD_10015",
-    "EVTDESC_JD_10018",
-    "EVTDESC_JD_10032_A",
-    "EVTDESC_JD_10108_DISPLACED_PRINCE",
     "EVTDESC_JD_15011_B",
-    "EVTDESC_JD_20012",
-    "EVTDESC_JD_40001_C",
     "EVTDESC_JD_40011_B",
-    "EVTDESC_JD_50021_ISO",
-    "EVTDESC_JD_60208_B",
-    "EVTDESC_JD_60304",
     "EVTDESC_JD_60400_B",
-    "EVTDESC_JD_7010",
-    "EVTDESC_MNM_1253_diplomat",
-    "EVTDESC_MNM_1253_steward",
-    "EVTDESC_MNM_1254_diplomat",
-    "EVTDESC_MNM_1414",
-    "EVTDESC_MNM_1446_A",
-    "EVTDESC_MNM_1934",
-    "EVTDESC_MNM_20032",
-    "EVTDESC_MNM_20032_COURT",
     "EVTDESC_MNM_20045",
-    "EVTDESC_MNM_3406",
-    "EVTDESC_MNM_3507_E",
-    "EVTDESC_MNM_40000",
-    "EVTDESC_MNM_40000_B",
-    "EVTDESC_MNM_4214",
-    "EVTDESC_MNM_4215",
-    "EVTDESC_MNM_5210",
-    "EVTDESC_MNM_6109_B",
-    "EVTDESC_MNM_6109_C",
-    "EVTDESC_MNM_6109_E",
     "EVTDESC_MNM_6115_A",
-    "EVTDESC_MNM_6115_C",
     "EVTDESC_MNM_6118_A",
-    "EVTDESC_MNM_6118_C",
-    "EVTDESC_MNM_6202_ASSAULTED_MEMBER",
-    "EVTDESC_MNM_6252",
     "EVTDESC_MNM_6254_A",
-    "EVTDESC_MNM_6256",
-    "EVTDESC_MNM_6903_E",
-    "EVTDESC_MNM_7004_A",
-    "EVTDESC_MNM_7006",
-    "EVTDESC_MNM_7010_ALT",
-    "EVTDESC_MNM_7830_deceitful",
-    "EVTDESC_MNM_7830_envious",
-    "EVTDESC_MNM_7832_deceitful",
-    "EVTDESC_MNM_7832_greedy",
-    "EVTDESC_MNM_7832_lustful",
     "EVTDESC_MNM_7837_chaste",
     "EVTDESC_MNM_7837_honest",
     "EVTDESC_MNM_9032",
-    "EVTDESC_MNM_9115",
-    "EVTDESC_MNM_9118",
-    "EVTDESC_MNM_9120",
-    "EVTDESC_MNM_9120_NEW",
-    "EVTDESC_MNM_9122",
-    "EVTDESC_MNM_9122_B",
-    "EVTDESC_MNM_9123",
-    "EVTDESC_MNM_9124",
-    "EVTDESC_MNM_9124_GENERIC",
-    "EVTDESC_MNM_9124_KING",
     "EVTDESC_MNM_9129",
-    "EVTDESC_MNM_9604",
     "EVTDESC_MNM_9605",
-    "EVTDESC_MNM_9808",
-    "EVTDESC_MNM_9814",
-    "EVTDESC_MNM_9826",
-    "EVTDESC_MNM_9843",
-    "EVTDESC_MNM_9844",
-    "EVTDESC_MNM_9847",
-    "EVTDESC_MNM_9848",
-    "EVTDESC_MNM_9849",
-    "EVTDESC_MNM_9854",
-    "EVTDESC_MNM_9902_B",
-    "EVTDESC_REP_604",
     "EVTDESC_RIP_11053_CYNICAL_CLERGYMAN",
-    "EVTDESC_RIP_30223_B",
-    "EVTDESC_RIP_4045_BOOKS",
     "EVTDESC_RoI_3109",
     "EVTDESC_RoI_3114",
-    "EVTDESC_TOG_116",
-    "EVTDESC_TOG_3117",
-    "EVTDESC_TOG_550",
-    "EVTDESC_TOG_560",
-    "EVTDESC_TOG_567",
-    "EVTDESC_TOG_571",
-    "EVTDESC_TOG_603",
     "EVTDESC_TOG_651",
     "EVTDESC_TOG_7000",
     "EVTDESC_WOL_1005",
     "EVTDESC_WOL_55_PRIEST",
-    "EVTDESC_WoL_4161_non_gamer",
-    "EVTDESC_WoL_4162_money_i_suggest",
-    "EVTDESC_WoL_4162_not_money_i_suggest",
-    "EVTDESC_ZE_2021",
-    "EVTDESC_ZE_22420",
     "EVTDESC_ZE_22902",
-    "EVTDSC_RIP_15100",
-    "EVTDSC_RIP_21011",
     "EVTDSC_RIP_29010",
-    "EVTDSC_RIP_5060_PLAGUE",
-    "EVTOPTA64035",
     "EVTOPTA_HFP_10116_default",
     "EVTOPTA_HFP_11020",
     "EVTOPTA_HFP_11036",
@@ -605,43 +633,19 @@
     "EVTOPTA_HF_42026_GAME",
     "EVTOPTA_JD_10020_TT",
     "EVTOPTA_JD_20046_TT",
-    "EVTOPTA_MNM_3506_TT",
-    "EVTOPTA_MNM_9123",
-    "EVTOPTA_SoA_5026",
     "EVTOPTA_TOG_7001",
-    "EVTOPTB100230",
     "EVTOPTBHF25418",
-    "EVTOPTB_HF_10017_TT",
     "EVTOPTB_JD_10011_TT",
-    "EVTOPTB_MNM_3506_TT",
     "EVTOPTB_MNM_4601",
-    "EVTOPTB_ZE_3007",
     "EVTOPTC_7017",
     "EVTOPTC_JD_10011_TT",
     "EVTOPTC_LT_20431_TT",
     "EVTOPTC_MNM_1436",
-    "EVTOPTC_MNM_1842_powder",
-    "EVTOPTC_MNM_4420_TOOLTIP_FAILURE",
-    "EVTOPTC_MNM_9120",
-    "EVTOPTC_MNM_9120_KING",
-    "EVTOPTDHFP21062_B",
     "EVTOPTD_JD_10019_TT",
     "EVTOPTD_LT_20410_TT",
-    "EVTTITLEHF24026",
-    "EVT_DESC_JD_60002_A",
     "EVT_DESC_JD_60003_C",
     "EVT_DESC_MNM_4305",
-    "EVT_DESC_MNM_9132",
-    "EVT_DESC_MNM_9135",
-    "EVT_DESC_MNM_9136",
-    "EVT_DESC_MNM_9137",
-    "EVT_DESC_MNM_9138",
-    "EVT_OPTA_MNM_9318",
-    "GetCouncillorLetterGreeting_string",
     "HF_216_DESC",
-    "IS_SOCIETY_DISCOVERED_REAL_TRIGGER",
-    "IS_SOCIETY_DISCOVERED_REAL_TRIGGER_NOT",
-    "MNM.70110.d.suspected_society_member",
     "String_acts_as_entertainment",
     "String_bring_luxury_during_colder_seasons",
     "String_contribute_to_heightened_security",
@@ -651,11 +655,6 @@
     "String_remains_a_rumor",
     "String_shoot_them_short",
     "String_signals_expected_obedience",
-    "String_teaching_moment_great",
-    "String_teaching_moment_ok",
-    "bloodline_desc_bloodthirsty_gods_bloodline",
-    "bloodline_legendary_captor_D",
-    "bloodthirsty_gods_3_desc",
     "caught_red_handed_desc",
     "chest_pain_death",
     "crusade_lord_desc",
@@ -663,25 +662,11 @@
     "death_text_convert_king",
     "death_text_gluttonous",
     "death_text_patient",
-    "drinking_to_fallen_friends_desc",
-    "employ_a_smith_master_smith_tt",
-    "faction_powerful_vassal_takeover_desc",
     "hard_of_hearing_desc",
-    "monastic_may_become_friends",
     "monastic_order_meditation_allow_tt",
     "monastic_order_penance_allow_tt",
-    "nick_son_of_evilgod",
-    "nick_the_kingslayer",
-    "non_fancy_laboratory_books_tooltip",
-    "pagan_branch_1_desc",
-    "plot_assassins_collect_debt_success",
-    "smith_improves_quality_tt",
-    "smith_lover_elopes_tt",
-    "string_antagonized_desc_craven",
-    "string_antagonized_desc_excommunicated",
     "string_antagonized_desc_temperate",
     "string_antagonized_desc_ugly",
-    "string_appease_visit_outside_gardener",
     "string_duel_in_on_the_terrain",
     "the_legend_of_roots_ancestors_1_desc",
     "the_legend_of_roots_ancestors_2_desc",
@@ -689,13 +674,7 @@
     "the_republic_desc",
     "tooltip_22021_B",
     "tooltip_22022_C",
-    "tribal_festival_bought_cheap_trinkets_desc",
-    "tribal_festival_bought_good_trinkets_desc",
-    "tribal_festival_bought_very_good_trinkets_desc",
-    "uncivilized_dueler_desc",
-    "will_return_to_china_tt",
     "wolf_blood_desc"
   ],
-  "invalid_token_keys": [],
-  "reproduce": "PYTHONDONTWRITEBYTECODE=1 /usr/local/bin/python3 scripts/audit_localisation_coverage.py --sample-limit 1000"
+  "invalid_token_keys": []
 }

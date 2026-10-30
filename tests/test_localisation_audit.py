@@ -1,14 +1,19 @@
 """Review scans must decode legacy bytes and inspect the effective overlay."""
 import csv
 import io
+import json
+import os
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from audit_localisation_coverage import audit_translation_quality
+from localisation_quality_review import apply_decisions, fingerprint, load_decisions
+from validate_localisation import expected_placeholders, LEGACY_FROM_NAME_KEYS, PLACEHOLDER_RE
 
 
 class TranslationQualityTests(unittest.TestCase):
@@ -57,6 +62,80 @@ class TranslationQualityTests(unittest.TestCase):
             report = audit_translation_quality(originals, project, archive, 1)
         self.assertEqual(report['literal_latin_candidates'], 3)
         self.assertEqual(len(report['literal_latin_examples']), 1)
+
+    def test_review_expires_if_either_language_or_source_changes(self):
+        entry = {'source_file': 'source.csv', 'key': 'SAMPLE', 'english': 'Steam',
+                 'translation': '在 Steam 中查看', 'literal_words': ['Steam']}
+        decision = {'kind': 'literal_latin', 'key': 'SAMPLE',
+                    'sha256': fingerprint(entry), 'reason': '平台品牌。'}
+        candidates = {'literal_latin': [entry], 'placeholder_mismatch': []}
+        report = apply_decisions(candidates, [decision], 0)
+        self.assertEqual(report['reviewed_literal_latin_candidates'], 1)
+        self.assertEqual(report['unreviewed_literal_latin_candidates'], 0)
+        self.assertEqual(report['reviewed_literal_latin_examples'], [])
+        for field in ('source_file', 'key', 'english', 'translation'):
+            changed = {**entry, field: entry[field] + ' changed'}
+            report = apply_decisions({'literal_latin': [changed],
+                                      'placeholder_mismatch': []}, [decision], 0)
+            self.assertEqual(report['unreviewed_literal_latin_candidates'], 1, field)
+            self.assertTrue(report['stale_review_decisions'], field)
+        # A fixed candidate must not leave a permanent, silently unused waiver.
+        report = apply_decisions({'literal_latin': [], 'placeholder_mismatch': []},
+                                 [decision], 0)
+        self.assertEqual(len(report['stale_review_decisions']), 1)
+
+    def test_review_does_not_hide_raw_counts_or_new_candidates(self):
+        entries = [{'source_file': 'source.csv', 'key': key, 'english': 'Text',
+                    'translation': '中文 Steam'} for key in ('REVIEWED', 'NEW')]
+        decision = {'kind': 'literal_latin', 'key': 'REVIEWED',
+                    'sha256': fingerprint(entries[0]), 'reason': '品牌名。'}
+        with tempfile.TemporaryDirectory() as directory:
+            archive = Path(directory) / 'base.zip'
+            with zipfile.ZipFile(archive, 'w'):
+                pass
+            report = audit_translation_quality(
+                {e['key']: ('source.csv', e['english']) for e in entries},
+                {e['key']: e['translation'] for e in entries}, archive, 1, [decision])
+        self.assertEqual(report['literal_latin_candidates'], 2)
+        self.assertEqual(report['reviewed_literal_latin_candidates'], 1)
+        self.assertEqual(report['unreviewed_literal_latin_candidates'], 1)
+        self.assertEqual(report['unreviewed_literal_latin_examples'][0]['key'], 'NEW')
+
+    def test_decision_loader_rejects_duplicate_or_unexplained_exceptions(self):
+        row = {'kind': 'literal_latin', 'key': 'SAMPLE', 'sha256': 'a' * 64,
+               'reason': 'Platform brand'}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'decisions.json'
+            for rows in ([row, row], [{**row, 'reason': ''}],
+                         [{**row, 'kind': 'invalid_token'}]):
+                path.write_text(json.dumps({'schema_version': 1, 'decisions': rows}))
+                with self.assertRaises(ValueError):
+                    load_decisions(path)
+
+    def test_legacy_name_repair_still_checks_scope_and_repetition(self):
+        english = '$HONORIFIC$ FROM_CHARACTERNAME FROM_CHARACTERNAME'
+        for key in LEGACY_FROM_NAME_KEYS:
+            self.assertEqual(expected_placeholders(key, english),
+                             ['$HONORIFIC$', '[From.GetTitledFirstName]',
+                              '[From.GetTitledFirstName]'])
+        self.assertEqual(expected_placeholders('OTHER_KEY', english), ['$HONORIFIC$'])
+        self.assertNotEqual(expected_placeholders('EVTDESC7055', english),
+                            PLACEHOLDER_RE.findall('$HONORIFIC$ [Root.GetTitledFirstName]'))
+
+    def test_current_sources_pass_complete_quality_gate(self):
+        root = Path(__file__).resolve().parents[1]
+        game = Path(os.environ.get('CK2_GAME_DIR',
+                    '/Volumes/Data/SteamLibrary/steamapps/common/Crusader Kings II'))
+        if not (game / 'localisation/text1.csv').is_file():
+            self.skipTest('CK2 installation needed for complete source audit')
+        result = subprocess.run([sys.executable, str(root / 'scripts/audit_localisation_coverage.py'),
+                                 '--game-dir', str(game), '--sample-limit', '0', '--check'],
+                                capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads(result.stdout)['translation_quality']
+        self.assertEqual(report['invalid_token_entries'], 0)
+        self.assertEqual(report['unreviewed_literal_latin_candidates'], 0)
+        self.assertEqual(report['unreviewed_placeholder_mismatch_candidates'], 0)
 
 
 if __name__ == '__main__':

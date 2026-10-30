@@ -12,7 +12,8 @@ import zipfile
 
 from build_gameplay_localisation import SOURCES
 from ck2_localisation_encoding import decode_glyph_tokens
-from validate_localisation import DEFAULT_GAME_DIR, PLACEHOLDER_RE
+from localisation_quality_review import apply_decisions, load_decisions, REVIEW_FILE
+from validate_localisation import DEFAULT_GAME_DIR, PLACEHOLDER_RE, expected_placeholders
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_ARCHIVE = ROOT / 'third_party/ck2-chinese/base/ck2_chinese.zip'
@@ -26,7 +27,7 @@ def has_chinese_tokens(value: str) -> bool:
 
 def audit_translation_quality(originals: dict[str, tuple[str, str]],
                               project_text: dict[str, str], archive_path: Path,
-                              sample_limit: int) -> dict:
+                              sample_limit: int, decisions: list[dict] | None = None) -> dict:
     """Find review candidates inside translations, including already-covered keys.
 
     Decode tokens before searching for words. Byte payloads can include Python
@@ -65,18 +66,23 @@ def audit_translation_quality(originals: dict[str, tuple[str, str]],
                  'translation': translation}
         if words:
             residual.append({**entry, 'literal_words': words})
-        expected = Counter(PLACEHOLDER_RE.findall(english))
+        expected = Counter(expected_placeholders(key, english))
         actual = Counter(PLACEHOLDER_RE.findall(translation))
         if expected != actual:
             mismatches.append({**entry, 'missing': list((expected - actual).elements()),
                                'extra': list((actual - expected).elements())})
-    return {'literal_latin_candidates': len(residual),
+    result = {'literal_latin_candidates': len(residual),
             'literal_latin_examples': residual[:sample_limit],
             'placeholder_mismatch_candidates': len(mismatches),
             'placeholder_mismatch_examples': mismatches[:sample_limit],
             'invalid_token_entries': len(invalid),
             'invalid_token_examples': invalid[:sample_limit],
             'note': 'Review candidates include brands, hotkeys and intentional translation changes; counts are not a completion percentage.'}
+    if decisions is not None:
+        result.update(apply_decisions({'literal_latin': residual,
+                                       'placeholder_mismatch': mismatches},
+                                      decisions, sample_limit))
+    return result
 
 
 def audit_scripted_localisation(game_dir: Path, originals: dict[str, tuple[str, str]],
@@ -128,7 +134,10 @@ def audit_scripted_localisation(game_dir: Path, originals: dict[str, tuple[str, 
             'untranslated_scripted_output_literals': untranslated_literals}
 
 
-def audit(game_dir: Path, sample_limit: int = 20) -> dict:
+def audit(game_dir: Path, sample_limit: int = 20,
+          decisions: list[dict] | None = None) -> dict:
+    if not (game_dir / 'localisation/text1.csv').is_file():
+        raise ValueError(f'CK2 localisation not found: {game_dir}')
     originals: dict[str, tuple[str, str]] = {}
     for source in sorted((game_dir / 'localisation').glob('*.csv')):
         if source.name in NON_ENGLISH_OR_REFERENCE_FILES:
@@ -193,7 +202,7 @@ def audit(game_dir: Path, sample_limit: int = 20) -> dict:
         'literal_english_examples': literal_residual[:sample_limit],
         'scripted_localisation': scripted,
         'translation_quality': audit_translation_quality(originals, project_text,
-                                                         BASE_ARCHIVE, sample_limit),
+                                                         BASE_ARCHIVE, sample_limit, decisions),
         'remaining_examples_per_file': sample_limit,
         'remaining_examples': examples,
         'note': 'Key coverage is not visual QA; map/3D rendering and actual game layout still need review.'
@@ -205,8 +214,21 @@ def main() -> int:
     parser.add_argument('--game-dir', type=Path, default=DEFAULT_GAME_DIR)
     parser.add_argument('--sample-limit', type=int, default=10,
                         help='maximum untranslated examples shown per source file')
+    parser.add_argument('--review-file', type=Path, default=REVIEW_FILE)
+    parser.add_argument('--check', action='store_true',
+                        help='fail on unreviewed candidates, invalid tokens or stale decisions')
     args = parser.parse_args()
-    print(json.dumps(audit(args.game_dir, args.sample_limit), ensure_ascii=False, indent=2))
+    if args.sample_limit < 0:
+        parser.error('--sample-limit must be nonnegative')
+    report = audit(args.game_dir, args.sample_limit, load_decisions(args.review_file))
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    quality = report['translation_quality']
+    if args.check and (report['remaining_keys_with_literal_english'] or
+                       report['scripted_localisation']['untranslated_scripted_output_literals'] or
+                       quality['invalid_token_entries'] or quality['stale_review_decisions'] or
+                       quality['unreviewed_literal_latin_candidates'] or
+                       quality['unreviewed_placeholder_mismatch_candidates']):
+        return 1
     return 0
 
 

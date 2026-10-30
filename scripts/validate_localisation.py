@@ -12,6 +12,19 @@ DEFAULT_GAME_DIR = Path(
     "/Volumes/Data/SteamLibrary/steamapps/common/Crusader Kings II"
 )
 PLACEHOLDER_RE = re.compile(r"\$[^$\s]+\$|\[[^\]\r\n]+\]")
+# These obsolete vanilla plot strings contain a literal name marker rather
+# than a callable localisation expression. Limit its repair to the known keys;
+# all ordinary placeholders must still match, including scope and repetition.
+LEGACY_FROM_NAME_KEYS = frozenset({
+    'EVTDESC7055', 'EVTDESC7060', 'EVTDESC7065', 'EVTDESC7070',
+    'EVTDESC7145', 'EVTDESC7155', 'EVTDESC7160', 'EVTDESC7165', 'EVTDESC7170',
+})
+
+
+def expected_placeholders(key: str, english: str) -> list[str]:
+    if key in LEGACY_FROM_NAME_KEYS:
+        english = english.replace('FROM_CHARACTERNAME', '[From.GetTitledFirstName]')
+    return PLACEHOLDER_RE.findall(english)
 
 
 def read_localisation(path: Path) -> dict[str, str]:
@@ -65,7 +78,7 @@ def validate(source_path: Path, game_dir: Path) -> list[str]:
                     f"expected {source_text!r}"
                 )
 
-            expected_tokens = sorted(PLACEHOLDER_RE.findall(row["english"]))
+            expected_tokens = sorted(expected_placeholders(key, row["english"]))
             translated_tokens = sorted(PLACEHOLDER_RE.findall(row["zh_hans"]))
             if expected_tokens != translated_tokens:
                 errors.append(f"line {line_number}: placeholder mismatch for {key}")

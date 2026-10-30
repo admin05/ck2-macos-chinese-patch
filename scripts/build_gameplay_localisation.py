@@ -6,13 +6,14 @@ import io
 from pathlib import Path
 import re
 
-from validate_localisation import PLACEHOLDER_RE, validate
+from validate_localisation import PLACEHOLDER_RE, expected_placeholders, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (ROOT / 'localisation/core-ui.tsv', ROOT / 'localisation/wide-ui.tsv',
            ROOT / 'localisation/gameplay-ui.tsv', ROOT / 'localisation/realm-ui.tsv',
            ROOT / 'localisation/missing-ui.tsv', ROOT / 'localisation/grammar-ui.tsv',
-           ROOT / 'localisation/font-gap-ui.tsv', ROOT / 'localisation/content-review.tsv')
+           ROOT / 'localisation/font-gap-ui.tsv', ROOT / 'localisation/content-review.tsv',
+           ROOT / 'localisation/quality-review.tsv')
 LITERAL_CONTROLS = {0xa0, 0xa1, 0xa3, 0xa4, 0xa7}
 MAX_ENCODED_BYTES = 1536  # Leave room for resolved names in the 2048-byte renderer.
 FONT_RESOURCES = {'Arial12_bold': 'zh-hans-14', 'arial15bold': 'zh-hans-14',
@@ -120,7 +121,7 @@ def build(game_dir: Path, encode_token, font_ids: dict[str, set[int]],
             if key in seen:
                 raise ValueError(f'duplicate gameplay key: {key}')
             seen.add(key)
-            if Counter(PLACEHOLDER_RE.findall(entry['english'])) != Counter(PLACEHOLDER_RE.findall(entry['zh_hans'])):
+            if Counter(expected_placeholders(key, entry['english'])) != Counter(PLACEHOLDER_RE.findall(entry['zh_hans'])):
                 raise ValueError(f'placeholder mismatch: {key}')
             try:
                 entry['encoded'] = encode_text(entry['zh_hans'], encode_token, available)

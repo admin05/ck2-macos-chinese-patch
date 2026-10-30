@@ -1,0 +1,1447 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-30",
+  "scope": "Reviewed raw Latin-word and placeholder-counter candidates only. Each decision expires when source, key or decoded text changes. This does not certify rendering or every translation in the base archive.",
+  "decisions": [
+    {
+      "kind": "literal_latin",
+      "key": "BRONZEMAN_MODE_DESC",
+      "sha256": "f956d75ae193861bac446866ba09cee2b9302ca04da405758a1c1d1e3235e621",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Steam。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "BUY_CK3_NOW",
+      "sha256": "975c0f425aa18b7f54e463836fd87216a2a51ba7fa2a9015505f7871b068af90",
+      "reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CALL_ALL_ALLIES_INFO",
+      "sha256": "5620b11ebd60d9fa23dfab930133b9f97a8a10569f836bfd429af302eec49fc4",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CANNOT_PLAY_CHARLEMANGE_BOOKMARK_WITHOUT_DLC",
+      "sha256": "9e1af7a09eeb224cb0ac0d5a9cdb7e09f07da436a58bc3b8f6f168de7e15f423",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CANNOT_PLAY_INDIAN_WITHOUT_DLC",
+      "sha256": "7277f872e5a608f008c3c3bd5a10ab237a48e8a6b30ffe198d1007d5d983e906",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CANNOT_PLAY_JUDAISM_WITHOUT_DLC",
+      "sha256": "30a568d47b5cd43cf4de570630e2402bc64c7d4f7545268f4750449a62e5cc74",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CANNOT_PLAY_MUSLIM_WITHOUT_DLC",
+      "sha256": "77a66a7ec583f6da1dbe218fcaac31922a546e4956ef6640342c94df073799f7",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CANNOT_PLAY_PAGAN_WITHOUT_DLC",
+      "sha256": "e96475b65922f5ca62e8d41df6d348c039556a8bd0e1f5bb4ebb6fbd45fdb092",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CANNOT_PLAY_TOG_BOOKMARK_WITHOUT_DLC",
+      "sha256": "82344614c73e3fe30b9b08ec96d4ad3111979138650bde159d64460fcb2df038",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CHARACTER_DEBUG",
+      "sha256": "3e6abd04cabb085c9adc02504d4299b8aa3c0ef0ed299b4284fcd9c7ba99de2b",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Alt, Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CHAT_GROUP1",
+      "sha256": "07f1f7cf4fa6800905500127f36b4a398271c3847d73c94c294f5eae87a8379f",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CHAT_GROUP2",
+      "sha256": "9766e639f7328815c90668d53bb69bd452f69c889293179234ba976e8d307c6e",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CHAT_GROUP3",
+      "sha256": "89afc8c6a701ff043f15c8922bfb0a2252a9d0f44c9e80839ffd42b95ee6f336",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CHAT_GROUP4",
+      "sha256": "564c81e8aeb8c63f9215dd1da2ed4894d5d766318b96c36703a31b6347ca7663",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CHECKSUM_TRIGGER",
+      "sha256": "f4bc5837e5a6562f9178194595eae2ab6c79d15af1ea4ffabb8c2933783a1e6d",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：mod。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CHECKSUM_TRIGGER_NOT",
+      "sha256": "02e0861cc8b82c7832ee4242732111c3fba58456df74aafbe9bdd62db795d65c",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：mod。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CK2CoA3DLC",
+      "sha256": "e4ad09bdac10b9305a03ca45d3d82edf8960a891ee14df286543c04918cea5b8",
+      "reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CK2DLC002",
+      "sha256": "0ac4f067681af66ad19f1aa7344b572e5d3b6915d9677b4b6e4e7657461bb8cd",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CK2DLC002_DESC",
+      "sha256": "71e10e6d29fb3ac749d5a64bcdae0de95815d237fc1b667e453451e607374de1",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CLICK_DLC_ICON_TO_VIEW_DLC",
+      "sha256": "a17f346078551c7f5688d2cf3993e9c4f83cdbec9616669892e52292ae01eec7",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CONFIRMEXPORTTITLE",
+      "sha256": "2deb2b981353fd77f0208990f5eb5c4642b0f236e7fc3e31300337c2ee670d32",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：txt。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CONTENTVIEW_PUBLISH_HEADER",
+      "sha256": "9a85e6d21327f4e12a51de21b8d7e70ec89d5d17df5009b607c0c786b8334287",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：mod。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "CONTINUE_FAILED_DESC",
+      "sha256": "cf9aca3fa59bfc94168f29e12d52d7df44d3d60ffba4c56d2e646704e5755ec0",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC, mod。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "DATA_COLLECTION_AGREEMENT",
+      "sha256": "efba57ba139779b7373bc975e6e70b87e9b0cb4e3fe7a70e69a31667391134af",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Interactive, Paradox；保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：MOD。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "DECREASE_CAMPAIGN_FUND_DESC",
+      "sha256": "1d8ffb7486c327e4532ad950d3703607c481778b0f16c23428264ccd60d49739",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：CTRL, SHIFT。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "DISCOUNT_TEXT",
+      "sha256": "21f2a1fefb6547b513ad8bf091a272be0b2625c5dc4cff6dd0fc2895985fa94b",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox；保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "DLC_ATTENTION_SCREEN_TEXT",
+      "sha256": "a9efbdc4e570da6201f2ff215901cbd7d5265cc02db14b5395a3af59266453e1",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "DLC_RECOMMENDATION_REASON_PACK_DYNASTY",
+      "sha256": "12803b9af3b849b224f4a670e0af28dd711bba7eaf0c4027b5e15bd876ce299c",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "DLC_TOOLTIP",
+      "sha256": "89494d18802a4086ad3aecd47f6b3dfdd8d487306c97f10d46a974b7c9ce92e1",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "DLC_TOOLTIP_DELAYED",
+      "sha256": "bed434861b2d8bd08238dc7a046d02e88e9ce696d49b650603a246516f328800",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "DLC_dlc029_TOOLTIP_INSTANT",
+      "sha256": "c84c0f1decf75cc25fc99d11f29218bd70c08ea66f4601617811fdf03b8f7f8c",
+      "reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "DLC_dlc065_RECOMMENDATION_INDIA",
+      "sha256": "9caaded8a0b7843a2a3d83e4b58b5632504d6978715616a228e83c7d6b043e46",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "DLC_dlc065_TOOLTIP_DELAYED",
+      "sha256": "8d82ef867b53acac272c8506ace4ccbf23b1a6d12c6a3ddaa14960b87dee4849",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "DLC_dlc076_TOOLTIP_DELAYED",
+      "sha256": "beb500708a8d36e88b6a3e2d670990461301d7989efbc46cec1593f5ce19a28e",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Fury, Pagan。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "ENDGAME_TEXT_JEWISH",
+      "sha256": "f6b1f94bbdb1ebf91a7131f09c909595527647dee43fb8d40c0adf88e7a3f2e5",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "EVTDESC107202",
+      "sha256": "943130c9373b7821df44a22bc72fc29b901b497a4d01273936fa1f59eca013b8",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "EXPORT_DEL",
+      "sha256": "c3fae3754e50934f27dba499fc340c1092adcead48a806e2fcc76cc0c51f0a9c",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：txt。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "FEATURED_RULER_NOT_SUPPORTED_LINUX",
+      "sha256": "1173209cd52ed9b9bc6e14d56708510b8fd18cd03add0a0b5903910ecff2ea11",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Linux。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "FEATURED_RULER_REWARD_TOOLTIP",
+      "sha256": "36af1b9269eeaa53f99b527964cc4bbda80c4352f01719dd37a156c732191a51",
+      "reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "FE_MUST_LOG_IN",
+      "sha256": "3a2c821822714f6aae428ac23c3dcd44e900b51cc6dd767bddc407183815ad88",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "GAME_USES",
+      "sha256": "18b04f4e0bb5568f082acf232eac389fa49a8b61894049e4f5b2caeebcc7de12",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "GAME_USES_NOT",
+      "sha256": "1ad33a27c2d8d646ee171941fec9c4a15a509d23174f2cb495b7943672b9f98c",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "GIFT_SCREEN2_TEXT",
+      "sha256": "892b91edaf9a3288b45dc63401415f2e052f52827ae2095c681e6c2703e27e57",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Spotify。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "INCREASE_CAMPAIGN_FUND_DESC",
+      "sha256": "2582d7f99893b4875145200b35a94e68ff1d2008ccd9e28369c128f2739adab8",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：CTRL, SHIFT。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "IRONMAN_MODE_CHECKSUM_DESC",
+      "sha256": "28d8b8f4d24f7e30dec6cbb32ee152661d58065b43b7fa617dd14cd2c82782e6",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Mod。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "IRONMAN_MODE_DESC",
+      "sha256": "700c2cbc3f9ca95afb5f66f974621f438d242ae44aa48789b6c68b861bb0d7ad",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Steam。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_DLC002_TEXT",
+      "sha256": "5597ab0554f293486a51032b7f4c8b38c67421f9c1b98e89de371175f87bb29b",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_DLC029_TEXT",
+      "sha256": "4c4d781f4d44efa539dd0d73a7dc7cd4b835c34b4dc95e4c5aa65d8abc358a6e",
+      "reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_DLC030_TEXT",
+      "sha256": "f294504a6b4a57df2607c7543609c52695f8493000769541343668acbc7dfd07",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_DLC035_TEXT",
+      "sha256": "06bd68ff4e42010bb4c771b18682d6254c1bbbb11afe9b2a4cc83db6e6293e02",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox；保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_DLC036_TEXT",
+      "sha256": "afa21fa03a73791f464b05f20428b296be79eb4cd6b8ff52027456c04717afcd",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_DLC063_TEXT",
+      "sha256": "17231b19d3aa5cbf1bae4a51a40d3f97db0bad07a52cd489887e5bf271c6db72",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_DLC072_TEXT",
+      "sha256": "857a400926c773d642307e32fd813eb7fed2bd6215c1f2755c211df0dd58155f",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_DLC078_TEXT",
+      "sha256": "0200aaedb215b108b400ac41ed7693d55bdeaf805277efae6677c705f677bd50",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_EXPANSION_FLAVOR_TEXT_DLC018",
+      "sha256": "e714b85e822ff6f733cb55d39fbd2ca7c1bde5a43476da78cd1ddf29ce00ce6b",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_EXPANSION_FLAVOR_TEXT_DLC045",
+      "sha256": "98943b851e0b2e8f434145078ab4fccc064993b0df8d61e677397a146f45e1f2",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_EXPANSION_FLAVOR_TEXT_DLC050",
+      "sha256": "9681894be463fc629fc5f1e8bce367b10bb3f16d51dffb6c7d0a20d16e0b33bc",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LANDING_HEADER_DLC029",
+      "sha256": "b1e53dc6f0ea7287d386e59f6d068a5bfd60e59b6f21041d27adbb2721565ea1",
+      "reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LAUNCHER_DLC",
+      "sha256": "b1bcda768ea3135c17cb77e575b98af1256bf67f5ee47e948f9b1a74cbdbce72",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LOADING_TIP_30",
+      "sha256": "f3d0010d03b33dcf95fa0b38c586ba031a7e3cf2b35758061bde09884394fbd4",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Shift。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LOADING_TIP_52",
+      "sha256": "f460e89417dc53b4f19feb3b9c57ed02642a2841f1d027e27a378824884459ee",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Alt。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LOAD_ZEUS_SAVE_TO_OLD_VERSION",
+      "sha256": "d74d69a2e2c6888e45b8a68b6a8d37f5fe25c3b9a90c00c3c6e546fef8cd3db4",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LOG_IN_TO_CONTINUE_FEATURED_RULER_SAVE",
+      "sha256": "0cd415b984ace09e1936edc2e02da2227de64438ee5d50b1c15e599f952730c3",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LOG_IN_TO_EARN_REWARDS",
+      "sha256": "3fe3138c903e6c6d50fcad2b2c709434647c6b9b984c56244e95d65cb626af4f",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LOG_IN_TO_PLAY",
+      "sha256": "d84efc27111b5ede629150f8286a485a00b2d53dfe4c91d47f1cd1cac2bef29d",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "LOG_IN_TO_PLAY_FEATURED_RULER",
+      "sha256": "deabd316edf87e50df80fb587631b36b9a599d251b332c650695a6088d454560",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAIN_MENU_BANNER_PDX_ACCOUNT",
+      "sha256": "8bb80f564e7460c76940f5cec39829e4dc024bd7280b758ea4d48cc987e5c791",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAIN_MENU_BANNER_PDX_ACCOUNT_TOOLTIP",
+      "sha256": "2be4f0e084561e29f9d965c9e0082335341a69699c6ea4eee7bfd31e8f919414",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAIN_MENU_BANNER_PDX_ACCOUNT_TOOLTIP_DELAYED",
+      "sha256": "3cbb82910a48ab71109b293e5989c60273c328ac0f85f1950b8f4484f3b520dc",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAIN_MENU_BANNER_SUBSCRIPTION",
+      "sha256": "b5b204380b36703d6d5df87d73c320c242c84b982493fbae7985f9ae885cdde4",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAIN_MENU_BANNER_SUBSCRIPTION_ACTIVE",
+      "sha256": "80da771bc93cfe77280e120c36828a4880474e49b2eab61e31efd09b8161254e",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Steam。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAPMODE_DYNASTY_ONMAP_TOOLTIP_DESC1",
+      "sha256": "10f7f56c28f0470b97f71feccd26aaf85c89c748f375cbeee4a4c68a200994c6",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAPMODE_DYNASTY_ONMAP_TOOLTIP_DESC2",
+      "sha256": "70fe2e19635527c29ed2a4328da13e9d9a8a3356a4ac0eeedf200d868bc49a09",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAPMODE_GOVERNMENTS_ONMAP_TOOLTIP_DESC1",
+      "sha256": "b1750bb707acc87171fdb76f089c379ff8acacd426bb8ef662631d16724dfd34",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAPMODE_GOVERNMENTS_ONMAP_TOOLTIP_DESC2",
+      "sha256": "5bf4c8144419a0ee5941b8715285bcf69df43caf6c5c1dc6efcb2e58668f691c",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAPMODE_REALM_ONMAP_TOOLTIP_DESC1",
+      "sha256": "265a024ffe6d814415f63cd3d8b95c7e77ce29aa0ca603701901cb093e461664",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAPMODE_REALM_ONMAP_TOOLTIP_DESC2",
+      "sha256": "08394d06c7f54bebb6813b2aa94c6180dc010e79678cfcf6156cfe9533fefd29",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAPMODE_TRADE_ZONES_ONMAP_TOOLTIP_DESC1",
+      "sha256": "94f25d759a4ae4be51062b890af9c942d3dca51f68097a968c13c4da685fb856",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MAPMODE_TRADE_ZONES_ONMAP_TOOLTIP_DESC2",
+      "sha256": "ec6f68be7777924f152589fef7f2d9c4de5547bb1d329350e5a32007ba48d1ea",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MENU_BAR_PDX_CONNECT_DEL",
+      "sha256": "0efd6c4ca4020852afd5f65778340b6c867ed502c99fcaa921fea8e4bf5c8160",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MESSWINDOW_DISCARD_DELAY",
+      "sha256": "cba189d5142828de3aa104c929d74f0f00142b4ebdf10c8fd28af9605e5b1eb4",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl, Shift。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "MONARCHS_JOURNEY_REQUIRES_LOGIN",
+      "sha256": "518897280288324de8a9bf95501d53dcf375dabb4217c7c10a0bfe382226e219",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NEWSLETTER_SIGNUP",
+      "sha256": "2358e52912f95061822f01e00a0eb81c0a364f6dbf96a50bc8878f4e8e65da48",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Interactive, Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_BON",
+      "sha256": "41850ab5da96f635fcff3901acd2aa1f9e5b7b78ab08b4629bd7244ebefcde4a",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_BON_MP",
+      "sha256": "b6c98aa69b59b6a38f99bc1919e7b739a3b620443881941d0dd134878b3147cd",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_INDIAN",
+      "sha256": "51f5bfae9906fce61d0cbf4cbc31b434fba0bad13636c5598b44a5d1e784a91f",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_INDIAN_MP",
+      "sha256": "b65b41b96523736eff94680da1759cabd947e85c452d40b0f8910249d67f492a",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_JEWISH",
+      "sha256": "817c62a8b91f34f43cd16b651d2ff0fdb1b18bcca1f434c9993e239c6967859c",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_JEWISH_MP",
+      "sha256": "99c1bc41976fc314cf0a044741d169f01acb153c68aeb49d582af78420850df0",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_MUSLIM",
+      "sha256": "ed2074a490febe1041a877bcb131f64e729fa66a760b909e3f707ae78d85a4b9",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_MUSLIM_MP",
+      "sha256": "c776d1e090732d316d9f5de6808ecb74cf4aed222f02b00a8f5cc85cb5b81f43",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_PAGAN",
+      "sha256": "0be704ee0a524b6220ad85e38ccdff57ae8f192721543484ae4a7f2b5dac7023",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_PAGAN_MP",
+      "sha256": "a2b5a74472a450e4b72e904641a660b1460126eb18abf19acd84ce7538d533bb",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_TAOIST",
+      "sha256": "6d495d4cec08d971d306c40e7248af2039d61ca40d824b49cc23a604b96d7d91",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_TAOIST_MP",
+      "sha256": "e76c52b574ba68e36a460452bf7771aa5360a2d7765938dc5cd52e37f9d266f3",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_TO_PLAY_WITHOUT_DLC",
+      "sha256": "6ef46dbde8e58804cd350d5ac4e79867a3c587bc265ab7f93c5b640226eec66c",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_ZOROASTRIAN",
+      "sha256": "740ef66322e55e6e657f4faeaaa657fb2c03e1aed6b3c3ac4673d4515e232244",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "NOT_ALLOWED_ZOROASTRIAN_MP",
+      "sha256": "45a8984bbef49f0ce1abbc6fb123f797da1959c8fd492a8d1aa93044e032f1d0",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "OPEN_EVENT_DEBUG",
+      "sha256": "35d379964adc7ab22d105cba5fb32092f9eccf0f0e2c0cf0845dc2396e1f9bde",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：CTRL。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "PARADOX_ACCOUNT",
+      "sha256": "cc549e1fb40f21f8e07db7fcfe4802d19ba2a2e372cccba19538e1c1bb4fd540",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "PROVINCE_HOTKEY_INFO",
+      "sha256": "533cdabee9a62301c33eecd3b9b1ddf40761fa2afe2efea15755d776ba7440a0",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Alt, Shift。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RANDOM_WORLD_REQUIRES_HOLY_FURY",
+      "sha256": "3b3da82cc18ad2e1c10d6e90c2153f31edd129dc22cdeca01bff8b2bc075470e",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RD_BON_NOT_PLAYABLE",
+      "sha256": "a77d7eb5128bdd0b0db02d91f0936f4f1f025167cab1932eb8db3fcdada65e6f",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RD_EXTRA_CLICK",
+      "sha256": "9c1ee0a74a13fd1bcb608343d87ad9469fc556ffe282ad9ad39ce50354936431",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl, Shift。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RD_FAIL_NO_DLC",
+      "sha256": "8c17b68ab33309e7fd38300df2d5a970964e1423cd3f87333ec84de51cf8df32",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RD_NOT_PLAYABLE_WITHOUT_MUSLIM_DLC",
+      "sha256": "720cc0f2c7cadb716755a8228175c1e3dd4e0e6d2fd72ae5978a800f2a3a80f6",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RD_NOT_PLAYABLE_WITHOUT_PAGAN_DLC",
+      "sha256": "9132bbffaee2e9774a08e9357f26842f9a97c91f6b13a7f5b6311e0c487ee034",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RD_NOT_PLAYABLE_WITHOUT_ROI_DLC",
+      "sha256": "e3873489d61bd8fbeebc12e319410beb283d4738e78b5738baa2a8f112f47d88",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RD_NOT_PLAYABLE_WITHOUT_SOA_DLC",
+      "sha256": "21c2955837ce698407f59b6dd29f2278c3fe22b0fe21ca17a8d01214c9505c84",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RD_TAOIST_NOT_PLAYABLE",
+      "sha256": "ec9828d79392c7e34f430776da6860d8105edb1f661ea40efdfda5e249eec3de",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RD_ZOROASTRIAN_NOT_PLAYABLE",
+      "sha256": "847b6a3d9baecbf71e264220cc939d202c083eab868718ec907d61a210a67661",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "REQUIRED_DLC",
+      "sha256": "bb7348d7f35c5709e4ec6c3ad48af55a69a8705ec043ba97b6b4f5a8357ee940",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RTT_SPLASH_MESSAGE_1",
+      "sha256": "e55b06c3b46313b63cfa8417827605bcf108a6b9d798e95ecfdc5a26915cc0ce",
+      "reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RTT_SPLASH_MESSAGE_2",
+      "sha256": "996f267926109653f49af5e63bdf3a0825a8c05de6fedfc3bd4bad17befdfa79",
+      "reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RULER_USES_BRONZEMAN",
+      "sha256": "2be1fb58cf2630086fbd6a49ad46ae4b99e8143985359ebddce8a5145275f504",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Steam。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RULES_ACHIEVEMENT_REQUIRE_STEAM",
+      "sha256": "e4f6786c4d0938e5d0bfa4edc411cdc69879473c8bb578fd9b73b8c5649ad7d8",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Steam。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RULE_GENDER_ALL_DESC",
+      "sha256": "bcdd96e1f46bceceb8b09a05a878bb8d25e1862d6a0ab9984bb1bd6e2592acf0",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RULE_GENDER_DEFAULT_DESC",
+      "sha256": "ee016c62e388ed8a3a1f716d85963d58a22a892d1e4d2daab77902c954146945",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RULE_GENDER_HISTORICAL_DESC",
+      "sha256": "e3a9cf366d5dc57bcf74d8fcfdf59377b94e6dbb1f94101c61c435408deb295b",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "RussianUnitPackDLC",
+      "sha256": "92d8b24634df597348112a2fe02469e207656346c9d8e892dda7b96482f5cec2",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "SAFE_RAISE",
+      "sha256": "f32fa76124a9ee352e64a943891235b2730c828a4801fdbf8e49c1e2a9d91f0c",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "SELECT_ERA_TOOLTIP_DISABLED",
+      "sha256": "633ebb0d565f8bcc2dfdf9d5032f12f3c8dae4a73bbabefe842d4bcbda426586",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "SHATTERED_REQUIRES_HOLY_FURY",
+      "sha256": "14b0c58f609df1d9a5587a0bcb25012ca1562b7d79815e0aafa92dcb4f824faf",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "SM_STEAMRICH",
+      "sha256": "7875dfbcc543dc9516d2530f7aca62180b66a4e1d102228e522c51f1e0ccbddf",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Steam。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "STEAM_SUBSCRIBER_AGREEMENT",
+      "sha256": "7b19d5708320a48fd5c04e1e857c0c599d7fd817b90c73f453c1acb0d95a525f",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Steam。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "STORE_MUST_RESTART_DESC",
+      "sha256": "cd6c573c1353067357af516c1d71ba3d51648842045ec6a38cb30bbd6bbab203",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "STORE_NEED_REINSTALL",
+      "sha256": "98645179e09c1ff3cc1664915a0a1f307898e7de60c71317ac0250ef453301b1",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "SongsOfTheRusDLC",
+      "sha256": "cca809095e54ccfffb373f5fb95e26dc5086ce22ca35b7768fa5b7c20af52069",
+      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "TIP_BAN",
+      "sha256": "98f67bc48136daa59ec1f60e13ae1d7ea465bc94e84be753c22f0b212df681e1",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Interactive, Paradox。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "View_on_Steam",
+      "sha256": "1b73142b78a27ebf229a60919539a78884c1f7fa44afd9c1b227d57e3dfef1bb",
+      "reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Steam。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "capital_thrall_workers_03",
+      "sha256": "cbb119673a175273b143d5266306bcfc8c36821ac6bf3a86f4a0cb2d86d2709e",
+      "reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "duel_exp_3",
+      "sha256": "b974d81556114e904605532ef7ecd75503978aefa0958f68fa158711d6918370",
+      "reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "duel_exp_7",
+      "sha256": "c1caa876e9d2e3d63f04c35f14eb1b3836681f720d488e4890a09f3396577812",
+      "reason": "保留游戏标题或等级中的罗马数字：VII。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "duel_exp_8",
+      "sha256": "5225d65df3425c59ed21bc2df8e8d61be1a6c66743fb0e163b94c83e66af59c7",
+      "reason": "保留游戏标题或等级中的罗马数字：VIII。"
+    },
+    {
+      "kind": "literal_latin",
+      "key": "tut_5a_7",
+      "sha256": "8473410870c5f3ab0a3abc83ff79db4c030bd1ad5cc5762d3bb943161b4fb392",
+      "reason": "保留游戏标题或等级中的罗马数字：III。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC2170",
+      "sha256": "c27e89604fbff0b88ed3ec435fe14dff570c0019755fa269937c96d11ed0e6cb",
+      "reason": "已逐句核对：中文连贯分句沿用前文同一主语，省略重复第三人称代词；原有姓名、动作对象及人物性别未改变。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC38214",
+      "sha256": "eb63c6bcbfd3287b61f10d2a6d3e547ecc59adb05654223c48ee5d80e972b3ac",
+      "reason": "原文两次引用同一天主教名称；中文合并为「双方都是同一信仰的教友」，保留一次宗教名称，不丢失对象或信仰。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC50040",
+      "sha256": "0434b55d69348163d51490c22746bdf8ea6f3b51e51b244ba5a0219a21e90a2d",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC61215",
+      "sha256": "224c8df039ddf676a18631d887cb8c45c2ff80e34d39e14d7545733aee96990d",
+      "reason": "worm his/her way 译为「一步步得到」，保留摄政与领主的动态姓名，不逐字拼所有格。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCAHF20114",
+      "sha256": "14762292b40516b0607c5c43fcfc90c5253b3b371ae27a47daf12a11e1973ae7",
+      "reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCAHF25606",
+      "sha256": "9438577d27ae0ce162fcb54e575015dec2019666a16dfc0018d3679e7af6e992",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCBHF24160",
+      "sha256": "65da8ae61d9cfc2fc504457eec97f93e2011090d0e51b6d2bde2d2a0d8c55663",
+      "reason": "中文以第一人称叙述主角仪容，用「自己」「个人形象」承接两处主角所有格；称谓仍动态保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCB_JD_32290",
+      "sha256": "a2a9c553ccfb07d574570a8b6f07ef54b50786cbb6ad7cecd392eecd4fd44515",
+      "reason": "皇帝/女皇称谓动态保留；「已经注意到你」完整表达 kept eyes on you，不按英文习语另插所有格。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHF22036",
+      "sha256": "ddaa388c784fdec0f1917951f42f129501ae1be6860d28e107cf929c3dbcf1d6",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHF23204",
+      "sha256": "16db5728b9d8ad60ced9e112301764c20c3ac05293e27990dc99eb3a0d1ea952",
+      "reason": "原版在阿波罗、阿耳忒弥斯和赫耳墨斯介绍结尾误接选帝侯列表函数。中文保留两位动态神名，省去与宗教介绍无关的选帝侯列表。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHF24111",
+      "sha256": "d716ed65f60730de9bde9505155c3cbcaa582e0a0431e8219229dfa4a96ab0e3",
+      "reason": "已逐句核对：中文连贯分句沿用前文同一主语，省略重复第三人称代词；原有姓名、动作对象及人物性别未改变。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFA20202",
+      "sha256": "f1519dbf977c6e15ee3cc3cdceb0b97f3fe59823fb04974bd3140e1cd6e95c11",
+      "reason": "His/Her Majesty 等正式称呼由动态 GetHonorific 表达；中文不在每次称谓及结尾敬语前重复第三人称所有格。受礼者称谓、捐赠条件及署名均保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFA20203",
+      "sha256": "d5c3b44ce66138448e7d07a90e24241e42163d35807fa0647e0abbf81a66347d",
+      "reason": "His/Her Majesty 等正式称呼由动态 GetHonorific 表达；中文不在每次称谓及结尾敬语前重复第三人称所有格。受礼者称谓、捐赠条件及署名均保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFA20204",
+      "sha256": "dcd0ec07b2228bf27798364fe8de94446f8c80ed9be0855e85cb4469bd963d4e",
+      "reason": "His/Her Majesty 等正式称呼由动态 GetHonorific 表达；中文不在每次称谓及结尾敬语前重复第三人称所有格。受礼者称谓、捐赠条件及署名均保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFA20205",
+      "sha256": "780e81032dcdd92d2a61d4210c3faaed511ca018369c306327eeec8e205134e6",
+      "reason": "His/Her Majesty 等正式称呼由动态 GetHonorific 表达；中文不在每次称谓及结尾敬语前重复第三人称所有格。受礼者称谓、捐赠条件及署名均保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFA20206",
+      "sha256": "97b105034db836c0a7def0193b24ea7660eae85186e0a28c1aa0c4212a29f73f",
+      "reason": "His/Her Majesty 等正式称呼由动态 GetHonorific 表达；中文不在每次称谓及结尾敬语前重复第三人称所有格。受礼者称谓、捐赠条件及署名均保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFA20207",
+      "sha256": "fe90c9a2e064733375534c0b732ebd16b14aa06b58d7df823e44423579ec8737",
+      "reason": "His/Her Majesty 等正式称呼由动态 GetHonorific 表达；中文不在每次称谓及结尾敬语前重复第三人称所有格。受礼者称谓、捐赠条件及署名均保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFA20208",
+      "sha256": "a70766b2466d9a9097b88823757ae1844541fa965468ef32ae69defac9bfecbf",
+      "reason": "His/Her Majesty 等正式称呼由动态 GetHonorific 表达；中文不在每次称谓及结尾敬语前重复第三人称所有格。受礼者称谓、捐赠条件及署名均保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFA20209",
+      "sha256": "3d07275a486eb60e4d9af95591ef5fdaadf5313260301985617ef9b566da7358",
+      "reason": "His/Her Majesty 等正式称呼由动态 GetHonorific 表达；中文不在每次称谓及结尾敬语前重复第三人称所有格。受礼者称谓、捐赠条件及署名均保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFA20210",
+      "sha256": "cd5edf054dea149fa79810cd782ba6c724194b4234b86f0da9bf04caf0f41650",
+      "reason": "His/Her Majesty 等正式称呼由动态 GetHonorific 表达；中文不在每次称谓及结尾敬语前重复第三人称所有格。受礼者称谓、捐赠条件及署名均保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFA20240",
+      "sha256": "e2455a11a0d874de6b5cf6b70dc129528fcf1d1bf1c24d878b1eb303bd2c1b43",
+      "reason": "His/Her Majesty 等正式称呼由动态 GetHonorific 表达；中文不在每次称谓及结尾敬语前重复第三人称所有格。受礼者称谓、捐赠条件及署名均保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFA20325",
+      "sha256": "773cc53344ac43ee9fd5cc1977d6a777588d601bf8fc5ea6378bf9ef96cf6705",
+      "reason": "已逐句核对：中文连贯分句沿用前文同一主语，省略重复第三人称代词；原有姓名、动作对象及人物性别未改变。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFP21008",
+      "sha256": "8448d259d3f955b007c69c2df3de38872687f1e68b202811974777b763975449",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESCHFP21066",
+      "sha256": "42871416ca4413e4c8231816026ab1eecc57987e436d065181e73d8cdf88ff89",
+      "reason": "come to his/her senses 译为「回心转意」，目标人物与指代均保留，不逐字拼所有格。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_77762",
+      "sha256": "89332c17bef1945912a8800b5dc625f720ba5d21649e93997d258e9b717fc6d4",
+      "reason": "中文在分句中重复同一人物的指代，使主语/宾语明确；新增代词与原文已经指向的人物作用域一致，没有引入其他角色或改变性别。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_77763",
+      "sha256": "fb5592a85bd3ea00e21c7b0cc308c7fac609ac5460aafc15a37d4eac6124970b",
+      "reason": "中文在分句中重复同一人物的指代，使主语/宾语明确；新增代词与原文已经指向的人物作用域一致，没有引入其他角色或改变性别。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_77764",
+      "sha256": "d595cca1335c1136e62662052361f4fca6fdf5992fac6b8e2da5ae95a8dbbd1b",
+      "reason": "中文在分句中重复同一人物的指代，使主语/宾语明确；新增代词与原文已经指向的人物作用域一致，没有引入其他角色或改变性别。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_77765",
+      "sha256": "2c557afe0619e119ca893af94d1fd3c34bd57c6382f9b55f72e7a6aee929b856",
+      "reason": "中文在分句中重复同一人物的指代，使主语/宾语明确；新增代词与原文已经指向的人物作用域一致，没有引入其他角色或改变性别。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_HFP_11011_C",
+      "sha256": "fac6d4b6da95e6d63c24e6fb6a9ce9ba75321615d1b90e2e8f23068378dd69de",
+      "reason": "the ruler himself/herself 通过「那人正是[头衔]」表达强调，不额外插入反身性别代词。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_HFP_11018_A_armor",
+      "sha256": "e72c4049a92f583cec47c39d9f181937bcb5f611569ed6133b725decbc6f0e13",
+      "reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_HF_14008_diligence",
+      "sha256": "587515cf682bc75c76394bd1c329edabf5a5439fc77f359e1e3e8bfb412100cf",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_HF_16000_B",
+      "sha256": "23653644b513b0ce900a31fbe3a9729763fb58f5b3263ceabd770c942c5ab84c",
+      "reason": "中文在分句中重复同一人物的指代，使主语/宾语明确；新增代词与原文已经指向的人物作用域一致，没有引入其他角色或改变性别。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_HF_42025_SOCIAL",
+      "sha256": "8013a0b88e6482f0b833ba48ebb53be23c52fe6c67fd6b1308750e6957ce7af8",
+      "reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_HF_42028_SOCIAL_SUCCESS",
+      "sha256": "98d6475f8210b5817dce21f3cfb700864c45409efbcc370a38f75920a8dad62e",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_JD_15011_B",
+      "sha256": "4962889c60b662dab50d30783940b62a7c58bf36bec93f3dc52029a49fdd147b",
+      "reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_JD_40011_B",
+      "sha256": "7f03c1327c25535635880ab8da24fdbb6d6eae0e37b3a5b40a45f46e921eaeb3",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_JD_60400_B",
+      "sha256": "5b8d66a0df2c1fdc62c0ccf34ba962afe72ff8c6db579aa09c138f8a06179164",
+      "reason": "took it upon himself/herself 译为「自作主张决定」，保留入侵者、扶植者与中国统治者的作用域。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_MNM_20045",
+      "sha256": "0458681dd99351985a99b8936454481a42e42f0bbf9a92faf3445dbbe33fe4af",
+      "reason": "relieve himself/herself 译为「解手」；动作对象和行为完整，不把反身代词当作受害人。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_MNM_6115_A",
+      "sha256": "39071a781a0fda68d4819f7497bb788cce49085d8b4ce33c9b3cd68332f95f6a",
+      "reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_MNM_6118_A",
+      "sha256": "0d56a4d99e72213c4e3cfb595f3d27898e7452170a3175899e9328aba0a2d061",
+      "reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_MNM_6254_A",
+      "sha256": "272e9538b8a6844be766cfda57850bf3b475fb15cc4f95e9d3ce39ae2bacfcfb",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_MNM_7837_chaste",
+      "sha256": "a55077462474f1ffc8eee3db6f2971b7865559d2a753c14c4abea0c6e11e1983",
+      "reason": "returned a changed man/woman 统一译为「整个人都不一样了」；目标姓名及后续代词保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_MNM_7837_honest",
+      "sha256": "ca49ccbf4b7d1a13ba431b84761ca2d77c7a64bfebf0c4779396c0936687d880",
+      "reason": "中文在分句中重复同一人物的指代，使主语/宾语明确；新增代词与原文已经指向的人物作用域一致，没有引入其他角色或改变性别。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_MNM_9032",
+      "sha256": "ec7fc1063e9ba91082a277047de416ebaa418a01c0b5814135321795d8092404",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_MNM_9129",
+      "sha256": "f3761d5230043a9fa6d375e5a139d8f43bb5c38e7eb80cebbc4227e8fcec69fb",
+      "reason": "派出 a man/woman 统一译为「一个人」，不改变远征取材的含义。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_MNM_9605",
+      "sha256": "e9c140b5adc1e2710b1ac472a9bcc1016ccacc45b62e084dc6c26a027029556f",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_RIP_11053_CYNICAL_CLERGYMAN",
+      "sha256": "88c93b8b5f5cce40773f9f96b852f63b829263619112ee418e082cbca23c4160",
+      "reason": "introduced himself/herself 译为「自称」，保留医师的动态名称与神职称谓。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_RoI_3109",
+      "sha256": "d659545aad8bfa21362f744a4292697bd8398a746f9bb8c2303ff36790d6999b",
+      "reason": "上师直接对主角说话，in his/her rule 由「您身为统治者，如此专断」承接；不改变谈话对象。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_RoI_3114",
+      "sha256": "c4458a68805af3445445888fbe23d9c434c01c083a81443ca95f855b657eb5b4",
+      "reason": "上师直接对主角说话，around him/her 译为「他人」；无需在第二人称劝谏中插入主角的第三人称代词。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_TOG_651",
+      "sha256": "b0bd511a57640a970059899ac8a6a7bc18ed47bd63f480e9177add744f97e752",
+      "reason": "已逐句核对：中文连贯分句沿用前文同一主语，省略重复第三人称代词；原有姓名、动作对象及人物性别未改变。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_TOG_7000",
+      "sha256": "7faee403f2a623152fc7466aa2169f7c44db47061e2426714708f6f362613052",
+      "reason": "forefather/foremother 统一译为「列祖列宗」，不拼入父/母关系函数；祭祖对象未改变。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_WOL_1005",
+      "sha256": "35bdd42ec01f9a98bab50d8de8712a1a469f337861e4cef385d42d5326714597",
+      "reason": "中文在分句中重复同一人物的指代，使主语/宾语明确；新增代词与原文已经指向的人物作用域一致，没有引入其他角色或改变性别。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_WOL_55_PRIEST",
+      "sha256": "fcd521c8f61d98e55bbae80c9dcfa429eb3fab7b04f41f874c6f5e0036e91355",
+      "reason": "a man/woman of God 统一译为「神的仆人」；人物姓名、关系和事件内容均保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDESC_ZE_22902",
+      "sha256": "2b66f00c04149823392cd24fdbf8c5e9eafa27d496acf45b7cb4d20104a5449a",
+      "reason": "introduced himself/herself 译为「自我介绍」，老师、继承人姓名及经书名称全部保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTDSC_RIP_29010",
+      "sha256": "72f2f0221534dc3dd0db4e70b8d7ce573564dcecdf99ec3e8b9e7471bca20823",
+      "reason": "he/she who laughs last 译为中文谚语「笑到最后才是笑得最好的」，死者姓名和对象代词保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTA_HFP_10116_default",
+      "sha256": "e3b9263d37fb72d6457d2a2c168337b10188343830dde437eab8aa604418f1ca",
+      "reason": "my good man/woman 统一译为「朋友」，称呼中无需区分性别。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTA_HFP_11020",
+      "sha256": "7cce873e5135269e64bc3a780afe4c0cb752ba1b4eea92e21c8ec8107cd03b91",
+      "reason": "my good man/woman 统一译为「我的好战士」，与后勤及组织语境一致。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTA_HFP_11036",
+      "sha256": "72e029852bbf56194b5621bbeda528ca819cc4a61314fe4a17730b7bb477b484",
+      "reason": "one-man/woman army 统一译为「一个人就是一支军队」；主语性别代词仍动态保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTA_HF_12010_A_TT",
+      "sha256": "9ecb18dee4d49ad7857d44db0a98b309427792e919cfbd04ff6ca58e262abe58",
+      "reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTA_HF_14001_diligence",
+      "sha256": "2f0f476a200525ffe187ea45c6e287ef8c384d5cbf7c46f2641b561ce78bbecb",
+      "reason": "my good man/woman 统一译为「我的好战士」，不以字面性别作称呼。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTA_HF_42026_GAME",
+      "sha256": "25b0d96449025b383558f67322bd1848e734c231675af2286cd5230f60ddd130",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTA_JD_10020_TT",
+      "sha256": "465061518987f4181c983ea019a957f3792f734c2b5fb7f4086141b2a56831ac",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTA_JD_20046_TT",
+      "sha256": "f764877dee266f2dbe4f0abd78ace964d1850b4d5836760c4e4efca2acab16d1",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTA_TOG_7001",
+      "sha256": "9c2e26c71b08614655d5ef23325f3014e8ab84ad3373db7cacf25b510279a41f",
+      "reason": "forefather/foremother 统一译为「先祖」，不按英文构词方式拼入父/母关系函数。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTBHF25418",
+      "sha256": "e1bfee7760ac29bb50ecf30a037f24e7da80a620c9acc960626383c9dd681194",
+      "reason": "已逐句核对：中文连贯分句沿用前文同一主语，省略重复第三人称代词；原有姓名、动作对象及人物性别未改变。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTB_JD_10011_TT",
+      "sha256": "452a3e120e860857fb1d41c035de173611fc0d3e565b578294205be312da8d43",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTB_MNM_4601",
+      "sha256": "023e93a8e4d475850d2629d102be8f734a768aa31bb8e1704ff62753e9040196",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTC_7017",
+      "sha256": "961384d72b0f1897e6d04ede8cb532e380c6041d59a18b114a6d7350b4d14be0",
+      "reason": "married man/woman 统一译为「已经结婚」，第一人称身份明确。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTC_JD_10011_TT",
+      "sha256": "f38204aa401e87f63029780a513e5e4397a114d28bf71718194b806bb2607270",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTC_LT_20431_TT",
+      "sha256": "53513e0e9f7491a5d05904821b30494baeb6a168dec3b998c22899a5d54c6f68",
+      "reason": "GetSingularS 只生成英语第三人称单数词尾 s；中文动词无此屈折，保留名称变量而省略英文词尾。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTC_MNM_1436",
+      "sha256": "a1718190d9e3f58d5161f053e50894c16bb5445f6c3f51032be010422a899b65",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTD_JD_10019_TT",
+      "sha256": "4448e3d188c9f941bcc13394797f2c1e3032e5853ae27710daa3ee47860aa5ff",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVTOPTD_LT_20410_TT",
+      "sha256": "d9aa1823e9691576ae6b2fc2a2b189d7197590908f6405b92e8e447e943751d1",
+      "reason": "GetSingularS 只生成英语第三人称单数词尾 s；中文动词无此屈折，保留名称变量而省略英文词尾。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVT_DESC_JD_60003_C",
+      "sha256": "cc75aaad048f22e8dc5d1f3b0fe7e3ce9e383ecc7ddb22b5ed2291233ba64513",
+      "reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "EVT_DESC_MNM_4305",
+      "sha256": "e5d0d7ba07c65a63d0d72be687e1d5c6cd62693bbf1c2f705d7f90e98eeee6f6",
+      "reason": "become a better man/woman 译为「让自己变得更好」，人物与修会祈祷、冥想变量全部保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "HF_216_DESC",
+      "sha256": "5cbb2ddd6de2aca119f58ff03a7034219111c4db0ae2fd5fc8ed9dbfea36548a",
+      "reason": "已逐句核对：中文连贯分句沿用前文同一主语，省略重复第三人称代词；原有姓名、动作对象及人物性别未改变。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "String_acts_as_entertainment",
+      "sha256": "5952f624d62433f8565a0ace2b18b594c42233ce52d0075c965399441bec4556",
+      "reason": "GetSingularS 只生成英语第三人称单数词尾 s；中文动词无此屈折，保留名称变量而省略英文词尾。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "String_bring_luxury_during_colder_seasons",
+      "sha256": "886ccbbd4abf354774a1d91f622ac6c7f96e9895bb6be39b2d0424cae32062f2",
+      "reason": "GetSingularS 只生成英语第三人称单数词尾 s；中文动词无此屈折，保留名称变量而省略英文词尾。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "String_contribute_to_heightened_security",
+      "sha256": "f7e283eabbcb719962f85d39f6f6955151ee040336b9699986fc946f1f68c1de",
+      "reason": "GetSingularS 只生成英语第三人称单数词尾 s；中文动词无此屈折，保留名称变量而省略英文词尾。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "String_inspires_awe",
+      "sha256": "b7e1aa39bb3d0e5d3b3183f62021366c154cfcc2a1e778b67c46aac91564cc2c",
+      "reason": "GetSingularS 只生成英语第三人称单数词尾 s；中文动词无此屈折，保留名称变量而省略英文词尾。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "String_most_recently_added",
+      "sha256": "d698d4e992ef28bee8cf30e2e93fbddfb23c652f488cad5702022ed3fa780437",
+      "reason": "GetSingularS 只生成英语第三人称单数词尾 s；中文动词无此屈折，保留名称变量而省略英文词尾。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "String_offers_relaxation",
+      "sha256": "9b888411019483523a7cc263e1e90d626a2e79d99c6c6f3ae4f5a12a5229d21a",
+      "reason": "GetSingularS 只生成英语第三人称单数词尾 s；中文动词无此屈折，保留名称变量而省略英文词尾。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "String_remains_a_rumor",
+      "sha256": "753ce49b8a5b7a377b1be7ba948102bf4fc294a6c346d59a643a1c7e395f5b65",
+      "reason": "GetSingularS 只生成英语第三人称单数词尾 s；中文动词无此屈折，保留名称变量而省略英文词尾。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "String_shoot_them_short",
+      "sha256": "98a3fb769dd7631728ebc1fd4585f0e6df5f1a810557cd1986b352cf1f924459",
+      "reason": "原版 shoot his down 使用了不合英文语法的所有格；中文用同一 This 作用域的宾格 GetHerHim 作被射倒的对象。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "String_signals_expected_obedience",
+      "sha256": "1a3e677bcf3e0ab2d7b8c3627bed8630a906737cc9001085d547302bc31fd6a2",
+      "reason": "GetSingularS 只生成英语第三人称单数词尾 s；中文动词无此屈折，保留名称变量而省略英文词尾。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "caught_red_handed_desc",
+      "sha256": "8fa937ea915bd2d3d26a7b4673acb85491a85c89380ece9c316956e8ed6f239e",
+      "reason": "已逐句核对：中文连贯分句沿用前文同一主语，省略重复第三人称代词；原有姓名、动作对象及人物性别未改变。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "chest_pain_death",
+      "sha256": "3c43308499747521c3a00e6cb1c7d5c7492597d533c06d59de507317b1ee71f8",
+      "reason": "死亡原因片段 clutching at his/her heart 简写为「心绞痛」，主体由外层死亡文本给出。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "crusade_lord_desc",
+      "sha256": "59305817fbe0256e2f053a01735da2964488523806ec55cc9611ee3849159d89",
+      "reason": "中文在分句中重复同一人物的指代，使主语/宾语明确；新增代词与原文已经指向的人物作用域一致，没有引入其他角色或改变性别。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "death_text_architect_wonder",
+      "sha256": "c05117ca955d93d350924f168cca9cd6a7734804ada00385709454855f2fc776",
+      "reason": "将原文硬写的 his riches 改为同一当前人物的动态所有格，确保女性角色悼词同样适用；原有姓名及其余所有格全部保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "death_text_convert_king",
+      "sha256": "bb556a810280fc1fc6ca01e3ef08b01b44cdc6e6a8dde2266693348797db3782",
+      "reason": "revolutionary man/woman 译为「革命者」，主语与部落、信仰名称仍动态保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "death_text_gluttonous",
+      "sha256": "bb8e6272ad02d1c0c1d7e46e21423ef0705840fa6752364a6fc3958153842f7d",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "death_text_patient",
+      "sha256": "a355c6963f77fd30cfa228afac18327989d33a9a8d5d0ffa8e574a33bc7158bc",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "hard_of_hearing_desc",
+      "sha256": "b3e5bef39d0d0ef78c478d520bde9a486d8dd45ff10477bcd2cb47a3c2a7b0ee",
+      "reason": "「这个角色的耳膜」及其交流能力指同一角色，中文连续句省略重复所有格。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "monastic_order_meditation_allow_tt",
+      "sha256": "103b015c42e83d7e3a4019f4d33d4f9186c11b8fc211ea3675d1a508f48f8659",
+      "reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "monastic_order_penance_allow_tt",
+      "sha256": "0934b35660254d52742fbf9a0ddd686f5544680534226a65da2376a34b101bfd",
+      "reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "string_antagonized_desc_temperate",
+      "sha256": "5ec00df63ce2aef9d945b0f3f242da3fe0a5bc65de66204355670b27ec7d9478",
+      "reason": "已逐句核对：中文连贯分句沿用前文同一主语，省略重复第三人称代词；原有姓名、动作对象及人物性别未改变。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "string_antagonized_desc_ugly",
+      "sha256": "bf88e168696606773729e6d055f2fa26c3dcf67d995f10a00c61b5b078cbdd96",
+      "reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "string_duel_in_on_the_terrain",
+      "sha256": "667668a1768d59af2f0a5d4550c82a5c220a883851e6e2fecd02105689a606c9",
+      "reason": "英语地形介词 in/on 合并为中文「位于」，地形名称继续由动态函数生成。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "the_legend_of_roots_ancestors_1_desc",
+      "sha256": "a7a9f9fe34d2d1f10157d14b0e5b8521274304e0619a4d96ef3bebd1f31085cd",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "the_legend_of_roots_ancestors_2_desc",
+      "sha256": "bfe055a78763a54c69ab9145e715e634c656b55bb9e4dd3d3d8961bb2d8eecc1",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "the_legend_of_roots_ancestors_3_desc",
+      "sha256": "8f3788dac25f6aef3f215f32d9757de0b5a88ac6d6f1136d8d72b7c76d7bf476",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "the_republic_desc",
+      "sha256": "03c36c8a646d26ddfaef8fcc1db1cdc30c4cbc14ddf17e77ddc58182130d8b52",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "tooltip_22021_B",
+      "sha256": "dcbbacacd4dbcc946c7809533bf1b9874486c6c79995be6125705825477c4301",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "tooltip_22022_C",
+      "sha256": "7eb0e5d90195c414ad61a0c0ede0a6ca51155cc2d277b6dad8850aaac86ed3b1",
+      "reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+    },
+    {
+      "kind": "placeholder_mismatch",
+      "key": "wolf_blood_desc",
+      "sha256": "ddb49751c2f6ee461506be868624dd12579cbc9b5db56e968711d69f543ae66f",
+      "reason": "「这个角色的血管」已明确所有者，无需再加同一角色的所有格。"
+    }
+  ]
+}

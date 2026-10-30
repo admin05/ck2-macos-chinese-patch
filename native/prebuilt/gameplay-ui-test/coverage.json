@@ -198,7 +198,7 @@
   "effective_localisation": {
     "active_localisation_keys": 83691,
     "translated_active_keys": 83152,
-    "unique_cjk_glyphs": 4128,
+    "unique_cjk_glyphs": 4122,
     "supported_ui_and_map_fonts": [
       "zh-hans-14",
       "zh-hans-16",

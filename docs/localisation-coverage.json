@@ -1,7 +1,5 @@
 {
-  "audit_date": "2026-10-29",
-  "game_sha256": "d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f",
-  "scope": "Active unique keys from the local vanilla English localisation CSVs, with bundled community base plus project TSV overrides; generated GUI-only keys are counted separately.",
+  "game_dir": "/Volumes/Data/SteamLibrary/steamapps/common/Crusader Kings II",
   "excluded_files": [
     "DE.csv",
     "FR.csv",
@@ -10,49 +8,995 @@
     "commented_out_strings.csv"
   ],
   "active_unique_keys": 83691,
+  "community_translation_keys": 83496,
   "community_covered_active_keys": 83036,
-  "project_active_override_keys": 1433,
-  "project_additional_active_keys": 116,
+  "project_override_keys": 1672,
+  "project_additional_keys": 116,
   "covered_active_keys": 83152,
-  "key_coverage_percent": 99.356,
   "remaining_active_keys": 539,
+  "remaining_by_file": {
+    "HolyFury.csv": 212,
+    "SecretReligionSocieties.csv": 150,
+    "MonksAndMystics.csv": 49,
+    "text1.csv": 45,
+    "LT.csv": 23,
+    "v2_50b.csv": 13,
+    "JadeDragon.csv": 13,
+    "v2_82.csv": 6,
+    "v1_06.csv": 6,
+    "ReapersDue.csv": 4,
+    "v2_62.csv": 3,
+    "text8.csv": 2,
+    "RedKing.csv": 2,
+    "v3_01.csv": 2,
+    "LegacyOfRome.csv": 1,
+    "z_notranslate.csv": 1,
+    "v2_42.csv": 1,
+    "v2_70.csv": 1,
+    "v2_50_notranslate.csv": 1,
+    "v1_09.csv": 1,
+    "text9.csv": 1,
+    "v2_20.csv": 1,
+    "v2_50.csv": 1
+  },
   "remaining_keys_with_literal_english": 0,
+  "literal_english_examples": [],
   "scripted_localisation": {
     "localisation_key_references": 3795,
     "defined_text_functions": 734,
     "unique_resolved_output_keys": 3303,
     "untranslated_scripted_output_literals": []
   },
-  "project_generated_gui_entries": 54,
-  "project_total_override_entries": 1487,
-  "project_unique_cjk": 1488,
-  "current_prebuilt_matches_sources": true,
-  "current_prebuilt_checksums_verified": true,
-  "current_installed_archive_matches_prebuilt": false,
-  "latest_full_regression": {
-    "source_baseline": "0a81530",
-    "passed": 27,
-    "total": 27,
-    "note": "Full regression passed for 69 reviewed translations, music-description dimensions, native hook fixtures and isolated prebuilt installation."
-  },
-  "limitations": [
-    "Coverage detection recognizes Chinese glyph tokens or explicit project overrides; it does not prove every sentence is fully translated or accurate.",
-    "Generated GUI keys, hard-coded engine output, runtime substitution and layout are not measured by the key coverage percentage.",
-    "Map and place names are intentionally retained in English in the current build.",
-    "All events, cultures, religions, government types, resolutions and GUI scales have not received complete in-game acceptance testing.",
-    "No measured percentage is available for end-to-end in-game completion."
-  ],
-  "source_baseline": "0a81530",
   "translation_quality": {
-    "literal_latin_candidates": 172,
-    "placeholder_mismatch_candidates": 306,
-    "note": "Review candidates, not confirmed errors. Full index: docs/localisation-quality.json."
+    "literal_latin_candidates": 135,
+    "literal_latin_examples": [
+      {
+        "source_file": "RedKing.csv",
+        "key": "BRONZEMAN_MODE_DESC",
+        "english": "When playing in Bronzeman mode, you can have multiple saves for each playthrough. Unlike Ironman mode, Steam Achievements are not available when playing in Bronzeman mode.",
+        "translation": "当游玩铜人模式时，你的每个游戏可以拥有多个存档。不过在这个模式下，Steam 成就将不会像在铁人模式中一样启用。",
+        "literal_words": [
+          "Steam"
+        ]
+      },
+      {
+        "source_file": "LT.csv",
+        "key": "BUY_CK3_NOW",
+        "english": "Buy CK3 Now",
+        "translation": "立即购买《王国风云III》",
+        "literal_words": [
+          "III"
+        ]
+      },
+      {
+        "source_file": "v2_20c.csv",
+        "key": "CALL_ALL_ALLIES_INFO",
+        "english": "§GHold §YControl§G to Call all Allies to War§!",
+        "translation": "§G按住§YCtrl§G以召唤全部盟友加入战争§!",
+        "literal_words": [
+          "Ctrl"
+        ]
+      },
+      {
+        "source_file": "v2_20b.csv",
+        "key": "CANNOT_PLAY_CHARLEMANGE_BOOKMARK_WITHOUT_DLC",
+        "english": "Charlemagne DLC Required",
+        "translation": "需要「查理曼」DLC",
+        "literal_words": [
+          "DLC"
+        ]
+      },
+      {
+        "source_file": "v2_10c.csv",
+        "key": "CANNOT_PLAY_INDIAN_WITHOUT_DLC",
+        "english": "You cannot play an Indian religion without the Rajas of India DLC",
+        "translation": "在没有印度罗阇DLC的情况下你不能选择印度宗教游玩",
+        "literal_words": [
+          "DLC"
+        ]
+      },
+      {
+        "source_file": "v2_10c.csv",
+        "key": "CANNOT_PLAY_JUDAISM_WITHOUT_DLC",
+        "english": "You cannot play a Jewish character without the Sons of Abraham DLC",
+        "translation": "在没有亚伯拉罕之裔DLC的情况下你不能选择信仰犹太教的角色进行游戏",
+        "literal_words": [
+          "DLC"
+        ]
+      },
+      {
+        "source_file": "CombatUpdate.csv",
+        "key": "CANNOT_PLAY_MUSLIM_WITHOUT_DLC",
+        "english": "You cannot play Muslim without The Sword of Islam DLC",
+        "translation": "没有「伊斯兰之剑」DLC，你不能扮演穆斯林领主。",
+        "literal_words": [
+          "DLC"
+        ]
+      },
+      {
+        "source_file": "v1_10.csv",
+        "key": "CANNOT_PLAY_PAGAN_WITHOUT_DLC",
+        "english": "You cannot play a Pagan or Zoroastrian without The Old Gods DLC",
+        "translation": "你没有安装「逝往神灵」DLC，不能使用原始宗教或祆教国家",
+        "literal_words": [
+          "DLC"
+        ]
+      },
+      {
+        "source_file": "v2_20b.csv",
+        "key": "CANNOT_PLAY_TOG_BOOKMARK_WITHOUT_DLC",
+        "english": "The Old Gods DLC Required",
+        "translation": "需要逝往神灵DLC",
+        "literal_words": [
+          "DLC"
+        ]
+      },
+      {
+        "source_file": "v2_50.csv",
+        "key": "CHARACTER_DEBUG",
+        "english": "Debug:\\n§GCtrl-click to Play as this character\\nAlt-click to Kill this character§!",
+        "translation": "调试：\\n§G按住 Ctrl 点击以这个角色进行游戏\\n按住 Alt 点击杀掉这个角色§!",
+        "literal_words": [
+          "Ctrl",
+          "Alt"
+        ]
+      }
+    ],
+    "placeholder_mismatch_candidates": 105,
+    "placeholder_mismatch_examples": [
+      {
+        "source_file": "text1.csv",
+        "key": "EVTDESC2170",
+        "english": "Every time my [GetFromRelation] [From.GetFirstName] meets a stranger, [From.GetSheHe] looks like [From.GetSheHe] might faint.",
+        "translation": "每次我的[GetFromRelation][From.GetFirstName]遇见陌生人，[From.GetSheHe]看起来就像马上要晕倒一样。",
+        "missing": [
+          "[From.GetSheHe]"
+        ],
+        "extra": []
+      },
+      {
+        "source_file": "text1.csv",
+        "key": "EVTDESC38214",
+        "english": "[From.GetFirstName] asks 'If we're [catholic.GetName] and our enemies are [catholic.GetName], why are we fighting?'",
+        "translation": "[From.GetFirstName]问：「我和我们的敌人既然都是[catholic.GetName]的教友，为什么我们还要相互争斗？」",
+        "missing": [
+          "[catholic.GetName]"
+        ],
+        "extra": []
+      },
+      {
+        "source_file": "text1.csv",
+        "key": "EVTDESC50040",
+        "english": "[From.GetBestName] has managed to effect [From.GetPossPronoun] escape from my dungeon!",
+        "translation": "[From.GetBestName]设法逃出了我的牢笼！",
+        "missing": [
+          "[From.GetPossPronoun]"
+        ],
+        "extra": []
+      },
+      {
+        "source_file": "text8.csv",
+        "key": "EVTDESC61215",
+        "english": "Somehow [Root.Liege.Regent.GetTitledName] has managed to worm [Root.Liege.Regent.GetHerHis] way into being titled regent of poor [Root.Liege.GetTitledFirstName]. This grave error could cost the realm dearly - clearly there is no one better qualified than you for this position.",
+        "translation": "[Root.Liege.Regent.GetTitledName]一步步得到了可怜的[Root.Liege.GetTitledFirstName]的摄政头衔。整个王国会为这个严重的错误付出沉重的代价——显然没有人比你更适合这个位置。",
+        "missing": [
+          "[Root.Liege.Regent.GetHerHis]"
+        ],
+        "extra": []
+      },
+      {
+        "source_file": "HolyFury.csv",
+        "key": "EVTDESCAHF20114",
+        "english": "There are many valuable texts that [From.GetTitledFirstName] has brought with [From.GetHerHim] when moving to [Root.Capital.GetName]. Today, [From.GetSheHe] asked me if I was interested in learning more about [Root.Religion.GetName] arts and laws.",
+        "translation": "在前来[Root.Capital.GetName]的时候，[From.GetTitledFirstName]带来了许多有价值的文本。今天，[From.GetSheHe]询问我是否有兴趣更深入地了解与[Root.Religion.GetName]有关的艺术和法律。",
+        "missing": [
+          "[From.GetHerHim]"
+        ],
+        "extra": []
+      },
+      {
+        "source_file": "HolyFury.csv",
+        "key": "EVTDESCAHF25606",
+        "english": "Our long search for the mysterious beast has led [scoped_WL_co_hunter.GetFirstName] and I on some dangerous, unmapped paths. It takes only a second of distraction before [scoped_WL_co_hunter.GetFirstName] loses [scoped_WL_co_hunter.GetHerHis] footing near the edge of a cliff, finding [scoped_WL_co_hunter.GetHerselfHimself] grasping for something as [scoped_WL_co_hunter.GetSheHe] starts falling.",
+        "translation": "在对神秘野兽的长期搜寻中，我和[scoped_WL_co_hunter.GetFirstName]走了一些地图上没有的危险小路。一不留神[scoped_WL_co_hunter.GetFirstName]就失足落下了悬崖，当[scoped_WL_co_hunter.GetSheHe]落下的时候[scoped_WL_co_hunter.GetHerselfHimself]都来不及抓住什么东西。",
+        "missing": [
+          "[scoped_WL_co_hunter.GetHerHis]"
+        ],
+        "extra": []
+      },
+      {
+        "source_file": "HolyFury.csv",
+        "key": "EVTDESCBHF24160",
+        "english": "My [GetFromRelation] [From.GetFirstName] thinks that I am too loud and crass, that I spend too much time managing menial court affairs while forsaking my own grooming. [From.GetSheHeCap] insists that a young [Root.GetLordLady] of my stature should always strive to look at [Root.GetHerHis] best, projecting an aura of grace and dignity by [Root.GetHerHis] very presence.",
+        "translation": "我的[GetFromRelation]，[From.GetFirstName]认为我全然不顾自己的样貌，一门心思地把时间花在处理那些粗糙的宫廷事务，搞得自己太过喧闹和迟钝。[From.GetSheHeCap]坚持认为像我这样地位的[Root.GetLordLady]应该随时随地争取让自己看上去处于最佳状态，用个人形象给旁人投射那尊贵而典雅的氛围。",
+        "missing": [
+          "[Root.GetHerHis]",
+          "[Root.GetHerHis]"
+        ],
+        "extra": []
+      },
+      {
+        "source_file": "JadeDragon.csv",
+        "key": "EVTDESCB_JD_32290",
+        "english": "'The [offmap_china.Ruler.GetEmperorEmpress] has kept [offmap_china.Ruler.GetHerHis] eyes on you', the Chief Minister says. 'You may enter the throne room to show your subordination, but be quick about it'.",
+        "translation": "「[offmap_china.Ruler.GetEmperorEmpress]已经注意到你了」，丞相说，「你可以入殿表示臣服，但要干净利落」。",
+        "missing": [
+          "[offmap_china.Ruler.GetHerHis]"
+        ],
+        "extra": []
+      },
+      {
+        "source_file": "HolyFury.csv",
+        "key": "EVTDESCHF22036",
+        "english": "[FromFrom.GetTitledFirstName] has made no secret of [FromFrom.GetHerHis] hatred towards [From.GetTitledFirstName]. [FromFrom.GetSheHeCap] might be the right person to press my rightful claim against the usurper.",
+        "translation": "[FromFrom.GetTitledFirstName]毫不掩饰对[From.GetTitledFirstName]的仇恨。或许[FromFrom.GetSheHeCap]就是向那篡位者申明我合理宣称的最合适人选。",
+        "missing": [
+          "[FromFrom.GetHerHis]"
+        ],
+        "extra": []
+      },
+      {
+        "source_file": "v3_01.csv",
+        "key": "EVTDESCHF23204",
+        "english": "Apollo takes a very prestigious spot in Hellenic mythology, being associated with reason, arts and medicine. His twin sister [GetArtemisDianaName] on the other hand tends to have humbler, more secretive followers, being associated with night and nature. Finally, [GetHermesMercuryName] is the messenger of the gods, associated with roads, trading and, sometimes, trickery and theft. [GetPrincelyElectorsList]",
+        "translation": "阿波罗在希腊神话中享有崇高的声望，被认为是代表理性、艺术与医药的神明。他的双胞胎姐妹[GetArtemisDianaName]则与之相反，行事谦逊低调，有着更隐秘的追随者，代表黑夜与自然。然后是神使[GetHermesMercuryName]，代表道路、贸易，有时也是欺骗与盗窃之神。",
+        "missing": [
+          "[GetPrincelyElectorsList]"
+        ],
+        "extra": []
+      }
+    ],
+    "invalid_token_entries": 0,
+    "invalid_token_examples": [],
+    "note": "Review candidates include brands, hotkeys and intentional translation changes; counts are not a completion percentage.",
+    "reviewed_literal_latin_candidates": 135,
+    "unreviewed_literal_latin_candidates": 0,
+    "unreviewed_literal_latin_examples": [],
+    "reviewed_literal_latin_examples": [
+      {
+        "source_file": "RedKing.csv",
+        "key": "BRONZEMAN_MODE_DESC",
+        "english": "When playing in Bronzeman mode, you can have multiple saves for each playthrough. Unlike Ironman mode, Steam Achievements are not available when playing in Bronzeman mode.",
+        "translation": "当游玩铜人模式时，你的每个游戏可以拥有多个存档。不过在这个模式下，Steam 成就将不会像在铁人模式中一样启用。",
+        "literal_words": [
+          "Steam"
+        ],
+        "review_reason": "保留平台、发行商、操作系统或乐队的正式品牌名：Steam。"
+      },
+      {
+        "source_file": "LT.csv",
+        "key": "BUY_CK3_NOW",
+        "english": "Buy CK3 Now",
+        "translation": "立即购买《王国风云III》",
+        "literal_words": [
+          "III"
+        ],
+        "review_reason": "保留游戏标题或等级中的罗马数字：III。"
+      },
+      {
+        "source_file": "v2_20c.csv",
+        "key": "CALL_ALL_ALLIES_INFO",
+        "english": "§GHold §YControl§G to Call all Allies to War§!",
+        "translation": "§G按住§YCtrl§G以召唤全部盟友加入战争§!",
+        "literal_words": [
+          "Ctrl"
+        ],
+        "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Ctrl。"
+      },
+      {
+        "source_file": "v2_20b.csv",
+        "key": "CANNOT_PLAY_CHARLEMANGE_BOOKMARK_WITHOUT_DLC",
+        "english": "Charlemagne DLC Required",
+        "translation": "需要「查理曼」DLC",
+        "literal_words": [
+          "DLC"
+        ],
+        "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+      },
+      {
+        "source_file": "v2_10c.csv",
+        "key": "CANNOT_PLAY_INDIAN_WITHOUT_DLC",
+        "english": "You cannot play an Indian religion without the Rajas of India DLC",
+        "translation": "在没有印度罗阇DLC的情况下你不能选择印度宗教游玩",
+        "literal_words": [
+          "DLC"
+        ],
+        "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+      },
+      {
+        "source_file": "v2_10c.csv",
+        "key": "CANNOT_PLAY_JUDAISM_WITHOUT_DLC",
+        "english": "You cannot play a Jewish character without the Sons of Abraham DLC",
+        "translation": "在没有亚伯拉罕之裔DLC的情况下你不能选择信仰犹太教的角色进行游戏",
+        "literal_words": [
+          "DLC"
+        ],
+        "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+      },
+      {
+        "source_file": "CombatUpdate.csv",
+        "key": "CANNOT_PLAY_MUSLIM_WITHOUT_DLC",
+        "english": "You cannot play Muslim without The Sword of Islam DLC",
+        "translation": "没有「伊斯兰之剑」DLC，你不能扮演穆斯林领主。",
+        "literal_words": [
+          "DLC"
+        ],
+        "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+      },
+      {
+        "source_file": "v1_10.csv",
+        "key": "CANNOT_PLAY_PAGAN_WITHOUT_DLC",
+        "english": "You cannot play a Pagan or Zoroastrian without The Old Gods DLC",
+        "translation": "你没有安装「逝往神灵」DLC，不能使用原始宗教或祆教国家",
+        "literal_words": [
+          "DLC"
+        ],
+        "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+      },
+      {
+        "source_file": "v2_20b.csv",
+        "key": "CANNOT_PLAY_TOG_BOOKMARK_WITHOUT_DLC",
+        "english": "The Old Gods DLC Required",
+        "translation": "需要逝往神灵DLC",
+        "literal_words": [
+          "DLC"
+        ],
+        "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：DLC。"
+      },
+      {
+        "source_file": "v2_50.csv",
+        "key": "CHARACTER_DEBUG",
+        "english": "Debug:\\n§GCtrl-click to Play as this character\\nAlt-click to Kill this character§!",
+        "translation": "调试：\\n§G按住 Ctrl 点击以这个角色进行游戏\\n按住 Alt 点击杀掉这个角色§!",
+        "literal_words": [
+          "Ctrl",
+          "Alt"
+        ],
+        "review_reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：Alt, Ctrl。"
+      }
+    ],
+    "reviewed_placeholder_mismatch_candidates": 105,
+    "unreviewed_placeholder_mismatch_candidates": 0,
+    "unreviewed_placeholder_mismatch_examples": [],
+    "reviewed_placeholder_mismatch_examples": [
+      {
+        "source_file": "text1.csv",
+        "key": "EVTDESC2170",
+        "english": "Every time my [GetFromRelation] [From.GetFirstName] meets a stranger, [From.GetSheHe] looks like [From.GetSheHe] might faint.",
+        "translation": "每次我的[GetFromRelation][From.GetFirstName]遇见陌生人，[From.GetSheHe]看起来就像马上要晕倒一样。",
+        "missing": [
+          "[From.GetSheHe]"
+        ],
+        "extra": [],
+        "review_reason": "已逐句核对：中文连贯分句沿用前文同一主语，省略重复第三人称代词；原有姓名、动作对象及人物性别未改变。"
+      },
+      {
+        "source_file": "text1.csv",
+        "key": "EVTDESC38214",
+        "english": "[From.GetFirstName] asks 'If we're [catholic.GetName] and our enemies are [catholic.GetName], why are we fighting?'",
+        "translation": "[From.GetFirstName]问：「我和我们的敌人既然都是[catholic.GetName]的教友，为什么我们还要相互争斗？」",
+        "missing": [
+          "[catholic.GetName]"
+        ],
+        "extra": [],
+        "review_reason": "原文两次引用同一天主教名称；中文合并为「双方都是同一信仰的教友」，保留一次宗教名称，不丢失对象或信仰。"
+      },
+      {
+        "source_file": "text1.csv",
+        "key": "EVTDESC50040",
+        "english": "[From.GetBestName] has managed to effect [From.GetPossPronoun] escape from my dungeon!",
+        "translation": "[From.GetBestName]设法逃出了我的牢笼！",
+        "missing": [
+          "[From.GetPossPronoun]"
+        ],
+        "extra": [],
+        "review_reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+      },
+      {
+        "source_file": "text8.csv",
+        "key": "EVTDESC61215",
+        "english": "Somehow [Root.Liege.Regent.GetTitledName] has managed to worm [Root.Liege.Regent.GetHerHis] way into being titled regent of poor [Root.Liege.GetTitledFirstName]. This grave error could cost the realm dearly - clearly there is no one better qualified than you for this position.",
+        "translation": "[Root.Liege.Regent.GetTitledName]一步步得到了可怜的[Root.Liege.GetTitledFirstName]的摄政头衔。整个王国会为这个严重的错误付出沉重的代价——显然没有人比你更适合这个位置。",
+        "missing": [
+          "[Root.Liege.Regent.GetHerHis]"
+        ],
+        "extra": [],
+        "review_reason": "worm his/her way 译为「一步步得到」，保留摄政与领主的动态姓名，不逐字拼所有格。"
+      },
+      {
+        "source_file": "HolyFury.csv",
+        "key": "EVTDESCAHF20114",
+        "english": "There are many valuable texts that [From.GetTitledFirstName] has brought with [From.GetHerHim] when moving to [Root.Capital.GetName]. Today, [From.GetSheHe] asked me if I was interested in learning more about [Root.Religion.GetName] arts and laws.",
+        "translation": "在前来[Root.Capital.GetName]的时候，[From.GetTitledFirstName]带来了许多有价值的文本。今天，[From.GetSheHe]询问我是否有兴趣更深入地了解与[Root.Religion.GetName]有关的艺术和法律。",
+        "missing": [
+          "[From.GetHerHim]"
+        ],
+        "extra": [],
+        "review_reason": "已逐句核对：中文以「自己」、动作动词或前文姓名承接同一人物的反身/宾格代词；省略的是英语语法重复，事件主体与结果保留。"
+      },
+      {
+        "source_file": "HolyFury.csv",
+        "key": "EVTDESCAHF25606",
+        "english": "Our long search for the mysterious beast has led [scoped_WL_co_hunter.GetFirstName] and I on some dangerous, unmapped paths. It takes only a second of distraction before [scoped_WL_co_hunter.GetFirstName] loses [scoped_WL_co_hunter.GetHerHis] footing near the edge of a cliff, finding [scoped_WL_co_hunter.GetHerselfHimself] grasping for something as [scoped_WL_co_hunter.GetSheHe] starts falling.",
+        "translation": "在对神秘野兽的长期搜寻中，我和[scoped_WL_co_hunter.GetFirstName]走了一些地图上没有的危险小路。一不留神[scoped_WL_co_hunter.GetFirstName]就失足落下了悬崖，当[scoped_WL_co_hunter.GetSheHe]落下的时候[scoped_WL_co_hunter.GetHerselfHimself]都来不及抓住什么东西。",
+        "missing": [
+          "[scoped_WL_co_hunter.GetHerHis]"
+        ],
+        "extra": [],
+        "review_reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+      },
+      {
+        "source_file": "HolyFury.csv",
+        "key": "EVTDESCBHF24160",
+        "english": "My [GetFromRelation] [From.GetFirstName] thinks that I am too loud and crass, that I spend too much time managing menial court affairs while forsaking my own grooming. [From.GetSheHeCap] insists that a young [Root.GetLordLady] of my stature should always strive to look at [Root.GetHerHis] best, projecting an aura of grace and dignity by [Root.GetHerHis] very presence.",
+        "translation": "我的[GetFromRelation]，[From.GetFirstName]认为我全然不顾自己的样貌，一门心思地把时间花在处理那些粗糙的宫廷事务，搞得自己太过喧闹和迟钝。[From.GetSheHeCap]坚持认为像我这样地位的[Root.GetLordLady]应该随时随地争取让自己看上去处于最佳状态，用个人形象给旁人投射那尊贵而典雅的氛围。",
+        "missing": [
+          "[Root.GetHerHis]",
+          "[Root.GetHerHis]"
+        ],
+        "extra": [],
+        "review_reason": "中文以第一人称叙述主角仪容，用「自己」「个人形象」承接两处主角所有格；称谓仍动态保留。"
+      },
+      {
+        "source_file": "JadeDragon.csv",
+        "key": "EVTDESCB_JD_32290",
+        "english": "'The [offmap_china.Ruler.GetEmperorEmpress] has kept [offmap_china.Ruler.GetHerHis] eyes on you', the Chief Minister says. 'You may enter the throne room to show your subordination, but be quick about it'.",
+        "translation": "「[offmap_china.Ruler.GetEmperorEmpress]已经注意到你了」，丞相说，「你可以入殿表示臣服，但要干净利落」。",
+        "missing": [
+          "[offmap_china.Ruler.GetHerHis]"
+        ],
+        "extra": [],
+        "review_reason": "皇帝/女皇称谓动态保留；「已经注意到你」完整表达 kept eyes on you，不按英文习语另插所有格。"
+      },
+      {
+        "source_file": "HolyFury.csv",
+        "key": "EVTDESCHF22036",
+        "english": "[FromFrom.GetTitledFirstName] has made no secret of [FromFrom.GetHerHis] hatred towards [From.GetTitledFirstName]. [FromFrom.GetSheHeCap] might be the right person to press my rightful claim against the usurper.",
+        "translation": "[FromFrom.GetTitledFirstName]毫不掩饰对[From.GetTitledFirstName]的仇恨。或许[FromFrom.GetSheHeCap]就是向那篡位者申明我合理宣称的最合适人选。",
+        "missing": [
+          "[FromFrom.GetHerHis]"
+        ],
+        "extra": [],
+        "review_reason": "已逐句核对：所有者由同句人物、第一/第二人称或「自己」明确承接。中文省略重复所有格或将英语习语合并表达，人物姓名、动作与数值均未删改。"
+      },
+      {
+        "source_file": "v3_01.csv",
+        "key": "EVTDESCHF23204",
+        "english": "Apollo takes a very prestigious spot in Hellenic mythology, being associated with reason, arts and medicine. His twin sister [GetArtemisDianaName] on the other hand tends to have humbler, more secretive followers, being associated with night and nature. Finally, [GetHermesMercuryName] is the messenger of the gods, associated with roads, trading and, sometimes, trickery and theft. [GetPrincelyElectorsList]",
+        "translation": "阿波罗在希腊神话中享有崇高的声望，被认为是代表理性、艺术与医药的神明。他的双胞胎姐妹[GetArtemisDianaName]则与之相反，行事谦逊低调，有着更隐秘的追随者，代表黑夜与自然。然后是神使[GetHermesMercuryName]，代表道路、贸易，有时也是欺骗与盗窃之神。",
+        "missing": [
+          "[GetPrincelyElectorsList]"
+        ],
+        "extra": [],
+        "review_reason": "原版在阿波罗、阿耳忒弥斯和赫耳墨斯介绍结尾误接选帝侯列表函数。中文保留两位动态神名，省去与宗教介绍无关的选帝侯列表。"
+      }
+    ],
+    "stale_review_decisions": []
   },
-  "current_isolated_install_archive_matches_prebuilt": true,
-  "latest_user_visual_test": {
-    "date": "2026-10-29",
-    "status": "passed",
-    "scope": "Current prebuilt gameplay package installed and tested by the user on the supported macOS CK2 setup; no issues reported.",
-    "limitations": "This does not verify every event, DLC branch, map text path, resolution or GUI scale."
-  }
+  "remaining_examples_per_file": 10,
+  "remaining_examples": [
+    {
+      "source_file": "HolyFury.csv",
+      "key": "ALT_BYZ_ADJ",
+      "english": "[target_ruler.Culture.GetGroupName]"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "ALT_HO_LOCATION_ADJ",
+      "english": "[coa_target.GetName]"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "ALT_MERC_ARMY_ADJ",
+      "english": "[renaming_target.Culture.GetName]"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "ALT_MERC_BAND_ADJ",
+      "english": "[renaming_target.Culture.GetName]"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "ALT_MERC_COMPANY_ALT_ADJ",
+      "english": "[renaming_target.Location.County.GetAdjective]"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "CRUSADE_HEADER_TEXT",
+      "english": "§L$CRUSADE$§!"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "CRUSADE_LAUNCH_DATE_TEXT",
+      "english": "$DATE|Y$"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "CRUSADE_NAME_WITHOUT_SCORE",
+      "english": "$NAME|Y$"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "CRUSADE_POT_WITHOUT_SHARE",
+      "english": "$POT$"
+    },
+    {
+      "source_file": "HolyFury.csv",
+      "key": "DYNAMIC_NAME_10",
+      "english": "[target_name.GetLastWordInDynastyName]"
+    },
+    {
+      "source_file": "SecretReligionSocieties.csv",
+      "key": "secret_religious_society_aztec",
+      "english": "[GetReligiousCommunityName_aztec]"
+    },
+    {
+      "source_file": "SecretReligionSocieties.csv",
+      "key": "secret_religious_society_aztec_desc",
+      "english": "[GetReligiousSocietyDesc_aztec]"
+    },
+    {
+      "source_file": "SecretReligionSocieties.csv",
+      "key": "secret_religious_society_aztec_leader_desc",
+      "english": "[GetSocietyLeaderDesc]"
+    },
+    {
+      "source_file": "SecretReligionSocieties.csv",
+      "key": "secret_religious_society_aztec_reformed",
+      "english": "[GetReligiousCommunityName_aztec_reformed]"
+    },
+    {
+      "source_file": "SecretReligionSocieties.csv",
+      "key": "secret_religious_society_aztec_reformed_desc",
+      "english": "[GetReligiousSocietyDesc_aztec_reformed]"
+    },
+    {
+      "source_file": "SecretReligionSocieties.csv",
+      "key": "secret_religious_society_aztec_reformed_leader_desc",
+      "english": "[GetSocietyLeaderDesc]"
+    },
+    {
+      "source_file": "SecretReligionSocieties.csv",
+      "key": "secret_religious_society_baltic_pagan",
+      "english": "[GetReligiousCommunityName_baltic_pagan]"
+    },
+    {
+      "source_file": "SecretReligionSocieties.csv",
+      "key": "secret_religious_society_baltic_pagan_desc",
+      "english": "[GetReligiousSocietyDesc_baltic_pagan]"
+    },
+    {
+      "source_file": "SecretReligionSocieties.csv",
+      "key": "secret_religious_society_baltic_pagan_leader_desc",
+      "english": "[GetSocietyLeaderDesc]"
+    },
+    {
+      "source_file": "SecretReligionSocieties.csv",
+      "key": "secret_religious_society_baltic_pagan_reformed",
+      "english": "[GetReligiousCommunityName_baltic_pagan_reformed]"
+    },
+    {
+      "source_file": "MonksAndMystics.csv",
+      "key": "CHANCE_SOCIETY_CURRENCY_EFFECT",
+      "english": "$CHARACTER|Y$ $GAINLOSS$ $VALUE|0$ $VALUENAME|Y$\\n"
+    },
+    {
+      "source_file": "MonksAndMystics.csv",
+      "key": "DOWN_ARROW",
+      "english": "v"
+    },
+    {
+      "source_file": "MonksAndMystics.csv",
+      "key": "EVTDESC_MNM_9030",
+      "english": "[Root.relic_score.GetValue]"
+    },
+    {
+      "source_file": "MonksAndMystics.csv",
+      "key": "GROUP_1",
+      "english": "1"
+    },
+    {
+      "source_file": "MonksAndMystics.csv",
+      "key": "GROUP_2",
+      "english": "2"
+    },
+    {
+      "source_file": "MonksAndMystics.csv",
+      "key": "GROUP_3",
+      "english": "3"
+    },
+    {
+      "source_file": "MonksAndMystics.csv",
+      "key": "GROUP_4",
+      "english": "4"
+    },
+    {
+      "source_file": "MonksAndMystics.csv",
+      "key": "GetSocietyRankUpTooltip1_Standard_Rank1",
+      "english": "§Y750§!"
+    },
+    {
+      "source_file": "MonksAndMystics.csv",
+      "key": "GetSocietyRankUpTooltip1_Standard_Rank2",
+      "english": "§Y1000§!"
+    },
+    {
+      "source_file": "MonksAndMystics.csv",
+      "key": "GetSocietyRankUpTooltip1_Standard_Rank3",
+      "english": "§Y2000§!"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "ACTOR_EXTRA",
+      "english": "[ActorExtra.GetBestName]"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "CHARACTER_TOOLTIP",
+      "english": "§Y[GetBestName]§!§P[GetHumanNameLine]§!§G[GetPlayerRelationCap]§!\\n[GetHighestTitles]"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "CHARACTER_TOOLTIP_DELAYED",
+      "english": "[GetStatusInfo]"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "CHAR_BORN_AND_DEATH_DATE",
+      "english": "[GetBornAndDeathDate]"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "CHAR_DEBUG_INFO",
+      "english": "[GetStatusInfo]"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "CHAR_DELAYED_LIEGE_OPINION",
+      "english": "[GetDelayedLiegeOpinion]"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "CHAR_DELAYED_PLAYER_OPINION",
+      "english": "[GetDelayedPlayerOpinion]"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "CHAR_DEMESNESIZERATIO",
+      "english": "[GetDemesneSizeRatio]"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "CHAR_DIPLOMACY_BREAKDOWN",
+      "english": "[GetDiplomacyBreakdown]"
+    },
+    {
+      "source_file": "text1.csv",
+      "key": "CHAR_FULLNAME",
+      "english": "[GetFullName]"
+    },
+    {
+      "source_file": "LT.csv",
+      "key": "EVT_TITLE_LT_60101",
+      "english": "[target_wonder.GetName]"
+    },
+    {
+      "source_file": "LT.csv",
+      "key": "LEDGER_ENTRY_WONDER_TOOLTIP",
+      "english": "$WONDER$"
+    },
+    {
+      "source_file": "LT.csv",
+      "key": "String_Wonder_Province",
+      "english": "[target_province.GetName]"
+    },
+    {
+      "source_file": "LT.csv",
+      "key": "String_location_wondertype",
+      "english": "[target_province.GetName] [This.GetWonderTypeShortCap]"
+    },
+    {
+      "source_file": "LT.csv",
+      "key": "String_special_wonder_name",
+      "english": "[GetSpecialWonderName]"
+    },
+    {
+      "source_file": "LT.csv",
+      "key": "String_statue_wonder_type",
+      "english": "[This.GetWonderTypeShortCap]"
+    },
+    {
+      "source_file": "LT.csv",
+      "key": "WONDER_NAME",
+      "english": "§Y[FromFrom.GetName]§!"
+    },
+    {
+      "source_file": "LT.csv",
+      "key": "WONDER_STAGE_CURRENT_TT_DELAYED",
+      "english": "$MODIFIER_TEXT$$ALLOW_TRIGGER_TEXT$"
+    },
+    {
+      "source_file": "LT.csv",
+      "key": "WONDER_STAGE_MODIFIER_TT",
+      "english": "$OWNER_MODIFIER_TEXT$$LOCAL_MODIFIER_TEXT$"
+    },
+    {
+      "source_file": "LT.csv",
+      "key": "WONDER_STAGE_NEXT_BUILD_DISABLED_TT_DELAYED",
+      "english": "$MODIFIER_TEXT$$ACTIVE_TRIGGER_TEXT$"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "COUNCIL_VOTER_NAME",
+      "english": "$VOTER_TITLE$\\n[GetFirstName]"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "FAVOR_ALERT_ACTION",
+      "english": " §Y- $ACTION$§!\\n"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "GOV_FLAVOR",
+      "english": "$TYPE$"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "HOSTAGE_NAME",
+      "english": "\\n        $WHO|Y$"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "LAW_VOTER",
+      "english": "$NAME$\\n"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "SEPARATOR",
+      "english": "---"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "gov_african_chiefdom",
+      "english": "[Religion.GetGroupName] [PrimaryTitle.GetTier]"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "gov_chiefdom",
+      "english": "[Religion.GetGroupName] [PrimaryTitle.GetTier]"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "gov_clan",
+      "english": "[GetOnlyDynastyName] [PrimaryTitle.GetTier]"
+    },
+    {
+      "source_file": "v2_50b.csv",
+      "key": "gov_grand_chiefdom",
+      "english": "[Religion.GetGroupName] [PrimaryTitle.GetTier]"
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "EVTDESC_JD_10101",
+      "english": "[From.GetTitledName]"
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "INDIAN_MUSLIM_KINGDOM",
+      "english": "[Root.GetFirstName] [Prev.GetName]"
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "LIBERATED_KINGDOM",
+      "english": "[new_ruler.GetLastWordInDynastyName] [Prev.GetName]"
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "String_capital_location",
+      "english": "[This.Capital.GetName]"
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "String_capital_name",
+      "english": "[This.Capital.Capital.GetName]"
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "String_capital_province",
+      "english": "[This.Capital.GetName]"
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "String_decent_impression_concubine",
+      "english": "[GetDecentImpressionOfConcubine]"
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "String_decent_impression_eunuch",
+      "english": "[GetDecentImpressionOfEunuch]"
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "String_negative_impression_concubine",
+      "english": "[GetNegativeImpressionOfConcubine]"
+    },
+    {
+      "source_file": "JadeDragon.csv",
+      "key": "String_negative_impression_eunuch",
+      "english": "[GetNegativeImpressionOfEunuch]"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "GENDERED_SUCCESSION_LAW",
+      "english": "$GENDER_RULE$ $SUCCESSION_LAW$"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "artifact_name",
+      "english": "[GetWeaponName]"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "string_culture_weapon",
+      "english": "[GetPositiveWeaponAttribute][Root.Culture.GetName] [Root.GetWeaponType]"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "tp_monastery_1",
+      "english": "[Root.Holder.GetHouseOfWorshipCap]"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "tp_monastery_2",
+      "english": "[Root.Holder.GetHouseOfWorshipCap]"
+    },
+    {
+      "source_file": "v2_82.csv",
+      "key": "tp_monastery_3",
+      "english": "[Root.Holder.GetHouseOfWorshipCap]"
+    },
+    {
+      "source_file": "v1_06.csv",
+      "key": "plot_gain_fellow_vassal_title_decision_100",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "v1_06.csv",
+      "key": "plot_gain_fellow_vassal_title_decision_75",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "v1_06.csv",
+      "key": "plot_gain_indie_title_decision_100",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "v1_06.csv",
+      "key": "plot_gain_indie_title_decision_75",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "v1_06.csv",
+      "key": "plot_gain_liege_title_decision_100",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "v1_06.csv",
+      "key": "plot_gain_liege_title_decision_75",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "ReapersDue.csv",
+      "key": "FEMALE_ENDING_E",
+      "english": "$$"
+    },
+    {
+      "source_file": "ReapersDue.csv",
+      "key": "HEADER",
+      "english": "$KEY|Y$\\n"
+    },
+    {
+      "source_file": "ReapersDue.csv",
+      "key": "MALE_ENDING_E",
+      "english": "$$"
+    },
+    {
+      "source_file": "ReapersDue.csv",
+      "key": "SHIA_CUSTOM_FALLBACK",
+      "english": "[Root.Capital.County.GetName]"
+    },
+    {
+      "source_file": "v2_62.csv",
+      "key": "ATTACHED_TO_UNIT",
+      "english": "£5£"
+    },
+    {
+      "source_file": "v2_62.csv",
+      "key": "ATTACHED_UNIT",
+      "english": "£4£"
+    },
+    {
+      "source_file": "v2_62.csv",
+      "key": "chess_score_number",
+      "english": "[Root.chess_score.GetValue]"
+    },
+    {
+      "source_file": "text8.csv",
+      "key": "EVTTOOLTIP100481",
+      "english": " "
+    },
+    {
+      "source_file": "text8.csv",
+      "key": "plot_gain_vassal_title_decision",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "RedKing.csv",
+      "key": "EXTRA_TOOLTIP_SEPARATOR",
+      "english": "\\n--------------\\n"
+    },
+    {
+      "source_file": "RedKing.csv",
+      "key": "FEAT_MEASURABLE_TT",
+      "english": "$FEAT_PROGRESS|Y$ / $FEAT_LEVEL_VALUE$"
+    },
+    {
+      "source_file": "v3_01.csv",
+      "key": "String_get_root_relation",
+      "english": "[This.GetRootRelation]"
+    },
+    {
+      "source_file": "v3_01.csv",
+      "key": "String_title_rank",
+      "english": "[This.GetTitle]"
+    },
+    {
+      "source_file": "LegacyOfRome.csv",
+      "key": "born_in_the_purple_desc",
+      "english": "[Root.GetBornInPurpleDesc]"
+    },
+    {
+      "source_file": "z_notranslate.csv",
+      "key": "String_empty_space",
+      "english": " "
+    },
+    {
+      "source_file": "v2_42.csv",
+      "key": "CAPTAIN_female",
+      "english": " "
+    },
+    {
+      "source_file": "v2_70.csv",
+      "key": "EVTTITLE_MNM_7855",
+      "english": "[GetDemonHuntersEventTitle]"
+    },
+    {
+      "source_file": "v2_50_notranslate.csv",
+      "key": "MAKE_GREY",
+      "english": "$TEXT|g$"
+    },
+    {
+      "source_file": "v1_09.csv",
+      "key": "plot_seize_trade_post_decision",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "text9.csv",
+      "key": "plot_weaken_fellow_vassal_decision",
+      "english": "[Root.GetPlot]"
+    },
+    {
+      "source_file": "v2_20.csv",
+      "key": "ACQUISITION_UNKNOWN",
+      "english": " "
+    },
+    {
+      "source_file": "v2_50.csv",
+      "key": "COUNCIL_VOTER_TITLE",
+      "english": "$TITLE|Y$"
+    }
+  ],
+  "note": "Key coverage is not visual QA; map/3D rendering and actual game layout still need review.",
+  "audit_date": "2026-10-30",
+  "source_baseline": "7b2ae07 + quality-review.tsv (239 reviewed overrides)"
 }
