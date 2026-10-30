@@ -130,6 +130,9 @@ GENERATED_UI_ENTRIES = {
     'build_hospital_desc': '在选定的省份修建医院。',
     'convert_tribal_to_temple': '将部落改建为神殿',
     'convert_tribal_to_temple_desc': '将选定的部落地产改建为神殿。',
+    # Both tribal levels explicitly reference this absent description. The
+    # existing castle equivalent is present in v3_01.csv; keep its meaning.
+    'tb_culture_arberian_1_desc': '这些马厩使统治者能够维持一支由阿尔巴尼亚精锐轻骑兵组成的部队。',
 }
 
 

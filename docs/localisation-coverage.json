@@ -998,5 +998,5 @@
   ],
   "note": "Key coverage is not visual QA; map/3D rendering and actual game layout still need review.",
   "audit_date": "2026-10-30",
-  "source_baseline": "9d1532d + 20 generated decision labels"
+  "source_baseline": "61ad8f1 + tribal cavalry building description"
 }

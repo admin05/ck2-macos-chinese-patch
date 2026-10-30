@@ -27,6 +27,11 @@ DEPENDENCIES = (
     ROOT / 'third_party/ck2-chinese/gui-fix/chinese_gui_fix_3.zip',
 )
 GUI_FIELDS = {'text', 'buttontext', 'tooltiptext', 'tooltip'}
+COMMON_DIRECTORIES = (
+    'traits', 'artifacts', 'buildings', 'laws', 'religions', 'religion_features',
+    'job_titles', 'minor_titles', 'job_actions', 'event_modifiers',
+    'opinion_modifiers', 'objectives', 'wonders', 'wonder_upgrades', 'governments',
+)
 TOKEN_RE = re.compile(r'#[^\r\n]*|"(?:\\.|[^"\\])*"|[^\s{}="#]+|[{}=]')
 
 
@@ -176,14 +181,72 @@ def decision_localisation_references(text: str) -> list[dict]:
     return result
 
 
+def common_localisation_references(text: str, category: str) -> list[dict]:
+    """Find explicit text outputs in supported common-definition schemas.
+
+    Do not infer a title/description from every block ID: hidden traits,
+    internal timer modifiers and artifacts with event-assigned descriptions
+    legitimately lack such keys. Their implicit/runtime lookups need a
+    separate review; this scan cannot certify those paths.
+    """
+    stream = tokens(text)
+    stack, result, i = [], [], 0
+    religious_labels = {'crusade_name', 'scripture_name', 'priest_title',
+                        'high_god_name', 'piety_name'}
+    religious_lists = {'god_names', 'evil_god_names'}
+    trait_labels = {f'{gender}_{kind}{suffix}' for gender in ('male', 'female', 'child')
+                    for kind in ('insult', 'compliment') for suffix in ('', '_adj')}
+    while i < len(stream):
+        word, offset = stream[i]
+        value, prop = None, word
+        if word == '}':
+            if stack:
+                stack.pop()
+        elif i + 2 < len(stream) and stream[i + 1][0] == '=':
+            candidate = stream[i + 2][0]
+            if candidate == '{':
+                stack.append(word)
+            elif stack:
+                is_text = (
+                    word in {'desc', 'localisation_key', 'origin_description', 'set_description'} or
+                    (stack[-1] == 'custom_tooltip' and word == 'text') or
+                    word == 'custom_tooltip' or
+                    (stack[-1].endswith('_event') and word == 'tooltip') or
+                    (category == 'traits' and len(stack) == 1 and word in trait_labels) or
+                    (category == 'religions' and len(stack) <= 2 and word in religious_labels))
+                if is_text:
+                    value = candidate
+            i += 2
+        elif word == '{':
+            stack.append('?')
+        elif category == 'religions' and stack and stack[-1] in religious_lists:
+            value, prop = word, stack[-1]
+        if value is not None:
+            value = value[1:-1] if value.startswith('"') else value
+            entry = {'property': prop, 'value': value,
+                     'line': text.count('\n', 0, offset) + 1,
+                     'context': '.'.join(stack)}
+            if prop == 'piety_name':
+                # KARMA/PURITY are suffixes, not literal localisation keys.
+                # The supported game uses these four prefixed UI labels.
+                result.extend({**entry, 'source_value': value, 'value': prefix + value}
+                              for prefix in ('STAT_PIETY_', 'STAT_PIETY_DESC_',
+                                             'MONTHLY_PIETY_', 'STAT_PIETY_MENU_'))
+            else:
+                result.append(entry)
+        i += 1
+    return result
+
+
 def resources(game_dir: Path, package: Path, dependencies: tuple[Path, ...]) -> dict:
     if not (game_dir / 'localisation/text1.csv').is_file():
         raise ValueError(f'CK2 localisation not found: {game_dir}')
     files = {}
-    for directory, pattern in (('interface', '*.gui'), ('localisation', '*.csv'),
-                               ('events', '*.txt'),
-                               ('decisions', '*.txt'),
-                               ('localisation/customizable_localisation', '*.txt')):
+    directories = [('interface', '*.gui'), ('localisation', '*.csv'),
+                   ('events', '*.txt'), ('decisions', '*.txt'),
+                   ('localisation/customizable_localisation', '*.txt')]
+    directories.extend((f'common/{category}', '*.txt') for category in COMMON_DIRECTORIES)
+    for directory, pattern in directories:
         for path in sorted((game_dir / directory).glob(pattern)):
             files[path.relative_to(game_dir).as_posix()] = (path.read_bytes(), 'vanilla')
     for archive_path in (*dependencies, package):
@@ -192,6 +255,8 @@ def resources(game_dir: Path, package: Path, dependencies: tuple[Path, ...]) -> 
                 if ((name.startswith('interface/') and name.endswith('.gui')) or
                     (name.startswith('events/') and name.endswith('.txt')) or
                     (name.startswith('decisions/') and name.endswith('.txt')) or
+                    (name.startswith(tuple(f'common/{c}/' for c in COMMON_DIRECTORIES))
+                     and name.endswith('.txt')) or
                     (name.startswith('localisation/') and name.endswith(('.csv', '.txt')))):
                     files[name] = (archive.read(name), archive_path.name)
     return files
@@ -220,7 +285,7 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
     files = resources(game_dir, package, dependencies)
     variants, project = defaultdict(list), {}
     language_helpers = set()
-    gui, scripts, events, decisions = {}, {}, {}, {}
+    gui, scripts, events, decisions, common = {}, {}, {}, {}, {}
     for path, (data, layer) in sorted(files.items()):
         if path.startswith('interface/') and path.endswith('.gui'):
             gui[path] = data.decode('latin-1')
@@ -228,6 +293,8 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
             events[path] = data.decode('cp1252', errors='replace')
         elif path.startswith('decisions/') and path.endswith('.txt'):
             decisions[path] = data.decode('cp1252', errors='replace')
+        elif path.startswith('common/') and path.endswith('.txt'):
+            common[path] = data.decode('cp1252', errors='replace')
         elif path.startswith('localisation/customizable_localisation/'):
             if not re.search(r'_(DE|FR|ES)(?:_|$)', Path(path).stem):
                 scripts[path] = data.decode('cp1252', errors='replace')
@@ -281,6 +348,12 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
                                    for entry in decision_localisation_references(text))
     missing_decisions = [entry for entry in decision_references if entry['value'] and
                         entry['value'] not in known and not PLACEHOLDER_RE.fullmatch(entry['value'])]
+    common_references = []
+    for path, text in common.items():
+        common_references.extend({'source_file': path, **entry} for entry in
+                                 common_localisation_references(text, path.split('/')[1]))
+    missing_common = [entry for entry in common_references if entry['value'] and
+                     entry['value'] not in known and not PLACEHOLDER_RE.fullmatch(entry['value'])]
     conflicts, malformed = [], []
     for key, entries in sorted(variants.items()):
         if key not in project and len({e['translation'] for e in entries}) > 1:
@@ -316,6 +389,14 @@ def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
         'decision_text_references': len(decision_references),
         'hidden_decision_text_references': sum(e['hidden_in_list'] for e in decision_references),
         'missing_decision_references': missing_decisions,
+        'common_definition_files': len(common),
+        'common_categories': list(COMMON_DIRECTORIES),
+        'common_explicit_text_references': len(common_references),
+        'missing_common_references': missing_common,
+        'common_scope': ('Explicit descriptions, scripted text keys, custom tooltips, event-call '
+                         'tooltips, trait insult/compliment text and religion labels/god lists in '
+                         'the listed categories. Implicit block-ID titles/descriptions, hidden '
+                         'markers and runtime-assigned artifact text are not certified by this scan.'),
         'missing_gui_references': missing_gui,
         'missing_scripted_references': missing_scripted,
         'duplicate_translation_conflicts': conflicts,
@@ -345,6 +426,7 @@ def main() -> int:
                                    report['missing_scripted_references'] or
                                    report['missing_event_references'] or
                                    report['missing_decision_references'] or
+                                   report['missing_common_references'] or
                                    report['content_translation_conflicts'] or
                                    report['malformed_translation_templates']))
 

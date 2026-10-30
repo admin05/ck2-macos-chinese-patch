@@ -11,11 +11,74 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from audit_interface_localisation import (fields, defined_texts, GUI_FIELDS,
                                           template_syntax_issues, audit,
                                           event_localisation_references,
-                                          decision_localisation_references)
+                                          decision_localisation_references,
+                                          common_localisation_references)
 from build_extended_runtime import split_wonder_adjectives
 
 
 class InterfaceReferenceTests(unittest.TestCase):
+    def test_common_same_path_dependency_override_is_the_audited_definition(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            game = root / 'game'
+            (game / 'localisation').mkdir(parents=True)
+            (game / 'localisation/text1.csv').write_text('LABEL;Text\n')
+            definition = game / 'common/buildings/buildings.txt'
+            definition.parent.mkdir(parents=True)
+            definition.write_text('castle = { wall = { desc = OBSOLETE_MISSING } }')
+            base, package = root / 'base.zip', root / 'project.zip'
+            with zipfile.ZipFile(base, 'w') as archive:
+                archive.writestr('common/buildings/buildings.txt',
+                                 'castle = { wall = { desc = CURRENT_MISSING } }')
+            with zipfile.ZipFile(package, 'w'):
+                pass
+            report = audit(game, package, (base,))
+            self.assertEqual(report['common_definition_files'], 1)
+            self.assertEqual([e['value'] for e in report['missing_common_references']],
+                             ['CURRENT_MISSING'])
+            with zipfile.ZipFile(package, 'w') as archive:
+                archive.writestr('localisation/project.csv', 'CURRENT_MISSING;Reviewed\n')
+            self.assertEqual(audit(game, package, (base,))['missing_common_references'], [])
+
+    def test_common_explicit_text_separates_labels_from_code_and_optional_defaults(self):
+        source = '''# hidden_marker_desc is not a required lookup just because a block exists
+hidden_marker = { hidden = yes }
+building = {
+ desc = BUILDING_DESC
+ trigger = { has_landed_title = { title = PREV } }
+ effect = {
+  custom_tooltip = { text = TIP }
+  add_character_modifier = { name = MODIFIER }
+  character_event = { id = TEST.1 tooltip = NEXT_EVENT }
+  new_artifact = { set_description = BOOK_DESC }
+ }
+}
+'''
+        self.assertEqual([r['value'] for r in common_localisation_references(source, 'buildings')],
+                         ['BUILDING_DESC', 'TIP', 'NEXT_EVENT', 'BOOK_DESC'])
+        traits = 'brave = { male_insult = INSULT male_compliment_adj = PRAISE hidden = no }'
+        self.assertEqual([r['value'] for r in common_localisation_references(traits, 'traits')],
+                         ['INSULT', 'PRAISE'])
+
+    def test_religious_labels_and_bare_god_lists_keep_non_ascii_keys(self):
+        source = '''faith_group = {
+ color = { 1 0.5 0 }
+ faith = {
+  scripture_name = SCRIPTURE
+  priest_title = PRIEST
+  high_god_name = GOD
+  piety_name = KARMA
+  god_names = { GOD "GOD_Æ" } # not a member: COMMENT
+  evil_god_names = { EVIL }
+  male_names = { Andrew Peter }
+ }
+}
+'''
+        self.assertEqual([r['value'] for r in common_localisation_references(source, 'religions')],
+                         ['SCRIPTURE', 'PRIEST', 'GOD', 'STAT_PIETY_KARMA',
+                          'STAT_PIETY_DESC_KARMA', 'MONTHLY_PIETY_KARMA',
+                          'STAT_PIETY_MENU_KARMA', 'GOD', 'GOD_Æ', 'EVIL'])
+
     def test_decision_implicit_and_overridden_labels_exclude_effect_names(self):
         source = '''# decisions = { comment_decision = {} }
 targetted_decisions = {
