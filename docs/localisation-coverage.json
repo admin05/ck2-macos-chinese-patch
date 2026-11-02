@@ -10,7 +10,7 @@
   "active_unique_keys": 83691,
   "community_translation_keys": 83496,
   "community_covered_active_keys": 83036,
-  "project_override_keys": 1689,
+  "project_override_keys": 1724,
   "project_additional_keys": 116,
   "covered_active_keys": 83152,
   "remaining_active_keys": 539,
@@ -997,6 +997,6 @@
     }
   ],
   "note": "Key coverage is not visual QA; map/3D rendering and actual game layout still need review.",
-  "audit_date": "2026-10-30",
-  "source_baseline": "40a9a26 + 13 script-effect and papal-loan helper labels"
+  "audit_date": "2026-11-02",
+  "source_baseline": "f2e2ffe + 35 reviewed diplomacy translations"
 }

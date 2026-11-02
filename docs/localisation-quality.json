@@ -423,10 +423,10 @@
     }
   ],
   "stale_review_decisions": [],
-  "audit_date": "2026-10-30",
-  "source_baseline": "40a9a26 + 13 script-effect and papal-loan helper labels",
+  "audit_date": "2026-11-02",
+  "source_baseline": "f2e2ffe + 35 reviewed diplomacy translations",
   "review_decisions": "localisation/quality-decisions.json",
-  "reproduce": "PYTHONDONTWRITEBYTECODE=1 /usr/local/bin/python3 scripts/audit_localisation_coverage.py --sample-limit 1000 --check",
+  "reproduce": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit_localisation_coverage.py --sample-limit 1000 --check",
   "scope": "Original-key content quality audit; effective duplicate variants, event references and malformed template delimiters are additionally checked in interface-localisation-audit.json.",
   "literal_latin_keys": [
     "BRONZEMAN_MODE_DESC",

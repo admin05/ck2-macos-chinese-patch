@@ -17,7 +17,7 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1794,
+    "entries": 1829,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
@@ -29,10 +29,11 @@
       "content-review.tsv": 113,
       "quality-review.tsv": 239,
       "context-ui.tsv": 17,
+      "diplomacy-review.tsv": 35,
       "generated-ui": 105
     },
-    "unique_glyphs": 1903,
-    "unique_cjk": 1886,
+    "unique_glyphs": 1904,
+    "unique_cjk": 1887,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -625,6 +626,28 @@
       "EVTOPTB_LT_10103",
       "EVTDESCBHF25288",
       "EVTDESC_LT_60302",
+      "OFFER_CONSORT_INTERACTION_LETTER",
+      "OFFER_CONSORT_INTERACTION_0",
+      "MAKE_CONSORT_INTERACTION_3",
+      "DISMISS_CONSORT_INTERACTION_LONG_DESC",
+      "MAKE_CONSORT_INTERACTION_OFFER",
+      "IMPRISON_INTERACTION_DESC",
+      "TRANSFER_VASSAL_INTERACTION_1",
+      "EXILE_IMPRISONED_INTERACTION_2",
+      "REVOKE_VOTER_TITLE_INTERACTION_ACCEPT_LOG",
+      "RETRACT_VASSAL_INTERACTION_LETTER",
+      "RETRACT_VASSAL_INTERACTION_DECLINE_LOG",
+      "RANSOM_REQDESC",
+      "RANSOM_CHARACTER_INTERACTION_1",
+      "ASK_TO_LIFT_EXCOMMUNICATION_INTERACTION_LETTER",
+      "ASK_FOR_VASSALIZATION_INTERACTION_1",
+      "EDUCATE_CHARACTER_INTERACTION_LETTER",
+      "ASK_TO_JOIN_WAR_INTERACTION_LETTER",
+      "ASK_TO_DECLARE_WAR_INTERACTION_LETTER",
+      "REQUEST_SUPPORT_INTERACTION_0",
+      "REQUEST_SUPPORT_INTERACTION_LONG_DESC",
+      "CALL_IN_FAVOR_INTERACTION_0",
+      "CALL_IN_FAVOR_SUCCESSION_VOTE_0",
       "POPE_AIREASON_MODIFIER_LOAN_CHURCH_IS_BANKRUPT"
     ],
     "multiline_entries": [
@@ -818,7 +841,9 @@
       "EVTDSC_RIP_15100",
       "EVTDSC_RIP_21011",
       "EVTOPTC_MNM_4420_TOOLTIP_FAILURE",
-      "secret_religions_personally_adopt_secret_religion_desc"
+      "secret_religions_personally_adopt_secret_religion_desc",
+      "IMPRISON_INTERACTION_DESC",
+      "REQUEST_SUPPORT_INTERACTION_LETTER"
     ],
     "long_entries": [
       "COUNCIL_POSITION_SCORES",
@@ -1196,7 +1221,15 @@
       "EVTDSC_RIP_21099_OTHER_DEATH",
       "EVTDSC_RIP_21099_YOU_MURDERED",
       "EVTDESCBHF25288",
-      "EVTDESC_LT_60302"
+      "EVTDESC_LT_60302",
+      "IMPRISON_INTERACTION_DESC",
+      "ASK_FOR_INVASION_INTERACTION_LONG_DESC",
+      "EDUCATE_CHARACTER_INTERACTION_LONG_DESC",
+      "EDUCATE_CHARACTER_INTERACTION_LETTER",
+      "ASK_TO_DECLARE_WAR_INTERACTION_LETTER",
+      "REQUEST_SUPPORT_INTERACTION_0",
+      "STOP_ENFORCE_PEACE_INTERACTION_DESC",
+      "STOP_ENFORCE_PEACE_INTERACTION_LONG_DESC"
     ],
     "max_encoded_bytes": 790,
     "validated_fonts": [
@@ -5587,7 +5620,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1794 gameplay UI translations; in-game validation pending",
+  "scope": "1829 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"

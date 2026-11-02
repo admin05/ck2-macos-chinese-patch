@@ -145,5 +145,5 @@
   ],
   "malformed_translation_templates": [],
   "scope": "GUI text/button/tooltip fields, English scripted-localisation outputs and event titles/descriptions, option names and custom tooltips, plus decision titles/descriptions, custom tooltips, event-call tips and acceptance labels; comments ignored, same-path files layered, explicit project translations take priority. Duplicate CSV variants are inventoried without assuming their load order. Every potentially effective translated variant is checked for unmatched template delimiters. Map-name conflicts are reported separately and do not fail --check. No claim about runtime branches, semantics or visual layout.",
-  "audit_date": "2026-10-30"
+  "audit_date": "2026-11-02"
 }
