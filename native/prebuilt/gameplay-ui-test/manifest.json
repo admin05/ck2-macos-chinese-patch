@@ -1,12 +1,12 @@
 {
   "game_sha256": "d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f",
-  "glyph_ids": 7463,
+  "glyph_ids": 7467,
   "probe_ids": [],
   "fonts": {
-    "zh-hans-14": 7368,
-    "zh-hans-16": 7368,
-    "zh-hans-18": 7368,
-    "zh-hans-24": 7367,
+    "zh-hans-14": 7372,
+    "zh-hans-16": 7372,
+    "zh-hans-18": 7372,
+    "zh-hans-24": 7371,
     "zh-hans-decorative": 6850,
     "zh-hans-map": 7461
   },

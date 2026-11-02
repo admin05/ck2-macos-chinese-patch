@@ -21,6 +21,7 @@ from build_font_common_test_mod import find_block_end
 from build_gameplay_localisation import (build as build_gameplay_localisation,
                                          FONT_RESOURCES)
 from ck2_localisation_encoding import iter_glyph_tokens
+from augment_font_glyphs import augment_font
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'native/build/extended-runtime'
@@ -288,23 +289,29 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
         for name in sorted(archive.namelist()):
             if not name.startswith('gfx/fonts/zh-hans-') or not name.endswith('.fnt'):
                 continue
-            _, glyphs = parse_font(archive.read(name))
+            font_data = archive.read(name)
+            atlas = name[:-4] + '.dds'
+            atlas_data = archive.read(atlas)
+            font_data, atlas_data = augment_font(font_data, atlas_data, name)
+            _, glyphs = parse_font(font_data)
             if any(g['page'] != 0 for g in glyphs):
                 raise ValueError('multiple atlas pages unsupported')
             fonts.append((Path(name).stem, glyphs))
             # Only byte IDs are passed to CK2's unsafe inline-table parser.
-            normalized = normalize_font(archive.read(name), name, set(range(256)))
+            normalized = normalize_font(font_data, name, set(range(256)))
             lines = [line for line in normalized.decode('ascii').splitlines()
                      if not line.startswith(('kernings ', 'kerning ', 'chars '))]
             # CK2's parser expects `char` immediately after the common fields.
             # A BMFont `chars count` record makes it skip ALL byte glyphs.
             files[name] = ('\r\n'.join(lines) + '\r\n').encode('ascii')
-            atlas = name[:-4] + '.dds'
-            files[atlas] = archive.read(atlas)
+            files[atlas] = atlas_data
     all_ids = sorted({g['id'] for _, glyphs in fonts for g in glyphs})
     if len(all_ids) > 123 ** 2:
         raise ValueError('wide internal encoding capacity exceeded')
     common = set.intersection(*[{g['id'] for g in glyphs} for _, glyphs in fonts])
+    files['gfx/fonts/zh-hans-runtime-glyphs.json'] = json.dumps(
+        {name: sorted(g['id'] for g in glyphs) for name, glyphs in fonts},
+        ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     all_cjk = {g for g in report['glyph_ids'] if 0x4e00 <= g <= 0x9fff}
     corpus_ids = sorted(all_cjk & common)
     coverage = {

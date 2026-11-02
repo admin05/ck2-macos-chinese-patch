@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Optional
 
 from ck2_localisation_encoding import decode_glyph_tokens
+from augment_font_glyphs import INLINE_GLYPHS, augment_font
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,7 +88,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    required_ids = None if args.full_fonts else read_test_glyph_ids()
+    required_ids = None if args.full_fonts else read_test_glyph_ids() | set(INLINE_GLYPHS)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     count = 0
     with zipfile.ZipFile(SOURCE_ARCHIVE) as source, zipfile.ZipFile(
@@ -97,9 +98,17 @@ def main() -> int:
             if name.startswith(FONT_PREFIX) and name.endswith(".fnt"):
                 font = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
                 font.compress_type = zipfile.ZIP_DEFLATED
+                atlas_name = name[:-4] + ".dds"
+                font_data = source.read(name)
+                atlas_data = source.read(atlas_name)
+                font_data, atlas_data = augment_font(font_data, atlas_data, name)
                 target.writestr(
-                    font, normalize_font(source.read(name), name, required_ids)
+                    font, normalize_font(font_data, name, required_ids)
                 )
+                if name.endswith(('-14.fnt', '-16.fnt', '-18.fnt', '-24.fnt')):
+                    atlas = zipfile.ZipInfo(atlas_name, date_time=(1980, 1, 1, 0, 0, 0))
+                    atlas.compress_type = zipfile.ZIP_DEFLATED
+                    target.writestr(atlas, atlas_data)
                 count += 1
 
     if count == 0:

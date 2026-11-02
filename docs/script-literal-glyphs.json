@@ -5,66 +5,12 @@
   "malformed_tokens": [],
   "unsafe_parser_payloads": [],
   "missing_by_ui_font": {
-    "zh-hans-14": [
-      13564,
-      13646,
-      14201,
-      15988
-    ],
-    "zh-hans-16": [
-      13564,
-      13646,
-      14201,
-      15988
-    ],
-    "zh-hans-18": [
-      13564,
-      13646,
-      14201,
-      15988
-    ],
-    "zh-hans-24": [
-      13564,
-      13646,
-      14201,
-      15988
-    ]
+    "zh-hans-14": [],
+    "zh-hans-16": [],
+    "zh-hans-18": [],
+    "zh-hans-24": []
   },
-  "missing_glyph_examples": [
-    {
-      "glyph_id": 13564,
-      "unicode": "U+34FC",
-      "character": "㓼",
-      "source_file": "common/cultures/00_cultures.txt",
-      "line": 20984,
-      "decoded_token": "\"波梨㓼那罗衍\""
-    },
-    {
-      "glyph_id": 13646,
-      "unicode": "U+354E",
-      "character": "㕎",
-      "source_file": "common/dynasties/00_dynasties.txt",
-      "line": 45607,
-      "decoded_token": "\"㕎馺\""
-    },
-    {
-      "glyph_id": 14201,
-      "unicode": "U+3779",
-      "character": "㝹",
-      "source_file": "common/cultures/00_cultures.txt",
-      "line": 22719,
-      "decoded_token": "\"阿㝹罗陀\""
-    },
-    {
-      "glyph_id": 15988,
-      "unicode": "U+3E74",
-      "character": "㹴",
-      "source_file": "common/dynasties/01_animal_dynasties.txt",
-      "line": 706,
-      "decoded_token": "\"㹴犬\""
-    }
-  ],
-  "status": "requires glyph or encoding fixes",
-  "scope": "Active event, decision and selected common script tokens. Comments excluded; community byte payloads preserved. Four UI font tables only; does not certify map fonts, parser execution, font appearance or actual game layout.",
-  "audit_date": "2026-10-30"
+  "missing_glyph_examples": [],
+  "status": "passed",
+  "scope": "Active event, decision and selected common script tokens. Comments excluded; community byte payloads preserved. Four UI font tables only; does not certify map fonts, parser execution, font appearance or actual game layout."
 }

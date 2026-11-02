@@ -76,12 +76,19 @@ def audit_literals(files: dict, font_ids: dict[str, set[int]]) -> dict:
 
 
 def audit(game_dir: Path, package: Path = DEFAULT_PACKAGE,
-          font_archive: Path = DEPENDENCIES[0]) -> dict:
+          font_archive: Path | None = None) -> dict:
     fonts = {}
+    font_archive = font_archive or package
     with zipfile.ZipFile(font_archive) as archive:
-        for name in UI_FONTS:
-            fonts[name] = set(map(int, re.findall(rb'^char id=(\d+)',
-                              archive.read(f'gfx/fonts/{name}.fnt'), re.M)))
+        manifest_name = 'gfx/fonts/zh-hans-runtime-glyphs.json'
+        if manifest_name in archive.namelist():
+            manifest = json.loads(archive.read(manifest_name))
+            for name in UI_FONTS:
+                fonts[name] = set(manifest.get(name, []))
+        else:
+            for name in UI_FONTS:
+                fonts[name] = set(map(int, re.findall(rb'^char id=(\d+)',
+                                  archive.read(f'gfx/fonts/{name}.fnt'), re.M)))
     return audit_literals(resources(game_dir, package, DEPENDENCIES), fonts)
 
 
@@ -89,7 +96,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--game-dir', type=Path, default=DEFAULT_GAME_DIR)
     parser.add_argument('--package', type=Path, default=DEFAULT_PACKAGE)
-    parser.add_argument('--font-archive', type=Path, default=DEPENDENCIES[0])
+    parser.add_argument('--font-archive', type=Path, default=None,
+                        help='optional font archive; defaults to the project package')
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     report = audit(args.game_dir, args.package, args.font_archive)
