@@ -199,6 +199,20 @@ PYTHONPYCACHEPREFIX=/private/tmp/ck2-pycache python3 scripts/build_extended_runt
 
 2026-12-03 复核「角色界面」教程。前三段改为 3、5、3 行，分别占 54、90、54 像素，最长行宽为 304、320、256 像素。第三段按完整句子换行。后续本机界面测试以 18 像素方正屏显雅宋 GBK（4 倍采样、无压缩 DDS）为基准。重建本机包时，使用 `scripts/build_main_menu_font_test.py` 和归档的粗雅宋 GBK 生成主菜单包，再用该包作为 `scripts/build_gameplay_font_test.py` 的底包，传入归档的屏显雅宋 GBK TTF。两步都使用独立的本机输出路径。早期粗雅宋简体主菜单的字图也可从[字体归档](../third_party/fonts/README.md)复用。
 
+## 18 像素悬停提示混排试版
+
+普通与穆斯林界面使用各自的通用悬停提示框，共用一套混排字体。汉字和中文标点沿用 4 倍采样的屏显雅宋图集，西文字母、重音字母、数字和单字节标点取自游戏自带的 `vic_18`（Adobe Garamond Pro Bold）。西文字形沿用原版字距，整体下移 1 像素以对齐中文基线。
+
+```sh
+python3 scripts/build_tooltip_font_test.py third_party/fonts/founder/方正屏显雅宋_GBK.TTF \
+  --game-dir "/路径/Crusader Kings II" \
+  --output native/build/tooltip-font-test
+```
+
+如需沿用粗雅宋主菜单，可加 `--base` 并传入主菜单构建脚本生成的 ZIP。构建会在新的输出目录同时生成 ZIP、mod 描述文件和对应的 x86_64 hook。安装时用 `CK2_WIDE_BUILD_DIR` 指向该目录，Steam 启动项的 `--hook` 也指向同目录下的 `libck2_extended_hook.dylib`。
+
+实机检查用同一存档、1920×1080 和 UI Scale 1.00，悬停「安排婚姻」与「安排订婚」。核对动态姓名、头衔、重音字母、数字与标点，并比较长提示的换行和底部裁切。
+
 ## 当前进度与下一步计划
 
 截至 2026-10-28，当前 gameplay 构建包含 1112 条汉化记录，使用 1108 个 CJK 字形。最近一轮补充了内阁、法律、科技、军事和密谋页面的标题、标签、按钮、表头、悬停提示及常见状态文字。完整回归测试 24 项全部通过，测试包已安装到本机 CK2 用户 `mod` 目录；新增页面仍需随游戏重启后逐页复核。

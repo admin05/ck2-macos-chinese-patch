@@ -11,6 +11,8 @@ import tempfile
 import unittest
 import zipfile
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build_extended_runtime import build, encode_legacy, GAME_BINARY, LOCALISATION_META_BYTES
@@ -21,6 +23,8 @@ from validate_localisation import validate
 from check_wide_probe import check
 from build_extended_glyph_prototype import parse_font
 from build_font_common_test_mod import find_block_end
+from build_tooltip_font_test import (build as build_tooltip_font, REGISTRATION, RESOURCE,
+                                     TOOLTIP_GUI)
 
 GAME = Path(os.environ.get('CK2_GAME_DIR', str(Path.home() /
     'Library/Application Support/Steam/steamapps/common/Crusader Kings II')))
@@ -172,6 +176,37 @@ class GameplayProfileTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.count('gameplay layout:'), 4)
         self.assertIn(f"{self.manifest['translation_report']['entries']} samples", result.stdout)
+
+    def test_tooltip_font_keeps_vanilla_latin_and_chinese_controls(self):
+        archive_name = 'ck2_chinese_wide_experiment.zip'
+        output = self.output / 'mixed-tooltip'
+        font = ROOT / 'third_party/fonts/founder/方正屏显雅宋_GBK.TTF'
+        build_tooltip_font(GAME, font, self.output / archive_name, output)
+        vanilla_font = GAME / 'gfx/fonts/vic_18'
+        _, vanilla = parse_font(vanilla_font.with_suffix('.fnt').read_bytes())
+        with zipfile.ZipFile(output / archive_name) as archive:
+            self.assertIsNone(archive.testzip())
+            gui = (GAME / TOOLTIP_GUI).read_bytes().replace(
+                b'font = "vic_18"', f'font = "{REGISTRATION}"'.encode('ascii'), 2)
+            self.assertEqual(archive.read(TOOLTIP_GUI), gui)
+            height, records = parse_font(archive.read(f'gfx/fonts/{RESOURCE}.fnt'))
+            self.assertEqual(height, 18)
+            with (Image.open(io.BytesIO(archive.read('gfx/fonts/zh-hans-18.dds'))) as chinese,
+                  Image.open(io.BytesIO(archive.read(f'gfx/fonts/{RESOURCE}.dds'))) as mixed,
+                  Image.open(vanilla_font.with_suffix('.tga')) as garamond):
+                self.assertEqual(mixed.size, (2048, 2048))
+                self.assertEqual(mixed.crop((0, 0, *chinese.size)).tobytes(), chinese.tobytes())
+                self.assertEqual(mixed.crop((chinese.width, 0, chinese.width + garamond.width,
+                                             garamond.height)).tobytes(), garamond.convert('RGBA').tobytes())
+                expected = [dict(g, x=g['x'] + chinese.width, yoffset=g['yoffset'] + 1) for g in vanilla]
+                self.assertEqual(records[2:], expected)
+            _, chinese_records = parse_font(archive.read('gfx/fonts/zh-hans-18.fnt'))
+            self.assertEqual([g['id'] for g in records[:2]], [14, 15])
+            self.assertEqual(records[:2], chinese_records[:2])
+        header = (output / 'ck2_extended_fonts.h').read_text()
+        self.assertRegex(header, rf'\{{"{RESOURCE}", WIDE_METRICS_\d+, \d+\}}')
+        self.assertRegex(header, r'\{"zh-hans-map", WIDE_METRICS_\d+, \d+\},\n\};\n$')
+        self.assertTrue((output / 'libck2_extended_hook.dylib').is_file())
 
     def test_music_descriptions_fit_before_recommendations(self):
         with zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as archive:
