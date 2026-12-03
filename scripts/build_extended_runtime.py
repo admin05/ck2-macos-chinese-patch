@@ -272,6 +272,38 @@ def build_wide_localisation() -> bytes:
     return stream.getvalue().encode('latin-1')
 
 
+def build_wide_library(fonts: list[tuple[str, list[dict]]], output: Path, log_path: Path, *,
+                       aliases: dict[str, str] | None = None) -> None:
+    all_ids = sorted({g['id'] for _, glyphs in fonts for g in glyphs})
+    lines = ['#pragma once', 'static const uint16_t WIDE_IDS[] = {' + ','.join(map(str, all_ids)) + '};']
+    for i, (_, glyphs) in enumerate(fonts):
+        lines.append(f'static const WideMetric WIDE_METRICS_{i}[] = {{')
+        for g in glyphs:
+            lines.append('    {' + str(g['id']) + ', {' + ','.join(str(g[f]) for f in FIELDS) + '}},')
+        lines.append('};')
+    lines.append('static const WideFontSource WIDE_FONTS[] = {')
+    # The map lookup uses the last font entry. Insert weight aliases next
+    # to their source and share their exact layout table.
+    aliases = aliases or {}
+    for i, (name, glyphs) in enumerate(fonts):
+        if name in aliases:
+            lines.append(f'    {{"{aliases[name]}", WIDE_METRICS_{i}, {len(glyphs)}}},')
+        lines.append(f'    {{"{name}", WIDE_METRICS_{i}, {len(glyphs)}}},')
+    lines.append('};')
+    (output / 'ck2_extended_fonts.h').write_text('\n'.join(lines) + '\n')
+    # The stable source includes this header, but its map is unused in wide mode.
+    (output / 'ck2_glyph_map.h').write_text('#pragma once\n')
+    library = output / 'libck2_extended_hook.dylib'
+    subprocess.run([
+        'clang', '-arch', 'x86_64', '-dynamiclib', '-O2', '-fno-omit-frame-pointer',
+        '-fno-optimize-sibling-calls', '-fno-builtin-memcpy', '-mmacosx-version-min=10.13',
+        '-Wall', '-Wextra', '-Werror', '-DCK2_EXPERIMENTAL_WIDE',
+        f'-DCK2_HOOK_LOG_PATH="{log_path}"', f'-DCK2_WIDE_LOG_PATH="{log_path}"', '-I', str(output),
+        str(ROOT / 'native/ck2_multibyte_hook.c'), str(ROOT / 'native/extended/ck2_extended_runtime.c'),
+        str(ROOT / 'native/extended/ck2_extended_bridge.S'), '-o', str(library),
+    ], check=True)
+
+
 def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private/tmp/ck2-wide-hook.log'),
           probe_page: int | None = None, *, mode: str = 'probe') -> dict:
     if mode not in ('probe', 'gameplay'):
@@ -417,28 +449,7 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
 
     (output / 'coverage.json').write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + '\n')
 
-    lines = ['#pragma once', 'static const uint16_t WIDE_IDS[] = {' + ','.join(map(str, all_ids)) + '};']
-    for i, (_, glyphs) in enumerate(fonts):
-        lines.append(f'static const WideMetric WIDE_METRICS_{i}[] = {{')
-        for g in glyphs:
-            lines.append('    {' + str(g['id']) + ', {' + ','.join(str(g[f]) for f in FIELDS) + '}},')
-        lines.append('};')
-    lines.append('static const WideFontSource WIDE_FONTS[] = {')
-    for i, (name, glyphs) in enumerate(fonts):
-        lines.append(f'    {{"{name}", WIDE_METRICS_{i}, {len(glyphs)}}},')
-    lines.append('};')
-    (output / 'ck2_extended_fonts.h').write_text('\n'.join(lines) + '\n')
-    # The stable source includes this header, but its map is unused in wide mode.
-    (output / 'ck2_glyph_map.h').write_text('#pragma once\n')
-    library = output / 'libck2_extended_hook.dylib'
-    subprocess.run([
-        'clang', '-arch', 'x86_64', '-dynamiclib', '-O2', '-fno-omit-frame-pointer',
-        '-fno-optimize-sibling-calls', '-fno-builtin-memcpy', '-mmacosx-version-min=10.13',
-        '-Wall', '-Wextra', '-Werror', '-DCK2_EXPERIMENTAL_WIDE',
-        f'-DCK2_HOOK_LOG_PATH="{log_path}"', f'-DCK2_WIDE_LOG_PATH="{log_path}"', '-I', str(output),
-        str(ROOT / 'native/ck2_multibyte_hook.c'), str(ROOT / 'native/extended/ck2_extended_runtime.c'),
-        str(ROOT / 'native/extended/ck2_extended_bridge.S'), '-o', str(library),
-    ], check=True)
+    build_wide_library(fonts, output, log_path)
     archive_path = output / 'ck2_chinese_wide_experiment.zip'
     with zipfile.ZipFile(archive_path, 'w') as target:
         for name in sorted(files):
