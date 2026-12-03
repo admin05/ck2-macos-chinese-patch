@@ -14,6 +14,8 @@
 
 游戏界面测试包、对应 x86_64 dylib、manifest 和字体覆盖报告已保存在 Git 跟踪的 `native/prebuilt/gameplay-ui-test/`，新电脑可以直接运行，不必在新电脑从源码编译。`scripts/install_test_mod.sh --wide-experiment --update` 和 Steam wrapper 会在没有本机 build 目录时回退到这个预编译包。
 
+重建字体试版时，可以直接使用仓库内归档的 TTF 和 OTF。用途、文件名及校验方式见[字体归档](third_party/fonts/README.md)。
+
 **新电脑直接安装**
 
 1. 在 macOS 克隆此私有仓库。仓库包含当前开发使用的第三方中文字体资源；不要把仓库改为公开。
