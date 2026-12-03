@@ -54,7 +54,8 @@ def _record(glyph: int, x: int, y: int, width: int, height: int, size: int) -> s
             f"xoffset={xoffset:<5} yoffset={yoffset:<5} xadvance={xadvance:<5} page=0")
 
 
-def augment_font(font_data: bytes, dds_data: bytes, name: str) -> tuple[bytes, bytes]:
+def augment_font(font_data: bytes, dds_data: bytes, name: str, *,
+                 uncompressed: bool = False) -> tuple[bytes, bytes]:
     """Return an augmented FNT/DDS pair for one regular UI font."""
     size = _font_size(Path(name).stem)
     if size is None:
@@ -76,7 +77,10 @@ def augment_font(font_data: bytes, dds_data: bytes, name: str) -> tuple[bytes, b
         image.alpha_composite(patch, (x, y))
         records.append(_record(glyph, x, y, width, height, size))
     output = io.BytesIO()
-    image.save(output, format="DDS", pixel_format="DXT3")
+    if uncompressed:
+        image.save(output, format="DDS")
+    else:
+        image.save(output, format="DDS", pixel_format="DXT3")
     marker = "### Created by BruceCzK ###"
     if marker in text:
         text = text.replace(marker, "\n".join(records) + "\n" + marker)
