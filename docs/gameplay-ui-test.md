@@ -197,6 +197,8 @@ PYTHONPYCACHEPREFIX=/private/tmp/ck2-pycache python3 scripts/build_extended_runt
 
 角色界面教程的 `HINT_CHAR_VIEW_TEXT_1` 和 `HINT_CHAR_VIEW_TEXT_2` 也已补齐；这两段此前没有项目译文，截图中会表现为右侧英文说明与后续中文段落重叠。
 
+2026-12-03 复核「角色界面」教程。前三段改为 3、5、3 行，分别占 54、90、54 像素，最长行宽为 304、320、256 像素。第三段按完整句子换行。后续本机界面测试以 18 像素方正屏显雅宋 GBK（4 倍采样、无压缩 DDS）为基准。重建本机包时先使用 `scripts/build_main_menu_font_test.py` 生成粗雅宋主菜单包，再以该包为底包运行 `scripts/build_gameplay_font_test.py`，传入屏显雅宋 GBK 的 TTF。两步都使用独立的本机输出路径。
+
 ## 当前进度与下一步计划
 
 截至 2026-10-28，当前 gameplay 构建包含 1112 条汉化记录，使用 1108 个 CJK 字形。最近一轮补充了内阁、法律、科技、军事和密谋页面的标题、标签、按钮、表头、悬停提示及常见状态文字。完整回归测试 24 项全部通过，测试包已安装到本机 CK2 用户 `mod` 目录；新增页面仍需随游戏重启后逐页复核。
