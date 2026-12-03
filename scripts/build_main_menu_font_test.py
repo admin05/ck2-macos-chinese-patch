@@ -24,15 +24,16 @@ GUI_FILES = {'interface/frontend.gui': 2, 'interface/mainmenuview.gui': 1}
 LABELS_CSV = f'localisation/{FONT}.csv'
 
 
-def trial_font(font_path: Path, slots: dict[str, str]) -> tuple[bytes, bytes]:
+def trial_font(font_path: Path, slots: dict[str, str], *, line_height: int = 24) -> tuple[bytes, bytes]:
     samples = 4
-    font = ImageFont.truetype(str(font_path), 21 * samples)
+    advance = line_height - 4
+    font = ImageFont.truetype(str(font_path), (line_height - 3) * samples)
     missing = bytes(font.getmask('\U0010ffff', mode='L'))
     atlas = Image.new('L', (128, 128))
-    records = ['info face="CK2 Main Menu Trial" size=24 bold=0 italic=0 charset="" '
+    records = [f'info face="CK2 Main Menu Trial" size={line_height} bold=0 italic=0 charset="" '
                'stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=0,0',
-               'common lineHeight=24 base=19 scaleW=128 scaleH=128 pages=1',
-               'char id=32 x=0 y=0 width=1 height=1 xoffset=0 yoffset=0 xadvance=10 page=0']
+               f'common lineHeight={line_height} base={line_height - 5} scaleW=128 scaleH=128 pages=1',
+               f'char id=32 x=0 y=0 width=1 height=1 xoffset=0 yoffset=0 xadvance={advance // 2} page=0']
     for index, (char, slot) in enumerate(slots.items()):
         mask = font.getmask(char, mode='L')
         if not mask.getbbox() or bytes(mask) == missing:
@@ -47,12 +48,13 @@ def trial_font(font_path: Path, slots: dict[str, str]) -> tuple[bytes, bytes]:
         padded.paste(outline, ((padded.width - outline.width) // 2,
                                (padded.height - outline.height) // 2))
         pixels = padded.resize((width, height), Image.Resampling.BOX)
-        if width > 22 or height > 22:
+        if width > line_height - 2 or height > line_height - 2:
             raise ValueError(f'Glyph {char!r} does not fit the menu font cell')
         x, y = 1 + (index % 5) * 24, 1 + (index // 5) * 24
         atlas.paste(pixels, (x, y))
         records.append(f'char id={ord(slot)} x={x} y={y} width={width} height={height} '
-                       f'xoffset={(20 - width) // 2} yoffset={(24 - height) // 2} xadvance=20 page=0')
+                       f'xoffset={(advance - width) // 2} yoffset={(line_height - height) // 2} '
+                       f'xadvance={advance} page=0')
     texture = Image.new('RGBA', atlas.size, (255, 255, 255, 0))
     texture.putalpha(atlas)
     dds = io.BytesIO()

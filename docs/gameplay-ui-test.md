@@ -213,6 +213,16 @@ python3 scripts/build_tooltip_font_test.py third_party/fonts/founder/方正屏�
 
 实机检查用同一存档、1920×1080 和 UI Scale 1.00，悬停「安排婚姻」与「安排订婚」。核对动态姓名、头衔、重音字母、数字与标点，并比较长提示的换行和底部裁切。
 
+## 单人游戏面板字体试版
+
+单人游戏标题、继续、新游戏、载入游戏、教程使用 22 像素行高，返回按钮使用 18 像素行高。两套字图均由方正粗雅宋 GBK 以 4 倍采样生成无压缩 DDS。将 `--base` 指向正在使用的测试包，构建出的 ZIP 可和底包原有的 hook 配合使用。
+
+```sh
+python3 scripts/build_single_player_font_test.py third_party/fonts/founder/方正粗雅宋_GBK.ttf \
+  --game-dir "/路径/Crusader Kings II" \
+  --base "/路径/ck2_chinese_wide_experiment.zip"
+```
+
 ## 当前进度与下一步计划
 
 截至 2026-10-28，当前 gameplay 构建包含 1112 条汉化记录，使用 1108 个 CJK 字形。最近一轮补充了内阁、法律、科技、军事和密谋页面的标题、标签、按钮、表头、悬停提示及常见状态文字。完整回归测试 24 项全部通过，测试包已安装到本机 CK2 用户 `mod` 目录；新增页面仍需随游戏重启后逐页复核。
