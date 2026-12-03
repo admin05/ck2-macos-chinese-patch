@@ -25,7 +25,8 @@ LABELS_CSV = f'localisation/{FONT}.csv'
 
 
 def trial_font(font_path: Path, slots: dict[str, str]) -> tuple[bytes, bytes]:
-    font = ImageFont.truetype(str(font_path), 21)
+    samples = 4
+    font = ImageFont.truetype(str(font_path), 21 * samples)
     missing = bytes(font.getmask('\U0010ffff', mode='L'))
     atlas = Image.new('L', (128, 128))
     records = ['info face="CK2 Main Menu Trial" size=24 bold=0 italic=0 charset="" '
@@ -36,9 +37,16 @@ def trial_font(font_path: Path, slots: dict[str, str]) -> tuple[bytes, bytes]:
         mask = font.getmask(char, mode='L')
         if not mask.getbbox() or bytes(mask) == missing:
             raise ValueError(f'Font has no usable glyph for {char!r}')
-        pixels = Image.frombytes('L', mask.size, bytes(mask))
-        pixels = pixels.crop(pixels.getbbox())
-        width, height = pixels.size
+        outline = Image.frombytes('L', mask.size, bytes(mask))
+        outline = outline.crop(outline.getbbox())
+        # Average glyph coverage onto the same screen-sized grid. Center the
+        # outline inside whole pixels so fractional edges are sampled on both sides.
+        width = (outline.width + samples - 1) // samples
+        height = (outline.height + samples - 1) // samples
+        padded = Image.new('L', (width * samples, height * samples))
+        padded.paste(outline, ((padded.width - outline.width) // 2,
+                               (padded.height - outline.height) // 2))
+        pixels = padded.resize((width, height), Image.Resampling.BOX)
         if width > 22 or height > 22:
             raise ValueError(f'Glyph {char!r} does not fit the menu font cell')
         x, y = 1 + (index % 5) * 24, 1 + (index // 5) * 24
@@ -48,7 +56,9 @@ def trial_font(font_path: Path, slots: dict[str, str]) -> tuple[bytes, bytes]:
     texture = Image.new('RGBA', atlas.size, (255, 255, 255, 0))
     texture.putalpha(atlas)
     dds = io.BytesIO()
-    texture.save(dds, format='DDS', pixel_format='DXT3')
+    # Use the uncompressed 32-bit DDS format used by vanilla fonts. DXT3
+    # would reduce the coverage mask to 16 alpha levels.
+    texture.save(dds, format='DDS')
     return ('\r\n'.join(records) + '\r\n').encode('ascii'), dds.getvalue()
 
 
