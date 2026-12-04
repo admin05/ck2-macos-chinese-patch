@@ -16,7 +16,8 @@ from build_font_common_test_mod import find_block_end
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_NAME = 'ck2_chinese_wide_experiment.zip'
-BASE = ROOT / 'native/prebuilt/gameplay-ui-test' / ARCHIVE_NAME
+PREBUILT_DIR = ROOT / 'native/prebuilt/gameplay-ui-test'
+BASE = ROOT / 'native/prebuilt/gameplay-ui-base.zip'
 OUTPUT = ROOT / 'native/build/main-menu-font-test' / ARCHIVE_NAME
 FONT = 'ck2_main_menu_trial'
 KEYS = ('FE_SINGLE_PLAYER', 'FE_MULTI_PLAYER', 'FE_OPTIONS', 'FE_CREDITS', 'FE_EXIT')

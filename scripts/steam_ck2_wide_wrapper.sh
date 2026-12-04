@@ -2,10 +2,7 @@
 set -euo pipefail
 
 ROOT=$(cd "$(/usr/bin/dirname "$0")/.." && pwd)
-HOOK=${CK2_WIDE_HOOK_PATH:-"$ROOT/native/build/extended-runtime/libck2_extended_hook.dylib"}
-if [[ ! -f "$HOOK" && -z ${CK2_WIDE_HOOK_PATH:-} ]]; then
-  HOOK="$ROOT/native/prebuilt/gameplay-ui-test/libck2_extended_hook.dylib"
-fi
+HOOK=${CK2_WIDE_HOOK_PATH:-"$ROOT/native/prebuilt/gameplay-ui-test/libck2_extended_hook.dylib"}
 SITE_MASK=${CK2_WIDE_SITE_MASK:-}
 while [[ ${1:-} == --site-mask || ${1:-} == --hook ]]; do
   case "$1" in

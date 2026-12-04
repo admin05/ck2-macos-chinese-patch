@@ -1,6 +1,7 @@
 """Checks for the actual-game UI profile and its reviewed translation source."""
 import csv
 import io
+import json
 import os
 from pathlib import Path
 import re
@@ -266,10 +267,20 @@ class GameplayProfileTests(unittest.TestCase):
 
     def test_prebuilt_bundle_installs_without_compilation(self):
         bundle = ROOT / 'native/prebuilt/gameplay-ui-test'
+        manifest = json.loads((bundle / 'manifest.json').read_bytes())
+        hook = (bundle / 'libck2_extended_hook.dylib').read_bytes()
         with zipfile.ZipFile(bundle / 'ck2_chinese_wide_experiment.zip') as shipped, \
                 zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as built:
             for member in (GAMEPLAY_CSV, POPUP_CSV):
                 self.assertEqual(shipped.read(member), built.read(member))
+            ids = json.loads(shipped.read('gfx/fonts/zh-hans-runtime-glyphs.json'))
+            self.assertEqual(manifest['fonts'], {name: len(glyphs) for name, glyphs in ids.items()})
+            self.assertEqual(manifest['glyph_ids'], len(set().union(*ids.values())))
+            for name in ('ck2-vic_18', 'ck2-vag-dialog-title', 'ck2-vag-dialog-body'):
+                self.assertIn(name, ids)
+                self.assertIn(name.encode('ascii') + b'\0', hook)
+                self.assertIn(f'gfx/fonts/{name}.fnt', shipped.namelist())
+                self.assertIn(f'gfx/fonts/{name}.dds', shipped.namelist())
         with tempfile.TemporaryDirectory() as directory:
             result = subprocess.run(
                 ['bash', str(ROOT / 'scripts/install_test_mod.sh'), '--wide-experiment', '--update', directory],
@@ -288,7 +299,7 @@ class GameplayProfileTests(unittest.TestCase):
                 self.assertTrue((target / name).is_file())
             self.assertTrue((bundle / 'libck2_extended_hook.dylib').is_file())
 
-    def test_clean_checkout_defaults_to_tracked_prebuilt_bundle(self):
+    def test_default_bundle_is_used_with_or_without_an_old_local_build(self):
         bundle = ROOT / 'native/prebuilt/gameplay-ui-test'
         with tempfile.TemporaryDirectory() as directory:
             checkout = Path(directory) / 'checkout'
@@ -296,6 +307,7 @@ class GameplayProfileTests(unittest.TestCase):
             (checkout / 'native/prebuilt').mkdir(parents=True)
             (checkout / 'third_party/ck2-chinese').mkdir(parents=True)
             shutil.copy2(ROOT / 'scripts/install_test_mod.sh', checkout / 'scripts/install_test_mod.sh')
+            shutil.copy2(ROOT / 'scripts/steam_ck2_wide_wrapper.sh', checkout / 'scripts/steam_ck2_wide_wrapper.sh')
             shutil.copytree(bundle, checkout / 'native/prebuilt/gameplay-ui-test')
             for source, target in [
                 ('base/ck2_chinese.zip', 'base/ck2_chinese.zip'),
@@ -309,14 +321,30 @@ class GameplayProfileTests(unittest.TestCase):
                 target_path = checkout / 'third_party/ck2-chinese' / target
                 target_path.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source_path, target_path)
+            env = {key: value for key, value in os.environ.items()
+                   if key not in ('CK2_WIDE_BUILD_DIR', 'CK2_WIDE_HOOK_PATH')}
             user_data = Path(directory) / 'user-data'
-            result = subprocess.run(
-                ['bash', str(checkout / 'scripts/install_test_mod.sh'), '--wide-experiment', '--update', str(user_data)],
-                capture_output=True, text=True, env=os.environ.copy())
-            self.assertEqual(result.returncode, 0, result.stderr)
-            for name in ['ck2_chinese_wide_experiment.zip', 'ck2_chinese_wide_experiment.mod']:
-                self.assertEqual((user_data / 'mod' / name).read_bytes(),
-                                 (bundle / name).read_bytes())
+            local = checkout / 'native/build/extended-runtime'
+            for stale_build in (False, True):
+                if stale_build:
+                    local.mkdir(parents=True)
+                    for name in ('ck2_chinese_wide_experiment.zip', 'ck2_chinese_wide_experiment.mod',
+                                 'libck2_extended_hook.dylib'):
+                        (local / name).write_text('old local build')
+                result = subprocess.run(
+                    ['bash', str(checkout / 'scripts/install_test_mod.sh'), '--wide-experiment', '--update', str(user_data)],
+                    capture_output=True, text=True, env=env)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                for name in ('ck2_chinese_wide_experiment.zip', 'ck2_chinese_wide_experiment.mod'):
+                    self.assertEqual((user_data / 'mod' / name).read_bytes(),
+                                     (bundle / name).read_bytes())
+            # A missing app bundle lets us check the selected dylib without launching Steam.
+            traced = subprocess.run(
+                ['bash', '-x', str(checkout / 'scripts/steam_ck2_wide_wrapper.sh'),
+                 str(checkout / 'missing.app')], capture_output=True, text=True, env=env)
+            self.assertEqual(traced.returncode, 1, traced.stderr)
+            self.assertIn('native/prebuilt/gameplay-ui-test/libck2_extended_hook.dylib', traced.stderr)
+            self.assertNotIn('native/build/extended-runtime/libck2_extended_hook.dylib', traced.stderr)
             self.assertTrue((user_data / 'mod' / 'ck2_chinese.zip').is_file())
             self.assertTrue((user_data / 'mod' / 'ck2_chinese_sup.zip').is_file())
             self.assertTrue((user_data / 'mod' / 'chinese_gui_fix_3.zip').is_file())

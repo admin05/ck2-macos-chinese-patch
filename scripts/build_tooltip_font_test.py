@@ -20,7 +20,7 @@ from build_extended_runtime import GAME_BINARY, GAME_SHA256, build_wide_library
 from build_font_common_test_mod import find_block_end
 from build_gameplay_font_test import (DDS, FNT, FONT, RUNTIME_IDS, SAMPLES, SOURCE_ARCHIVE,
                                       read_ui_font, redraw_atlas, write_archive)
-from build_main_menu_font_test import ARCHIVE_NAME, BASE
+from build_main_menu_font_test import ARCHIVE_NAME, BASE, PREBUILT_DIR
 
 
 RESOURCE = 'zh-hans-18-tooltip'
@@ -126,7 +126,7 @@ def write_bundle(source: ZipFile, output: Path, replacements: dict[str, bytes],
         build_wide_library(fonts, staging, Path('/private/tmp/ck2-wide-hook.log'))
         write_archive(source, staging / ARCHIVE_NAME, replacements)
         descriptor = Path(ARCHIVE_NAME).with_suffix('.mod')
-        copyfile(BASE.with_name(descriptor.name), staging / descriptor)
+        copyfile(PREBUILT_DIR / descriptor.name, staging / descriptor)
         staging.rename(output)
 
 

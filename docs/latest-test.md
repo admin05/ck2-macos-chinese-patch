@@ -2,6 +2,8 @@
 
 2026-12-04 的测试包含 **2,968 条覆盖译文、1,940 个汉字**，适用于 Steam macOS CK2 3.3.5.1。本轮核对了外交互动标题、说明、条件、接受意愿、互动结果和通用确认框。
 
+默认预编译包使用狮尾圆体 SC Bold 与 VAG Rounded Std 混排，确认框的西文标题用 VAG Bold，正文用 VAG Light。ZIP 和配套 dylib 随仓库提供。
+
 从同一存档打开角色头像的外交菜单，悬停「安排婚姻」检查中文说明、「条件」标题、双方未交战与不得被囚禁两行。再查看订婚、指定监护人、赠礼、结盟、密谋和宣战，核对可用和禁用状态下的提示、动态姓名与颜色。
 
 这类界面的 1,307 条译文由 `00_ck2_popups.csv` 提供，使它们在原版 CSV 的同名记录之前加载。「指定监护人」的按钮和两种监护说明，以及退出和返回主菜单的确认文案，都在这张表中。
@@ -15,11 +17,10 @@
 ```sh
 cd "/Volumes/Data/编程/ck2-macos-chinese-patch"
 (cd native/prebuilt/gameplay-ui-test && shasum -a 256 -c SHA256SUMS)
-CK2_WIDE_BUILD_DIR="$PWD/native/prebuilt/gameplay-ui-test" \
-  ./scripts/install_test_mod.sh --wide-experiment --update
+./scripts/install_test_mod.sh --wide-experiment --update
 ```
 
-先确认 5 项校验均为 `OK`，再安装。安装命令更新 CK2 用户目录内的生成包及描述文件；不需要重新编译。显式指定 `CK2_WIDE_BUILD_DIR` 可以确保本次测试使用仓库中的新包。
+先确认 5 项校验均为 `OK`，再安装。安装命令从预编译目录更新 CK2 用户目录内的模组 ZIP 和描述文件。
 
 如果在另一台电脑测试，先更新该电脑的仓库，并将上述路径及下面的启动参数换成实际克隆路径。
 

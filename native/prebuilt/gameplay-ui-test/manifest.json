@@ -1,8 +1,21 @@
 {
   "game_sha256": "d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f",
-  "glyph_ids": 7467,
+  "glyph_ids": 7494,
   "probe_ids": [],
   "fonts": {
+    "ck2-arial12": 7472,
+    "ck2-arial12_bold": 7435,
+    "ck2-arial15": 7471,
+    "ck2-arial15bold": 7471,
+    "ck2-common": 7472,
+    "ck2-decorative": 7296,
+    "ck2-decorative_color": 7296,
+    "ck2-headline": 7470,
+    "ck2-vic_18": 7472,
+    "ck2-vic_22": 7471,
+    "ck2-vic_36": 7462,
+    "ck2-vag-dialog-title": 7471,
+    "ck2-vag-dialog-body": 7471,
     "zh-hans-14": 7372,
     "zh-hans-16": 7372,
     "zh-hans-18": 7372,
@@ -6438,5 +6451,20 @@
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"
-  ]
+  ],
+  "font_profile": {
+    "ck2-vic_18": {
+      "size_px": 16,
+      "chinese": "Swei Gothic CJK SC Bold",
+      "western": "VAG Rounded Std Bold"
+    },
+    "ck2-vag-dialog-title": {
+      "western_size_px": 22,
+      "western": "VAG Rounded Std Bold"
+    },
+    "ck2-vag-dialog-body": {
+      "western_size_px": 18,
+      "western": "VAG Rounded Std Light"
+    }
+  }
 }

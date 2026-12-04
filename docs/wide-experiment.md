@@ -10,10 +10,10 @@ IMG_4415.HEIC 已确认英文标题和数字行号恢复；但该次日志显示
 
 ## 直接复测
 
-1. 退出 CK2。Steam 启动选项继续使用原脚本：
+1. 退出 CK2，使用 `CK2_WIDE_BUILD_DIR="$PWD/native/build/extended-runtime" ./scripts/install_test_mod.sh --wide-experiment --update` 安装已构建的探针包。Steam 启动选项显式指定探针包的 hook：
 
    ```text
-   "/Users/cen/Documents/编程/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" %command%
+   "/仓库绝对路径/scripts/steam_ck2_wide_wrapper.sh" --hook "/仓库绝对路径/native/build/extended-runtime/libck2_extended_hook.dylib" %command%
    ```
 
 2. 启动器只启用 **CK2 Chinese Wide Glyph Experiment (4084 All Groups)**。它仍使用同一个 mod 描述文件，只更新显示名称。

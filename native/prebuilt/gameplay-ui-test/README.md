@@ -1,10 +1,11 @@
 # CK2 Gameplay UI Test Prebuilt
 
-This bundle is the compiled `gameplay` profile from the current source tree. Installation and in-game visual verification are separate steps.
+This is the default macOS CK2 Chinese UI bundle. The archive includes the bitmap fonts and ships with the x86_64 hook built from the same glyph tables.
 
 - Game executable SHA-256: `d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f`
 - Hook architecture: `x86_64`
-- Profile: 1,829 overrides, 1,887 CJK glyphs; dependencies load the community base localization, normal game interface
+- Profile: 2,968 localization overrides and 1,940 CJK glyphs. The game loads the three community mod dependencies.
+- The 16 px `vic_18` font uses Swei Gothic CJK SC Bold and VAG Rounded Std Bold. Confirmation dialogs use 22 px VAG Bold for Western titles and 18 px VAG Light for Western body text.
 - The hook's constructor also checks the supported game image UUID and instruction signatures.
 
 Verify files with `(cd native/prebuilt/gameplay-ui-test && shasum -a 256 -c SHA256SUMS)` from the repository root. The game archive contains Chinese font assets from the private third-party development assets in this repository. Keep the repository private.
