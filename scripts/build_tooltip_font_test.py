@@ -54,25 +54,32 @@ def use_tooltip_font(gfx: str, gui: str) -> tuple[str, str]:
 
 
 def merge_font(atlas: Image.Image, glyphs: list[dict], metrics: bytes,
-               vanilla_atlas: Image.Image, vanilla_metrics: bytes) -> tuple[bytes, bytes, list[dict]]:
+               vanilla_atlas: Image.Image, vanilla_metrics: bytes, *,
+               vanilla_height: int = 18) -> tuple[bytes, bytes, list[dict]]:
     height, vanilla = parse_font(vanilla_metrics)
     vanilla_ids = {g['id'] for g in vanilla}
-    if height != 18 or not set(range(32, 127)) <= vanilla_ids <= set(range(32, 256)):
-        raise ValueError('The original vic_18 must supply printable ASCII and only byte glyphs')
+    if height != vanilla_height or not set(range(32, 127)) <= vanilla_ids <= set(range(32, 256)):
+        raise ValueError(f'The original vic_{vanilla_height} must supply printable ASCII and only byte glyphs')
     info, common = metrics.decode('ascii').splitlines()[:2]
     vanilla_common = vanilla_metrics.decode('ascii').splitlines()[1]
     chinese_base = int(re.search(r'\bbase=(\d+)', common)[1])
     vanilla_base = int(re.search(r'\bbase=(\d+)', vanilla_common)[1])
     baseline_shift = chinese_base - vanilla_base
 
-    # Keep the Chinese rectangles at their original coordinates, and place
-    # the original Garamond sheet in the right half of a 2048-wide texture.
-    mixed = Image.new('RGBA', (atlas.width * 2, atlas.height), (255, 255, 255, 0))
-    mixed.paste(atlas, (0, 0))
-    mixed.paste(vanilla_atlas, (atlas.width, 0))
+    # A 24 px atlas has free rows at the bottom. Use those when available;
+    # the packed 18 px atlas needs a second half for the original font.
+    bottom = atlas.height - vanilla_atlas.height
+    if (vanilla_atlas.width <= atlas.width and bottom >= max(g['y'] + g['height'] for g in glyphs)
+            and atlas.getchannel('A').getbbox()[3] <= bottom):
+        mixed, left = atlas.copy(), 0
+    else:
+        mixed = Image.new('RGBA', (atlas.width * 2, atlas.height), (255, 255, 255, 0))
+        mixed.paste(atlas, (0, 0))
+        left, bottom = atlas.width, 0
+    mixed.paste(vanilla_atlas, (left, bottom))
     records = {g['id']: g for g in glyphs}
     for glyph in vanilla:
-        records[glyph['id']] = dict(glyph, x=glyph['x'] + atlas.width,
+        records[glyph['id']] = dict(glyph, x=glyph['x'] + left, y=glyph['y'] + bottom,
                                      yoffset=glyph['yoffset'] + baseline_shift)
     full = [records[glyph_id] for glyph_id in sorted(records)]
     common = re.sub(r'\bscaleW=\d+', f'scaleW={mixed.width}', common)
@@ -86,12 +93,48 @@ def merge_font(atlas: Image.Image, glyphs: list[dict], metrics: bytes,
     return ('\r\n'.join(lines) + '\r\n').encode('ascii'), texture.getvalue(), full
 
 
+def read_runtime_fonts(source: ZipFile, reference: ZipFile, community: ZipFile,
+                       redrawn_name: str, redrawn_glyphs: list[dict]) -> list[tuple[str, list[dict]]]:
+    ids = json.loads(source.read(RUNTIME_IDS))
+    if ids != json.loads(reference.read(RUNTIME_IDS)):
+        raise ValueError('The base package has different runtime font coverage')
+    fonts = []
+    for name, expected in sorted(ids.items()):
+        member = f'gfx/fonts/{name}.fnt'
+        if source.read(member) != reference.read(member):
+            raise ValueError(f'{name}: base metrics differ from the prebuilt archive')
+        if name == redrawn_name:
+            glyphs = redrawn_glyphs
+        else:
+            metrics, _ = augment_font(community.read(member), community.read(f'gfx/fonts/{name}.dds'),
+                                      member, uncompressed=True)
+            _, glyphs = parse_font(metrics)
+        if [glyph['id'] for glyph in glyphs] != expected:
+            raise ValueError(f'{name}: runtime coverage differs from the source metrics')
+        fonts.append((name, glyphs))
+    return fonts
+
+
+def write_bundle(source: ZipFile, output: Path, replacements: dict[str, bytes],
+                 fonts: list[tuple[str, list[dict]]]) -> None:
+    replacements[RUNTIME_IDS] = json.dumps({name: [g['id'] for g in glyphs] for name, glyphs in fonts},
+                                          separators=(',', ':')).encode('ascii')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as directory:
+        staging = Path(directory) / 'bundle'
+        staging.mkdir()
+        build_wide_library(fonts, staging, Path('/private/tmp/ck2-wide-hook.log'))
+        write_archive(source, staging / ARCHIVE_NAME, replacements)
+        descriptor = Path(ARCHIVE_NAME).with_suffix('.mod')
+        copyfile(BASE.with_name(descriptor.name), staging / descriptor)
+        staging.rename(output)
+
+
 def build(game_dir: Path, font_path: Path, base: Path, output: Path) -> None:
     if output.exists():
         raise FileExistsError(f'Choose a new output directory for the paired artifacts: {output}')
     if hashlib.sha256((game_dir / GAME_BINARY).read_bytes()).hexdigest() != GAME_SHA256:
         raise ValueError('unsupported CK2 binary SHA-256')
-    output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(BASE) as reference, ZipFile(base) as source, ZipFile(SOURCE_ARCHIVE) as community:
         height, glyphs, atlas = read_ui_font(FONT, community, reference, source)
         font = ImageFont.truetype(str(font_path), height * SAMPLES)
@@ -102,41 +145,16 @@ def build(game_dir: Path, font_path: Path, base: Path, output: Path) -> None:
                                                source.read(FNT), vanilla_atlas.convert('RGBA'),
                                                vanilla_font.with_suffix('.fnt').read_bytes())
 
-        ids = json.loads(source.read(RUNTIME_IDS))
-        if ids != json.loads(reference.read(RUNTIME_IDS)):
-            raise ValueError('The base package has different runtime font coverage')
-        fonts = []
-        for name, expected in sorted(ids.items()):
-            member = f'gfx/fonts/{name}.fnt'
-            if source.read(member) != reference.read(member):
-                raise ValueError(f'{name}: base metrics differ from the prebuilt archive')
-            if name == FONT:
-                original = glyphs
-            else:
-                metrics, _ = augment_font(community.read(member), community.read(f'gfx/fonts/{name}.dds'),
-                                          member, uncompressed=True)
-                _, original = parse_font(metrics)
-            if [glyph['id'] for glyph in original] != expected:
-                raise ValueError(f'{name}: runtime coverage differs from the source metrics')
-            fonts.append((name, original))
+        fonts = read_runtime_fonts(source, reference, community, FONT, glyphs)
         # The native map lookup uses the last font entry.
         fonts.insert(len(fonts) - 1, (RESOURCE, mixed_glyphs))
-        ids[RESOURCE] = [glyph['id'] for glyph in mixed_glyphs]
         gui = (source.read(TOOLTIP_GUI) if TOOLTIP_GUI in source.namelist()
                else (game_dir / TOOLTIP_GUI).read_bytes())
         gfx, gui = use_tooltip_font(source.read(FONT_GFX).decode('latin-1'), gui.decode('latin-1'))
         replacements = {DDS: chinese_dds, f'gfx/fonts/{RESOURCE}.dds': dds,
                         f'gfx/fonts/{RESOURCE}.fnt': fnt, FONT_GFX: gfx.encode('latin-1'),
-                        TOOLTIP_GUI: gui.encode('latin-1'),
-                        RUNTIME_IDS: json.dumps(ids, separators=(',', ':')).encode('ascii')}
-        with TemporaryDirectory(dir=output.parent) as directory:
-            staging = Path(directory) / 'bundle'
-            staging.mkdir()
-            build_wide_library(fonts, staging, Path('/private/tmp/ck2-wide-hook.log'))
-            write_archive(source, staging / ARCHIVE_NAME, replacements)
-            descriptor = Path(ARCHIVE_NAME).with_suffix('.mod')
-            copyfile(BASE.with_name(descriptor.name), staging / descriptor)
-            staging.rename(output)
+                        TOOLTIP_GUI: gui.encode('latin-1')}
+        write_bundle(source, output, replacements, fonts)
 
 
 def main() -> None:

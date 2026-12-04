@@ -223,6 +223,17 @@ python3 scripts/build_single_player_font_test.py third_party/fonts/founder/方�
   --base "/路径/ck2_chinese_wide_experiment.zip"
 ```
 
+## 人物标题栏和确认框字体试版
+
+人物资料里的姓名、年龄，以及通用对话框的标题和正文使用混排字体。西文和数字取自游戏自带的 `vic_22`（Garamond Premier Pro），汉字沿用 24 像素汉化字图，合并后以无压缩 DDS 保存。
+
+```sh
+python3 scripts/build_title_font_test.py --game-dir "/路径/Crusader Kings II" \
+  --base "/路径/ck2_chinese_wide_experiment.zip" --output native/build/title-font-test
+```
+
+使用同一输出目录的 ZIP 和 hook。加载存档后核对带重音字母的姓名、混排头衔、右侧年龄和退出确认框。
+
 ## 当前进度与下一步计划
 
 截至 2026-10-28，当前 gameplay 构建包含 1112 条汉化记录，使用 1108 个 CJK 字形。最近一轮补充了内阁、法律、科技、军事和密谋页面的标题、标签、按钮、表头、悬停提示及常见状态文字。完整回归测试 24 项全部通过，测试包已安装到本机 CK2 用户 `mod` 目录；新增页面仍需随游戏重启后逐页复核。
