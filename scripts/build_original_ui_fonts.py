@@ -10,12 +10,12 @@ import re
 from unicodedata import category
 from zipfile import ZipFile
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 from build_extended_glyph_prototype import FIELDS, parse_font
 from build_extended_runtime import GAME_BINARY, GAME_SHA256
 from build_font_common_test_mod import find_block_end
-from build_gameplay_font_test import SOURCE_ARCHIVE, read_ui_font
+from build_gameplay_font_test import SAMPLES, SOURCE_ARCHIVE, read_ui_font
 from build_main_menu_font_test import BASE
 from build_title_font_test import BLACK, WHITE
 from build_tooltip_font_test import FONT_GFX, REGISTRATION, read_runtime_fonts, write_bundle
@@ -26,6 +26,56 @@ FONT_FIELDS = re.compile(r'(\b(fontname(?:_gui_scaled)?)\s*=\s*)"([^"]+)"')
 CHINESE_FONTS = re.compile(r'zh-hans-(14|16|18|24)(?:-.+)?')
 TRIAL_ORIGINALS = {BLACK: 'vic_22_black', WHITE: 'vic_22', REGISTRATION: 'vic_18'}
 RESOURCE_PREFIX = 'ck2-'
+
+
+def render_vic_18(font_path: Path, stock_metrics: bytes) -> tuple[Image.Image, bytes]:
+    line_height, stock_records = parse_font(stock_metrics)
+    if line_height != 18:
+        raise ValueError('Expected an 18 px vic_18 line height')
+    # Match the 18 px Chinese baseline and the 16 px outline preview.
+    size, base = 16, 14
+    font = ImageFont.truetype(str(font_path), size * SAMPLES)
+    missing = font.getmask('\U0010ffff', mode='L')
+    missing_bytes = bytes(missing)
+    atlas = Image.new('RGBA', (256, 256), (255, 255, 255, 0))
+    alpha = atlas.getchannel('A')
+    lines = [f'info face="CK2 Western Bitmap Font" size={size}',
+             f'common lineHeight={line_height} base={base} scaleW=256 scaleH=256 pages=1']
+    x = y = row_height = 0
+    for stock in stock_records:
+        glyph_id = stock['id']
+        char = bytes([glyph_id]).decode('cp1252')
+        mask = font.getmask(char, mode='L')
+        if mask.size == missing.size and bytes(mask) == missing_bytes:
+            raise ValueError(f'{font_path}: missing U+{ord(char):04X}')
+        left, top, right, bottom = font.getbbox(char, anchor='ls')
+        xoffset = left // SAMPLES
+        top_px = top // SAMPLES
+        bottom_px = (bottom + SAMPLES - 1) // SAMPLES
+        # Fit tall accents and punctuation inside the line cell.
+        yoffset = max(0, base + top_px)
+        width = (right + SAMPLES - 1) // SAMPLES - xoffset
+        height = min(line_height, base + bottom_px) - yoffset
+        if height < 0:
+            raise ValueError(f'{font_path}: U+{ord(char):04X} is outside the line cell')
+        if width and height:
+            if x + width > atlas.width:
+                x, y, row_height = 0, y + row_height + 1, 0
+            if x + width > atlas.width or y + height > atlas.height:
+                raise ValueError(f'{font_path}: vic_18 glyphs exceed the atlas')
+            coverage = Image.new('L', (width * SAMPLES, (bottom_px - top_px) * SAMPLES))
+            ImageDraw.Draw(coverage).text((-xoffset * SAMPLES, -top_px * SAMPLES), char,
+                                          anchor='ls', font=font, fill=255)
+            alpha.paste(coverage.resize((width, height), Image.Resampling.BOX), (x, y))
+        xadvance = round(font.getlength(char) / SAMPLES)
+        lines.append(f'char id={glyph_id} x={x} y={y} width={width} height={height} '
+                     f'xoffset={xoffset} yoffset={yoffset} xadvance={xadvance} page=0')
+        if width and height:
+            x += width + 1
+            row_height = max(row_height, height)
+
+    atlas.putalpha(alpha)
+    return atlas, ('\r\n'.join(lines) + '\r\n').encode('ascii')
 
 
 def patch_registrations(original: str, patched: str) -> tuple[str, dict[str, str]]:
@@ -124,7 +174,7 @@ def mixed_font(chinese: Image.Image, chinese_metrics: bytes, glyphs: list[dict],
     return ('\r\n'.join(lines) + '\r\n').encode('ascii'), dds.getvalue(), metrics
 
 
-def build(game_dir: Path, base: Path, output: Path) -> None:
+def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = None) -> None:
     if output.exists():
         raise FileExistsError(f'Choose a new output directory: {output}')
     if hashlib.sha256((game_dir / GAME_BINARY).read_bytes()).hexdigest() != GAME_SHA256:
@@ -153,9 +203,13 @@ def build(game_dir: Path, base: Path, output: Path) -> None:
         for vanilla, chinese in sorted(pairs.items()):
             original = game_dir / f'gfx/fonts/{vanilla}'
             resource = RESOURCE_PREFIX + vanilla.lower()
-            with Image.open(original.with_suffix('.tga')) as image:
-                fnt, dds, metrics = mixed_font(*atlases[chinese], image.convert('RGBA'),
-                                               original.with_suffix('.fnt').read_bytes())
+            western_metrics = original.with_suffix('.fnt').read_bytes()
+            if vanilla == 'vic_18' and vic_18_font is not None:
+                western_atlas, western_metrics = render_vic_18(vic_18_font, western_metrics)
+            else:
+                with Image.open(original.with_suffix('.tga')) as image:
+                    western_atlas = image.convert('RGBA')
+            fnt, dds, metrics = mixed_font(*atlases[chinese], western_atlas, western_metrics)
             replacements[f'gfx/fonts/{resource}.fnt'] = fnt
             replacements[f'gfx/fonts/{resource}.dds'] = dds
             fonts.append((resource, metrics))
@@ -168,8 +222,9 @@ def main() -> None:
     parser.add_argument('--game-dir', type=Path, required=True)
     parser.add_argument('--base', type=Path, default=BASE)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--vic-18-font', type=Path, help='draw vic_18 Western glyphs from a local font at 16 px')
     args = parser.parse_args()
-    build(args.game_dir, args.base, args.output)
+    build(args.game_dir, args.base, args.output, args.vic_18_font)
     print(args.output)
 
 
