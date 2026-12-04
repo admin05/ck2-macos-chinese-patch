@@ -261,6 +261,19 @@ python3 scripts/build_original_ui_fonts.py --game-dir "/路径/Crusader Kings II
 
 安装时用 `CK2_WIDE_BUILD_DIR` 指向试版目录，并将 Steam 启动项的 `--hook` 指向同一目录的 dylib。实机用同一存档、1920×1080 和 UI Scale 1.00 检查人物面板、领地面板和外交悬停提示。重点检查中西文基线、密笔字、重音字母和长提示裁切。
 
+### VAG 确认框
+
+构建时可加 `--dialog-fonts`，依次传入 VAG Rounded Std Bold 和 Light，使通用确认框用 22 像素粗体标题和 18 像素轻字重正文。狭版确认框的正文区扩至 410 像素，以容纳一行退出提示。
+
+```sh
+python3 scripts/build_original_ui_fonts.py --game-dir "/路径/Crusader Kings II" \
+  --vic-18-chinese-font third_party/fonts/swei-gothic/SweiGothicCJKsc-Bold.ttf \
+  --vic-18-font third_party/fonts/vag-rounded/vag-rounded-std-bold.otf \
+  --dialog-fonts third_party/fonts/vag-rounded/vag-rounded-std-bold.otf \
+                 third_party/fonts/vag-rounded/vag-rounded-std-light.otf \
+  --output native/build/vag-confirmation-dialog
+```
+
 ## 当前进度与下一步计划
 
 截至 2026-10-28，当前 gameplay 构建包含 1112 条汉化记录，使用 1108 个 CJK 字形。最近一轮补充了内阁、法律、科技、军事和密谋页面的标题、标签、按钮、表头、悬停提示及常见状态文字。完整回归测试 24 项全部通过，测试包已安装到本机 CK2 用户 `mod` 目录；新增页面仍需随游戏重启后逐页复核。

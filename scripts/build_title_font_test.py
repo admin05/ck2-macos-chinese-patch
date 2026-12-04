@@ -35,13 +35,14 @@ def named_block(text: str, kind: str, name: str) -> tuple[int, int]:
     raise ValueError(f'Missing {kind} {name}')
 
 
-def patch_textboxes(gui: str, kind: str, panel: str, controls: dict[str, str]) -> str:
+def patch_textboxes(gui: str, kind: str, panel: str,
+                    controls: dict[str, tuple[str, str]]) -> str:
     start, end = named_block(gui, kind, panel)
     block = gui[start:end]
-    for name, font in controls.items():
+    for name, (previous, font) in controls.items():
         a, b = named_block(block, 'instantTextBoxType', name)
-        previous = 'vic_22_black' if font == BLACK else 'vic_22'
-        control, count = re.subn(rf'(\bfont\s*=\s*)"{previous}"', rf'\g<1>"{font}"', block[a:b])
+        control, count = re.subn(rf'(\bfont\s*=\s*)"{re.escape(previous)}"',
+                                 rf'\g<1>"{font}"', block[a:b])
         if count != 1:
             raise ValueError(f'Unexpected font in {panel}/{name}')
         block = block[:a] + control + block[b:]
@@ -80,10 +81,11 @@ def build(game_dir: Path, base: Path, output: Path) -> None:
             return data.decode('latin-1')
 
         character = patch_textboxes(read_gui(CHARACTER_GUI), 'windowType', 'character_info',
-                                    {'name': BLACK, 'born': BLACK})
+                                    {'name': ('vic_22_black', BLACK), 'born': ('vic_22_black', BLACK)})
         dialog = read_gui(DIALOG_GUI)
         for panel in ('DefaultDialog', 'DefaultConfirm'):
-            dialog = patch_textboxes(dialog, 'eu3dialogtype', panel, {'Title': WHITE, 'Description': BLACK})
+            dialog = patch_textboxes(dialog, 'eu3dialogtype', panel,
+                                      {'Title': ('vic_22', WHITE), 'Description': ('vic_22_black', BLACK)})
         gfx = patch_registrations(source.read(FONT_GFX).decode('latin-1'))
         replacements = {f'gfx/fonts/{RESOURCE}.dds': dds, f'gfx/fonts/{RESOURCE}.fnt': fnt,
                         FONT_GFX: gfx.encode('latin-1'), CHARACTER_GUI: character.encode('latin-1'),
