@@ -21,6 +21,31 @@ FONT_RESOURCES = {'Arial12_bold': 'zh-hans-14', 'arial15bold': 'zh-hans-14',
                   'headline': 'zh-hans-24', 'vic_36': 'zh-hans-24',
                   'decorative': 'zh-hans-24', 'decorative_color': 'zh-hans-24'}
 
+GAMEPLAY_CSV = 'localisation/gameplay_ui.csv'
+GUARDIANSHIP_CSV = 'localisation/00_ck2_guardianship.csv'
+GUARDIANSHIP_KEYS = frozenset({
+    'EDUCATE_CHARACTER_INTERACTION_TITLE',
+    'EDUCATE_CHARACTER_INTERACTION_LONG_DESC',
+    'EDUCATE_CHARACTER_INTERACTION_LONG_DESC_CONCLAVE',
+})
+
+
+def package_localisation(data: bytes) -> dict[str, bytes]:
+    """Load guardianship text before JadeDragon.csv and MonksAndMystics.csv."""
+    rows = csv.reader(io.StringIO(data.decode('latin-1'), newline=''), delimiter=';')
+    header = next(rows)
+    streams = {name: io.StringIO(newline='') for name in (GAMEPLAY_CSV, GUARDIANSHIP_CSV)}
+    writers = {name: csv.writer(stream, delimiter=';', lineterminator='\n')
+               for name, stream in streams.items()}
+    for writer in writers.values():
+        writer.writerow(header)
+    # CK2 keeps the first occurrence of a key. The ordinary overlay sorts
+    # before text1.csv but after the capitalized files for these three keys.
+    for row in rows:
+        member = GUARDIANSHIP_CSV if row[0] in GUARDIANSHIP_KEYS else GAMEPLAY_CSV
+        writers[member].writerow(row)
+    return {name: stream.getvalue().encode('latin-1') for name, stream in streams.items()}
+
 # A few vanilla interface files refer to labels that are not present in the
 # game's localisation tables. Keep these additions in the generated overlay so
 # the source TSVs remain tied to verifiable vanilla entries.

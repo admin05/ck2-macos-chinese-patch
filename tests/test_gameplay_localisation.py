@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build_extended_runtime import build, encode_legacy, GAME_BINARY, LOCALISATION_META_BYTES
 from build_gameplay_localisation import (GENERATED_UI_ENTRIES, SOURCES,
-                                         encode_text, MAX_ENCODED_BYTES)
+                                         encode_text, MAX_ENCODED_BYTES, GAMEPLAY_CSV,
+                                         GUARDIANSHIP_CSV, GUARDIANSHIP_KEYS)
 from ck2_localisation_encoding import decode_glyph_tokens, iter_glyph_tokens
 from validate_localisation import validate
 from check_wide_probe import check
@@ -126,16 +127,21 @@ class GameplayProfileTests(unittest.TestCase):
             self.assertRegex(fonts, r'\bfontname\s*=\s*"zh-hans-24"')
             self.assertRegex(fonts, r'\bfontname\s*=\s*"Mapfont"')
             self.assertNotRegex(fonts, r'\bfontname\s*=\s*"zh-hans-map"')
-            rows = list(csv.reader(io.StringIO(archive.read('localisation/gameplay_ui.csv').decode('latin-1')),
-                                   delimiter=';'))
-            self.assertEqual(len(rows) - 1, len(expected))
-            self.assertTrue(all(len(row) == len(rows[0]) for row in rows))
             actual = {}
-            for row in rows[1:]:
-                data = row[1].encode('latin-1')
-                actual[row[0]] = ''.join(map(chr, decode_glyph_tokens(data)))
-                for offset, _ in iter_glyph_tokens(data):
-                    self.assertFalse(LOCALISATION_META_BYTES.intersection(data[offset:offset + 3]))
+            for member in (GAMEPLAY_CSV, GUARDIANSHIP_CSV):
+                rows = list(csv.reader(io.StringIO(archive.read(member).decode('latin-1')), delimiter=';'))
+                self.assertTrue(all(len(row) == len(rows[0]) for row in rows))
+                keys = {row[0] for row in rows[1:]}
+                self.assertEqual(keys & GUARDIANSHIP_KEYS,
+                                 GUARDIANSHIP_KEYS if member == GUARDIANSHIP_CSV else set())
+                for row in rows[1:]:
+                    self.assertNotIn(row[0], actual)
+                    data = row[1].encode('latin-1')
+                    actual[row[0]] = ''.join(map(chr, decode_glyph_tokens(data)))
+                    for offset, _ in iter_glyph_tokens(data):
+                        self.assertFalse(LOCALISATION_META_BYTES.intersection(data[offset:offset + 3]))
+            for vanilla in ('localisation/JadeDragon.csv', 'localisation/MonksAndMystics.csv'):
+                self.assertLess(GUARDIANSHIP_CSV, vanilla)
             self.assertEqual(actual, expected)
         for key in ['IMPRISON_INTERACTION_TITLE', 'OFFER_MARRIGE_INTERACTION_TITLE',
                     'DECLARE_WAR_INTERACTION_TITLE', 'COUNCIL_JOBS_DELAYED', 'PV_HOSPITAL',
@@ -254,8 +260,8 @@ class GameplayProfileTests(unittest.TestCase):
         bundle = ROOT / 'native/prebuilt/gameplay-ui-test'
         with zipfile.ZipFile(bundle / 'ck2_chinese_wide_experiment.zip') as shipped, \
                 zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as built:
-            self.assertEqual(shipped.read('localisation/gameplay_ui.csv'),
-                             built.read('localisation/gameplay_ui.csv'))
+            for member in (GAMEPLAY_CSV, GUARDIANSHIP_CSV):
+                self.assertEqual(shipped.read(member), built.read(member))
         with tempfile.TemporaryDirectory() as directory:
             result = subprocess.run(
                 ['bash', str(ROOT / 'scripts/install_test_mod.sh'), '--wide-experiment', '--update', directory],

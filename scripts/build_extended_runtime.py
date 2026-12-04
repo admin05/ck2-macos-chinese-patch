@@ -19,7 +19,7 @@ from build_native_multibyte_test import GAME_BINARY, GAME_SHA256, patch_native_f
 from build_test_mod import read_encoded_entries
 from build_font_common_test_mod import find_block_end
 from build_gameplay_localisation import (build as build_gameplay_localisation,
-                                         FONT_RESOURCES)
+                                         FONT_RESOURCES, package_localisation)
 from ck2_localisation_encoding import iter_glyph_tokens
 from augment_font_glyphs import augment_font
 
@@ -406,7 +406,7 @@ def build(game_dir: Path, output: Path = OUTPUT, log_path: Path = Path('/private
     if mode == 'gameplay':
         data, gameplay_report, gameplay_samples = build_gameplay_localisation(
             game_dir, encode_legacy, {name: {g['id'] for g in glyphs} for name, glyphs in fonts})
-        files['localisation/gameplay_ui.csv'] = data
+        files.update(package_localisation(data))
         wonder_script = 'localisation/customizable_localisation/08_custom_loc_wonder_setup.txt'
         files[wonder_script] = split_wonder_adjectives((game_dir / wonder_script).read_bytes())
         files['interface/mainmenuview.gui'] = replace_gui_localisation_literal(
