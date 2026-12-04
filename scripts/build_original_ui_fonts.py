@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 from build_extended_glyph_prototype import FIELDS, parse_font
 from build_extended_runtime import GAME_BINARY, GAME_SHA256
 from build_font_common_test_mod import find_block_end
-from build_gameplay_font_test import SAMPLES, SOURCE_ARCHIVE, read_ui_font
+from build_gameplay_font_test import SAMPLES, SOURCE_ARCHIVE, read_ui_font, redraw_atlas
 from build_main_menu_font_test import BASE
 from build_title_font_test import BLACK, WHITE
 from build_tooltip_font_test import FONT_GFX, REGISTRATION, read_runtime_fonts, write_bundle
@@ -26,6 +26,8 @@ FONT_FIELDS = re.compile(r'(\b(fontname(?:_gui_scaled)?)\s*=\s*)"([^"]+)"')
 CHINESE_FONTS = re.compile(r'zh-hans-(14|16|18|24)(?:-.+)?')
 TRIAL_ORIGINALS = {BLACK: 'vic_22_black', WHITE: 'vic_22', REGISTRATION: 'vic_18'}
 RESOURCE_PREFIX = 'ck2-'
+VIC_18_TRIAL_SIZE = 16
+VIC_18_CHINESE_FALLBACKS = {ord('巽'), ord('瑨'), ord('•')}
 
 
 def render_vic_18(font_path: Path, stock_metrics: bytes) -> tuple[Image.Image, bytes]:
@@ -33,7 +35,7 @@ def render_vic_18(font_path: Path, stock_metrics: bytes) -> tuple[Image.Image, b
     if line_height != 18:
         raise ValueError('Expected an 18 px vic_18 line height')
     # Match the 18 px Chinese baseline and the 16 px outline preview.
-    size, base = 16, 14
+    size, base = VIC_18_TRIAL_SIZE, 14
     font = ImageFont.truetype(str(font_path), size * SAMPLES)
     missing = font.getmask('\U0010ffff', mode='L')
     missing_bytes = bytes(missing)
@@ -174,7 +176,10 @@ def mixed_font(chinese: Image.Image, chinese_metrics: bytes, glyphs: list[dict],
     return ('\r\n'.join(lines) + '\r\n').encode('ascii'), dds.getvalue(), metrics
 
 
-def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = None) -> None:
+def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = None, *,
+          vic_18_chinese_font: Path | None = None) -> None:
+    if vic_18_chinese_font is not None and vic_18_font is None:
+        raise ValueError('The 16 px mixed vic_18 trial requires a Western outline font')
     if output.exists():
         raise FileExistsError(f'Choose a new output directory: {output}')
     if hashlib.sha256((game_dir / GAME_BINARY).read_bytes()).hexdigest() != GAME_SHA256:
@@ -203,13 +208,24 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
         for vanilla, chinese in sorted(pairs.items()):
             original = game_dir / f'gfx/fonts/{vanilla}'
             resource = RESOURCE_PREFIX + vanilla.lower()
+            chinese_atlas, chinese_metrics, glyphs = atlases[chinese]
             western_metrics = original.with_suffix('.fnt').read_bytes()
             if vanilla == 'vic_18' and vic_18_font is not None:
                 western_atlas, western_metrics = render_vic_18(vic_18_font, western_metrics)
+                if vic_18_chinese_font is not None:
+                    font = ImageFont.truetype(str(vic_18_chinese_font), VIC_18_TRIAL_SIZE * SAMPLES)
+                    # The Western merge supplies byte glyphs. IDs 14 and 15 retain
+                    # their existing aliases to the same cells as 日 and 年.
+                    wide_glyphs = [glyph for glyph in glyphs if glyph['id'] >= 256]
+                    texture, _ = redraw_atlas(font, chinese_atlas, wide_glyphs,
+                                              fallback_ids=VIC_18_CHINESE_FALLBACKS)
+                    with Image.open(io.BytesIO(texture)) as image:
+                        chinese_atlas = image.convert('RGBA')
             else:
                 with Image.open(original.with_suffix('.tga')) as image:
                     western_atlas = image.convert('RGBA')
-            fnt, dds, metrics = mixed_font(*atlases[chinese], western_atlas, western_metrics)
+            fnt, dds, metrics = mixed_font(chinese_atlas, chinese_metrics, glyphs,
+                                           western_atlas, western_metrics)
             replacements[f'gfx/fonts/{resource}.fnt'] = fnt
             replacements[f'gfx/fonts/{resource}.dds'] = dds
             fonts.append((resource, metrics))
@@ -223,8 +239,13 @@ def main() -> None:
     parser.add_argument('--base', type=Path, default=BASE)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--vic-18-font', type=Path, help='draw vic_18 Western glyphs from a local font at 16 px')
+    parser.add_argument('--vic-18-chinese-font', type=Path,
+                        help='draw vic_18 Chinese glyphs at 16 px alongside --vic-18-font')
     args = parser.parse_args()
-    build(args.game_dir, args.base, args.output, args.vic_18_font)
+    if args.vic_18_chinese_font is not None and args.vic_18_font is None:
+        parser.error('--vic-18-chinese-font requires --vic-18-font')
+    build(args.game_dir, args.base, args.output, args.vic_18_font,
+          vic_18_chinese_font=args.vic_18_chinese_font)
     print(args.output)
 
 
