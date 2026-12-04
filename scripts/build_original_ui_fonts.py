@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Combine the installed CK2 UI fonts with the Chinese UI glyphs."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+from pathlib import Path
+import re
+from unicodedata import category
+from zipfile import ZipFile
+
+from PIL import Image
+
+from build_extended_glyph_prototype import FIELDS, parse_font
+from build_extended_runtime import GAME_BINARY, GAME_SHA256
+from build_font_common_test_mod import find_block_end
+from build_gameplay_font_test import SOURCE_ARCHIVE, read_ui_font
+from build_main_menu_font_test import BASE
+from build_title_font_test import BLACK, WHITE
+from build_tooltip_font_test import FONT_GFX, REGISTRATION, read_runtime_fonts, write_bundle
+
+
+REGISTRATIONS = re.compile(r'\bbitmapfont\s*=\s*\{\s*name\s*=\s*"([^"]+)"')
+FONT_FIELDS = re.compile(r'(\b(fontname(?:_gui_scaled)?)\s*=\s*)"([^"]+)"')
+CHINESE_FONTS = re.compile(r'zh-hans-(14|16|18|24)(?:-.+)?')
+TRIAL_ORIGINALS = {BLACK: 'vic_22_black', WHITE: 'vic_22', REGISTRATION: 'vic_18'}
+RESOURCE_PREFIX = 'ck2-'
+
+
+def patch_registrations(original: str, patched: str) -> tuple[str, dict[str, str]]:
+    original_fonts = {}
+    for match in REGISTRATIONS.finditer(original):
+        end = find_block_end(original, original.index('{', match.start(), match.end()))
+        original_fonts[match[1]] = {field: value for _, field, value in
+                                    FONT_FIELDS.findall(original[match.end():end])}
+
+    pairs = {}
+    parts = []
+    last = 0
+    for match in REGISTRATIONS.finditer(patched):
+        end = find_block_end(patched, patched.index('{', match.start(), match.end()))
+        vanilla_fields = original_fonts.get(TRIAL_ORIGINALS.get(match[1], match[1]), {})
+
+        def replace(field: re.Match) -> str:
+            chinese = CHINESE_FONTS.fullmatch(field[3])
+            if chinese is None:
+                return field[0]
+            vanilla = vanilla_fields.get(field[2])
+            if vanilla is None:
+                raise ValueError(f'No original CK2 font for {match[1]}/{field[2]}')
+            resource = RESOURCE_PREFIX + vanilla.lower()
+            existing = pairs.setdefault(vanilla, f'zh-hans-{chinese[1]}')
+            if existing != f'zh-hans-{chinese[1]}':
+                raise ValueError(f'Conflicting Chinese font sizes for {vanilla}')
+            return f'{field[1]}"{resource}"'
+
+        parts.extend((patched[last:match.start()], FONT_FIELDS.sub(replace, patched[match.start():end])))
+        last = end
+    parts.append(patched[last:])
+    return ''.join(parts), pairs
+
+
+def mixed_font(chinese: Image.Image, chinese_metrics: bytes, glyphs: list[dict],
+               vanilla: Image.Image, vanilla_metrics: bytes) -> tuple[bytes, bytes, list[dict]]:
+    info, common = chinese_metrics.decode('ascii').splitlines()[:2]
+    original_common = vanilla_metrics.decode('ascii').splitlines()[1]
+    chinese_base = int(re.search(r'\bbase=(\d+)', common)[1])
+    original_base = int(re.search(r'\bbase=(\d+)', original_common)[1])
+    original_height, original_records = parse_font(vanilla_metrics)
+    chinese_height = int(re.search(r'\blineHeight=(\d+)', common)[1])
+    base = max(chinese_base, original_base)
+    line_height = max(chinese_height + base - chinese_base, original_height + base - original_base)
+
+    # Crop the empty tail of the stock atlas. Many of the smaller fonts fit
+    # below the Chinese glyph cells without expanding the texture.
+    right = max(g['x'] + g['width'] for g in original_records)
+    bottom = max(g['y'] + g['height'] for g in original_records)
+    vanilla = vanilla.crop((0, 0, right, bottom))
+    occupied = max(max(g['y'] + g['height'] for g in glyphs), chinese.getchannel('A').getbbox()[3])
+    x, y = 0, chinese.height - vanilla.height
+    if y >= occupied and vanilla.width <= chinese.width:
+        atlas = chinese.copy()
+    else:
+        x, y = chinese.width, 0
+        atlas = Image.new('RGBA', (chinese.width * 2, chinese.height), (255, 255, 255, 0))
+        atlas.paste(chinese, (0, 0))
+    atlas.paste(vanilla, (x, y))
+
+    original = {g['id']: dict(g, x=g['x'] + x, y=g['y'] + y, yoffset=g['yoffset'] + base - original_base)
+                for g in original_records}
+    if any(g['page'] or not 32 <= g['id'] < 256 for g in original.values()):
+        raise ValueError('Expected a single-page CK2 UI font with byte IDs')
+    records = original.copy()
+    # Native strings contain Windows-1252 bytes. A few translated strings
+    # encode those same punctuation marks as Unicode wide glyph IDs.
+    wide_latin = {}
+    for value in range(128, 160):
+        char = bytes([value]).decode('cp1252', errors='ignore')
+        if char:
+            wide_latin[ord(char)] = value
+
+    for glyph in glyphs:
+        glyph_id = glyph['id']
+        if glyph_id in (14, 15):
+            records[glyph_id] = dict(glyph, yoffset=glyph['yoffset'] + base - chinese_base)
+        elif glyph_id >= 256:
+            if glyph_id in wide_latin or 0x30A0 <= glyph_id <= 0x30FF or category(chr(glyph_id)) == 'Nl':
+                # Match the original font's missing-character behavior when
+                # its atlas has no equivalent (for example Japanese kana).
+                native = original.get(wide_latin.get(glyph_id), original.get(ord('?')))
+                if native is not None:
+                    records[glyph_id] = dict(native, id=glyph_id)
+            else:
+                records[glyph_id] = dict(glyph, yoffset=glyph['yoffset'] + base - chinese_base)
+
+    metrics = [records[glyph_id] for glyph_id in sorted(records)]
+    lines = [info, f'common lineHeight={line_height} base={base} scaleW={atlas.width} '
+                   f'scaleH={atlas.height} pages=1']
+    lines.extend('char ' + ' '.join(f'{key}={glyph[key]}' for key in ('id', *FIELDS))
+                 for glyph in metrics if glyph['id'] < 256)
+    dds = io.BytesIO()
+    atlas.save(dds, format='DDS')
+    return ('\r\n'.join(lines) + '\r\n').encode('ascii'), dds.getvalue(), metrics
+
+
+def build(game_dir: Path, base: Path, output: Path) -> None:
+    if output.exists():
+        raise FileExistsError(f'Choose a new output directory: {output}')
+    if hashlib.sha256((game_dir / GAME_BINARY).read_bytes()).hexdigest() != GAME_SHA256:
+        raise ValueError('unsupported CK2 binary SHA-256')
+    with ZipFile(BASE) as reference, ZipFile(base) as source, ZipFile(SOURCE_ARCHIVE) as community:
+        original_gfx = (game_dir / FONT_GFX).read_bytes().decode('latin-1')
+        gfx, pairs = patch_registrations(original_gfx, source.read(FONT_GFX).decode('latin-1'))
+        if 'zh-hans-24' not in pairs.values():
+            raise ValueError('Use a gameplay ZIP from before the original UI font build as --base')
+        replacements = {FONT_GFX: gfx.encode('latin-1')}
+        atlases = {}
+        for name in sorted(set(pairs.values())):
+            _, glyphs, reference_atlas = read_ui_font(name, community, reference, reference)
+            stem = f'gfx/fonts/{name}'
+            fnt = source.read(f'{stem}.fnt')
+            if fnt != reference.read(f'{stem}.fnt'):
+                raise ValueError(f'Modified Chinese glyph coordinates for {name}')
+            with Image.open(io.BytesIO(source.read(f'{stem}.dds'))) as image:
+                if image.size != reference_atlas.size:
+                    raise ValueError(f'Modified Chinese texture dimensions for {name}')
+                atlases[name] = image.convert('RGBA'), fnt, glyphs
+
+        _, _, glyphs = atlases['zh-hans-24']
+        original_fonts = read_runtime_fonts(reference, reference, community, 'zh-hans-24', glyphs)
+        fonts = []
+        for vanilla, chinese in sorted(pairs.items()):
+            original = game_dir / f'gfx/fonts/{vanilla}'
+            resource = RESOURCE_PREFIX + vanilla.lower()
+            with Image.open(original.with_suffix('.tga')) as image:
+                fnt, dds, metrics = mixed_font(*atlases[chinese], image.convert('RGBA'),
+                                               original.with_suffix('.fnt').read_bytes())
+            replacements[f'gfx/fonts/{resource}.fnt'] = fnt
+            replacements[f'gfx/fonts/{resource}.dds'] = dds
+            fonts.append((resource, metrics))
+        # Retain the ordinary layout tables, with the map table last.
+        write_bundle(source, output, replacements, fonts + original_fonts)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--game-dir', type=Path, required=True)
+    parser.add_argument('--base', type=Path, default=BASE)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    build(args.game_dir, args.base, args.output)
+    print(args.output)
+
+
+if __name__ == '__main__':
+    main()
