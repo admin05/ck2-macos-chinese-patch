@@ -75,6 +75,20 @@ text1.csv	INTERACTION_REQUIRES_VALID_CB	§Y[Actor.GetTitledFirstName]§! must ha
 text1.csv	INTERACTION_REQUIRES_NO_RAISED_UNITS	We cannot declare war if we have raised any army levies	必须先解散已召集的征召兵才能宣战
 text1.csv	INTERACTION_REQUIRES_CB_SELECTED	We must select a valid §YCasus Belli§W to declare war	必须选择有效的§Y宣战理由§W才能宣战
 v2_50b.csv	INTERACTION_REQUIRES_PEACE	$ATTACKER|Y$ must be at peace	$ATTACKER|Y$必须处于和平状态
+text1.csv	AWARD_HONORARY_TITLE_INTERACTION_LONG_DESC	You can hand out honorary titles to your courtiers, which will raise their opinion of you. Some honorary titles also come with minor estates (a source of income) and monthly prestige gain.	授予廷臣荣誉头衔可提高其好感。\n部分头衔还附带小块地产，\n可带来收入和每月威望。
+text1.csv	INTERACTION_REQUIRES_VALID_MINOR_TITLES	We have any honorary titles to grant §Y[Recipient.GetTitledFirstName]§!	有可授予§Y[Recipient.GetTitledFirstName]§!的荣誉头衔
+text1.csv	DEMAND_RELIGIOUS_CONVERSION_INTERACTION_LONG_DESC	You can demand that one of your subjects converts to the true faith, but if they refuse their opinion of you will be lowered.	你可以要求臣属改信你的宗教。\n若对方拒绝，其好感会下降。
+text1.csv	INTERACTION_REQUIRES_ACTOR_LIEGE_OF_RECIPIENT	§Y[Actor.GetTitledFirstName]§! must be [Recipient.GetDynName]'s liege	§Y[Actor.GetTitledFirstName]§!必须是[Recipient.GetDynName]的领主
+text1.csv	INTERACTION_REQUIRES_DIFFERENT_RELIGION	§Y[Recipient.GetTitledFirstName]§! believes in a different religion than §Y[Actor.GetTitledFirstName]§!	§Y[Recipient.GetTitledFirstName]§!与§Y[Actor.GetTitledFirstName]§!的信仰不同
+text1.csv	INTERACTION_NO_HOSTILE_ACTIONS_VS_REGENT	Cannot take hostile actions against your Regent	不能对自己的摄政采取敌对行动
+v2_82.csv	INTERACTION_RELIGION_CANNOT_DEMAND_CONVERSION	§Y[Actor.GetTitledFirstName]§! is of a religion that allows demanding religious conversion	§Y[Actor.GetTitledFirstName]§!的信仰允许要求他人改信
+v2_40b.csv	RESIGN_COMMANDER_INTERACTION_LONG_DESC	If a Commander gets injured, sick or old it might be a good idea to relieve them of their duties	指挥官受伤、患病或年迈时，\n可以考虑解除其指挥职务。
+v2_40d.csv	MUST_BE_A_COMMANDER	§Y$FIRST_CHAR$§! must be one of §Y$SECOND_CHAR$'s§! Commanders	§Y$FIRST_CHAR$§!必须是§Y$SECOND_CHAR$§!麾下的指挥官
+v1_09.csv	RELEASE_VASSAL_INTERACTION_LONG_DESC	An independent liege can grant independence to direct vassals.	独立领主可以准许直属封臣独立。
+text1.csv	INTERACTION_REQUIRES_NO_WARS	§Y[Recipient.GetTitledFirstName]§! must be at peace	§Y[Recipient.GetTitledFirstName]§!必须处于和平状态
+v1_09.csv	INTERACTION_REQUIRES_RECIPIENT_NO_CONTESTED_TITLES	§Y[Recipient.GetTitledFirstName]§! has no titles currently contested in a war	§Y[Recipient.GetTitledFirstName]§!的头衔均未卷入战争争夺
+v2_10c.csv	REVOKE_HONORARY_TITLE_INTERACTION_LONG_DESC	You can revoke honorary titles that you have awarded to characters, depriving them of the prestige and income from those titles.	你可收回曾授予的荣誉头衔，\n对方将失去相应的威望和收入。
+v2_50.csv	INTERACTION_REQUIRES_VALID_MINOR_TITLE_TO_REVOKE	We have any honorary titles to revoke from §Y[Recipient.GetTitledFirstName]§!	§Y[Recipient.GetTitledFirstName]§!持有可剥夺的荣誉头衔
 v2_50b.csv	INTERACTION_REQUIRES_NO_TRUCE	$ATTACKER|Y$ and $DEFENDER|Y$ must not have a truce	$ATTACKER|Y$与$DEFENDER|Y$之间不得有停战协议
 text1.csv	INTERACTION_REQUIRES_PLOT	§Y[Actor.GetTitledFirstName]§! must have an active plot	§Y[Actor.GetTitledFirstName]§!必须有一项正在进行的密谋
 text1.csv	INTERACTION_REQUIRES_NOT_PART_OF_PLOT	§Y[Recipient.GetTitledFirstName]§! cannot already be part of active plot	§Y[Recipient.GetTitledFirstName]§!不得已经参与该密谋

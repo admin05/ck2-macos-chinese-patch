@@ -17,23 +17,23 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1879,
+    "entries": 1896,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
       "gameplay-ui.tsv": 800,
-      "realm-ui.tsv": 293,
+      "realm-ui.tsv": 296,
       "missing-ui.tsv": 49,
       "grammar-ui.tsv": 62,
       "font-gap-ui.tsv": 11,
       "content-review.tsv": 113,
       "quality-review.tsv": 239,
       "context-ui.tsv": 17,
-      "diplomacy-review.tsv": 85,
+      "diplomacy-review.tsv": 99,
       "generated-ui": 105
     },
-    "unique_glyphs": 1908,
-    "unique_cjk": 1890,
+    "unique_glyphs": 1909,
+    "unique_cjk": 1891,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -666,6 +666,14 @@
       "INTERACTION_REQUIRES_DIFFERENT_GENDER",
       "INTERACTION_REQUIRES_VALID_CB",
       "INTERACTION_REQUIRES_PEACE",
+      "INTERACTION_REQUIRES_VALID_MINOR_TITLES",
+      "INTERACTION_REQUIRES_ACTOR_LIEGE_OF_RECIPIENT",
+      "INTERACTION_REQUIRES_DIFFERENT_RELIGION",
+      "INTERACTION_RELIGION_CANNOT_DEMAND_CONVERSION",
+      "MUST_BE_A_COMMANDER",
+      "INTERACTION_REQUIRES_NO_WARS",
+      "INTERACTION_REQUIRES_RECIPIENT_NO_CONTESTED_TITLES",
+      "INTERACTION_REQUIRES_VALID_MINOR_TITLE_TO_REVOKE",
       "INTERACTION_REQUIRES_NO_TRUCE",
       "INTERACTION_REQUIRES_PLOT",
       "INTERACTION_REQUIRES_NOT_PART_OF_PLOT",
@@ -875,7 +883,11 @@
       "OFFER_MARRIGE_INTERACTION_LONG_DESC",
       "ARRANGE_BETROTHAL_INTERACTION_LONG_DESC",
       "SEND_GIFT_INTERACTION_DESC",
-      "SEND_GIFT_INTERACTION_LONG_DESC"
+      "SEND_GIFT_INTERACTION_LONG_DESC",
+      "AWARD_HONORARY_TITLE_INTERACTION_LONG_DESC",
+      "DEMAND_RELIGIOUS_CONVERSION_INTERACTION_LONG_DESC",
+      "RESIGN_COMMANDER_INTERACTION_LONG_DESC",
+      "REVOKE_HONORARY_TITLE_INTERACTION_LONG_DESC"
     ],
     "long_entries": [
       "COUNCIL_POSITION_SCORES",
@@ -1268,7 +1280,8 @@
       "ARRANGE_BETROTHAL_INTERACTION_LONG_DESC",
       "SEND_GIFT_INTERACTION_LONG_DESC",
       "REVOKE_TITLE_INTERACTION_LONG_DESC",
-      "plot_kill_character_desc"
+      "plot_kill_character_desc",
+      "AWARD_HONORARY_TITLE_INTERACTION_LONG_DESC"
     ],
     "max_encoded_bytes": 790,
     "validated_fonts": [
@@ -5659,7 +5672,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1879 gameplay UI translations; in-game validation pending",
+  "scope": "1896 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"

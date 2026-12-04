@@ -311,6 +311,11 @@ int main(void) {
                     if (!strcmp(key, "SEND_GIFT_INTERACTION_LONG_DESC")) lines = 4;
                     if (!strcmp(key, "EDUCATE_CHARACTER_INTERACTION_LONG_DESC")) lines = 4;
                     if (!strcmp(key, "EDUCATE_CHARACTER_INTERACTION_LONG_DESC_CONCLAVE")) lines = 3;
+                    if (!strcmp(key, "AWARD_HONORARY_TITLE_INTERACTION_LONG_DESC")) lines = 3;
+                    if (!strcmp(key, "DEMAND_RELIGIOUS_CONVERSION_INTERACTION_LONG_DESC")) lines = 2;
+                    if (!strcmp(key, "RESIGN_COMMANDER_INTERACTION_LONG_DESC")) lines = 2;
+                    if (!strcmp(key, "RELEASE_VASSAL_INTERACTION_LONG_DESC")) lines = 1;
+                    if (!strcmp(key, "REVOKE_HONORARY_TITLE_INTERACTION_LONG_DESC")) lines = 2;
                     if (lines) {
                         const int tooltip_width = 256;
                         required(font, content, tooltip_width, 0, border, dimensions);
