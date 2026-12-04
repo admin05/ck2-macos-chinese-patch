@@ -309,6 +309,8 @@ int main(void) {
                     int lines = 0;
                     if (!strcmp(key, "ARRANGE_BETROTHAL_INTERACTION_LONG_DESC")) lines = 3;
                     if (!strcmp(key, "SEND_GIFT_INTERACTION_LONG_DESC")) lines = 4;
+                    if (!strcmp(key, "EDUCATE_CHARACTER_INTERACTION_LONG_DESC")) lines = 4;
+                    if (!strcmp(key, "EDUCATE_CHARACTER_INTERACTION_LONG_DESC_CONCLAVE")) lines = 3;
                     if (lines) {
                         const int tooltip_width = 256;
                         required(font, content, tooltip_width, 0, border, dimensions);
