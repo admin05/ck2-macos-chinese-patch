@@ -1,4 +1,4 @@
-"""Resolve the CK2 interaction, acceptance and confirmation localisation keys."""
+"""Resolve the CK2 interaction, confirmation and alert localisation keys."""
 from __future__ import annotations
 
 from collections import Counter
@@ -25,6 +25,19 @@ POPUP_KEYS = {
     'ARTIFACT_DESTRUCTION_CONFIRMATION',
     # These values are substituted into the relevant diplomacy prompts.
     'king', 'catholic', 'c_trondelag', 'd_trondelag',
+    # Top-bar alerts, alert settings and the labels interpolated into their lists.
+    'alert_non_playable_heir_instant', 'alert_non_playable_heir_delayed',
+    'alert_lose_title_on_succ_instant', 'alert_lose_title_on_succ_delayed',
+    'alert_ruler_should_marry_instant', 'alert_ruler_should_marry_delayed',
+    'alert_no_ambition_instant', 'alert_no_ambition_delayed',
+    'alert_dejure_claim_instant', 'alert_dejure_claim_delayed',
+    'alert_available_minor_title_instant', 'alert_available_minor_title_delayed',
+    'alert_councillor_no_job_instant', 'alert_councillor_no_job_delayed',
+    'alert_lose_title_on_succ_name', 'alert_ruler_should_marry_name',
+    'alert_no_ambition_name', 'alert_dejure_claim_name', 'alert_available_minor_title_name',
+    'PRESSABLE_CLAIM', 'tribal_county', 'tribal_county_of', 'title_appointed_regent',
+    'title_commander', 'job_chancellor', 'job_spymaster', 'job_marshal',
+    'job_treasurer', 'job_spiritual',
 }
 
 

@@ -1,0 +1,27 @@
+source_file	key	english	zh_hans
+text1.csv	alert_lose_title_on_succ_instant	§YTitle Loss on Succession§!	§Y继承时将失去头衔§!
+text1.csv	alert_lose_title_on_succ_delayed	The following titles will be lost on succession:\n$LIST$	继承时将失去下列头衔：\n$LIST$
+text1.csv	alert_ruler_should_marry_instant	§YRuler Unmarried§!	§Y统治者未婚§!
+text1.csv	alert_ruler_should_marry_delayed	You should get married\n§GClick to go to Character View§!	你应该结婚。\n§G点击打开角色界面§!
+text4.csv	alert_no_ambition_instant	§YPick an Ambition§!	§Y选择一项野心§!
+v1_07.csv	alert_no_ambition_delayed	You should pick an Ambition	你应该为角色选择一项野心。
+text5.csv	alert_dejure_claim_instant	§YYou can Press de jure Ducal Claims§!	§Y可以主张法理公国宣称§!
+text5.csv	alert_dejure_claim_delayed	The following de jure ducal claims can be pressed: $LIST$	可以主张下列法理公国宣称：$LIST$
+v2_40d.csv	alert_available_minor_title_instant	§YSpecial Minor Titles Grantable§!	§Y可授予特殊荣誉头衔§!
+v2_40d.csv	alert_available_minor_title_delayed	The following Special Minor Titles can be granted:\n$LIST$	可授予下列特殊荣誉头衔：\n$LIST$
+MonksAndMystics.csv	alert_councillor_no_job_instant	§YIdle Council Members§!	§Y内阁成员未分配任务§!
+MonksAndMystics.csv	alert_councillor_no_job_delayed	The following councilors are currently not on a job:\n$LIST$\n§GClick to go to Court View§!	下列内阁成员当前没有任务：\n$LIST$\n§G点击打开宫廷界面§!
+text7.csv	alert_lose_title_on_succ_name	Title loss on succession	继承时将失去头衔
+text7.csv	alert_ruler_should_marry_name	Ruler unmarried	统治者未婚
+text7.csv	alert_no_ambition_name	Pick an ambition	选择一项野心
+text7.csv	alert_dejure_claim_name	Can press de jure claim	可以主张法理宣称
+v2_40d.csv	alert_available_minor_title_name	Available Minor Title	可授予荣誉头衔
+text5.csv	PRESSABLE_CLAIM	$COUNTY$, for $CLAIMANT$	$CLAIMANT$对$COUNTY$的宣称
+v2_50b.csv	tribal_county	Chiefdom	酋邦
+v2_20.csv	tribal_county_of	Chiefdom of	酋邦
+v2_40c.csv	title_commander	Commander	指挥官
+text1.csv	job_chancellor	Chancellor	外交总管
+text1.csv	job_spymaster	Spymaster	间谍总管
+text1.csv	job_marshal	Marshal	军事总管
+text1.csv	job_treasurer	Steward	财政总管
+text8.csv	job_spiritual	Court Chaplain	宫廷司祭

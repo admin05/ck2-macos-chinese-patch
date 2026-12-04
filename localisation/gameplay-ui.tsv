@@ -432,8 +432,8 @@ text1.csv	HINT_CHAR_VIEW_TITLE	The Character View	角色界面
 text1.csv	HINT_COUNCIL_VIEW_TEXT_2	Councilors can be sent to a county on the map to perform various jobs. For example, the Court Chaplain can be dispatched to convert counties and the characters in them to your religion.	内阁成员可以派往地图上的省份执行各种任务。\n例如，宫廷司祭可以把省份及其中的角色转为你\n的宗教。
 text1.csv	HINT_COUNCIL_VIEW_TEXT_3	Characters will like you better for being entrusted with a position on the Council, but they will also resent being dismissed from it.	被任命为内阁成员的角色会更喜欢你，\n但被解职时也会感到不满。
 v2_50b.csv	HINT_COUNCIL_VIEW_TEXT_4	Some characters dream of attaining a Council position. Granting them their wish will make them grateful towards you.	有些角色梦想获得内阁职位。满足他们的愿望会\n让他们感激你。
-JadeDragon.csv	alert_non_playable_heir_instant	§YHeir Religion Change on Succession§!	§Y继承时继承人的宗教将改变§!
-JadeDragon.csv	alert_non_playable_heir_delayed	Your heir, $HEIR$, currently follows a religion you are not allowed to play. Upon succession they will convert to the religion of your previous character.	你的继承人$HEIR$目前信奉一种你无法扮演的宗教。继承后，他们将改信你前一位角色的宗教。
+JadeDragon.csv	alert_non_playable_heir_instant	§YHeir Religion Change on Succession§!	§Y继承人将在继承时改信§!
+JadeDragon.csv	alert_non_playable_heir_delayed	Your heir, $HEIR$, currently follows a religion you are not allowed to play. Upon succession they will convert to the religion of your previous character.	你的继承人$HEIR$信奉当前无法游玩的宗教。\n继承后将改信你上一位角色的宗教。
 text1.csv	ALERT_RIGHTCLICK	§GRight-click to show dismiss buttons§!	§G右键点击以显示关闭按钮§!
 text1.csv	arctic	Arctic	极地
 text1.csv	desert	Desert	沙漠

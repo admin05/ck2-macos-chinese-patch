@@ -4,7 +4,7 @@ This is the default macOS CK2 Chinese UI bundle. The archive includes the bitmap
 
 - Game executable SHA-256: `d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f`
 - Hook architecture: `x86_64`
-- Profile: 2,968 localization overrides and 1,940 CJK glyphs. The game loads the three community mod dependencies.
+- The profile contains 2,994 localization overrides and 1,940 CJK glyphs. The game loads the three community mod dependencies.
 - The 16 px `vic_18` font uses Swei Gothic CJK SC Bold and VAG Rounded Std Bold. Confirmation dialogs use 22 px VAG Bold for Western titles and 18 px VAG Light for Western body text.
 - The hook's constructor also checks the supported game image UUID and instruction signatures.
 

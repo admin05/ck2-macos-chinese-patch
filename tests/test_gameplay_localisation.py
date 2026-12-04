@@ -178,6 +178,26 @@ class GameplayProfileTests(unittest.TestCase):
         self.assertEqual(descriptor.splitlines()[0], 'name="CK2 Chinese UI"')
         self.assertLessEqual(len('CK2 Chinese UI'), 16)
 
+    def test_top_bar_alerts_use_priority_localisation(self):
+        alerts = ('non_playable_heir', 'lose_title_on_succ', 'ruler_should_marry',
+                  'no_ambition', 'dejure_claim', 'available_minor_title', 'councillor_no_job')
+        keys = {f'alert_{alert}_{part}' for alert in alerts for part in ('instant', 'delayed')}
+        keys.update({'PRESSABLE_CLAIM', 'tribal_county', 'tribal_county_of',
+                     'title_appointed_regent', 'title_commander', 'job_chancellor',
+                     'job_spymaster', 'job_marshal', 'job_treasurer', 'job_spiritual'})
+        with zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as archive:
+            rows = csv.reader(io.StringIO(archive.read(POPUP_CSV).decode('latin-1')), delimiter=';')
+            translations = {row[0]: ''.join(map(chr, decode_glyph_tokens(row[1].encode('latin-1'))))
+                            for row in rows if row[0] in keys}
+        self.assertEqual(translations.keys(), keys)
+        for alert in alerts:
+            self.assertRegex(translations[f'alert_{alert}_instant'], r'^§Y.+§!$')
+        for alert in ('lose_title_on_succ', 'dejure_claim', 'available_minor_title', 'councillor_no_job'):
+            self.assertIn('$LIST$', translations[f'alert_{alert}_delayed'])
+        for alert in ('ruler_should_marry', 'councillor_no_job'):
+            self.assertRegex(translations[f'alert_{alert}_delayed'], r'\\n§G点击.+§!$')
+        self.assertIn('$HEIR$', translations['alert_non_playable_heir_delayed'])
+
     def test_real_game_layout_with_resolved_ui_samples(self):
         binary = self.output / 'test-gameplay-layout'
         subprocess.run([
