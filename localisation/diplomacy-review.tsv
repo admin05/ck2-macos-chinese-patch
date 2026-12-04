@@ -34,3 +34,53 @@ v2_50.csv	CALL_IN_FAVOR_INTERACTION_0	By calling in a Favor [Recipient.GetBestNa
 HolyFury.csv	CALL_IN_FAVOR_SUCCESSION_VOTE_0	By calling in a Favor [Recipient.GetBestName] will vote as you do in the succession for $MONTHS$ months.	要求兑现人情，使[Recipient.GetBestName]在$MONTHS$个月内于继承投票时与你保持一致。
 v2_50b.csv	STOP_ENFORCE_PEACE_INTERACTION_DESC	This spends a §YFavor§! to stop §YRealm Peace§! from being enforced. Your liege can not attempt to enforce §YRealm Peace§! for two years after this.	花费一个§Y人情§!，阻止§Y全境和平§!的实施。此后两年内，你的领主都无法再次尝试推行§Y全境和平§!。
 v2_50b.csv	STOP_ENFORCE_PEACE_INTERACTION_LONG_DESC	By calling in a §YFavor§!, you can prevent your liege from enforcing §YRealm Peace§! this time. Your liege will be prevented from using the §YCouncil§! to invoke §YRealm Peace§! again for two years.	通过要求兑现一个§Y人情§!，你可以阻止领主此次推行§Y全境和平§!。此后两年内，领主无法再次通过§Y内阁§!推行§Y全境和平§!。
+text1.csv	OFFER_MARRIGE_INTERACTION_DESC	Arrange a Marriage between two characters	为两名角色安排婚姻
+text1.csv	OFFER_MARRIGE_INTERACTION_LONG_DESC	Marriage and the choice of a spouse is important for several reasons:\n- You need to produce heirs lest your line end, and the game with it!\n- Half of your spouse's attribute values are added to your own.\n- You can call your in-laws to war (including those of your children and siblings)\n- Characters gain prestige by marrying above their rank\n- Characters gain prestige by marrying into a prestigious Dynasty	婚姻与配偶的选择关系重大。\n－留下继承人，以免血脉断绝、游戏结束。\n－配偶的一半能力计入你的能力。\n－你可以召集姻亲参战，包括子女和兄弟姐妹的姻亲。\n－与地位更高的人联姻可获得威望。\n－与声名显赫的家族联姻可获得威望。
+text1.csv	OFFER_MARRIGE_INTERACTION_0	Select the potential bride and groom.	选择新娘和新郎。
+text1.csv	OFFER_MARRIGE_INTERACTION_1	Select a character from the court of §Y$CHAR$§W.	从§Y$CHAR$§W的宫廷中选择一名角色。
+text1.csv	ARRANGE_BETROTHAL_INTERACTION_DESC	Arrange a Betrothal between two characters	为两名角色安排订婚
+text1.csv	ARRANGE_BETROTHAL_INTERACTION_LONG_DESC	While children are not allowed to marry, they can get betrothed. The betrothal will last until the characters get married, one of them should die, or it is explicitly broken.	未成年的角色虽不能结婚，却可以订婚。婚约持续到双方结婚、一方去世或婚约被解除为止。
+text1.csv	ARRANGE_BETROTHAL_INTERACTION_0	Select a future bride and groom.	选择未来的新娘和新郎。
+text1.csv	ARRANGE_BETROTHAL_INTERACTION_1	Select a character from the court of §Y$CHAR$§W.	从§Y$CHAR$§W的宫廷中选择一名角色。
+text1.csv	EDUCATE_CHARACTER_INTERACTION_DESC	Educate a child	为一名孩子安排教育
+text3.csv	EDUCATE_CHARACTER_INTERACTION_0	Select a child to be tutored.	选择需要接受教育的孩子。
+text3.csv	EDUCATE_CHARACTER_INTERACTION_1	Select a guardian from the court of §Y[Recipient.GetBestName]§W.	从§Y[Recipient.GetBestName]§W的宫廷中选择一名监护人。
+text3.csv	EDUCATE_CHARACTER_INTERACTION_1B	Select a guardian from our court.	从我们的宫廷中选择一名监护人。
+text3.csv	EDUCATE_CHARACTER_INTERACTION_3	Select a child from our court.	从我们的宫廷中选择一名孩子。
+text3.csv	EDUCATE_CHARACTER_INTERACTION_3B	Select a child from the court of §Y[Recipient.GetBestName]§W.	从§Y[Recipient.GetBestName]§W的宫廷中选择一名孩子。
+text1.csv	SEND_GIFT_INTERACTION_DESC	Send a gift of §Y$COST$§W¤ to §Y[Recipient.GetBestName]§!.\nThis will improve our relationship.	赠送价值§Y$COST$§W¤的礼物给§Y[Recipient.GetBestName]§!。\n这会改善你们的关系。
+text8.csv	SEND_GIFT_INTERACTION_LONG_DESC	Sending an expensive gift to characters will improve their opinion of you by an amount depending on your State Diplomacy and their greed. Characters in your realm will not be quite as appreciative of gifts as outsiders.	赠送贵重礼物可以提高对方对你的好感，提升幅度取决于你的国家外交能力和对方的贪婪程度。你领地内的角色通常不如外人那么看重这份礼物。
+v2_50.csv	FORM_ALLIANCE_INTERACTION_DESC	Form an Alliance	缔结同盟
+v2_50.csv	FORM_ALLIANCE_INTERACTION_LONG_DESC	Make your relation even stronger by forming a proper Alliance.	缔结正式同盟，进一步巩固双方的关系。
+v2_51.csv	FORM_NON_AGGRESSION_PACT_INTERACTION_DESC	Form a Non-Aggression Pact between §Y[Actor.GetBestName]§! and §Y[Recipient.GetBestName]§!.	让§Y[Actor.GetBestName]§!与§Y[Recipient.GetBestName]§!缔结互不侵犯条约。
+v2_51.csv	FORM_NON_AGGRESSION_PACT_INTERACTION_LONG_DESC	If your dynastic bonds are close enough, you can offer a Non-Aggression Pact to another character.	如果双方的家族关系足够密切，你就可以向对方提出互不侵犯条约。
+text1.csv	DECLARE_WAR_INTERACTION_LONG_DESC	War is where men prove their mettle! Just make sure you are ready...	战场是证明本领的地方！出征前务必做好准备……
+text1.csv	IMPRISON_INTERACTION_LONG_DESC	Throwing characters in prison can be convenient, but will give you a reputation as a tyrant.	将角色关入监狱有时能解决麻烦，却也会让你背上暴君的名声。
+text1.csv	REVOKE_TITLE_INTERACTION_LONG_DESC	Revoke a title from one of your vassals. It will infuriate the vassal, and, unless you have a claim on the title, will cost you Prestige and anger your other vassals too.	剥夺一名封臣的头衔会激怒对方。如果你没有该头衔的宣称，还会损失威望，并激怒其他封臣。
+text1.csv	GRANT_LANDED_TITLE_INTERACTION_LONG_DESC	Grant one of your landed titles to another character. This will significantly improve their opinion of you.	将你的一个实地头衔授予另一名角色，可大幅提高对方对你的好感。
+text1.csv	TRANSFER_VASSAL_INTERACTION_LONG_DESC	Characters with landed titles will dislike you for having vassals and owning titles that are de jure part of their domain.	如果你拥有某位领主法理领地内的封臣或头衔，对方会对你不满。
+v1_06.csv	plot_kill_character_desc	§Y[From.GetTitledFirstName]§! has decided it is time for §Y[This.GetTitledFirstName]§! to depart this world. §Y[From.GetTitledFirstName]§! and [From.GetPossPronoun] backers will look for opportunities to kill §Y[This.GetTitledFirstName]§! - the higher the Plot Power, the more likely they are to find openings.	§Y[From.GetTitledFirstName]§!决意除掉§Y[This.GetTitledFirstName]§!。§Y[From.GetTitledFirstName]§!和[From.GetPossPronoun]同谋会伺机刺杀§Y[This.GetTitledFirstName]§!。密谋力量越高，越容易找到机会。
+text1.csv	plot_kill_spouse_desc	§Y[From.GetTitledFirstName]§! has decided it is time for [From.GetPossPronoun] spouse §Y[This.GetFirstName]§! to depart this world.	§Y[From.GetTitledFirstName]§!决意除掉[From.GetPossPronoun]配偶§Y[This.GetFirstName]§!。
+text1.csv	REQUIREMENTS	Requirements	条件
+text1.csv	INTERACTION_REQUIRES_AT_PEACE	§Y[Recipient.GetTitledFirstName]§! is not at war with §Y[Actor.GetTitledFirstName]§!	§Y[Recipient.GetTitledFirstName]§!与§Y[Actor.GetTitledFirstName]§!未交战
+text1.csv	INTERACTION_REQUIRES_CHARACTER_NOT_IN_PRISON	§Y[Recipient.GetTitledFirstName]§! must not be imprisoned	§Y[Recipient.GetTitledFirstName]§!不得处于被囚禁状态
+text1.csv	INTERACTION_REQUIRES_ACTOR_NOT_IN_PRISON	§Y[Actor.GetTitledFirstName]§! must not be imprisoned	§Y[Actor.GetTitledFirstName]§!不得处于被囚禁状态
+text1.csv	INTERACTION_REQUIRES_NO_OTHER_PROPOSALS	§Y[Recipient.GetTitledFirstName]§! is currently considering another offer from us	§Y[Recipient.GetTitledFirstName]§!正在考虑我们提出的另一项提议
+text1.csv	INTERACTION_REQUIRES_NO_GUARDIAN	§Y[Recipient.GetTitledFirstName]§! does not have a guardian	§Y[Recipient.GetTitledFirstName]§!尚无监护人
+text1.csv	INTERACTION_REQUIRES_NO_ADULT	Two adults cannot get betrothed	两名成年人无法订婚
+text1.csv	INTERACTION_REQUIRES_NO_ACTIVE_BETROTHAL	§Y[Recipient.GetTitledFirstName]§! cannot have an existing betrothal	§Y[Recipient.GetTitledFirstName]§!不得已有婚约
+text1.csv	INTERACTION_REQUIRES_BOTH_ADULT	Both §Y$ACTOR_PERSON$§W and §Y$RECIPIENT_PERSON$§W are adults	§Y$ACTOR_PERSON$§W和§Y$RECIPIENT_PERSON$§W均已成年
+text1.csv	INTERACTION_REQUIRES_DIFFERENT_GENDER	§Y$ACTOR_PERSON$§W cannot have same gender as §Y$RECIPIENT_PERSON$§W	§Y$ACTOR_PERSON$§W和§Y$RECIPIENT_PERSON$§W的性别必须不同
+text1.csv	INTERACTION_REQUIRES_VALID_CB	§Y[Actor.GetTitledFirstName]§! must have a valid Casus Belli to declare war	§Y[Actor.GetTitledFirstName]§!必须有有效的宣战理由
+text1.csv	INTERACTION_REQUIRES_NO_RAISED_UNITS	We cannot declare war if we have raised any army levies	必须先解散已召集的征召兵才能宣战
+text1.csv	INTERACTION_REQUIRES_CB_SELECTED	We must select a valid §YCasus Belli§W to declare war	必须选择有效的§Y宣战理由§W才能宣战
+v2_50b.csv	INTERACTION_REQUIRES_PEACE	$ATTACKER|Y$ must be at peace	$ATTACKER|Y$必须处于和平状态
+v2_50b.csv	INTERACTION_REQUIRES_NO_TRUCE	$ATTACKER|Y$ and $DEFENDER|Y$ must not have a truce	$ATTACKER|Y$与$DEFENDER|Y$之间不得有停战协议
+text1.csv	INTERACTION_REQUIRES_PLOT	§Y[Actor.GetTitledFirstName]§! must have an active plot	§Y[Actor.GetTitledFirstName]§!必须有一项正在进行的密谋
+text1.csv	INTERACTION_REQUIRES_NOT_PART_OF_PLOT	§Y[Recipient.GetTitledFirstName]§! cannot already be part of active plot	§Y[Recipient.GetTitledFirstName]§!不得已经参与该密谋
+text1.csv	INTERACTION_REQUIRES_NOT_TARGET_OF_PLOT	§Y[Recipient.GetTitledFirstName]§! cannot be target of active plot	§Y[Recipient.GetTitledFirstName]§!不得是密谋目标
+text1.csv	AIREASON_OPINION	Opinion of §Y[GetTitledFirstName]§!	对§Y[GetTitledFirstName]§!的好感
+text2.csv	AIREASON_POSITIVE_OPINION	Positive Opinion of §Y[GetTitledFirstName]§!	对§Y[GetTitledFirstName]§!有好感
+text2.csv	AIREASON_NEGATIVE_OPINION	Negative Opinion of §Y[GetTitledFirstName]§!	对§Y[GetTitledFirstName]§!反感
+text1.csv	AIREASON_BASE_RELUCTANCE	Base Reluctance	基础抗拒
+text1.csv	AI_WILL_NOT_ACCEPT_OFFER	$CHAR$ will not accept your offer	$CHAR$不会接受你的提议

@@ -17,7 +17,7 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 1829,
+    "entries": 1879,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
@@ -29,11 +29,11 @@
       "content-review.tsv": 113,
       "quality-review.tsv": 239,
       "context-ui.tsv": 17,
-      "diplomacy-review.tsv": 35,
+      "diplomacy-review.tsv": 85,
       "generated-ui": 105
     },
-    "unique_glyphs": 1904,
-    "unique_cjk": 1887,
+    "unique_glyphs": 1908,
+    "unique_cjk": 1890,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -648,6 +648,32 @@
       "REQUEST_SUPPORT_INTERACTION_LONG_DESC",
       "CALL_IN_FAVOR_INTERACTION_0",
       "CALL_IN_FAVOR_SUCCESSION_VOTE_0",
+      "OFFER_MARRIGE_INTERACTION_1",
+      "ARRANGE_BETROTHAL_INTERACTION_1",
+      "EDUCATE_CHARACTER_INTERACTION_1",
+      "EDUCATE_CHARACTER_INTERACTION_3B",
+      "SEND_GIFT_INTERACTION_DESC",
+      "FORM_NON_AGGRESSION_PACT_INTERACTION_DESC",
+      "plot_kill_character_desc",
+      "plot_kill_spouse_desc",
+      "INTERACTION_REQUIRES_AT_PEACE",
+      "INTERACTION_REQUIRES_CHARACTER_NOT_IN_PRISON",
+      "INTERACTION_REQUIRES_ACTOR_NOT_IN_PRISON",
+      "INTERACTION_REQUIRES_NO_OTHER_PROPOSALS",
+      "INTERACTION_REQUIRES_NO_GUARDIAN",
+      "INTERACTION_REQUIRES_NO_ACTIVE_BETROTHAL",
+      "INTERACTION_REQUIRES_BOTH_ADULT",
+      "INTERACTION_REQUIRES_DIFFERENT_GENDER",
+      "INTERACTION_REQUIRES_VALID_CB",
+      "INTERACTION_REQUIRES_PEACE",
+      "INTERACTION_REQUIRES_NO_TRUCE",
+      "INTERACTION_REQUIRES_PLOT",
+      "INTERACTION_REQUIRES_NOT_PART_OF_PLOT",
+      "INTERACTION_REQUIRES_NOT_TARGET_OF_PLOT",
+      "AIREASON_OPINION",
+      "AIREASON_POSITIVE_OPINION",
+      "AIREASON_NEGATIVE_OPINION",
+      "AI_WILL_NOT_ACCEPT_OFFER",
       "POPE_AIREASON_MODIFIER_LOAN_CHURCH_IS_BANKRUPT"
     ],
     "multiline_entries": [
@@ -843,7 +869,9 @@
       "EVTOPTC_MNM_4420_TOOLTIP_FAILURE",
       "secret_religions_personally_adopt_secret_religion_desc",
       "IMPRISON_INTERACTION_DESC",
-      "REQUEST_SUPPORT_INTERACTION_LETTER"
+      "REQUEST_SUPPORT_INTERACTION_LETTER",
+      "OFFER_MARRIGE_INTERACTION_LONG_DESC",
+      "SEND_GIFT_INTERACTION_DESC"
     ],
     "long_entries": [
       "COUNCIL_POSITION_SCORES",
@@ -857,6 +885,7 @@
       "DIPLOMATIC_RELATIONS_TOOLTIP_DELAYED",
       "BLOODLINES_BUTTON_TOOLTIP_DELAYED",
       "HINT_DIPLO_VIEW_TEXT_1",
+      "HINT_DIPLO_VIEW_TEXT_3",
       "HINT_CHAR_VIEW_TEXT_1",
       "HINT_CHAR_VIEW_TEXT_2",
       "HINT_CHAR_VIEW_TEXT_3",
@@ -1229,7 +1258,12 @@
       "ASK_TO_DECLARE_WAR_INTERACTION_LETTER",
       "REQUEST_SUPPORT_INTERACTION_0",
       "STOP_ENFORCE_PEACE_INTERACTION_DESC",
-      "STOP_ENFORCE_PEACE_INTERACTION_LONG_DESC"
+      "STOP_ENFORCE_PEACE_INTERACTION_LONG_DESC",
+      "OFFER_MARRIGE_INTERACTION_LONG_DESC",
+      "ARRANGE_BETROTHAL_INTERACTION_LONG_DESC",
+      "SEND_GIFT_INTERACTION_LONG_DESC",
+      "REVOKE_TITLE_INTERACTION_LONG_DESC",
+      "plot_kill_character_desc"
     ],
     "max_encoded_bytes": 790,
     "validated_fonts": [
@@ -5620,7 +5654,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "1829 gameplay UI translations; in-game validation pending",
+  "scope": "1879 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"
