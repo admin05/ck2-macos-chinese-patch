@@ -38,6 +38,17 @@ POPUP_KEYS = {
     'PRESSABLE_CLAIM', 'tribal_county', 'tribal_county_of', 'title_appointed_regent',
     'title_commander', 'job_chancellor', 'job_spymaster', 'job_marshal',
     'job_treasurer', 'job_spiritual',
+    # Date display, time controls and the character picker.
+    'TIME_PAUSE', 'TIME_UNPAUSE', 'TIME_SPEED_UP', 'TIME_SPEED_DOWN',
+    'PAUSED_BY', 'GAME_STARTED_IN', 'GAME_LASTED',
+    'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+    'September', 'October', 'November', 'December',
+    'Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    'SELECT_A_SPOUSE', 'SPOUSE', 'FAM_SPOUSE', 'BRIDE', 'GROOM',
+    # The character lists display the holder's rank, court office and culture.
+    'tribal_count', 'tribal_count_female', 'tribal_baron', 'tribal_baron_female',
+    'count_pagan_group', 'count_female_pagan_group',
+    'job_spiritual_christian', 'city_job_spiritual_christian', 'norse',
 }
 
 

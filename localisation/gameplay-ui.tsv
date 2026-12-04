@@ -722,6 +722,48 @@ LT.csv	WONDER_UPGRADES_TITLE_LABEL	Great Work Features	奇观附属建筑
 LT.csv	WONDER_CONSTRUCTION_VIEW_TITLE	Construct Great Work	建造奇观
 LT.csv	WONDER_CONSTRUCTION_VIEW_FLAVOR_TEXT	These constructions are not for the faint of heart. Decades will pass, and heaps of gold will be spent, but at the end of it all you might be left with one of the greatest buildings in the world...	建造这样的工程需要非凡的决心。\n数十年时光和成堆的金币将投入其中，\n但竣工之时，你或许将拥有\n世上最宏伟的建筑之一……
 text1.csv	TIME_PAUSE	Pause	暂停
+text4.csv	TIME_UNPAUSE	Unpause	继续游戏
+text1.csv	TIME_SPEED_UP	Faster	加快速度
+text1.csv	TIME_SPEED_DOWN	Slower	减慢速度
+text1.csv	PAUSED_BY	§Y$PLAYER$§W paused the game.	§Y$PLAYER$§W暂停了游戏。
+ReapersDue.csv	GAME_STARTED_IN	The game was started on $DATE|Y$	游戏开始于$DATE|Y$
+ReapersDue.csv	GAME_LASTED	The game has been going for $LENGTH|Y$ years	游戏已进行$LENGTH|Y$年
+text1.csv	January	January	一月
+text1.csv	February	February	二月
+text1.csv	March	March	三月
+text1.csv	April	April	四月
+text1.csv	May	May	五月
+text1.csv	June	June	六月
+text1.csv	July	July	七月
+text1.csv	August	August	八月
+text1.csv	September	September	九月
+text1.csv	October	October	十月
+text1.csv	November	November	十一月
+text1.csv	December	December	十二月
+text1.csv	Jan	Jan	一月
+text1.csv	Feb	Feb	二月
+text1.csv	Mar	Mar	三月
+text1.csv	Apr	Apr	四月
+text1.csv	Jun	Jun	六月
+text1.csv	Jul	Jul	七月
+text1.csv	Aug	Aug	八月
+text1.csv	Sep	Sep	九月
+text1.csv	Oct	Oct	十月
+text1.csv	Nov	Nov	十一月
+text1.csv	Dec	Dec	十二月
+text1.csv	SELECT_A_SPOUSE	Select a Spouse	选择配偶
+text1.csv	SPOUSE	Spouse	配偶
+text1.csv	BRIDE	Bride	新娘
+text1.csv	GROOM	Groom	新郎
+v2_20.csv	tribal_count	Chief	酋长
+ReapersDue.csv	tribal_count_female	Chieftess	女酋长
+ReapersDue.csv	tribal_baron	Chief	酋长
+ReapersDue.csv	tribal_baron_female	Chieftess	女酋长
+text1.csv	count_pagan_group	Chief	酋长
+v1_10.csv	count_female_pagan_group	Chieftess	女酋长
+text2.csv	job_spiritual_christian	Court Chaplain	宫廷司祭
+v1_11.csv	city_job_spiritual_christian	Court Chaplain	宫廷司祭
+v1_10.csv	norse	Norse	诺斯
 LT.csv	RESUME	Resume	继续
 LT.csv	VALUE_PER_MONTH	$VALUE$ / month	$VALUE$/月
 LT.csv	WONDER_STAGE_RESUME_TT	Resume stage construction	继续阶段施工

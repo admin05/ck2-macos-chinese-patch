@@ -198,6 +198,20 @@ class GameplayProfileTests(unittest.TestCase):
             self.assertRegex(translations[f'alert_{alert}_delayed'], r'\\n§G点击.+§!$')
         self.assertIn('$HEIR$', translations['alert_non_playable_heir_delayed'])
 
+    def test_date_and_spouse_picker_use_priority_localisation(self):
+        with zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as archive:
+            rows = csv.reader(io.StringIO(archive.read(POPUP_CSV).decode('latin-1')), delimiter=';')
+            translations = {row[0]: ''.join(map(chr, decode_glyph_tokens(row[1].encode('latin-1'))))
+                            for row in rows}
+        for key, expected in {
+            'TIME_UNPAUSE': '继续游戏', 'August': '八月', 'Aug': '八月',
+            'SELECT_A_SPOUSE': '选择配偶', 'SPOUSE': '配偶',
+            'norse': '诺斯', 'tribal_count': '酋长', 'count_pagan_group': '酋长',
+        }.items():
+            self.assertEqual(translations.get(key), expected, key)
+        self.assertIn('$DATE|Y$', translations['GAME_STARTED_IN'])
+        self.assertIn('$LENGTH|Y$', translations['GAME_LASTED'])
+
     def test_real_game_layout_with_resolved_ui_samples(self):
         binary = self.output / 'test-gameplay-layout'
         subprocess.run([

@@ -30,11 +30,11 @@
   "probe_pages": 7,
   "mode": "gameplay",
   "translation_report": {
-    "entries": 2994,
+    "entries": 3036,
     "sources": {
       "core-ui.tsv": 85,
       "wide-ui.tsv": 20,
-      "gameplay-ui.tsv": 800,
+      "gameplay-ui.tsv": 842,
       "realm-ui.tsv": 296,
       "missing-ui.tsv": 49,
       "grammar-ui.tsv": 62,
@@ -47,8 +47,8 @@
       "popup-community": 1069,
       "generated-ui": 105
     },
-    "unique_glyphs": 1958,
-    "unique_cjk": 1940,
+    "unique_glyphs": 1959,
+    "unique_cjk": 1941,
     "dynamic_entries": [
       "YOUR_RELATION",
       "CHAR_DIPLOMACY",
@@ -184,6 +184,9 @@
       "UNIT_CURRENT",
       "UNIT_WILL_REINFORCE",
       "UNIT_NOT_REINFORCE",
+      "PAUSED_BY",
+      "GAME_STARTED_IN",
+      "GAME_LASTED",
       "VALUE_PER_MONTH",
       "WONDER_STAGE_NEXT_TT",
       "WONDER_STAGE_NEXT_BUILD_TT",
@@ -6457,7 +6460,7 @@
   },
   "probe_expectations": [],
   "status": "experimental; in-game visual verification required",
-  "scope": "2994 gameplay UI translations; in-game validation pending",
+  "scope": "3036 gameplay UI translations; in-game validation pending",
   "unhandled": [
     "other non-CBitmapFont 3D text rendering",
     "English kerning in external records"
