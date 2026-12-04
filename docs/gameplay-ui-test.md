@@ -263,14 +263,16 @@ python3 scripts/build_original_ui_fonts.py --game-dir "/路径/Crusader Kings II
 
 ### VAG 确认框
 
-构建时可加 `--dialog-fonts`，依次传入 VAG Rounded Std Bold 和 Light，使通用确认框用 22 像素粗体标题和 18 像素轻字重正文。狭版确认框的正文区扩至 410 像素，以容纳一行退出提示。
+构建默认包时，`--vic-22-chinese-font` 为 `vic_22` 和确认框标题绘制 22 像素狮尾圆体 SC Bold，`--dialog-body-chinese-font` 为确认框正文绘制 18 像素 Medium。`--dialog-fonts` 依次传入 VAG Rounded Std Bold 和 Light，分别绘制 22 像素西文标题和 18 像素西文正文。狭版确认框正文区宽 410 像素。
 
 ```sh
 python3 scripts/build_original_ui_fonts.py --game-dir "/路径/Crusader Kings II" \
   --vic-18-chinese-font third_party/fonts/swei-gothic/SweiGothicCJKsc-Bold.ttf \
   --vic-18-font third_party/fonts/vag-rounded/vag-rounded-std-bold.otf \
+  --vic-22-chinese-font third_party/fonts/swei-gothic/SweiGothicCJKsc-Bold.ttf \
   --dialog-fonts third_party/fonts/vag-rounded/vag-rounded-std-bold.otf \
                  third_party/fonts/vag-rounded/vag-rounded-std-light.otf \
+  --dialog-body-chinese-font third_party/fonts/swei-gothic/SweiGothicCJKsc-Medium.ttf \
   --output native/build/vag-confirmation-dialog
 ```
 

@@ -296,7 +296,7 @@ class GameplayProfileTests(unittest.TestCase):
             ids = json.loads(shipped.read('gfx/fonts/zh-hans-runtime-glyphs.json'))
             self.assertEqual(manifest['fonts'], {name: len(glyphs) for name, glyphs in ids.items()})
             self.assertEqual(manifest['glyph_ids'], len(set().union(*ids.values())))
-            for name in ('ck2-vic_18', 'ck2-vag-dialog-title', 'ck2-vag-dialog-body'):
+            for name in ('ck2-vic_18', 'ck2-vic_22', 'ck2-vag-dialog-title', 'ck2-vag-dialog-body'):
                 self.assertIn(name, ids)
                 self.assertIn(name.encode('ascii') + b'\0', hook)
                 self.assertIn(f'gfx/fonts/{name}.fnt', shipped.namelist())

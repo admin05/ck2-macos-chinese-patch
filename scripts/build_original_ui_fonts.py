@@ -27,7 +27,7 @@ CHINESE_FONTS = re.compile(r'zh-hans-(14|16|18|24)(?:-.+)?')
 TRIAL_ORIGINALS = {BLACK: 'vic_22_black', WHITE: 'vic_22', REGISTRATION: 'vic_18'}
 RESOURCE_PREFIX = 'ck2-'
 VIC_18_TRIAL_SIZE = 16
-VIC_18_CHINESE_FALLBACKS = {ord('巽'), ord('瑨'), ord('•')}
+CHINESE_FALLBACKS = frozenset(map(ord, '巽瑨•'))
 DIALOG_TITLE = 'ck2-vag-dialog-title'
 DIALOG_BODY = 'ck2-vag-dialog-body'
 
@@ -175,6 +175,16 @@ def mixed_font(chinese: Image.Image, chinese_metrics: bytes, glyphs: list[dict],
     return ('\r\n'.join(lines) + '\r\n').encode('ascii'), dds.getvalue(), metrics
 
 
+def redraw_chinese(atlas: Image.Image, glyphs: list[dict], font_path: Path, size: int,
+                   *, fallback_ids: frozenset[int] = CHINESE_FALLBACKS) -> Image.Image:
+    font = ImageFont.truetype(str(font_path), size * SAMPLES)
+    # The Western merge supplies byte glyphs. IDs 14 and 15 still alias 日 and 年.
+    wide_glyphs = [glyph for glyph in glyphs if glyph['id'] >= 256]
+    dds, _ = redraw_atlas(font, atlas, wide_glyphs, fallback_ids=fallback_ids)
+    with Image.open(io.BytesIO(dds)) as image:
+        return image.convert('RGBA')
+
+
 def patch_dialog_fonts(gfx: str, gui: str) -> tuple[str, str]:
     controls = {'Title': ('vic_22', DIALOG_TITLE), 'Description': ('vic_22_black', DIALOG_BODY)}
     for original, resource in controls.values():
@@ -187,8 +197,7 @@ def patch_dialog_fonts(gfx: str, gui: str) -> tuple[str, str]:
     for panel in ('DefaultDialog', 'DefaultConfirm'):
         gui = patch_textboxes(gui, 'eu3dialogtype', panel, controls)
 
-    # The quit prompt needs more than 330 px at 18 px. Keep the wider
-    # description centered in the 500 px dialog.
+    # Keep the wider description centered in the 500 px dialog for long prompts.
     start, end = named_block(gui, 'eu3dialogtype', 'DefaultDialog')
     panel = gui[start:end]
     a, b = named_block(panel, 'instantTextBoxType', 'Description')
@@ -201,9 +210,13 @@ def patch_dialog_fonts(gfx: str, gui: str) -> tuple[str, str]:
 
 def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = None, *,
           vic_18_chinese_font: Path | None = None,
-          dialog_fonts: tuple[Path, Path] | None = None) -> None:
+          vic_22_chinese_font: Path | None = None,
+          dialog_fonts: tuple[Path, Path] | None = None,
+          dialog_body_chinese_font: Path | None = None) -> None:
     if vic_18_chinese_font is not None and vic_18_font is None:
         raise ValueError('The 16 px mixed vic_18 trial requires a Western outline font')
+    if dialog_body_chinese_font is not None and dialog_fonts is None:
+        raise ValueError('The Chinese dialog body requires --dialog-fonts')
     if output.exists():
         raise FileExistsError(f'Choose a new output directory: {output}')
     if hashlib.sha256((game_dir / GAME_BINARY).read_bytes()).hexdigest() != GAME_SHA256:
@@ -228,11 +241,18 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
 
         _, _, glyphs = atlases[CHINESE]
         original_fonts = read_runtime_fonts(reference, reference, community, CHINESE, glyphs)
+        title_chinese = atlases[CHINESE]
+        if vic_22_chinese_font is not None:
+            atlas, metrics, glyphs = title_chinese
+            title_chinese = redraw_chinese(atlas, glyphs, vic_22_chinese_font, 22), metrics, glyphs
+
         fonts = []
         for vanilla, chinese in sorted(pairs.items()):
             original = game_dir / f'gfx/fonts/{vanilla}'
             resource = RESOURCE_PREFIX + vanilla.lower()
             chinese_atlas, chinese_metrics, glyphs = atlases[chinese]
+            if vanilla == 'vic_22':
+                chinese_atlas, chinese_metrics, glyphs = title_chinese
             western_metrics = original.with_suffix('.fnt').read_bytes()
             if vanilla == 'vic_18' and vic_18_font is not None:
                 if parse_font(western_metrics)[0] != 18:
@@ -240,14 +260,8 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
                 western_atlas, western_metrics = render_western_font(
                     vic_18_font, western_metrics, size=VIC_18_TRIAL_SIZE, line_height=18, base=14)
                 if vic_18_chinese_font is not None:
-                    font = ImageFont.truetype(str(vic_18_chinese_font), VIC_18_TRIAL_SIZE * SAMPLES)
-                    # The Western merge supplies byte glyphs. IDs 14 and 15 retain
-                    # their existing aliases to the same cells as 日 and 年.
-                    wide_glyphs = [glyph for glyph in glyphs if glyph['id'] >= 256]
-                    texture, _ = redraw_atlas(font, chinese_atlas, wide_glyphs,
-                                              fallback_ids=VIC_18_CHINESE_FALLBACKS)
-                    with Image.open(io.BytesIO(texture)) as image:
-                        chinese_atlas = image.convert('RGBA')
+                    chinese_atlas = redraw_chinese(chinese_atlas, glyphs, vic_18_chinese_font,
+                                                   VIC_18_TRIAL_SIZE)
             else:
                 with Image.open(original.with_suffix('.tga')) as image:
                     western_atlas = image.convert('RGBA')
@@ -263,10 +277,17 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
             replacements[FONT_GFX] = gfx.encode('latin-1')
             replacements[DIALOG_GUI] = dialog.encode('latin-1')
             stock_metrics = (game_dir / 'gfx/fonts/vic_22.fnt').read_bytes()
-            for resource, path, size in zip((DIALOG_TITLE, DIALOG_BODY), dialog_fonts, (22, 18), strict=True):
+            body_chinese = atlases[CHINESE]
+            if dialog_body_chinese_font is not None:
+                atlas, metrics, glyphs = atlases['zh-hans-18']
+                body = redraw_chinese(atlas, glyphs, dialog_body_chinese_font, 18,
+                                      fallback_ids=CHINESE_FALLBACKS | {ord('…')})
+                body_chinese = body, metrics, glyphs
+            dialog_styles = ((DIALOG_TITLE, 22, title_chinese), (DIALOG_BODY, 18, body_chinese))
+            for (resource, size, chinese_font), path in zip(dialog_styles, dialog_fonts, strict=True):
                 western_atlas, western_metrics = render_western_font(
                     path, stock_metrics, size=size, line_height=25, base=19, atlas_width=512)
-                fnt, dds, metrics = mixed_font(*atlases[CHINESE], western_atlas, western_metrics)
+                fnt, dds, metrics = mixed_font(*chinese_font, western_atlas, western_metrics)
                 replacements[f'gfx/fonts/{resource}.fnt'] = fnt
                 replacements[f'gfx/fonts/{resource}.dds'] = dds
                 fonts.append((resource, metrics))
@@ -282,13 +303,20 @@ def main() -> None:
     parser.add_argument('--vic-18-font', type=Path, help='draw vic_18 Western glyphs from a local font at 16 px')
     parser.add_argument('--vic-18-chinese-font', type=Path,
                         help='draw vic_18 Chinese glyphs at 16 px alongside --vic-18-font')
+    parser.add_argument('--vic-22-chinese-font', type=Path,
+                        help='draw vic_22 and confirmation title Chinese glyphs at 22 px')
     parser.add_argument('--dialog-fonts', type=Path, nargs=2, metavar=('TITLE', 'BODY'),
                         help='draw the confirmation dialog Western title at 22 px and body at 18 px')
+    parser.add_argument('--dialog-body-chinese-font', type=Path,
+                        help='draw confirmation body Chinese glyphs at 18 px alongside --dialog-fonts')
     args = parser.parse_args()
     if args.vic_18_chinese_font is not None and args.vic_18_font is None:
         parser.error('--vic-18-chinese-font requires --vic-18-font')
+    if args.dialog_body_chinese_font is not None and args.dialog_fonts is None:
+        parser.error('--dialog-body-chinese-font requires --dialog-fonts')
     build(args.game_dir, args.base, args.output, args.vic_18_font,
-          vic_18_chinese_font=args.vic_18_chinese_font, dialog_fonts=args.dialog_fonts)
+          vic_18_chinese_font=args.vic_18_chinese_font, vic_22_chinese_font=args.vic_22_chinese_font,
+          dialog_fonts=args.dialog_fonts, dialog_body_chinese_font=args.dialog_body_chinese_font)
     print(args.output)
 
 

@@ -15,7 +15,7 @@
     "ck2-vic_22": 7471,
     "ck2-vic_36": 7462,
     "ck2-vag-dialog-title": 7471,
-    "ck2-vag-dialog-body": 7471,
+    "ck2-vag-dialog-body": 7472,
     "zh-hans-14": 7372,
     "zh-hans-16": 7372,
     "zh-hans-18": 7372,
@@ -6470,11 +6470,20 @@
     },
     "ck2-vag-dialog-title": {
       "western_size_px": 22,
-      "western": "VAG Rounded Std Bold"
+      "western": "VAG Rounded Std Bold",
+      "chinese_size_px": 22,
+      "chinese": "Swei Gothic CJK SC Bold"
     },
     "ck2-vag-dialog-body": {
       "western_size_px": 18,
-      "western": "VAG Rounded Std Light"
+      "western": "VAG Rounded Std Light",
+      "chinese_size_px": 18,
+      "chinese": "Swei Gothic CJK SC Medium"
+    },
+    "ck2-vic_22": {
+      "chinese_size_px": 22,
+      "chinese": "Swei Gothic CJK SC Bold",
+      "western": "CK2 stock vic_22"
     }
   }
 }
