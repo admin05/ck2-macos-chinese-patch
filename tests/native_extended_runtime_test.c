@@ -299,7 +299,12 @@ int main(void) {
                     abort();
                 }
                 if (natural > 300) {
-                    assert(dimensions[1] > 37);
+                    if (dimensions[1] <= 37) {
+                        fprintf(stderr, "%s/%s: %d x %d for %d px text in a 300 px box\n",
+                                WIDE_FONTS[f].name, GAMEPLAY_SAMPLES[s].key,
+                                dimensions[0], dimensions[1], natural);
+                        abort();
+                    }
                     wrapped++;
                 }
                 // Keep these long tooltips inside the narrow diplomacy popup.

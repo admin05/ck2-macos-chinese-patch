@@ -89,6 +89,9 @@ text1.csv	INTERACTION_REQUIRES_NO_WARS	§Y[Recipient.GetTitledFirstName]§! must
 v1_09.csv	INTERACTION_REQUIRES_RECIPIENT_NO_CONTESTED_TITLES	§Y[Recipient.GetTitledFirstName]§! has no titles currently contested in a war	§Y[Recipient.GetTitledFirstName]§!的头衔均未卷入战争争夺
 v2_10c.csv	REVOKE_HONORARY_TITLE_INTERACTION_LONG_DESC	You can revoke honorary titles that you have awarded to characters, depriving them of the prestige and income from those titles.	你可收回曾授予的荣誉头衔，\n对方将失去相应的威望和收入。
 v2_50.csv	INTERACTION_REQUIRES_VALID_MINOR_TITLE_TO_REVOKE	We have any honorary titles to revoke from §Y[Recipient.GetTitledFirstName]§!	§Y[Recipient.GetTitledFirstName]§!持有可剥夺的荣誉头衔
+v2_20.csv	CONFIRMCONVERTTITLE	Export CK2 Game to EU4	将存档导出至《欧陆风云四》
+v2_20.csv	CONFIRMEXPORTTITLE	Export Chronicle to a .txt file	将编年史导出为文本文件
+text1.csv	SEND_GIFT_INTERACTION_0	Send a gift of §Y$COST$§W¤ to §Y[Recipient.GetBestName]§!, increasing [Recipient.GetPossPronoun] opinion of you by §G$OPINION$§!.	赠送价值§Y$COST$§W¤的礼物给§Y[Recipient.GetBestName]§!，\n使[Recipient.GetPossPronoun]对你的好感提高§G$OPINION$§!。
 v2_50b.csv	INTERACTION_REQUIRES_NO_TRUCE	$ATTACKER|Y$ and $DEFENDER|Y$ must not have a truce	$ATTACKER|Y$与$DEFENDER|Y$之间不得有停战协议
 text1.csv	INTERACTION_REQUIRES_PLOT	§Y[Actor.GetTitledFirstName]§! must have an active plot	§Y[Actor.GetTitledFirstName]§!必须有一项正在进行的密谋
 text1.csv	INTERACTION_REQUIRES_NOT_PART_OF_PLOT	§Y[Recipient.GetTitledFirstName]§! cannot already be part of active plot	§Y[Recipient.GetTitledFirstName]§!不得已经参与该密谋

@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build_extended_runtime import build, encode_legacy, GAME_BINARY, LOCALISATION_META_BYTES
 from build_gameplay_localisation import (GENERATED_UI_ENTRIES, SOURCES,
-                                         encode_text, MAX_ENCODED_BYTES, GAMEPLAY_CSV,
-                                         GUARDIANSHIP_CSV, GUARDIANSHIP_KEYS)
+                                         encode_text, MAX_ENCODED_BYTES, GAMEPLAY_CSV, POPUP_CSV)
+from build_popup_localisation import is_popup_key, literal_text, missing_popup_translations, popup_originals
 from ck2_localisation_encoding import decode_glyph_tokens, iter_glyph_tokens
 from validate_localisation import validate
 from check_wide_probe import check
@@ -86,6 +86,7 @@ class GameplayProfileTests(unittest.TestCase):
                     self.assertNotIn(entry['key'], expected)
                     expected[entry['key']] = entry['zh_hans']
         expected.update(GENERATED_UI_ENTRIES)
+        expected.update(missing_popup_translations(GAME, set(expected)))
         with zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as archive:
             script = 'localisation/customizable_localisation/08_custom_loc_wonder_setup.txt'
             original_script = (GAME / script).read_bytes()
@@ -128,20 +129,27 @@ class GameplayProfileTests(unittest.TestCase):
             self.assertRegex(fonts, r'\bfontname\s*=\s*"Mapfont"')
             self.assertNotRegex(fonts, r'\bfontname\s*=\s*"zh-hans-map"')
             actual = {}
-            for member in (GAMEPLAY_CSV, GUARDIANSHIP_CSV):
+            popup_keys = set(popup_originals(GAME))
+            self.assertGreater(len(popup_keys), 1000)
+            for member in (GAMEPLAY_CSV, POPUP_CSV):
                 rows = list(csv.reader(io.StringIO(archive.read(member).decode('latin-1')), delimiter=';'))
                 self.assertTrue(all(len(row) == len(rows[0]) for row in rows))
                 keys = {row[0] for row in rows[1:]}
-                self.assertEqual(keys & GUARDIANSHIP_KEYS,
-                                 GUARDIANSHIP_KEYS if member == GUARDIANSHIP_CSV else set())
+                self.assertTrue(all(is_popup_key(key) == (member == POPUP_CSV) for key in keys))
+                if member == POPUP_CSV:
+                    self.assertLessEqual(popup_keys, keys)
                 for row in rows[1:]:
                     self.assertNotIn(row[0], actual)
                     data = row[1].encode('latin-1')
                     actual[row[0]] = ''.join(map(chr, decode_glyph_tokens(data)))
+                    if row[0] in popup_keys:
+                        literal = literal_text(actual[row[0]])
+                        self.assertRegex(literal, r'[\u3400-\u9fff]', row[0])
+                        self.assertNotRegex(literal, r'[A-Za-z]{2}', row[0])
                     for offset, _ in iter_glyph_tokens(data):
                         self.assertFalse(LOCALISATION_META_BYTES.intersection(data[offset:offset + 3]))
-            for vanilla in ('localisation/JadeDragon.csv', 'localisation/MonksAndMystics.csv'):
-                self.assertLess(GUARDIANSHIP_CSV, vanilla)
+            for vanilla in (GAME / 'localisation').glob('*.csv'):
+                self.assertLess(POPUP_CSV, f'localisation/{vanilla.name}')
             self.assertEqual(actual, expected)
         for key in ['IMPRISON_INTERACTION_TITLE', 'OFFER_MARRIGE_INTERACTION_TITLE',
                     'DECLARE_WAR_INTERACTION_TITLE', 'COUNCIL_JOBS_DELAYED', 'PV_HOSPITAL',
@@ -260,7 +268,7 @@ class GameplayProfileTests(unittest.TestCase):
         bundle = ROOT / 'native/prebuilt/gameplay-ui-test'
         with zipfile.ZipFile(bundle / 'ck2_chinese_wide_experiment.zip') as shipped, \
                 zipfile.ZipFile(self.output / 'ck2_chinese_wide_experiment.zip') as built:
-            for member in (GAMEPLAY_CSV, GUARDIANSHIP_CSV):
+            for member in (GAMEPLAY_CSV, POPUP_CSV):
                 self.assertEqual(shipped.read(member), built.read(member))
         with tempfile.TemporaryDirectory() as directory:
             result = subprocess.run(

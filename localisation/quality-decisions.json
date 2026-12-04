@@ -125,12 +125,6 @@
     },
     {
       "kind": "literal_latin",
-      "key": "CONFIRMEXPORTTITLE",
-      "sha256": "2deb2b981353fd77f0208990f5eb5c4642b0f236e7fc3e31300337c2ee670d32",
-      "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：txt。"
-    },
-    {
-      "kind": "literal_latin",
       "key": "CONTENTVIEW_PUBLISH_HEADER",
       "sha256": "9a85e6d21327f4e12a51de21b8d7e70ec89d5d17df5009b607c0c786b8334287",
       "reason": "保留内容包缩写、模组术语、文件扩展名或键帽文字，便于与启动器及键盘对应：mod。"

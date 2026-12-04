@@ -6,6 +6,7 @@ import io
 from pathlib import Path
 import re
 
+from build_popup_localisation import is_popup_key, missing_popup_translations
 from validate_localisation import PLACEHOLDER_RE, expected_placeholders, validate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,27 +23,22 @@ FONT_RESOURCES = {'Arial12_bold': 'zh-hans-14', 'arial15bold': 'zh-hans-14',
                   'decorative': 'zh-hans-24', 'decorative_color': 'zh-hans-24'}
 
 GAMEPLAY_CSV = 'localisation/gameplay_ui.csv'
-GUARDIANSHIP_CSV = 'localisation/00_ck2_guardianship.csv'
-GUARDIANSHIP_KEYS = frozenset({
-    'EDUCATE_CHARACTER_INTERACTION_TITLE',
-    'EDUCATE_CHARACTER_INTERACTION_LONG_DESC',
-    'EDUCATE_CHARACTER_INTERACTION_LONG_DESC_CONCLAVE',
-})
+POPUP_CSV = 'localisation/00_ck2_popups.csv'
 
 
 def package_localisation(data: bytes) -> dict[str, bytes]:
-    """Load guardianship text before JadeDragon.csv and MonksAndMystics.csv."""
+    """Load popup text before the vanilla and community CSV files."""
     rows = csv.reader(io.StringIO(data.decode('latin-1'), newline=''), delimiter=';')
     header = next(rows)
-    streams = {name: io.StringIO(newline='') for name in (GAMEPLAY_CSV, GUARDIANSHIP_CSV)}
+    streams = {name: io.StringIO(newline='') for name in (GAMEPLAY_CSV, POPUP_CSV)}
     writers = {name: csv.writer(stream, delimiter=';', lineterminator='\n')
                for name, stream in streams.items()}
     for writer in writers.values():
         writer.writerow(header)
-    # CK2 keeps the first occurrence of a key. The ordinary overlay sorts
-    # before text1.csv but after the capitalized files for these three keys.
+    # CK2 keeps the first occurrence of a key. Put these entries ahead of
+    # both the capitalized DLC files and the shared gameplay translations.
     for row in rows:
-        member = GUARDIANSHIP_CSV if row[0] in GUARDIANSHIP_KEYS else GAMEPLAY_CSV
+        member = POPUP_CSV if is_popup_key(row[0]) else GAMEPLAY_CSV
         writers[member].writerow(row)
     return {name: stream.getvalue().encode('latin-1') for name, stream in streams.items()}
 
@@ -223,8 +219,10 @@ def build(game_dir: Path, encode_token, font_ids: dict[str, set[int]],
                 raise ValueError(f'{key}: {error}') from error
             entries.append(entry)
 
+    recovered = missing_popup_translations(game_dir, seen | GENERATED_UI_ENTRIES.keys())
+    source_counts['popup-community'] = len(recovered)
     source_counts['generated-ui'] = len(GENERATED_UI_ENTRIES)
-    for key, translation in GENERATED_UI_ENTRIES.items():
+    for key, translation in (GENERATED_UI_ENTRIES | recovered).items():
         if key in seen:
             raise ValueError(f'duplicate gameplay key: {key}')
         try:
