@@ -302,6 +302,24 @@ int main(void) {
                     assert(dimensions[1] > 37);
                     wrapped++;
                 }
+                // Keep these long tooltips inside the narrow diplomacy popup.
+                if (!strcmp(WIDE_FONTS[f].name, "zh-hans-18") ||
+                    !strcmp(WIDE_FONTS[f].name, "ck2-vic_18")) {
+                    const char *key = GAMEPLAY_SAMPLES[s].key;
+                    int lines = 0;
+                    if (!strcmp(key, "ARRANGE_BETROTHAL_INTERACTION_LONG_DESC")) lines = 3;
+                    if (!strcmp(key, "SEND_GIFT_INTERACTION_LONG_DESC")) lines = 4;
+                    if (lines) {
+                        const int tooltip_width = 256;
+                        required(font, content, tooltip_width, 0, border, dimensions);
+                        if (natural > tooltip_width || dimensions[0] != natural ||
+                            dimensions[1] != lines * 37) {
+                            fprintf(stderr, "%s/%s: %d x %d (natural %d, expected %d lines)\n",
+                                    WIDE_FONTS[f].name, key, dimensions[0], dimensions[1], natural, lines);
+                            abort();
+                        }
+                    }
+                }
                 free(converted);
             }
             assert(wrapped > 0);

@@ -39,7 +39,7 @@ text1.csv	OFFER_MARRIGE_INTERACTION_LONG_DESC	Marriage and the choice of a spous
 text1.csv	OFFER_MARRIGE_INTERACTION_0	Select the potential bride and groom.	选择新娘和新郎。
 text1.csv	OFFER_MARRIGE_INTERACTION_1	Select a character from the court of §Y$CHAR$§W.	从§Y$CHAR$§W的宫廷中选择一名角色。
 text1.csv	ARRANGE_BETROTHAL_INTERACTION_DESC	Arrange a Betrothal between two characters	为两名角色安排订婚
-text1.csv	ARRANGE_BETROTHAL_INTERACTION_LONG_DESC	While children are not allowed to marry, they can get betrothed. The betrothal will last until the characters get married, one of them should die, or it is explicitly broken.	未成年的角色虽不能结婚，却可以订婚。婚约持续到双方结婚、一方去世或婚约被解除为止。
+text1.csv	ARRANGE_BETROTHAL_INTERACTION_LONG_DESC	While children are not allowed to marry, they can get betrothed. The betrothal will last until the characters get married, one of them should die, or it is explicitly broken.	未成年角色不能结婚，但可订婚。\n婚约持续到双方结婚、一方去世\n或婚约被解除为止。
 text1.csv	ARRANGE_BETROTHAL_INTERACTION_0	Select a future bride and groom.	选择未来的新娘和新郎。
 text1.csv	ARRANGE_BETROTHAL_INTERACTION_1	Select a character from the court of §Y$CHAR$§W.	从§Y$CHAR$§W的宫廷中选择一名角色。
 text1.csv	EDUCATE_CHARACTER_INTERACTION_DESC	Educate a child	为一名孩子安排教育
@@ -49,7 +49,7 @@ text3.csv	EDUCATE_CHARACTER_INTERACTION_1B	Select a guardian from our court.	从
 text3.csv	EDUCATE_CHARACTER_INTERACTION_3	Select a child from our court.	从我们的宫廷中选择一名孩子。
 text3.csv	EDUCATE_CHARACTER_INTERACTION_3B	Select a child from the court of §Y[Recipient.GetBestName]§W.	从§Y[Recipient.GetBestName]§W的宫廷中选择一名孩子。
 text1.csv	SEND_GIFT_INTERACTION_DESC	Send a gift of §Y$COST$§W¤ to §Y[Recipient.GetBestName]§!.\nThis will improve our relationship.	赠送价值§Y$COST$§W¤的礼物给§Y[Recipient.GetBestName]§!。\n这会改善你们的关系。
-text8.csv	SEND_GIFT_INTERACTION_LONG_DESC	Sending an expensive gift to characters will improve their opinion of you by an amount depending on your State Diplomacy and their greed. Characters in your realm will not be quite as appreciative of gifts as outsiders.	赠送贵重礼物可以提高对方对你的好感，提升幅度取决于你的国家外交能力和对方的贪婪程度。你领地内的角色通常不如外人那么看重这份礼物。
+text8.csv	SEND_GIFT_INTERACTION_LONG_DESC	Sending an expensive gift to characters will improve their opinion of you by an amount depending on your State Diplomacy and their greed. Characters in your realm will not be quite as appreciative of gifts as outsiders.	贵重礼物能提高对方对你的好感。\n提升幅度取决于你的国家外交能力\n和对方的贪婪程度。领内角色\n通常不如外人看重这份礼物。
 v2_50.csv	FORM_ALLIANCE_INTERACTION_DESC	Form an Alliance	缔结同盟
 v2_50.csv	FORM_ALLIANCE_INTERACTION_LONG_DESC	Make your relation even stronger by forming a proper Alliance.	缔结正式同盟，进一步巩固双方的关系。
 v2_51.csv	FORM_NON_AGGRESSION_PACT_INTERACTION_DESC	Form a Non-Aggression Pact between §Y[Actor.GetBestName]§! and §Y[Recipient.GetBestName]§!.	让§Y[Actor.GetBestName]§!与§Y[Recipient.GetBestName]§!缔结互不侵犯条约。
