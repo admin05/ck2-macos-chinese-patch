@@ -25,7 +25,7 @@ MOD_STEM = 'ck2_chinese_ui_standalone'
 HOOK = 'libck2_extended_hook.dylib'
 WRAPPER = ROOT / 'scripts/steam_ck2_wide_wrapper.sh'
 DESCRIPTOR = (
-    'name="CK2 Chinese UI (Standalone)"\n'
+    'name="CK2 Chinese UI for macOS"\n'
     f'archive="mod/{MOD_STEM}.zip"\n'
     'tags={ Translation }\n'
 ).encode('ascii')

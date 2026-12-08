@@ -1,6 +1,6 @@
 # CK2 中文独立整合版
 
-`CK2 Chinese UI (Standalone)` 合并社区基础汉化、补充汉化、界面修复和本项目的 macOS 汉化。只需在启动器勾选这一项。整合时，同路径的字体和界面文件采用本项目的版本，同名词条采用本项目译文。基础包译文中的汉字会转换为 macOS 版解析器可用的字节编码，补充包脚本保留原始字节。
+`CK2 Chinese UI for macOS` 合并社区基础汉化、补充汉化、界面修复和本项目的 macOS 汉化。只需在启动器勾选这一项。整合时，同路径的字体和界面文件采用本项目的版本，同名词条采用本项目译文。基础包译文中的汉字会转换为 macOS 版解析器可用的字节编码，补充包脚本保留原始字节。
 
 ## 构建和本机验证
 
@@ -18,7 +18,7 @@ python3 scripts/build_standalone_chinese_mod.py
    "/path/to/workshop-standalone/steam_ck2_wide_wrapper.sh" --hook "/path/to/workshop-standalone/libck2_extended_hook.dylib" --site-mask 0x1fff %command%
    ```
 
-3. 手动启动 CK2 并只勾选 **CK2 Chinese UI (Standalone)**。进入游戏后检查主菜单、人物与家族名、基础包独有的事件译文和国内界面排版。
+3. 手动启动 CK2 并只勾选 **CK2 Chinese UI for macOS**。进入游戏后检查主菜单、人物与家族名、基础包独有的事件译文和国内界面排版。
 
 ## 工坊发布
 
