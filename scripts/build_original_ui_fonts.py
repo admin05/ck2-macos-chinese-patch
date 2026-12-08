@@ -17,7 +17,7 @@ from build_extended_glyph_prototype import FIELDS, parse_font
 from build_extended_runtime import GAME_BINARY, GAME_SHA256
 from build_font_common_test_mod import find_block_end
 from build_gameplay_font_test import SAMPLES, SOURCE_ARCHIVE, read_ui_font, redraw_atlas
-from build_main_menu_font_test import BASE
+from build_main_menu_font_test import BASE, GUI_FILES as MENU_GUI_FILES, KEYS as MENU_KEYS
 from build_title_font_test import BLACK, CHINESE, DIALOG_GUI, WHITE, named_block, patch_textboxes
 from build_tooltip_font_test import FONT_GFX, REGISTRATION, read_runtime_fonts, write_bundle
 
@@ -31,7 +31,8 @@ VIC_18_TRIAL_SIZE = 16
 CHINESE_FALLBACKS = frozenset(map(ord, '巽瑨•'))
 DIALOG_TITLE = 'ck2-vag-dialog-title'
 DIALOG_BODY = 'ck2-vag-dialog-body'
-MAIN_MENU_GUI = 'interface/mainmenuview.gui'
+MENU_FONT = 'ck2-main-menu'
+MENU_TEXT_Y_SHIFT = 2
 
 
 def render_western_font(font_path: Path, stock_metrics: bytes, *, size: int,
@@ -217,15 +218,29 @@ def align_title_ideographs(atlas: Image.Image, metrics: bytes, glyphs: list[dict
             if glyph['id'] in date_shifts else glyph for glyph in aligned]
 
 
+def register_font_variant(gfx: str, original: str, resource: str) -> str:
+    start, end = named_block(gfx, 'bitmapfont', original)
+    block = gfx[start:end].replace(f'"{original}"', f'"{resource}"', 1)
+    block, count = re.subn(r'(\bfontname\s*=\s*)"ck2-vic_22"', rf'\g<1>"{resource}"', block)
+    if count != 1:
+        raise ValueError(f'Unexpected font resource for {original}')
+    return gfx[:end] + '\n\n\t' + block + gfx[end:]
+
+
+def patch_menu_buttons(gui: bytes, expected: int) -> bytes:
+    for key in MENU_KEYS:
+        pattern = (rb'(\bbuttonText\s*=\s*"' + key.encode('ascii')
+                   + rb'"\s+buttonFont\s*=\s*)"vic_(?:18|22)"')
+        gui, count = re.subn(pattern, rb'\g<1>"' + MENU_FONT.encode('ascii') + b'"', gui)
+        if count != expected:
+            raise ValueError(f'Expected {expected} buttons for {key}, found {count}')
+    return gui
+
+
 def patch_dialog_fonts(gfx: str, gui: str) -> tuple[str, str]:
     controls = {'Title': ('vic_22', DIALOG_TITLE), 'Description': ('vic_22_black', DIALOG_BODY)}
     for original, resource in controls.values():
-        start, end = named_block(gfx, 'bitmapfont', original)
-        block = gfx[start:end].replace(f'"{original}"', f'"{resource}"', 1)
-        block, count = re.subn(r'(\bfontname\s*=\s*)"ck2-vic_22"', rf'\g<1>"{resource}"', block)
-        if count != 1:
-            raise ValueError(f'Unexpected font resource for {original}')
-        gfx = gfx[:end] + '\n\n\t' + block + gfx[end:]
+        gfx = register_font_variant(gfx, original, resource)
     for panel in ('DefaultDialog', 'DefaultConfirm'):
         gui = patch_textboxes(gui, 'eu3dialogtype', panel, controls)
 
@@ -258,7 +273,7 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
         gfx, pairs = patch_registrations(original_gfx, source.read(FONT_GFX).decode('latin-1'))
         if CHINESE not in pairs.values():
             raise ValueError('Use a gameplay ZIP from before the original UI font build as --base')
-        replacements = {FONT_GFX: gfx.encode('latin-1')}
+        replacements = {}
         atlases = {}
         for name in sorted(set(pairs.values())):
             _, glyphs, reference_atlas = read_ui_font(name, community, reference, reference)
@@ -279,15 +294,10 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
             atlas = redraw_chinese(atlas, glyphs, vic_22_chinese_font, 22)
             title_chinese = atlas, metrics, align_title_ideographs(
                 atlas, metrics, glyphs, vic_22_chinese_font, 22)
-            menu = (source.read(MAIN_MENU_GUI) if MAIN_MENU_GUI in source.namelist()
-                    else (game_dir / MAIN_MENU_GUI).read_bytes())
-            # frontend.gui already uses vic_22 for every main-menu button.
-            menu, count = re.subn(
-                rb'(\bbuttonText\s*=\s*"FE_SINGLE_PLAYER"\s+buttonFont\s*=\s*)"vic_(?:18|22)"',
-                rb'\g<1>"vic_22"', menu)
-            if count != 1:
-                raise ValueError('Unexpected Single Player font in mainmenuview.gui')
-            replacements[MAIN_MENU_GUI] = menu
+            gfx = register_font_variant(gfx, 'vic_22', MENU_FONT)
+            for member, count in MENU_GUI_FILES.items():
+                gui = source.read(member) if member in source.namelist() else (game_dir / member).read_bytes()
+                replacements[member] = patch_menu_buttons(gui, count)
 
         fonts = []
         for vanilla, chinese in sorted(pairs.items()):
@@ -313,11 +323,17 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
             replacements[f'gfx/fonts/{resource}.fnt'] = fnt
             replacements[f'gfx/fonts/{resource}.dds'] = dds
             fonts.append((resource, metrics))
+            if vanilla == 'vic_22' and vic_22_chinese_font is not None:
+                replacements[f'gfx/fonts/{MENU_FONT}.fnt'] = fnt
+                replacements[f'gfx/fonts/{MENU_FONT}.dds'] = dds
+                menu_metrics = [dict(glyph, yoffset=glyph['yoffset'] + MENU_TEXT_Y_SHIFT)
+                                if category(chr(glyph['id'])) == 'Lo' and glyph['id'] >= 256
+                                else glyph for glyph in metrics]
+                fonts.append((MENU_FONT, menu_metrics))
         if dialog_fonts is not None:
             gui = (source.read(DIALOG_GUI) if DIALOG_GUI in source.namelist()
                    else (game_dir / DIALOG_GUI).read_bytes())
             gfx, dialog = patch_dialog_fonts(gfx, gui.decode('latin-1'))
-            replacements[FONT_GFX] = gfx.encode('latin-1')
             replacements[DIALOG_GUI] = dialog.encode('latin-1')
             stock_metrics = (game_dir / 'gfx/fonts/vic_22.fnt').read_bytes()
             body_chinese = atlases[CHINESE]
@@ -334,6 +350,7 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
                 replacements[f'gfx/fonts/{resource}.fnt'] = fnt
                 replacements[f'gfx/fonts/{resource}.dds'] = dds
                 fonts.append((resource, metrics))
+        replacements[FONT_GFX] = gfx.encode('latin-1')
         # Retain the ordinary layout tables, with the map table last.
         write_bundle(source, output, replacements, fonts + original_fonts)
 

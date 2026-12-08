@@ -25,6 +25,8 @@ from validate_localisation import validate
 from check_wide_probe import check
 from build_extended_glyph_prototype import parse_font
 from build_font_common_test_mod import find_block_end
+from build_main_menu_font_test import GUI_FILES as MENU_GUI_FILES, KEYS as MENU_KEYS
+from build_original_ui_fonts import MENU_FONT
 from build_tooltip_font_test import (build as build_tooltip_font, REGISTRATION, RESOURCE,
                                      TOOLTIP_GUI)
 
@@ -310,11 +312,17 @@ class GameplayProfileTests(unittest.TestCase):
             ids = json.loads(shipped.read('gfx/fonts/zh-hans-runtime-glyphs.json'))
             self.assertEqual(manifest['fonts'], {name: len(glyphs) for name, glyphs in ids.items()})
             self.assertEqual(manifest['glyph_ids'], len(set().union(*ids.values())))
-            for name in ('ck2-vic_18', 'ck2-vic_22', 'ck2-vag-dialog-title', 'ck2-vag-dialog-body'):
+            for name in ('ck2-vic_18', 'ck2-vic_22', 'ck2-vag-dialog-title', 'ck2-vag-dialog-body', MENU_FONT):
                 self.assertIn(name, ids)
                 self.assertIn(name.encode('ascii') + b'\0', hook)
                 self.assertIn(f'gfx/fonts/{name}.fnt', shipped.namelist())
                 self.assertIn(f'gfx/fonts/{name}.dds', shipped.namelist())
+            for member, expected in MENU_GUI_FILES.items():
+                gui = shipped.read(member).decode('latin-1')
+                for key in MENU_KEYS:
+                    self.assertEqual(len(re.findall(
+                        rf'\bbuttonText\s*=\s*"{key}"\s+buttonFont\s*=\s*"{MENU_FONT}"', gui)),
+                        expected, (member, key))
         with tempfile.TemporaryDirectory() as directory:
             result = subprocess.run(
                 ['bash', str(ROOT / 'scripts/install_test_mod.sh'), '--wide-experiment', '--update', directory],
