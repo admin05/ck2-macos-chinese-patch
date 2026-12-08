@@ -31,6 +31,7 @@ VIC_18_TRIAL_SIZE = 16
 CHINESE_FALLBACKS = frozenset(map(ord, '巽瑨•'))
 DIALOG_TITLE = 'ck2-vag-dialog-title'
 DIALOG_BODY = 'ck2-vag-dialog-body'
+MAIN_MENU_GUI = 'interface/mainmenuview.gui'
 
 
 def render_western_font(font_path: Path, stock_metrics: bytes, *, size: int,
@@ -199,18 +200,19 @@ def align_title_ideographs(atlas: Image.Image, metrics: bytes, glyphs: list[dict
         char = chr(codepoint)
         if (codepoint not in CHINESE_FALLBACKS and codepoint not in INLINE_GLYPHS
                 and unicode_name(char, '').startswith('CJK UNIFIED IDEOGRAPH-')):
-            x, y, width, height = (glyph[field] for field in ('x', 'y', 'width', 'height'))
-            ink_bottom = alpha.crop((x, y, x + width, y + height)).getbbox()[3]
-            # The bitmap was fitted into an inherited atlas cell. Place its ink
-            # bottom where the outline puts it relative to the common baseline.
-            outline_bottom = font.getbbox(char, anchor='ls')[3]
-            offset = baseline + round(outline_bottom / SAMPLES) - ink_bottom
-            shifts[codepoint] = offset - glyph['yoffset']
-            glyph = dict(glyph, yoffset=offset)
+            # Keep the inherited placement of short ideographs such as 一.
+            _, top, _, bottom = font.getbbox(char, anchor='ls')
+            if (bottom - top) * 3 >= size * SAMPLES * 2:
+                x, y, width, height = (glyph[field] for field in ('x', 'y', 'width', 'height'))
+                ink_bottom = alpha.crop((x, y, x + width, y + height)).getbbox()[3]
+                # Restore the outline's distance from the baseline after fitting it to the cell.
+                offset = baseline + round(bottom / SAMPLES) - ink_bottom
+                shifts[codepoint] = offset - glyph['yoffset']
+                glyph = dict(glyph, yoffset=offset)
         aligned.append(glyph)
 
     # The date control IDs share the same bitmap as 日 and 年.
-    date_shifts = {14: shifts[ord('日')], 15: shifts[ord('年')]}
+    date_shifts = {14: shifts.get(ord('日'), 0), 15: shifts.get(ord('年'), 0)}
     return [dict(glyph, yoffset=glyph['yoffset'] + date_shifts[glyph['id']])
             if glyph['id'] in date_shifts else glyph for glyph in aligned]
 
@@ -274,7 +276,18 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
         title_chinese = atlases[CHINESE]
         if vic_22_chinese_font is not None:
             atlas, metrics, glyphs = title_chinese
-            title_chinese = redraw_chinese(atlas, glyphs, vic_22_chinese_font, 22), metrics, glyphs
+            atlas = redraw_chinese(atlas, glyphs, vic_22_chinese_font, 22)
+            title_chinese = atlas, metrics, align_title_ideographs(
+                atlas, metrics, glyphs, vic_22_chinese_font, 22)
+            menu = (source.read(MAIN_MENU_GUI) if MAIN_MENU_GUI in source.namelist()
+                    else (game_dir / MAIN_MENU_GUI).read_bytes())
+            # frontend.gui already uses vic_22 for every main-menu button.
+            menu, count = re.subn(
+                rb'(\bbuttonText\s*=\s*"FE_SINGLE_PLAYER"\s+buttonFont\s*=\s*)"vic_(?:18|22)"',
+                rb'\g<1>"vic_22"', menu)
+            if count != 1:
+                raise ValueError('Unexpected Single Player font in mainmenuview.gui')
+            replacements[MAIN_MENU_GUI] = menu
 
         fonts = []
         for vanilla, chinese in sorted(pairs.items()):
@@ -307,18 +320,13 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
             replacements[FONT_GFX] = gfx.encode('latin-1')
             replacements[DIALOG_GUI] = dialog.encode('latin-1')
             stock_metrics = (game_dir / 'gfx/fonts/vic_22.fnt').read_bytes()
-            dialog_title = title_chinese
-            if vic_22_chinese_font is not None:
-                atlas, metrics, glyphs = title_chinese
-                dialog_title = atlas, metrics, align_title_ideographs(
-                    atlas, metrics, glyphs, vic_22_chinese_font, 22)
             body_chinese = atlases[CHINESE]
             if dialog_body_chinese_font is not None:
                 atlas, metrics, glyphs = atlases['zh-hans-18']
                 body = redraw_chinese(atlas, glyphs, dialog_body_chinese_font, 18,
                                       fallback_ids=CHINESE_FALLBACKS | {ord('…')})
                 body_chinese = body, metrics, glyphs
-            dialog_styles = ((DIALOG_TITLE, 22, dialog_title), (DIALOG_BODY, 18, body_chinese))
+            dialog_styles = ((DIALOG_TITLE, 22, title_chinese), (DIALOG_BODY, 18, body_chinese))
             for (resource, size, chinese_font), path in zip(dialog_styles, dialog_fonts, strict=True):
                 western_atlas, western_metrics = render_western_font(
                     path, stock_metrics, size=size, line_height=25, base=19, atlas_width=512)
