@@ -4,6 +4,8 @@
 
 当前包的安装、Steam 启动参数及重点检查位置见 [当前版本测试步骤](docs/latest-test.md)。
 
+将社区基础汉化、补充汉化和界面修复合为一项模组的构建及测试步骤见[独立整合版](docs/standalone-mod.md)。
+
 最新工作进度、验证结果和下一步计划见 [当前进度与下一步计划](docs/progress.md)。 2026-10-30 审计：包含社区基础汉化的文本 key 覆盖率约 **99.4%**（83,152 / 83,691），该比例不代表全部游戏内容已经完成实机验收。统计口径见进度文档和 [审计快照](docs/localisation-coverage.json)。
 
 为《Crusader Kings II》（CK2）制作 macOS 可用的中文补丁。2026-10-27 用户确认正常游戏界面汉化测试通过；当前继续补充普通界面汉化和缺失的提示标签。
@@ -32,7 +34,7 @@
    "/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" --site-mask 0x1fff %command%
    ```
 
-5. 从 Steam 启动 CK2，在启动器中只启用 **CK2 Chinese UI**。基础汉化、补充汉化和界面修复包由依赖项自动加载。
+5. 从 Steam 启动 CK2，在启动器中启用 **CK2 Chinese UI**。需要社区基础汉化、补充汉化和界面修复时，一并勾选相应组件。CK2 根据依赖项调整已启用模组的加载顺序。
 
 这套预编译包针对上述 CK2 二进制和调用签名。构建时要求游戏 SHA-256 完全匹配；运行时还会核对主程序 UUID 和目标指令签名。不同版本可以安装 mod 文件，但 hook 会拒绝修改未支持的游戏进程并在 `/private/tmp/ck2-wide-hook.log` 记录禁用原因。需要支持新版本时，再在源码机更新偏移并重新构建、验证。第三方资源许可说明见 `third_party/ck2-chinese/README.md`。
 
