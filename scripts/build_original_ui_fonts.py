@@ -18,6 +18,7 @@ from build_extended_runtime import GAME_BINARY, GAME_SHA256
 from build_font_common_test_mod import find_block_end
 from build_gameplay_font_test import SAMPLES, SOURCE_ARCHIVE, read_ui_font, redraw_atlas
 from build_main_menu_font_test import BASE, GUI_FILES as MENU_GUI_FILES, KEYS as MENU_KEYS
+from build_single_player_font_test import GUI as SINGLE_PLAYER_GUI
 from build_title_font_test import BLACK, CHINESE, DIALOG_GUI, WHITE, named_block, patch_textboxes
 from build_tooltip_font_test import FONT_GFX, REGISTRATION, read_runtime_fonts, write_bundle
 
@@ -33,6 +34,10 @@ DIALOG_TITLE = 'ck2-vag-dialog-title'
 DIALOG_BODY = 'ck2-vag-dialog-body'
 MENU_FONT = 'ck2-main-menu'
 MENU_TEXT_Y_SHIFT = 2
+CENTERED_MENU_BUTTONS = {
+    **{member: (MENU_KEYS, count) for member, count in MENU_GUI_FILES.items()},
+    SINGLE_PLAYER_GUI: (('CONTINUE', 'FE_NEW_GAME', 'FE_LOAD_GAME', 'FE_TUTORIAL'), 1),
+}
 
 
 def render_western_font(font_path: Path, stock_metrics: bytes, *, size: int,
@@ -227,8 +232,8 @@ def register_font_variant(gfx: str, original: str, resource: str) -> str:
     return gfx[:end] + '\n\n\t' + block + gfx[end:]
 
 
-def patch_menu_buttons(gui: bytes, expected: int) -> bytes:
-    for key in MENU_KEYS:
+def patch_menu_buttons(gui: bytes, keys: tuple[str, ...], expected: int) -> bytes:
+    for key in keys:
         pattern = (rb'(\bbuttonText\s*=\s*"' + key.encode('ascii')
                    + rb'"\s+buttonFont\s*=\s*)"vic_(?:18|22)"')
         gui, count = re.subn(pattern, rb'\g<1>"' + MENU_FONT.encode('ascii') + b'"', gui)
@@ -295,9 +300,9 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
             title_chinese = atlas, metrics, align_title_ideographs(
                 atlas, metrics, glyphs, vic_22_chinese_font, 22)
             gfx = register_font_variant(gfx, 'vic_22', MENU_FONT)
-            for member, count in MENU_GUI_FILES.items():
+            for member, (keys, count) in CENTERED_MENU_BUTTONS.items():
                 gui = source.read(member) if member in source.namelist() else (game_dir / member).read_bytes()
-                replacements[member] = patch_menu_buttons(gui, count)
+                replacements[member] = patch_menu_buttons(gui, keys, count)
 
         fonts = []
         for vanilla, chinese in sorted(pairs.items()):
