@@ -1,84 +1,37 @@
 # CK2 macOS 中文补丁
 
-项目代号：`ck2-macos-chinese-patch`
+**CK2 Chinese UI for macOS** 为 Steam 版《Crusader Kings II》3.3.5.1 提供简体中文界面和游戏文本。独立整合版将社区基础汉化、补充汉化、界面修复与本项目的 macOS 适配合为一项 Mod。地图与地名目前仍以原版显示为主。[整合版说明](docs/standalone-mod.md)
 
-当前包的安装、Steam 启动参数及重点检查位置见 [当前版本测试步骤](docs/latest-test.md)。
+## 发布状态
 
-将社区基础汉化、补充汉化和界面修复合为一项模组的构建及测试步骤见[独立整合版](docs/standalone-mod.md)。
+- **macOS 运行库 v1.0.0** 已公开，可直接下载。ZIP 内含 `x86_64` 动态库、启动脚本和校验文件。[Release 页面](https://github.com/admin05/ck2-macos-chinese-patch/releases/tag/runtime-v1.0.0) · [下载运行库 ZIP](https://github.com/admin05/ck2-macos-chinese-patch/releases/download/runtime-v1.0.0/CK2ChineseRuntime-macOS-3.3.5.1.zip)
+- **独立整合版** 已验证仅启用该项 Mod 即可启动并显示中文主菜单。预编译文件位于 `native/prebuilt/standalone/`，已准备工坊上传格式，工坊订阅入口待公布。[独立整合版说明](docs/standalone-mod.md)
+- 截至 2026-12-04，项目覆盖包包含 **3,036 条覆盖译文、1,941 个汉字**。这组数字统计的是 macOS 覆盖包。整合版还包含社区译文，各界面和事件的验证记录见文档。[当前测试记录](docs/latest-test.md) · [开发进度](docs/progress.md)
 
-最新工作进度、验证结果和下一步计划见 [当前进度与下一步计划](docs/progress.md)。 2026-10-30 审计：包含社区基础汉化的文本 key 覆盖率约 **99.4%**（83,152 / 83,691），该比例不代表全部游戏内容已经完成实机验收。统计口径见进度文档和 [审计快照](docs/localisation-coverage.json)。
+## 安装与启动
 
-为《Crusader Kings II》（CK2）制作 macOS 可用的中文补丁。2026-10-27 用户确认正常游戏界面汉化测试通过；当前继续补充普通界面汉化和缺失的提示标签。
-
-当前稳定版为 85 条译文、123 字形，用户已确认显示正常。2026-10-25 的 IMG_4418 实测已通过主菜单七区同屏扩容验证：205 行、4,084 个不同汉字的输入与解码全部匹配，照片中七区完整可见，第 3 区宣传卡遮挡已消失。验证范围为 1920×1200、GUI 缩放 1 倍的主菜单测试；61 字字体缺口、长文本、动态内容与地图仍待处理。测试与恢复步骤见 [主菜单全量汉字测试](docs/wide-experiment.md)。实验版不是完整汉化包。
-
-正常游戏界面测试模式当前构建包含 **1829 条汉化记录、1887 个汉字**。本轮新增 35 条外交文字修订，修正赎金支付方向、收回封臣、内阁免职、妃嫔人选与人情投票等提示。2026-10-30 已完成 239 条事件及内容修订，再补入 15 条人物/奇观上下文和脚本辅助覆盖。随后新增 19 条重复译文、模板括号与事件缺失标签修复。之后补齐 20 条决议标题/说明及两级部落马厩共用的缺失说明，并新增 56 个常规定义文件的明确引用检查；引用审计现覆盖 248 个事件文件的 38,451 处文字引用和 56 个决议文件的 1972 处文字引用，本轮再补入 13 条共用脚本提示与贷款理由，明确引用无缺失或非地图冲突。2026-11-02 已将 4 个人名/家族名罕见字加入四套 UI 字体图集和运行时度量；严格脚本字形检查现已通过，详见[字形报告](docs/script-literal-glyphs.json)。混合英文候选 172 → 135，变量差异候选 306 → 105；剩余候选的品牌、快捷键和中文语法差异已逐项记录理由，原文或译文变化后自动失效。运行 `python3 scripts/audit_localisation_coverage.py --check` 可检查新增问题，原始统计见[可复核清单](docs/localisation-quality.json)。用户于 2026 年 10 月 29 日测试的是上一版 1487 条包，反馈未发现问题；本版新增内容及多分辨率布局仍待实机验收。地图与地点名按此前约定保留英文。测试记录见 [游戏界面汉化测试](docs/gameplay-ui-test.md)，当前阶段和计划见 [当前进度与下一步计划](docs/progress.md)。
-
-默认汉化包包含 3,036 条覆盖译文。主菜单、单人游戏大按钮及确认框标题使用 22 像素狮尾圆体 SC Bold，确认框中文正文使用 18 像素 Medium。确认框的西文标题用 VAG Bold，正文用 VAG Light。模组 ZIP 和配套 x86_64 dylib 都已随仓库提供。安装器和 Steam 启动脚本默认使用 `native/prebuilt/gameplay-ui-test/`，新电脑可免编译安装。
-
-重建字体包时使用 `native/prebuilt/gameplay-ui-base.zip` 作为字体构建底包，并传入相应的本机字体文件。字体来源见[字体归档](third_party/fonts/README.md)，构建命令见[游戏界面汉化测试](docs/gameplay-ui-test.md#vag-确认框)。
-
-**新电脑直接安装**
-
-1. 在 macOS 克隆此私有仓库。仓库包含当前开发使用的第三方中文字体资源；不要把仓库改为公开。
-2. 安装 Steam 版 CK2 3.3.5.1。游戏可执行文件必须与已验证版本一致，SHA-256 为 `d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f`。本包的 dylib 为 Intel `x86_64`；Apple 芯片 Mac 需通过 Rosetta 2 运行 Intel 版 CK2。
-3. 在仓库根目录确认预编译文件：`(cd native/prebuilt/gameplay-ui-test && shasum -a 256 -c SHA256SUMS)`，然后安装 mod：
-
-   ```sh
-   ./scripts/install_test_mod.sh --wide-experiment --update
-   ```
-
-4. 在 Steam 的 CK2 → 属性 → 通用 → 启动选项中，填入下面一行；把仓库路径换成新电脑上的实际克隆路径：
+1. 安装 Steam macOS 版 CK2 3.3.5.1。运行库兼容已验证的 Intel `x86_64` 构建。Apple 芯片 Mac 需要 Rosetta 2。
+2. 手动安装预编译版时，退出 CK2，将 `ck2_chinese_ui_standalone.mod` 和 `ck2_chinese_ui_standalone.zip` 一起复制到 `~/Documents/Paradox Interactive/Crusader Kings II/mod/`。[预编译整合版目录](native/prebuilt/standalone/)
+3. 下载并解压运行库，把解压后的 `CK2ChineseRuntime` 文件夹移入 `~/Library/Application Support/`。如需核对解压文件，在该文件夹内运行 `shasum -a 256 -c SHA256SUMS`。[下载运行库 ZIP](https://github.com/admin05/ck2-macos-chinese-patch/releases/download/runtime-v1.0.0/CK2ChineseRuntime-macOS-3.3.5.1.zip)
+4. 打开 Steam → 库 → Crusader Kings II → 属性 → 通用 → 启动选项。粘贴下面整行，将两处 `你的短用户名` 替换为你的 Mac 用户主目录文件夹名，保留双引号和末尾的 `%command%`。
 
    ```text
-   "/绝对路径/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" --site-mask 0x1fff %command%
+   "/Users/你的短用户名/Library/Application Support/CK2ChineseRuntime/steam_ck2_wide_wrapper.sh" --hook "/Users/你的短用户名/Library/Application Support/CK2ChineseRuntime/libck2_extended_hook.dylib" --site-mask 0x1fff %command%
    ```
 
-5. 从 Steam 启动 CK2，在启动器中启用 **CK2 Chinese UI**。需要社区基础汉化、补充汉化和界面修复时，一并勾选相应组件。CK2 根据依赖项调整已启用模组的加载顺序。
+5. 从 Steam 启动 CK2，在启动器的 Mods 页只勾选 **CK2 Chinese UI for macOS**，然后进入游戏。
 
-这套预编译包针对上述 CK2 二进制和调用签名。构建时要求游戏 SHA-256 完全匹配；运行时还会核对主程序 UUID 和目标指令签名。不同版本可以安装 mod 文件，但 hook 会拒绝修改未支持的游戏进程并在 `/private/tmp/ck2-wide-hook.log` 记录禁用原因。需要支持新版本时，再在源码机更新偏移并重新构建、验证。第三方资源许可说明见 `third_party/ck2-chinese/README.md`。
+运行库会检查游戏主程序的 UUID 和指令签名。已验证的游戏可执行文件 SHA-256 为 `d7674207d5698dae32c7e1d545192124f1aff33ca3d79d9384e940331039386f`。遇到崩溃、乱码或英文界面时，可以在反馈中附上 `/private/tmp/ck2-wide-hook.log` 和截图。
 
-## 目标
+如果新版只改译文并沿用现有字库和字形映射，可以继续使用原运行库。更换配套运行库时，更新说明会列出所需版本。[字形与运行库构建说明](docs/macos-rendering-test.md)
 
-- 让中文文本能在 CK2 的界面、提示框和地图等位置正确显示。
-- 优先支持 Steam 原生 macOS 版本。
-- 覆盖 Intel Mac；在 Apple 芯片 Mac 上，通过 Rosetta 运行 Intel 版游戏时尽可能兼容。
-- 尽量不分发或重新打包 CK2 的游戏文件；补丁应针对用户自己的合法安装目录工作。
+## 资源来源与许可
 
-Apple 芯片支持取决于 CK2 的 Intel 版能否在目标 macOS 版本的 Rosetta 环境中运行。仅提供 ARM64 补丁不会让 Intel 版 CK2 变成 ARM 原生应用。
+仓库目前尚未发布统一的项目许可。社区译文、界面修复、字体及其生成的图集涉及各自的权利与许可。使用或再分发这些内容前，请核对对应的来源和授权。[社区汉化来源](third_party/ck2-chinese/README.md) · [字体来源](third_party/fonts/README.md) · [预编译包字体说明](native/prebuilt/gameplay-ui-test/README.md)
 
-## 当前安装目标
+## 开发历史
 
-本机 Steam 安装目录：
-
-```text
-/Users/cen/Library/Application Support/Steam/steamapps/common/Crusader Kings II
-```
-
-此路径仅用于本地开发和验证。补丁不应默认覆盖或删除原始游戏文件；任何需要修改游戏目录的步骤都应提供备份和恢复方式。
-
-## 技术方向
-
-Windows 社区项目 [CK2DLL](https://github.com/matanki-saito/ck2dll) 可作为双字节字符支持和绘制行为的参考。其 Windows DLL 不能直接用于 macOS。Mac 版应先检查实际可执行文件架构、动态库依赖、文本编码和渲染调用，再决定采用原生动态库拦截、启动器辅助或版本限定的程序补丁。
-
-在完成检查前，不预设 SDL 一定是动态链接，也不预设只替换字体或本地化文本就能完成汉化。
-
-## 里程碑
-
-1. 记录 CK2 版本、macOS 版本和 Mac 芯片架构。
-2. 检查 Mac 游戏程序的 Mach-O 架构与动态库依赖。
-3. 准备少量测试文本，验证界面、提示框和地图文字的显示路径。
-4. 做出最小原型，验证中文字符、字宽、换行和字体覆盖。
-5. 根据验证结果实现补丁加载、版本检查、备份与恢复流程。
-6. 扩展汉化内容并在 Intel Mac 和 Apple 芯片 Mac 的 Rosetta 环境中验证。
-
-## 暂不承诺
-
-- 对所有 CK2 版本或所有 macOS 版本兼容。
-- Apple 芯片上的 ARM 原生 CK2 支持；目前目标是 Rosetta 下运行 Intel 版游戏。
-- 第三方汉化包、字体或 Windows 补丁的公开再分发权限。随私有开发仓库保存的社区包及来源说明见 `third_party/ck2-chinese/README.md`。
-
-## 状态
+以下保留早期测试和构建记录。独立整合版的现行构建方式见[整合版说明](docs/standalone-mod.md)。
 
 已完成第一轮本机环境盘点，并新增只读检查脚本。运行方式：
 
