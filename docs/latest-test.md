@@ -29,14 +29,16 @@ cd "/Volumes/Data/编程/ck2-macos-chinese-patch"
 打开 Steam → CK2 → 属性 → 通用 → 启动选项，填入完整的一行：
 
 ```text
-"/Volumes/Data/编程/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" --hook "/Volumes/Data/编程/ck2-macos-chinese-patch/native/prebuilt/gameplay-ui-test/libck2_extended_hook.dylib" --site-mask 0x1fff %command%
+"/Volumes/Data/编程/ck2-macos-chinese-patch/scripts/steam_ck2_wide_wrapper.sh" --site-mask 0x1fff %command%
 ```
+
+如果之前的启动选项带有 `--hook` 和旧测试包路径，请整行替换。脚本默认加载预编译包中的 dylib，旧 dylib 读取新版确认框正文时会用错字图坐标。
 
 从 Steam 启动，在启动器中只勾选 **CK2 Chinese UI**，基础汉化、补充汉化和界面修复由依赖加载。使用 **1600×900、GUI 缩放 1.0** 作为这轮的基准。
 
 ## 3. 重点检查
 
-先检查主菜单和单人游戏的大按钮，再打开退出确认框，核对标题与正文字重、密笔字边缘及正文是否完整显示在一行。
+先检查主菜单和单人游戏的大按钮，再打开退出确认框。核对「退出游戏」四字底边，以及「你确定要退出游戏回到桌面吗？」是否完整显示在一行。
 
 1. **主菜单和音乐包详情（回归）**：从内容管理打开可用音乐包介绍，例如《阿尔比恩之歌》。标题、正文、曲目列表应显示中文；该包应写“四首”，不应再出现整段英文曲目。较长的《管弦领主》或维京音乐包介绍应完整分行，末尾不应覆盖下方推荐区域。
 2. **读档后的常用界面**：暂停游戏，检查内阁、人物资料、外交长提示，以及军队和奇观页面。留意缺字、英文 key、重叠、裁切和原样输出的变量。

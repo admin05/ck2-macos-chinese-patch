@@ -7,11 +7,12 @@ import hashlib
 import io
 from pathlib import Path
 import re
-from unicodedata import category
+from unicodedata import category, name as unicode_name
 from zipfile import ZipFile
 
 from PIL import Image, ImageDraw, ImageFont
 
+from augment_font_glyphs import INLINE_GLYPHS
 from build_extended_glyph_prototype import FIELDS, parse_font
 from build_extended_runtime import GAME_BINARY, GAME_SHA256
 from build_font_common_test_mod import find_block_end
@@ -185,6 +186,35 @@ def redraw_chinese(atlas: Image.Image, glyphs: list[dict], font_path: Path, size
         return image.convert('RGBA')
 
 
+def align_title_ideographs(atlas: Image.Image, metrics: bytes, glyphs: list[dict],
+                          font_path: Path, size: int) -> list[dict]:
+    common = metrics.decode('ascii').splitlines()[1]
+    baseline = int(re.search(r'\bbase=(\d+)', common)[1])
+    font = ImageFont.truetype(str(font_path), size * SAMPLES)
+    alpha = atlas.getchannel('A')
+    shifts = {}
+    aligned = []
+    for glyph in glyphs:
+        codepoint = glyph['id']
+        char = chr(codepoint)
+        if (codepoint not in CHINESE_FALLBACKS and codepoint not in INLINE_GLYPHS
+                and unicode_name(char, '').startswith('CJK UNIFIED IDEOGRAPH-')):
+            x, y, width, height = (glyph[field] for field in ('x', 'y', 'width', 'height'))
+            ink_bottom = alpha.crop((x, y, x + width, y + height)).getbbox()[3]
+            # The bitmap was fitted into an inherited atlas cell. Place its ink
+            # bottom where the outline puts it relative to the common baseline.
+            outline_bottom = font.getbbox(char, anchor='ls')[3]
+            offset = baseline + round(outline_bottom / SAMPLES) - ink_bottom
+            shifts[codepoint] = offset - glyph['yoffset']
+            glyph = dict(glyph, yoffset=offset)
+        aligned.append(glyph)
+
+    # The date control IDs share the same bitmap as 日 and 年.
+    date_shifts = {14: shifts[ord('日')], 15: shifts[ord('年')]}
+    return [dict(glyph, yoffset=glyph['yoffset'] + date_shifts[glyph['id']])
+            if glyph['id'] in date_shifts else glyph for glyph in aligned]
+
+
 def patch_dialog_fonts(gfx: str, gui: str) -> tuple[str, str]:
     controls = {'Title': ('vic_22', DIALOG_TITLE), 'Description': ('vic_22_black', DIALOG_BODY)}
     for original, resource in controls.values():
@@ -277,13 +307,18 @@ def build(game_dir: Path, base: Path, output: Path, vic_18_font: Path | None = N
             replacements[FONT_GFX] = gfx.encode('latin-1')
             replacements[DIALOG_GUI] = dialog.encode('latin-1')
             stock_metrics = (game_dir / 'gfx/fonts/vic_22.fnt').read_bytes()
+            dialog_title = title_chinese
+            if vic_22_chinese_font is not None:
+                atlas, metrics, glyphs = title_chinese
+                dialog_title = atlas, metrics, align_title_ideographs(
+                    atlas, metrics, glyphs, vic_22_chinese_font, 22)
             body_chinese = atlases[CHINESE]
             if dialog_body_chinese_font is not None:
                 atlas, metrics, glyphs = atlases['zh-hans-18']
                 body = redraw_chinese(atlas, glyphs, dialog_body_chinese_font, 18,
                                       fallback_ids=CHINESE_FALLBACKS | {ord('…')})
                 body_chinese = body, metrics, glyphs
-            dialog_styles = ((DIALOG_TITLE, 22, title_chinese), (DIALOG_BODY, 18, body_chinese))
+            dialog_styles = ((DIALOG_TITLE, 22, dialog_title), (DIALOG_BODY, 18, body_chinese))
             for (resource, size, chinese_font), path in zip(dialog_styles, dialog_fonts, strict=True):
                 western_atlas, western_metrics = render_western_font(
                     path, stock_metrics, size=size, line_height=25, base=19, atlas_width=512)
