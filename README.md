@@ -27,4 +27,6 @@
 
 ## 资源来源与许可
 
-仓库目前尚未发布统一的项目许可。社区译文、界面修复、字体及其生成的图集涉及各自的权利与许可。使用或再分发这些内容前，请核对对应的来源和授权。[社区汉化来源](third_party/ck2-chinese/README.md) · [字体来源](third_party/fonts/README.md) · [预编译包字体说明](native/prebuilt/gameplay-ui-test/README.md)
+本项目有权授权的原创 macOS 运行库代码和 Steam 启动脚本采用 **PolyForm Noncommercial 1.0.0**。该许可适用于 `native/ck2_multibyte_hook.c`、`native/extended/` 下的 `ck2_extended_runtime.c`、`ck2_extended_runtime.h` 和 `ck2_extended_bridge.S`，以及 `scripts/steam_ck2_wide_wrapper.sh` 及其随运行库分发的副本。按许可条款可为非商业目的使用、修改和分发这些内容。商业使用须另行取得权利人的授权。[PolyForm Noncommercial 1.0.0 许可全文](https://polyformproject.org/licenses/noncommercial/1.0.0/)
+
+社区基础汉化、补充汉化、界面修复、第三方字体及其生成的图集，按各自权利人的授权处理。使用或再分发前，请查阅对应的来源和许可。[社区汉化来源](third_party/ck2-chinese/README.md) · [字体来源](third_party/fonts/README.md) · [预编译包字体说明](native/prebuilt/gameplay-ui-test/README.md)
